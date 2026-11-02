@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "calls_micro1": 7,
+      "calls_micro2": 4,
+      "completions": 7,
+      "loss_abs_error": 0.0,
+      "loss_mode": "sequence-mean-token-mean",
+      "metrics": {
+        "gradients": {
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 5.3589677669417025e-08
+        },
+        "optimizer": {
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 7.865929439359861e-11
+        },
+        "params": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "update": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "calls_micro1": 7,
+      "calls_micro2": 4,
+      "completions": 7,
+      "loss_abs_error": 0.0,
+      "loss_mode": "token-mean",
+      "metrics": {
+        "gradients": {
+          "max_abs": 1.4901161193847656e-08,
+          "relative_l2": 1.3237768765079476e-07
+        },
+        "optimizer": {
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.979549404212868e-10
+        },
+        "params": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "update": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "calls_micro1": 7,
+      "calls_micro2": 4,
+      "completions": 7,
+      "loss_abs_error": 1.1920928955078125e-07,
+      "loss_mode": "sequence-mean-token-sum-norm",
+      "metrics": {
+        "gradients": {
+          "max_abs": 2.9802322387695312e-08,
+          "relative_l2": 6.228490619575745e-08
+        },
+        "optimizer": {
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.8724707397336145e-10
+        },
+        "params": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "update": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "calls_micro1": 7,
+      "calls_micro2": 4,
+      "completions": 7,
+      "loss_abs_error": 0.0,
+      "loss_mode": "sequence-mean-token-scale",
+      "metrics": {
+        "gradients": {
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.190461178116275e-08
+        },
+        "optimizer": {
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 6.422504625790738e-11
+        },
+        "params": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "update": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "calls_micro1": 640,
+      "calls_micro2": 320,
+      "completions": 640,
+      "loss_abs_error": 1.30385160446167e-08,
+      "loss_mode": "sequence-mean-token-mean",
+      "metrics": {
+        "gradients": {
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 4.161656222180867e-07
+        },
+        "optimizer": {
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1124104894429865e-10
+        },
+        "params": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "update": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    }
+  ],
+  "production_changed": false,
+  "scope": "CPU regression with tiny actor; exact production GRPO/accumulation/AdamW functions",
+  "source_sha256": {
+    "qwen3vl/grpo/training.py": "a17eae0c0e800e206db43c069dae051a574a312fe762e2bff6be6d1b8f38c127",
+    "vendor/tunix/tunix/rl/common.py": "5e97756166935d4c1d014c4bf01a38001ad9e0a37df0b1638290fb257699c658"
+  },
+  "status": "PASSED_CPU_REGRESSION_ONLY",
+  "tpu_test_run": false,
+  "versions": {
+    "flax": "0.12.4",
+    "jax": "0.9.2",
+    "numpy": "2.3.5",
+    "optax": "0.2.6"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "at": 1789687315.7636564,
+  "state": "BOUNDED_PREFLIGHT_AND_EVIDENCE_ASSEMBLY_PREPARED",
+  "local_tests_passed": 7,
+  "remote_program_compiles": true,
+  "live_preflight_validated": false,
+  "tpu_smoke_passed": false,
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/preflight_worker.py",
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/preflight_worker.py --run-id EXISTING_EXCLUSIVE_SFT_CLAIM --restore-step 0",
+  "bounds": {
+    "preflight_seconds": 480,
+    "ssh_seconds": 600,
+    "fact_max_age_seconds": 120
+  },
+  "hashes": {
+    "preflight_worker.py": "98bb7b001ac5ca379418b54892cd1d0c6aaef20a705588c844fbfb9ac757bbf6",
+    "prerequisite_evidence.py": "b24f47610b3b2bcb48b726e58467325c568316fdff8ed9c7b07b2c968c19b346",
+    "test_prerequisite_evidence.py": "0f2fb81220b2fa2c301397952126beb0f7ae37da8e931921156976c6b4eba2fd"
+  },
+  "remaining": [
+    "Implement direct runtime/storage/W&B/observer fact collection and evidence staging",
+    "Compatible capacity and live setup/config validation",
+    "Exact TPU smoke and full-state recovery",
+    "Production checkpoint cadence"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+ "backend_by_accelerator": {
+  "v5p-32": "torchtpu",
+  "v5p-64": "torchtpu"
+ },
+ "capacity": {
+  "non_pool_accelerators": [],
+  "pause_at_launch": {},
+  "pool_accelerators": [
+   "v5p-32"
+  ],
+  "pool_run": "AIMEB",
+  "region": "us-east5",
+  "us_east5_unowned_ok": [],
+  "zones": [
+   "us-east5-a",
+   "us-east5-b",
+   "us-east5-c"
+  ]
+ },
+ "code": {
+  "aime_score.py": "a454c4d652b14bf9a41aab10f1d416d32fc53654077f715d6de1f97d524f0d97",
+  "host_setup.sh": "730fe841635330c8af2c0c2a205022f6ea0ae79a7e2d9630773019787788d9c8",
+  "it_chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+  "problems.jsonl": "bb8edac77f1c4e7241fd0155a4b0f6bf50dc19dbd16274ce1bbee1280260d1cc",
+  "runner.py": "38e698788d084042d78c5dacaf125e7cbaea654e35758ed382b715b890def091",
+  "tracked.py": "f9f3a7c7fec6af7d523f3fcef0b216b1a6a01f79026891fed317393da353435d"
+ },
+ "created": "2026-10-26",
+ "dataset": {
+  "file": "data/train-00000-of-00001.parquet",
+  "local": "problems.jsonl (problem_idx, answer, problem; sorted by problem_idx)",
+  "parquet_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+  "problems": 30,
+  "repo": "MathArena/aime_2026",
+  "revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+  "split": "train"
+ },
+ "decided": {
+  "baseline": "gemma4-e4b-it-aime26-repro-20261025 manifest 4abd097f: IT avg@16 0.485 (233/480); model card IT 42.5%. The card publishes no AIME number for the pre-trained model.",
+  "capacity": "us-east5 v5p-32 held from the distillation for this eval; host Gemma files removed at the end so the distillation fits",
+  "held_fixed": "problems, n=16, sampling, 32,768-token budget, engine, extraction and metric identical to the IT run; only the model and the prompt variant differ",
+  "prompt": "\"Run zero-shot + IT template\" (both variants, reported side by side)",
+  "task": "user 2026-10-26: \"now try to do the same aime 2026 no tools evaluation on gemma-4-e4b (non instruction tuned version)\""
+ },
+ "decoding": {
+  "max_new_tokens": 32768,
+  "min_p": 0.0,
+  "n": 16,
+  "seed_rule": "engine seed 1; no per-request seeds",
+  "source": "identical to the IT run (Gemma 4 model card best practices; the pre-trained generation_config.json has the same values)",
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "engine": {
+  "backend": "vllm-torchtpu",
+  "hbm_utilization": 0.85,
+  "layouts": {
+   "v5p-32": {
+    "chips_per_part": 4,
+    "parts": 4,
+    "split": true,
+    "tp": 1
+   },
+   "v5p-64": {
+    "chips_per_part": 4,
+    "parts": 8,
+    "split": true,
+    "tp": 1
+   }
+  },
+  "max_model_len": 34816,
+  "max_num_batched_tokens": 16384,
+  "max_num_seqs": 128,
+  "precision": "bfloat16 (model dtype)",
+  "prefix_caching": true,
+  "seed": 1,
+  "shard_cache_gib": 0
+ },
+ "engine_env": {},
+ "jobman_experiment": "gemma4-e4b-base-aime26-20261026",
+ "model": {
+  "bytes": 16024801620,
+  "files": {
+   "README.md": "23ba22e9aadcf727659e511de593c6d365d87fc0f3a66dd297769aef591f5d38",
+   "config.json": "f27a045f32c39fb9cd930204920de6b0962810cf09929a8810901ffaec780f20",
+   "generation_config.json": "de16fa1d777387d5fe6df54a9565d9c0f1213f7b31f2a2cf44805e27686d9c7c",
+   "model.safetensors": "43fb96cec3045b72852c787540300dc5b258634b7a025f7c80355ac0788b9651",
+   "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+   "tokenizer.json": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6",
+   "tokenizer_config.json": "6a9383197f000d2723684efd2210f5bf217bc29fa2cf360ae1574201b47af060"
+  },
+  "local_name": "gemma-4-E4B-it-411aa17b749a",
+  "repo": "google/gemma-4-E4B",
+  "revision": "411aa17b749aa952df1359d2dcea73917a544d9a"
+ },
+ "outputs": {
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-e4b-base-aime26-20261026",
+  "hf": "never",
+  "run_dir": "/home/rebecca/gemma4-e4b-base-aime26-20261026"
+ },
+ "protocol": {
+  "bos_token_id": 2,
+  "decode_text": "skip_special_tokens=False",
+  "extraction": "final answer = text after the last \"<channel|>\" (whole text when there is none); prediction = the last balanced \\boxed{} of the final answer as an integer 0..999 (aime_score.py, unchanged from the IT run)",
+  "instruction": "Put your final answer within \\boxed{}.\nThe answer is an integer between 0 and 999 inclusive.",
+  "instruction_source": "eth-sri/matharena @ e921f1a configs/competitions/aime/aime_2026.yaml \"instruction\"; src/matharena/runner.py appends \"\\n\\n{problem}\"",
+  "metric": "avg@16 per variant (primary); also maj@16, pass@16, avg@4/avg@8, truncation, parse failures",
+  "tools": "none",
+  "variants": {
+   "chat": {
+    "chat_template_file": "it_chat_template.jinja",
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "chat_template_source": "google/gemma-4-E4B-it @ ee0ef60",
+    "rule": "byte-identical to the IT run: the IT chat template (the pre-trained repo ships none) with enable_thinking=True -> <bos><|turn>system\\n<|think|>\\n<turn|>\\n<|turn>user\\n{instruction}\\n\\n{problem}<turn|>\\n<|turn>model\\n; stop tokens = the IT generation_config eos ids (<eos>, <turn|>, <|tool_response>); same token ids in both tokenizers (checked)",
+    "stop": [],
+    "stop_token_ids": [
+     1,
+     106,
+     50
+    ]
+   },
+   "completion": {
+    "rule": "zero-shot plain text: <bos> + instruction + \"\\n\\n\" + problem + \"\\nSolution:\"; stops at <eos> or \"\\nProblem:\"",
+    "stop": [
+     "\nProblem:"
+    ],
+    "stop_token_ids": [
+     1
+    ],
+    "suffix": "\nSolution:"
+   }
+  }
+ },
+ "runtime": {
+  "extra_packages": [
+   "huggingface_hub[hf_transfer]",
+   "numpy"
+  ],
+  "python": "3.12.14 (uv)",
+  "torch_backend": "cpu",
+  "tpu_inference": "0.31.0",
+  "vllm_tpu": "0.31.0"
+ },
+ "runtime_torchtpu": {
+  "extra_packages": [
+   "huggingface_hub",
+   "numpy"
+  ],
+  "host_prereqs": [
+   "loginctl enable-linger rebecca",
+   "mkdir -p /dev/shm/torch_tpu_cache/default"
+  ],
+  "jax": "0.11.2",
+  "libtpu": "0.0.50",
+  "python": "3.12.14 (uv)",
+  "torch": "2.13.0",
+  "torch_tpu": "0.2.0",
+  "vllm_torchtpu": "0.29.0",
+  "vllm_torchtpu_core": "0.29.0"
+ },
+ "schema": "gemma4-aime26-repro-manifest-v1",
+ "version": 1,
+ "wandb": {
+  "entity": "yec01764",
+  "project": "gemma4-aime26-repro"
+ }
+}

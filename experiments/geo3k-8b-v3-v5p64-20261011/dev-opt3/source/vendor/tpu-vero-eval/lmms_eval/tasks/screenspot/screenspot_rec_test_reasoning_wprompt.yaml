@@ -1,0 +1,12 @@
+group: screenspot_rec
+task: "screenspot_rec_test_reasoning_wprompt"
+include: _default_template_rec_yaml
+test_split: test
+process_docs: !function utils_rec.screenspot_rec_process_docs_abs
+doc_to_text: !function utils_rec.screenspot_rec_doc_to_text_cot
+generation_kwargs:
+  until:
+    - "ASSISTANT:"
+  max_new_tokens: 16384
+  temperature: 0.6
+  do_sample: True

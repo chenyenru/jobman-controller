@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-32347",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792696325.3795755,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 83,
+  "total_tokens": 1350,
+  "completion_tokens": 1267
+ },
+ "id": "chatcmpl-fdaf3a4a-e371-989e-9ebf-fdd8fbd42629",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "10"
+ },
+ "content": " Let the digits be:\n\n- 数 \\(=a\\), 字 \\(=b\\), 花 \\(=c\\), 园 \\(=d\\)\n- 探 \\(=e\\), 秘 \\(=f\\)\n\nThen the two equations are:\n\n\\[\n\\overline{abcd}+\\overline{ef}=2015\n\\]\n\n\\[\n\\overline{ef}+(1+2+\\cdots+10)=\\overline{cd}\n\\]\n\nSince \\(1+2+\\cdots+10=55\\),\n\n\\[\n\\overline{ef}+55=\\overline{cd}\n\\]\n\nSo \\(\\overline{cd}\\) is a two-digit number, which means \\(\\overline{ef}\\) must be at most \\(44\\).\n\nFrom the first equation,\n\n\\[\n\\overline{abcd}=2015-\\overline{ef}\n\\]\n\nBecause \\(\\overline{ef}\\le 44\\),\n\n\\[\n\\overline{abcd}\\ge 1971\n\\]\n\nAlso, the last two digits of \\(\\overline{abcd}\\) are \\(\\overline{cd}\\), so\n\n\\[\n2015-\\overline{ef}\\equiv \\overline{cd} \\pmod{100}\n\\]\n\nSubstitute \\(\\overline{cd}=\\overline{ef}+55\\):\n\n\\[\n2015-\\overline{ef}\\equiv \\overline{ef}+55 \\pmod{100}\n\\]\n\n\\[\n1960-2\\overline{ef}\\equiv 0 \\pmod{100}\n\\]\n\n\\[\n2\\overline{ef}\\equiv 60 \\pmod{100}\n\\]\n\n\\[\n\\overline{ef}\\equiv 30 \\pmod{50}\n\\]\n\nWithin the range \\(10\\le \\overline{ef}\\le 44\\), the only solution is\n\n\\[\n\\overline{ef}=30\n\\]\n\nThen\n\n\\[\n\\overline{cd}=30+55=85\n\\]\n\nand\n\n\\[\n\\overline{abcd}=2015-30=1985\n\\]\n\nCheck the digits: 数=1, 字=9, 花=8, 园=5, 探=3, 秘=0, all different.\n\n\\[\n\\boxed{1985}\n\\]",
+ "reasoning": " We need solve cryptarithm. Let's restate: Chinese characters: 数, 字, 花, 园, 探, 秘. Same character same digit, different different. Equations:\n1) 数字花园 + 探秘 = 2015. 数字花园 is a four-digit number: digits 数 字 花 园. 探秘 is two-digit: 探 秘. So 1000数 +100字 +10花 +园 + 10探 + 秘 = 2015.\n2) 探秘 + 1 + 2 + ... + 10 = 花园. Sum 1..10 = 55. So 10探 + 秘 + 55 = 10花 + 园. Thus 探秘 + 55 = 花园, a two-digit number 花 园. Since 探秘 is two-digit (10-99), 花园 ranges 65-154. But 花园 is two-digit, so 65-99. Therefore 探/秘 such that 探秘 +55 between 65 and 99 => 探秘 between 10 and 44. Also leading digits nonzero: 数, 探, 花 nonzero. 字 can be zero? Typically first digit nonzero; 字 is second digit can be 0. 花 is tens digit of 花园, nonzero. 园 can zero? possible. Also 探秘 two-digit => 探 nonzero.\nEquation 1: 数字花园 = 2015 - 探秘. Since 探秘 between 10 and 44, 数字花园 between 1971 and 2005. It is four-digit starting with 数=1 or 2? Since 2015 - two-digit (max 44) => min 1971, max 2005. So 数=1 or 2. If 探秘 <=15, result >=2000 => 数=2, 字=0. If 探秘 >=16, result <=1999 => 数=1, 字=9. Also 花园 = last two digits of 2015 - 探秘. And equation 2 says 花园 = 探秘 +55.\nSo we need a two-digit 探秘 such that its value plus 55 equals the last two digits of 2015 - 探秘. Let N = 探秘 (two-digit number, 10到44). Then 2015 - N = 100*数 + 字*? Actually 数字花园, and its last two digits = 花园 = N+55. So 2015 - N ≡ N+55 (mod 100). => 2015 - N - (N+55) ≡ 0 mod 100 => 1960 - 2N ≡ 0 mod 100 => 2N ≡ 1960 mod 100 => 2N ≡ 60 mod 100 (since 1960 mod100=60) => N ≡ 30 mod 50. N two-digit 10-44 => N=30. Check: 探秘=30, 花园=85, 数字花园=2015-30=1985. Digits: 数=1, 字=9, 花=8, 园=5, 探=3, 秘=0. Different? 1,9,8,5,3,0 all distinct. Leading nonzero ok. So 数字花园=1985.\nNeed produce step-by-step and final boxed. Also confirm sum equation: 1+...+10 =55, 探秘=30, 花园=85, yes. Good.\nNeed output final answer within \\boxed{}. Include reasoning. Ensure no hidden chain-of-thought? User asked think step by step and output final answer within boxed. We can show concise step-by-step.",
+ "n_stream_chunks": 1267,
+ "started_at": 1792696250.1214483,
+ "latency_s": 75.26,
+ "time_to_first_token_s": 0.4
+}

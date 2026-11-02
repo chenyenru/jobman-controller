@@ -1,0 +1,18 @@
+{
+  "phase": "PENDING_RECOVERY_PAUSED",
+  "fresh_start": true,
+  "total_steps": 233,
+  "optimizer_step": 0,
+  "failed_attempts_without_progress": 3,
+  "recovery_paused": true,
+  "reason": "Production rollout model initialization requested 90.57 GiB HLO temporaries with 31.24 GiB available HBM; two earlier recovery failures also had no optimizer progress.",
+  "next_action": "Fix rollout initialization peak memory before authorizing further attempts; preserve base checkpoint and production semantics.",
+  "evidence": {
+    "state": "FAILED",
+    "exit_code": 1,
+    "devices_idle": true,
+    "worker": 0,
+    "checked_at": 1789782335.2140532
+  },
+  "wandb_url": "https://wandb.ai/yec01764/gsm8k-grpo-maxtext-tunix/runs/gemma4-base-grpo-production-20260919-r1"
+}

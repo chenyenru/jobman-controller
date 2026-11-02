@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-33288",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792681743.7747679,
+ "manifest_sha256": "a6b3471c3e51a1456ff43b16b25f671328e52b774b23de92b7e34659a1b04d1c",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 58,
+  "total_tokens": 779,
+  "completion_tokens": 721
+ },
+ "id": "chatcmpl-a040e065-abc1-990d-81b4-4c75c66cede5",
+ "model": "google/gemma-4-31B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-5f8afb9e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "6"
+ },
+ "content": "To find the distance between two points $(x_1, y_1)$ and $(x_2, y_2)$ on a Cartesian coordinate plane, we use the distance formula:\n\\[d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\]\n\n**Step 1: Identify the coordinates of the given points.**\nThe two points are:\n$(x_1, y_1) = (1, -1)$\n$(x_2, y_2) = (7, 7)$\n\n**Step 2: Calculate the differences between the x-coordinates and y-coordinates.**\nDifference in x: $x_2 - x_1 = 7 - 1 = 6$\nDifference in y: $y_2 - y_1 = 7 - (-1) = 7 + 1 = 8$\n\n**Step 3: Square these differences.**\n$6^2 = 36$\n$8^2 = 64$\n\n**Step 4: Sum the squares.**\n$36 + 64 = 100$\n\n**Step 5: Take the square root of the sum.**\n$d = \\sqrt{100} = 10$\n\nThe distance between the points $(1, -1)$ and $(7, 7)$ is 10.\n\n\\boxed{10}",
+ "reasoning": "The objective is to find the distance between two points on a Cartesian coordinate plane: $P_1(1, -1)$ and $P_2(7, 7)$.\n\n    The distance $d$ between two points $(x_1, y_1)$ and $(x_2, y_2)$ is given by the distance formula derived from the Pythagorean theorem:\n    $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$\n\n    *   $(x_1, y_1) = (1, -1)$\n    *   $(x_2, y_2) = (7, 7)$\n\n    *   Calculate the difference in x-coordinates: $x_2 - x_1 = 7 - 1 = 6$\n    *   Calculate the difference in y-coordinates: $y_2 - y_1 = 7 - (-1) = 7 + 1 = 8$\n\n    *   $(x_2 - x_1)^2 = 6^2 = 36$\n    *   $(y_2 - y_1)^2 = 8^2 = 64$\n\n    *   $36 + 64 = 100$\n\n    *   $d = \\sqrt{100}$\n    *   $d = 10$\n\n    *   Point 1: (1, -1)\n    *   Point 2: (7, 7)\n    *   $\\Delta x = 6$\n    *   $\\Delta y = 8$\n    *   $6^2 + 8^2 = 36 + 64 = 100$\n    *   $\\sqrt{100} = 10$\n    *   The distance is 10.",
+ "n_stream_chunks": 639,
+ "started_at": 1792681734.4479156,
+ "latency_s": 9.33,
+ "time_to_first_token_s": 0.47
+}

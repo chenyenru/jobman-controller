@@ -1,0 +1,3091 @@
+#  Copyright 2023 Google LLC
+#
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#
+#       https://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#  pytype: disable=module-attr
+"""Attentions Ops Layers."""
+
+import dataclasses
+import functools
+from functools import partial
+import math
+from typing import Any, Callable, Optional, Tuple
+
+from flax import linen as nn
+from flax import nnx
+from flax.linen import partitioning
+import jax
+from jax import lax
+from jax.ad_checkpoint import checkpoint_name
+from jax.experimental import pallas as pl
+from jax.experimental.pallas.ops.tpu.splash_attention import splash_attention_kernel
+from jax.experimental.pallas.ops.tpu.splash_attention import splash_attention_mask
+import jax.numpy as jnp
+from jax.sharding import Mesh
+from maxtext.common.common_types import (
+    Array,
+    AttentionType,
+    AxisIdxes,
+    AxisNames,
+    BATCH_ATTN,
+    CACHE_BATCH,
+    CACHE_BATCH_PREFILL,
+    CACHE_HEADS,
+    CACHE_KV,
+    CACHE_SCALE_BATCH,
+    CACHE_SCALE_HEADS,
+    CACHE_SCALE_KV,
+    CACHE_SCALE_SEQUENCE,
+    CACHE_SEQUENCE,
+    Config,
+    SEGMENT_ID_BATCH,
+    DECODE_BATCH,
+    DECODE_LENGTH,
+    DECODING_ACTIVE_SEQUENCE_INDICATOR,
+    DEFAULT_MASK_VALUE,
+    DType,
+    D_KV,
+    HEAD,
+    KV_LENGTH,
+    LENGTH,
+    MODEL_MODE_AUTOREGRESSIVE,
+    MODEL_MODE_PREFILL,
+    MODEL_MODE_TRAIN,
+    PREFILL_LENGTH,
+    Q_LENGTH,
+)
+from maxtext.inference.kvcache import KVQuant, KVTensor
+from maxtext.kernels.attention import jax_flash_attention
+from maxtext.kernels.attention import tokamax_ring_attention
+from maxtext.kernels.attention import ulysses_attention
+from maxtext.kernels.attention import usp_attention
+from maxtext.kernels.attention.ragged_attention import ragged_gqa
+from maxtext.kernels.attention.ragged_attention import ragged_mha
+from maxtext.layers import nnx_wrappers
+from maxtext.layers.initializers import variable_to_logically_partitioned
+from maxtext.layers.quantizations import AqtQuantization as Quant
+from maxtext.utils import max_utils
+from maxtext.utils.sharding import logical_to_mesh_axes, maybe_shard_with_pspec, get_logical_axis_rules
+import numpy as np
+from tokamax._src.ops.attention import base as tokamax_attention_base
+from tokamax._src.ops.attention import pallas_triton as tokamax_pallas_triton
+from tokamax._src.ops.experimental.tpu.splash_attention import splash_attention_kernel as tokamax_splash_kernel
+from tokamax._src.ops.experimental.tpu.splash_attention import splash_attention_mask as tokamax_splash_mask
+# pylint: disable=line-too-long, g-doc-args, g-doc-return-or-yield, bad-continuation, g-inconsistent-quotes
+# pytype: disable=attribute-error
+
+
+dynamic_vector_slice_in_dim = jax.vmap(lax.dynamic_slice_in_dim, in_axes=(None, 0, None, None))
+
+
+def _resolve_attention_type(config: Config, attention_type: AttentionType | str | None) -> AttentionType:
+  configured_attention_type = AttentionType(getattr(config, "attention_type", AttentionType.GLOBAL.value))
+  if attention_type is None:
+    return configured_attention_type
+  resolved_attention_type = AttentionType(attention_type)
+  if configured_attention_type == AttentionType.BLOCK_DIFFUSION and resolved_attention_type == AttentionType.GLOBAL:
+    return configured_attention_type
+  return resolved_attention_type
+
+
+def validate_compute_axis_order(s: AxisIdxes) -> None:
+  valid_compute_axis_order = ((0, 1, 2, 3), (0, 2, 1, 3))
+  if s not in valid_compute_axis_order:  # currently supported compute_axis_order
+    raise ValueError(
+        "Invalid compute_axis_order was passed. Valid options ",
+        valid_compute_axis_order,
+    )
+
+
+def apply_mask_to_logits(logits: Array, mask: Array):
+  """Applies a floating-point mask to a set of logits.
+
+  The mask is represented as a tensor with some dtype where 0 represents true
+  and values
+  below a large negative number (here set to
+  get_large_negative_number(logits.dtype) / 2) represent false. Applying the
+  mask
+  leaves the logits alone in the true case and replaces them by
+  get_large_negative_number(logits.dtype) in the false case. Previously, this
+  was
+  done by adding the logits to the mask; however, this leads to a bad fusion
+  decision in the compiler that saves the values in memory rather than
+  just the predicate. This implementation avoids that problem.
+
+  from
+  https://github.com/google/praxis/blob/4712a6b9ee13e224b86e235ff55f7c6bab9fbab3/praxis/py_utils.py#L706
+
+  Args:
+    logits: A JTensor of logit values.
+    mask: A JTensor of mask values with the encoding described in the function
+      documentation.
+
+  Returns:
+    Masked logits.
+  """
+  return jnp.where((mask >= DEFAULT_MASK_VALUE * 0.5), logits, DEFAULT_MASK_VALUE)
+
+
+def validate_gpu_flash_attention(sinks: Array | None, record_max_logits: bool) -> None:
+  """Helper function to check for unsupported features with flash attention on GPU."""
+  if sinks is not None:
+    raise ValueError("The flash attention with sinks is not supported on GPU yet.")
+  if record_max_logits:
+    raise NotImplementedError("record_max_logits (QK-Clip) is not supported for GPU flash attention kernels yet.")
+
+
+# TODO(agagik): change splash_attention_mask._ComputableMask to be non protected
+class ChunkedCausalMask(splash_attention_mask._ComputableMask):  # pylint: disable=protected-access
+  """Lazy chunked causal mask.
+
+  Attention is causal within each chunk (0, K), (K, 2K), (2K, 3K), ... tokens
+  attend to each other but not across chunks.
+  Llama4 models use interleaved chunk attention along with global attention.
+
+  This mask class inherits from splash_attention_mask._ComputableMask and is
+  designed to be used with Splash Attention.
+  It allows the mask logic to be computed on-the-fly or fused into the attention
+  kernel, avoiding the memory cost of
+  materializing the full (sequence_length, sequence_length) boolean mask array,
+  which can be prohibitive for long sequences.
+  """
+
+  #: The size of each attention chunk.
+  chunk_size: int
+
+  def __init__(
+      self,
+      shape: tuple[int, int],
+      chunk_size: int,
+      shard_count: int = 1,
+  ):
+    if chunk_size <= 0:
+      raise ValueError("chunk_size must be positive")
+    self.chunk_size = chunk_size
+
+    # Define the mask function for chunk attention
+    def chunked_causal_mask_function(q_ids, kv_ids):
+      """Computes the mask logic for the given slice indices."""
+      if q_ids.size == 0 or kv_ids.size == 0:
+        return np.empty((q_ids.shape[0], kv_ids.shape[1]), dtype=np.bool_)
+
+      # Condition 1: Same chunk
+      q_chunk = q_ids // self.chunk_size
+      kv_chunk = kv_ids // self.chunk_size
+      same_chunk = q_chunk == kv_chunk
+
+      # Condition 2: Causal
+      causal = q_ids >= kv_ids
+
+      return same_chunk & causal
+
+    # Initialize the parent ComputableMask with this function
+    super().__init__(
+        shape=shape,
+        mask_function=chunked_causal_mask_function,
+        shard_count=shard_count,
+    )
+
+  # Implement equality and hashing based on relevant attributes
+  def __eq__(self, other: object):
+    if not isinstance(other, type(self)):
+      return NotImplemented
+    # Compare shape, chunk_size, and the underlying q_sequence array
+    return (
+        self.shape == other.shape
+        and self.chunk_size == other.chunk_size
+        and np.array_equal(self.q_sequence, other.q_sequence)
+    )
+
+  def __hash__(self):
+    return hash(
+        (
+            type(self),
+            self.shape,
+            self.chunk_size,
+            self.q_sequence.tobytes() if self.q_sequence is not None else None,
+        )
+    )
+
+
+class BlockCausalMask(splash_attention_mask._ComputableMask):  # pylint: disable=protected-access,abstract-method
+  """Lazy mask with bidirectional attention within causal blocks."""
+
+  causal_block_size: int
+
+  def __init__(
+      self,
+      shape: tuple[int, int],
+      causal_block_size: int,
+      shard_count: int = 1,
+  ):
+    if causal_block_size <= 0:
+      raise ValueError("causal_block_size must be positive")
+    self.causal_block_size = causal_block_size
+
+    def block_causal_mask_function(q_ids, kv_ids):
+      return (q_ids // self.causal_block_size) >= (kv_ids // self.causal_block_size)
+
+    super().__init__(
+        shape=shape,
+        mask_function=block_causal_mask_function,
+        shard_count=shard_count,
+    )
+
+  def __eq__(self, other: object):
+    if not isinstance(other, type(self)):
+      return NotImplemented
+    return (
+        self.shape == other.shape
+        and self.causal_block_size == other.causal_block_size
+        and np.array_equal(self.q_sequence, other.q_sequence)
+    )
+
+  def __hash__(self):
+    return hash(
+        (
+            type(self),
+            self.shape,
+            self.causal_block_size,
+            self.q_sequence.tobytes() if self.q_sequence is not None else None,
+        )
+    )
+
+
+def _generate_chunk_attention_mask(mask_shape: tuple[int, int], chunk_size: int, q_offset: int = 0) -> jax.Array:
+  """Generates an explicit boolean mask for chunked causal attention.
+
+  This function computes the full boolean mask array where True indicates
+  attention is allowed based on chunked causal rules (tokens attend only
+  within the same chunk, and causally within that chunk).
+
+  Args:
+    mask_shape: The desired shape of the mask (q_seq_len, kv_seq_len).
+    chunk_size: The size of the attention chunks.
+
+  Returns:
+    A boolean mask of shape `mask_shape` where True indicates attention is
+    allowed according to chunked causal rules, and False otherwise.
+
+  Raises:
+    ValueError: If chunk_window_size is None or not positive.
+  """
+
+  row_ids = jax.lax.broadcasted_iota(jnp.int32, mask_shape, 0) + q_offset
+  col_ids = jax.lax.broadcasted_iota(jnp.int32, mask_shape, 1)
+  if chunk_size <= 0:
+    raise ValueError("chunk_size must be positive")
+
+  # chunk mask calculation
+  same_chunk = (row_ids // chunk_size) == (col_ids // chunk_size)
+  chunk_mask = same_chunk & (row_ids >= col_ids)
+  return chunk_mask
+
+
+def _generate_block_causal_attention_mask(
+    mask_shape: tuple[int, int], causal_block_size: int, q_offset: int = 0
+) -> jax.Array:
+  """Generates a block-causal mask for Block Diffusion Language Models (BD3LMs).
+
+  Implements the block-causal attention pattern (M_BC) described in Arriola et
+  al., "Block Diffusion: Interpolating Between Autoregressive and Diffusion
+  Language Models" (https://arxiv.org/abs/2503.09573).
+
+  For block size B = causal_block_size, query index q, and key index k:
+
+  * Within block i (floor(q/B) == floor(k/B)), tokens attend bidirectionally.
+  * Across blocks (floor(q/B) > floor(k/B)), block i attends causally to every
+    preceding block, but not to future blocks.
+
+  B = 1 reduces to standard causal attention, while B equal to the sequence
+  length reduces to full bidirectional attention.
+  """
+  if causal_block_size <= 0:
+    raise ValueError("causal_block_size must be positive")
+
+  row_ids = jax.lax.broadcasted_iota(jnp.int32, mask_shape, 0) + q_offset
+  col_ids = jax.lax.broadcasted_iota(jnp.int32, mask_shape, 1)
+  return (row_ids // causal_block_size) >= (col_ids // causal_block_size)
+
+
+def _make_block_mask_indices(bidirectional_mask):
+  """Creates block mask identifying segments based on a bidirectional mask.
+
+  Args:
+    bidirectional_mask: boolean mask, e.g. [011110011010].
+
+  Returns:
+    block mask for segments, e.g. [011110022030].
+  """
+  # Left pad 0.
+  padded_mask = jnp.pad(bidirectional_mask, [(0, 0), (1, 0)], constant_values=0)
+  boundary = padded_mask[..., 1:] > padded_mask[..., :-1]
+  numbered_boundary = jnp.cumsum(boundary, axis=-1)
+  return bidirectional_mask * numbered_boundary
+
+
+def _make_bidirectional_block_mask(bidirectional_mask):
+  """Creates bidirectional block mask from bidirectional_mask, where True corresponds to image tokens.
+
+  bidirectional_mask shape: [B, L] bidirectional_block_mask shape: [B, L, L]
+  Examples: bidirectional_mask = [[0, 1, 1, 1, 0, 0]] bidirectional_block_mask =
+  [[
+
+      [False, False, False, False, False, False],
+      [False,  True,  True,  True, False, False],
+      [False,  True,  True,  True, False, False],
+      [False,  True,  True,  True, False, False],
+      [False, False, False, False, False, False],
+      [False, False, False, False, False, False],
+  ]]
+  """
+  q_block_indices = _make_block_mask_indices(bidirectional_mask)
+  kv_block_indices = q_block_indices
+  bidirectional_block_mask = (kv_block_indices[:, None, :] == q_block_indices[..., None]) & (
+      q_block_indices[..., None] > 0
+  )
+  return bidirectional_block_mask
+
+
+def attention_op_as_linen(
+    *,
+    config: Config,
+    mesh: Mesh,
+    attention_kernel: str,
+    max_target_length: int,
+    num_query_heads: int,
+    num_kv_heads: int,
+    float32_qk_product: bool = False,
+    max_prefill_predict_length: int = -1,
+    float32_logits: bool = False,
+    flash_axis_names_q: AxisNames = (BATCH_ATTN, HEAD, LENGTH, D_KV),
+    flash_axis_names_kv: AxisNames = (BATCH_ATTN, HEAD, KV_LENGTH, D_KV),
+    flash_axis_names_splash_kernel: AxisNames = (HEAD, LENGTH),
+    prefill_cache_logical_axis_names: AxisNames = (
+        CACHE_BATCH_PREFILL,
+        CACHE_SEQUENCE,
+        CACHE_HEADS,
+        CACHE_KV,
+    ),
+    cache_logical_axis_names: AxisNames = (
+        CACHE_BATCH,
+        CACHE_SEQUENCE,
+        CACHE_HEADS,
+        CACHE_KV,
+    ),
+    cache_scale_logical_axis_names: AxisNames = (
+        CACHE_SCALE_BATCH,
+        CACHE_SCALE_SEQUENCE,
+        CACHE_SCALE_HEADS,
+        CACHE_SCALE_KV,
+    ),
+    ragged_qkv_axis_names: AxisNames = (
+        CACHE_BATCH,
+        CACHE_HEADS,
+        CACHE_SEQUENCE,
+        CACHE_KV,
+    ),
+    ragged_lengths_names: AxisNames = (CACHE_BATCH,),
+    compute_axis_order: AxisIdxes = (0, 1, 2, 3),
+    key_axis_order: AxisIdxes = (2, 0, 1, 3),
+    reshape_q: bool = False,
+    dropout_rate: float = 0.0,
+    dtype: DType = jnp.float32,
+    quant: Optional[Quant] = None,
+    kv_quant: Optional[KVQuant] = None,
+    attention_type: AttentionType = AttentionType.GLOBAL,  # Default to global attention
+    attn_logits_soft_cap: float | None = None,
+    sliding_window_size: int | None = None,
+    chunk_attn_window_size: int | None = None,
+    use_ragged_attention: bool = False,
+    ragged_block_size: int = 256,
+):
+  """A factory function to create an AttentionOp as a Linen module.
+
+  This function serves as a bridge to use the NNX-based `AttentionOp` within a
+  Linen model.
+  """
+  return nnx_wrappers.to_linen(
+      AttentionOp,
+      config=config,
+      mesh=mesh,
+      attention_kernel=attention_kernel,
+      max_target_length=max_target_length,
+      num_query_heads=num_query_heads,
+      num_kv_heads=num_kv_heads,
+      float32_qk_product=float32_qk_product,
+      max_prefill_predict_length=max_prefill_predict_length,
+      float32_logits=float32_logits,
+      flash_axis_names_q=flash_axis_names_q,
+      flash_axis_names_kv=flash_axis_names_kv,
+      flash_axis_names_splash_kernel=flash_axis_names_splash_kernel,
+      prefill_cache_logical_axis_names=prefill_cache_logical_axis_names,
+      cache_logical_axis_names=cache_logical_axis_names,
+      cache_scale_logical_axis_names=cache_scale_logical_axis_names,
+      ragged_qkv_axis_names=ragged_qkv_axis_names,
+      ragged_lengths_names=ragged_lengths_names,
+      compute_axis_order=compute_axis_order,
+      key_axis_order=key_axis_order,
+      reshape_q=reshape_q,
+      dropout_rate=dropout_rate,
+      dtype=dtype,
+      quant=quant,
+      kv_quant=kv_quant,
+      attention_type=attention_type,
+      attn_logits_soft_cap=attn_logits_soft_cap,
+      sliding_window_size=sliding_window_size,
+      chunk_attn_window_size=chunk_attn_window_size,
+      use_ragged_attention=use_ragged_attention,
+      ragged_block_size=ragged_block_size,
+      metadata_fn=variable_to_logically_partitioned,
+  )
+
+
+class AttentionOp(nnx.Module):
+  """Attention operation"""
+
+  def __init__(
+      self,
+      config: Config,
+      mesh: Mesh,
+      attention_kernel: str,
+      max_target_length: int,
+      num_query_heads: int,
+      num_kv_heads: int,
+      float32_qk_product: bool = False,
+      max_prefill_predict_length: int = -1,
+      float32_logits: bool = False,
+      flash_axis_names_q: AxisNames = (BATCH_ATTN, HEAD, LENGTH, D_KV),
+      flash_axis_names_kv: AxisNames = (BATCH_ATTN, HEAD, KV_LENGTH, D_KV),
+      flash_axis_names_splash_kernel: AxisNames = (HEAD, LENGTH),
+      prefill_cache_logical_axis_names: AxisNames = (
+          CACHE_BATCH_PREFILL,
+          CACHE_SEQUENCE,
+          CACHE_HEADS,
+          CACHE_KV,
+      ),
+      cache_logical_axis_names: AxisNames = (
+          CACHE_BATCH,
+          CACHE_SEQUENCE,
+          CACHE_HEADS,
+          CACHE_KV,
+      ),
+      cache_scale_logical_axis_names: AxisNames = (
+          CACHE_SCALE_BATCH,
+          CACHE_SCALE_SEQUENCE,
+          CACHE_SCALE_HEADS,
+          CACHE_SCALE_KV,
+      ),
+      ragged_qkv_axis_names: AxisNames = (
+          CACHE_BATCH,
+          CACHE_HEADS,
+          CACHE_SEQUENCE,
+          CACHE_KV,
+      ),
+      ragged_lengths_names: AxisNames = (CACHE_BATCH,),
+      compute_axis_order: AxisIdxes = (0, 1, 2, 3),
+      key_axis_order: AxisIdxes = (2, 0, 1, 3),
+      reshape_q: bool = False,
+      dropout_rate: float = 0.0,
+      dtype: DType = jnp.float32,
+      quant: Optional[Quant] = None,
+      kv_quant: Optional[KVQuant] = None,
+      attention_type: AttentionType = AttentionType.GLOBAL,  # Default to global attention
+      attn_logits_soft_cap: float | None = None,
+      sliding_window_size: int | None = None,
+      chunk_attn_window_size: int | None = None,
+      use_ragged_attention: bool = False,
+      ragged_block_size: int = 256,
+      rngs: nnx.Rngs | None = None,
+  ):
+    """Initializes the AttentionOp module.
+
+    Args:
+      config: The configuration for the model.
+      mesh: The device mesh.
+      attention_kernel: The attention kernel to use.
+      max_target_length: The maximum target length.
+      num_query_heads: The number of query heads.
+      num_kv_heads: The number of key/value heads.
+      float32_qk_product: Whether to compute qk_product in float32.
+      max_prefill_predict_length: The maximum prefill predict length.
+      float32_logits: Whether to compute logits in float32.
+      flash_axis_names_kv: The logical axis names for the KV cache in flash
+        attention.
+      flash_axis_names_q: The logical axis names for the query in flash
+        attention.
+      flash_axis_names_splash_kernel: The logical axis names for the splash
+        attention kernel.
+      prefill_cache_logical_axis_names: The logical axis names for the prefill
+        cache.
+      cache_logical_axis_names: The logical axis names for the cache.
+      cache_scale_logical_axis_names: The logical axis names for the cache
+        scale.
+      ragged_qkv_axis_names: The logical axis names for ragged QKV tensors.
+      ragged_lengths_names: The logical axis names for ragged lengths.
+      compute_axis_order: The order of axes for computation.
+      key_axis_order: The order of axes for the key. ... and other configuration
+        parameters.
+      rngs: The random number generators for initialization, passed by the
+        nnx.to_linen wrapper.
+    """
+    self.config = config
+    self.mesh = mesh
+    self.attention_kernel = attention_kernel
+    self.max_target_length = max_target_length
+    self.num_query_heads = num_query_heads
+    self.num_kv_heads = num_kv_heads
+    self.float32_qk_product = float32_qk_product
+    self.max_prefill_predict_length = max_prefill_predict_length
+    self.float32_logits = float32_logits
+    self.flash_axis_names_q = flash_axis_names_q
+    self.flash_axis_names_kv = flash_axis_names_kv
+    self.flash_axis_names_splash_kernel = flash_axis_names_splash_kernel
+    self.prefill_cache_logical_axis_names = prefill_cache_logical_axis_names
+    self.cache_logical_axis_names = cache_logical_axis_names
+    self.cache_scale_logical_axis_names = cache_scale_logical_axis_names
+    self.ragged_qkv_axis_names = ragged_qkv_axis_names
+    self.ragged_lengths_names = ragged_lengths_names
+    self.compute_axis_order = compute_axis_order
+    self.key_axis_order = key_axis_order
+    self.reshape_q = reshape_q
+    self.dropout_rate = dropout_rate
+    self.dtype = dtype
+    self.quant = quant
+    self.kv_quant = kv_quant
+    self.attention_type = _resolve_attention_type(self.config, attention_type)
+    self.causal_block_size = getattr(self.config, "causal_block_size", None)
+    if self.attention_type == AttentionType.BLOCK_DIFFUSION:
+      if self.causal_block_size is None or self.causal_block_size <= 0:
+        raise ValueError("causal_block_size must be positive for block-diffusion attention")
+      if self.attention_kernel not in ("autoselected", "dot_product", "flash"):
+        raise ValueError("Block-diffusion attention is supported only by dot_product attention and TPU Splash attention.")
+    # Block sizes are only used by TPU splash attention kernels. Exclude non-splash kernels
+    if self.attention_kernel not in (
+        "dot_product",
+        "paged",
+        "vllm_rpa",
+        "vllm_batched_rpa",
+        "cudnn_flash_te",
+        "cudnn_flash_jax",
+    ):
+      if self.attention_type == AttentionType.LOCAL_SLIDING:
+        self.block_q = self.config.local_sa_block_q
+        self.block_kv = self.config.local_sa_block_kv
+        self.block_kv_compute = self.config.local_sa_block_kv_compute
+        self.block_q_dkv = self.config.local_sa_block_q_dkv
+        self.block_kv_dkv = self.config.local_sa_block_kv_dkv
+        self.block_kv_dkv_compute = self.config.local_sa_block_kv_dkv_compute
+        self.block_q_dq = self.config.local_sa_block_q_dq
+        self.block_kv_dq = self.config.local_sa_block_kv_dq
+        self.use_fused_bwd_kernel = self.config.local_sa_use_fused_bwd_kernel
+        self.q_layout = self.config.local_sa_q_layout
+        self.k_layout = self.config.local_sa_k_layout
+        self.v_layout = self.config.local_sa_v_layout
+        self.use_splash_scheduler = self.config.local_use_splash_scheduler
+        self.fuse_reciprocal = self.config.local_sa_fuse_reciprocal
+        self.use_base2_exp = self.config.local_sa_use_base2_exp
+      else:
+        self.block_q = self.config.sa_block_q
+        self.block_kv = self.config.sa_block_kv
+        self.block_kv_compute = self.config.sa_block_kv_compute
+        self.block_q_dkv = self.config.sa_block_q_dkv
+        self.block_kv_dkv = self.config.sa_block_kv_dkv
+        self.block_kv_dkv_compute = self.config.sa_block_kv_dkv_compute
+        self.block_q_dq = self.config.sa_block_q_dq
+        self.block_kv_dq = self.config.sa_block_kv_dq
+        self.use_fused_bwd_kernel = self.config.sa_use_fused_bwd_kernel
+        self.q_layout = self.config.sa_q_layout
+        self.k_layout = self.config.sa_k_layout
+        self.v_layout = self.config.sa_v_layout
+        self.use_splash_scheduler = self.config.use_splash_scheduler
+        self.fuse_reciprocal = self.config.sa_fuse_reciprocal
+        self.use_base2_exp = self.config.sa_use_base2_exp
+    self.attn_logits_soft_cap = attn_logits_soft_cap
+    self.sliding_window_size = sliding_window_size
+    self.chunk_attn_window_size = chunk_attn_window_size
+    self.use_ragged_attention = use_ragged_attention
+    self.ragged_block_size = ragged_block_size
+    self.rngs = rngs
+    if self.attention_kernel == "flash" and tokamax_ring_attention.is_context_parallel_ring_requested(self.config):
+      target_hardware = self.mesh.devices[(0,) * self.mesh.devices.ndim].platform
+      if target_hardware == "tpu":
+        if not self.config.use_tokamax_splash:
+          raise ValueError("TPU Tokamax ring attention requires use_tokamax_splash=True.")
+        if self.config.use_jax_splash:
+          raise ValueError("TPU Tokamax ring attention requires use_jax_splash=False.")
+        if self.attention_type not in (AttentionType.GLOBAL, AttentionType.MLA):
+          raise ValueError("TPU Tokamax ring attention supports only attention_type='global' or 'mla'.")
+        if self.attention_type == AttentionType.MLA:
+          if self.config.packing:
+            raise ValueError("TPU Tokamax ring attention with MLA does not support packing yet.")
+          if self.config.use_batch_split_schedule:
+            raise ValueError("TPU Tokamax ring attention with MLA does not support the DeepSeek batch-split schedule.")
+
+        context_axis = self.config.context_sharding
+        axis_names_q = self._logical_to_mesh_axes(self.flash_axis_names_q)
+        axis_names_kv = self._logical_to_mesh_axes(self.flash_axis_names_kv)
+        axis_names_kv = tokamax_ring_attention.with_sequence_axis(
+            axis_names_kv,
+            context_axis,
+            sequence_dim=2,
+        )
+        tokamax_ring_attention.validate_ring_mesh_axis(
+            axis_names_q=axis_names_q,
+            axis_names_kv=axis_names_kv,
+            sequence_dim_q=2,
+            sequence_dim_kv=2,
+            mesh=self.mesh,
+            ring_axis=context_axis,
+        )
+        tokamax_ring_attention.validate_head_sharding(
+            axis_names_q=axis_names_q,
+            axis_names_kv=axis_names_kv,
+            mesh=self.mesh,
+            num_query_heads=self.num_query_heads,
+            num_kv_heads=self.num_kv_heads,
+            head_dim_q=1,
+            head_dim_kv=1,
+        )
+        tokamax_ring_attention.validate_dkv_sharding(
+            axis_names_q=axis_names_q,
+            axis_names_kv=axis_names_kv,
+            dkv_dim_q=3,
+            dkv_dim_kv=3,
+        )
+    if self.attention_kernel == "flash" and ulysses_attention.is_context_parallel_ulysses_requested(self.config):
+      target_hardware = self.mesh.devices[(0,) * self.mesh.devices.ndim].platform
+      if target_hardware != "tpu":
+        raise ValueError("Ulysses context parallelism (context_parallel_strategy='ulysses') is only supported on TPU.")
+      if not self.config.use_tokamax_splash:
+        raise ValueError("TPU Ulysses attention requires use_tokamax_splash=True.")
+      if self.config.use_jax_splash:
+        raise ValueError("TPU Ulysses attention requires use_jax_splash=False.")
+      if self.attention_type != AttentionType.GLOBAL:
+        raise ValueError("TPU Ulysses attention is initially supported only for global causal attention.")
+      if self.config.enable_dropout and self.dropout_rate > 0.0:
+        raise ValueError("TPU Ulysses attention does not support dropout yet.")
+      if self.use_ragged_attention:
+        raise ValueError("TPU Ulysses attention does not support ragged attention.")
+
+      context_axis = self.config.context_sharding
+      axis_names_q = self._logical_to_mesh_axes(self.flash_axis_names_q)
+      axis_names_kv = self._logical_to_mesh_axes(self.flash_axis_names_kv)
+      axis_names_kv = ulysses_attention.with_sequence_axis(
+          axis_names_kv,
+          context_axis,
+          sequence_dim=2,
+      )
+      ulysses_attention.validate_ulysses_mesh_axis(
+          axis_names_q=axis_names_q,
+          axis_names_kv=axis_names_kv,
+          sequence_dim_q=2,
+          sequence_dim_kv=2,
+          mesh=self.mesh,
+          ulysses_axis=context_axis,
+      )
+      if self.mesh.shape[context_axis] <= 1:
+        raise ValueError("TPU Ulysses attention requires a context parallel mesh axis larger than one.")
+      ulysses_attention.validate_head_sharding(
+          axis_names_q=axis_names_q,
+          axis_names_kv=axis_names_kv,
+          mesh=self.mesh,
+          num_query_heads=self.num_query_heads,
+          num_kv_heads=self.num_kv_heads,
+          head_dim_q=1,
+          head_dim_kv=1,
+          ulysses_size=self.mesh.shape[context_axis],
+          attention_label="TPU Ulysses attention",
+      )
+      ulysses_attention.validate_dkv_sharding(
+          axis_names_q=axis_names_q,
+          axis_names_kv=axis_names_kv,
+          dkv_dim_q=3,
+          dkv_dim_kv=3,
+          attention_label="TPU Ulysses attention",
+      )
+    if self.attention_kernel == "flash" and usp_attention.is_context_parallel_usp_requested(self.config):
+      target_hardware = self.mesh.devices[(0,) * self.mesh.devices.ndim].platform
+      if target_hardware != "tpu":
+        raise ValueError("USP context parallelism (context_parallel_strategy='usp') is only supported on TPU.")
+      if not self.config.use_tokamax_splash:
+        raise ValueError("TPU USP attention requires use_tokamax_splash=True.")
+      if self.config.use_jax_splash:
+        raise ValueError("TPU USP attention requires use_jax_splash=False.")
+      if self.attention_type != AttentionType.GLOBAL:
+        raise ValueError("TPU USP attention is initially supported only for global causal attention.")
+      if self.config.enable_dropout and self.dropout_rate > 0.0:
+        raise ValueError("TPU USP attention does not support dropout yet.")
+      if self.use_ragged_attention:
+        raise ValueError("TPU USP attention does not support ragged attention.")
+
+      ring_axis = self.config.context_sharding
+      ulysses_axis = self.config.ulysses_context_sharding
+      axis_names_q = self._logical_to_mesh_axes(self.flash_axis_names_q)
+      axis_names_kv = self._logical_to_mesh_axes(self.flash_axis_names_kv)
+      axis_names_kv = usp_attention.with_usp_sequence_axes(
+          axis_names_kv,
+          ring_axis,
+          ulysses_axis,
+          sequence_dim=2,
+      )
+      usp_attention.validate_usp_mesh_axes(
+          axis_names_q=axis_names_q,
+          axis_names_kv=axis_names_kv,
+          sequence_dim_q=2,
+          sequence_dim_kv=2,
+          mesh=self.mesh,
+          ring_axis=ring_axis,
+          ulysses_axis=ulysses_axis,
+      )
+      if self.mesh.shape[ring_axis] <= 1:
+        raise ValueError("TPU USP attention requires a context parallel mesh axis larger than one.")
+      if self.mesh.shape[ulysses_axis] <= 1:
+        raise ValueError("TPU USP attention requires a context ulysses parallel mesh axis larger than one.")
+      ulysses_attention.validate_head_sharding(
+          axis_names_q=axis_names_q,
+          axis_names_kv=axis_names_kv,
+          mesh=self.mesh,
+          num_query_heads=self.num_query_heads,
+          num_kv_heads=self.num_kv_heads,
+          head_dim_q=1,
+          head_dim_kv=1,
+          ulysses_size=self.mesh.shape[ulysses_axis],
+          attention_label="TPU USP attention",
+      )
+      ulysses_attention.validate_dkv_sharding(
+          axis_names_q=axis_names_q,
+          axis_names_kv=axis_names_kv,
+          dkv_dim_q=3,
+          dkv_dim_kv=3,
+          attention_label="TPU USP attention",
+      )
+
+    def maybe_create_nnx(einsum, *args):
+      if isinstance(einsum, nn.Module):
+        return nnx_wrappers.ToNNX(einsum, rngs=rngs).lazy_init(*args)
+      return einsum
+
+    # qk_product
+    if self.kv_quant:
+      # Dummy inputs for lazy initialization
+      b = 1
+      t_prefill = self.max_prefill_predict_length
+      t_ar = 1  # Autoregressive mode has a query length of 1
+      n = self.num_query_heads
+      n_kv = self.num_kv_heads
+      d = self.config.head_dim
+      g = n // n_kv
+      s_prefill = self.max_prefill_predict_length
+      s_ar = self.max_target_length
+
+      # Dummy query/key/value shapes as before...
+      dummy_query_prefill = jnp.zeros((b, t_prefill, n_kv, g, d), dtype=self.dtype)
+      dummy_key_prefill = jnp.zeros((b, s_prefill, n_kv, d), dtype=self.dtype)
+      dummy_query_ar = jnp.zeros((b, t_ar, n_kv, g, d), dtype=self.dtype)
+      dummy_key_ar = jnp.zeros((b, s_ar, n_kv, d), dtype=self.dtype)
+
+      dummy_attn_weights_prefill = jnp.zeros((b, n_kv, g, t_prefill, s_prefill), dtype=jnp.float32)
+      dummy_value_prefill = jnp.zeros((b, s_prefill, n_kv, d), dtype=self.dtype)
+      dummy_attn_weights_ar = jnp.zeros((b, n_kv, g, t_ar, s_ar), dtype=jnp.float32)
+      dummy_value_ar = jnp.zeros((b, s_ar, n_kv, d), dtype=self.dtype)
+
+      # Prefill AqtEinsum instances
+      self.AqtEinsum_0 = maybe_create_nnx(
+          self.kv_quant.einsum_fn_with_rhs_qtensor(),
+          "btkgd,bskd->bkgts",
+          dummy_query_prefill,
+          dummy_key_prefill,
+      )
+      self.AqtEinsum_1 = maybe_create_nnx(
+          self.kv_quant.einsum_fn_with_rhs_qtensor_and_dequant(),
+          "bkgts,bskd->btkgd",
+          dummy_attn_weights_prefill,
+          dummy_value_prefill,
+      )
+      # Autoregressive AqtEinsum instances
+      self.AqtEinsum_2 = maybe_create_nnx(
+          self.kv_quant.einsum_fn_with_rhs_qtensor(),
+          "btkgd,bskd->bkgts",
+          dummy_query_ar,
+          dummy_key_ar,
+      )
+      self.AqtEinsum_3 = maybe_create_nnx(
+          self.kv_quant.einsum_fn_with_rhs_qtensor_and_dequant(),
+          "bkgts,bskd->btkgd",
+          dummy_attn_weights_ar,
+          dummy_value_ar,
+      )
+    else:
+      self.AqtEinsum_0 = jnp.einsum
+      self.AqtEinsum_1 = jnp.einsum
+      self.AqtEinsum_2 = jnp.einsum
+      self.AqtEinsum_3 = jnp.einsum
+
+  def _logical_to_mesh_axes(self, logical_name):
+    logical_rules = get_logical_axis_rules()
+    return logical_to_mesh_axes(logical_name, mesh=self.mesh, rules=logical_rules)
+
+  def _context_parallel_size(self) -> int:
+    """Number of ways the query sequence is actually sharded, per the active rules.
+
+    `config.context_sharding` is derived once from `logical_axis_rules`, but the
+    ambient rules can differ from those - the eval loop runs under
+    `logical_axis_rules_for_eval` when `custom_mesh_and_rule_for_eval` is set.
+    Resolving `activation_q_length` against the ambient rules keeps this count
+    consistent with the PartitionSpec the kernel is sharded with; reading the
+    static field instead lets the two disagree (e.g. a Splash kernel built for
+    one shard handed to a 4-way `shard_map`).
+
+    The Ulysses axis is excluded: under USP the query sequence is split over both
+    the ring and Ulysses axes, but `cp_size` refers to the ring extent alone.
+    """
+    if self.mesh is None:
+      return 1
+    q_seq_axes = self._logical_to_mesh_axes((Q_LENGTH,))[0]
+    if q_seq_axes is None:
+      return 1
+    if isinstance(q_seq_axes, str):
+      q_seq_axes = (q_seq_axes,)
+    return math.prod(
+        self.mesh.shape[axis]
+        for axis in q_seq_axes
+        if axis is not None and axis != self.config.ulysses_context_sharding and axis in self.mesh.shape
+    )
+
+  def _load_balanced_context_parallel(self) -> bool:
+    """Whether the load-balanced CP path is valid for this call.
+
+    `context_parallel_load_balance` on its own is not enough. The load-balanced
+    path assumes the batch arrives in DUAL_CHUNK_SWAP order: the mask bakes that
+    permutation into a static `q_sequence`, and `wrap_flash_attention` restores
+    K/V to contiguous order. The input pipeline applies that order once, for one
+    specific cp_size, so the kernel may only take this path when it shards the
+    query exactly that many ways.
+
+    Equality, not `> 1`: a cp=2 train mesh with a cp=4 eval mesh is as wrong as
+    1 vs 4. A mismatch does not raise - it reorders K/V that were never permuted
+    and hands rows a `q_sequence` that lets them attend to the future - so fall
+    back to the plain causal path, which is correct at any shard count.
+    """
+    cp_size = self._context_parallel_size()
+    return cp_size > 1 and max_utils.reordered_cp_size(self.config, self.mesh) == cp_size
+
+  def check_attention_inputs(self, query: Array, key: Array | KVTensor, value: Array | KVTensor) -> None:
+    """Check attention inputs."""
+
+    assert key.ndim == value.ndim, f"k (dim {key.ndim}), v (dim {value.ndim}) must have same rank."
+    assert query.shape[:-3] == key.shape[:-3] == value.shape[:-3], (
+        f"{query.shape[:-3]=}, {key.shape[:-3]=}, {value.shape[:-3]=} batch" " dims must match."
+    )
+    assert key.shape[-2] == value.shape[-2], "k, v num_kv_heads must match."
+    assert key.shape[-3] == value.shape[-3], "k, v lengths must match."
+    assert query.shape[-1] == key.shape[-1], "q, k depths must match."
+
+  def _maybe_shard_with_pspec(self, inputs, pspec: jax.sharding.PartitionSpec | None):
+    return maybe_shard_with_pspec(
+        inputs,
+        pspec,
+        mesh=self.mesh,
+        shard_mode=self.config.shard_mode,
+        debug_sharding=self.config.debug_sharding,
+        extra_stack_level=1,
+    )
+
+  def generate_attention_mask(
+      self,
+      query,
+      key,
+      decoder_segment_ids: Array | None,
+      model_mode: str,
+      previous_chunk: Any = None,
+      bidirectional_mask: Any = None,
+      compressed_mask: Optional[Array] = None,
+      segment_positions: Array | None = None,
+      pad_kv_total: int = 0,
+      decoder_segment_ids_kv: Optional[Array] = None,
+  ) -> Array | None:
+    """Generates a combined attention mask for Transformer models.
+
+    This function constructs an attention mask by potentially combining
+    several types of masks based on the input parameters and model
+    configuration. The generated mask dictates which query-key pairs are
+    allowed to attend to each other.
+
+    The masking logic can enforce:
+    1.  **Sequence Separation:** Using `decoder_segment_ids`, attention is
+      confined within distinct sequences in a batch. This is crucial when
+      multiple unrelated sequences are packed together.
+    2.  **Causality:** Preventing attention to future positions. This is
+      standard for autoregressive decoding. For chunked prefill, as
+      described in the SARATHI paper [2], causality is adjusted based
+      on `previous_chunk` information.
+    3.  **Specialized Attention Patterns:** Depending on `self.attention_type`,
+      it can apply:
+      * Local Sliding Window Attention: Restricts attention to a
+          fixed-size window around each query position.
+      * Chunk Attention: Divides sequences into chunks and applies
+          masking at the chunk level.
+    4.  **Bidirectional Attention for Sub-sequences:** If `bidirectional_mask`
+      is provided (e.g., for image tokens in a multimodal model),
+      those parts of the sequence can attend bidirectionally, and this
+      mask is OR-ed with other generated masks.
+
+    The overall approach and specific masking techniques are influenced by
+    efficient attention mechanisms like those found in the Pallas MHA
+    Flash Attention reference [1].
+
+    Args:
+      query: The query tensor, typically of shape `[batch_size,
+        q_sequence_length, num_heads, head_dim]`. Used primarily for deriving
+        sequence length.
+      key: The key tensor, typically of shape `[batch_size, kv_sequence_length,
+        num_heads, head_dim]`. Used primarily for deriving sequence length.
+      decoder_segment_ids: Optional `Array` of shape `[batch_size,
+        q_sequence_length]`. Identifies distinct sequences within the batch.
+        Attention is restricted to elements within the same segment ID. In
+        autoregressive mode, specific values (e.g.,
+        `common_types.DECODING_ACTIVE_SEQUENCE_INDICATOR`) can mark the
+        currently active sequence for decoding.
+      model_mode: A string (e.g., `common_types.MODEL_MODE_AUTOREGRESSIVE`,
+        `MODEL_MODE_PREFILL`) indicating the operational mode. This
+        significantly influences mask generation, particularly how causality and
+        segment separation are handled.
+      previous_chunk: Optional. Information about previously processed key/value
+        chunks, often a tensor representing the previous keys/values. Used to
+        correctly offset causal masks in chunked attention or streaming
+        scenarios. Its shape might be `[batch_size, prev_kv_sequence_length,
+        ...]`.
+      bidirectional_mask: Optional `Array` of shape `[batch_size,
+        kv_sequence_length]`. If provided, this boolean mask indicates tokens
+        (e.g., image tokens) that are allowed to attend bidirectionally. The
+        resulting block-wise bidirectional mask is combined with other masks
+        using a logical OR.
+      compressed_mask: Optional `Array`. A pre-computed attention mask for
+        compressed kv blocks (e.g., DeepSeek-V4 compressed attention). If provided, it is
+        concatenated with the dynamically generated uncompressed mask.
+      segment_positions: Optional `Array` of shape `[batch_size,
+        q_sequence_length]`. Identifies original positions for load-balanced
+        context-parallel inputs.
+      pad_kv_total: Number of padding tokens prepended to compressed KV blocks to satisfy exact
+        block-size alignment required by Splash kernels.
+      decoder_segment_ids_kv: Optional `Array` of shape `[batch_size,
+        kv_sequence_length]`. Identifies distinct sequences for keys/values.
+
+    Returns:
+      An `Array` representing the attention mask, with shape
+       `[batch_size, 1, 1, q_sequence_length, kv_sequence_length]`.
+      It is broadcastable to the shape
+       `[batch_size, num_kv_heads, group_size=n_q // n_kv, q_sequence_length,
+       kv_sequence_length]`.
+      Positions with `0.0` allow attention, while positions with
+       `DEFAULT_MASK_VALUE` (a large negative number) prevent it.
+      Returns `None` if no masking is determined to be necessary based on
+       the inputs and configuration.
+
+    References:
+      [1] JAX Pallas MHA Flash Attention:
+          https://github.com/jax-ml/jax/blob/main/jax/experimental/pallas/ops/tpu/flash_attention.py
+      [2] SARATHI: Efficient LLM Inference by Piggybacking Decodes with
+          Chunked Prefills - ArXiv:2308.16369 (https://arxiv.org/abs/2308.16369)
+    """
+    mask = None
+    if model_mode == MODEL_MODE_AUTOREGRESSIVE and decoder_segment_ids is not None:
+      mask = decoder_segment_ids[:, None, None, None, :] == DECODING_ACTIVE_SEQUENCE_INDICATOR
+    elif decoder_segment_ids is not None:
+      seg_kv = decoder_segment_ids_kv if decoder_segment_ids_kv is not None else decoder_segment_ids
+
+      # With TSP/CP, all-gather seq dim prior to broadcast to avoid large all-to-all on broadcasted ids.
+      key_sharding = self._logical_to_mesh_axes((SEGMENT_ID_BATCH, None))
+      decoder_segment_ids = self._maybe_shard_with_pspec(decoder_segment_ids, key_sharding)
+      seg_kv = self._maybe_shard_with_pspec(seg_kv, key_sharding)
+
+      mask = (decoder_segment_ids[:, :, None] == seg_kv[:, None, :]) & (seg_kv[:, None, :] >= 0)
+      mask = mask[:, None, None, :, :]
+
+    _, q_seq_len, _, _ = query.shape
+    _, kv_seq_len, _, _ = key.shape
+    next_pos = 0
+    if previous_chunk is not None:
+      next_pos = previous_chunk.shape[1]
+      if mask is not None:
+        mask = mask[:, :, :, next_pos : next_pos + q_seq_len, :]
+    elif model_mode == MODEL_MODE_AUTOREGRESSIVE and q_seq_len == 1:
+      # In autoregression, the query position is the last position in the KV sequence.
+      next_pos = kv_seq_len - 1
+    use_segment_positions = (
+        segment_positions is not None
+        and self._load_balanced_context_parallel()
+        and previous_chunk is None
+        and model_mode != MODEL_MODE_AUTOREGRESSIVE
+    )
+    if use_segment_positions:
+      position_row_ids = segment_positions[:, :, None]
+      position_col_ids = segment_positions[:, None, :]
+
+    causal_mask = None
+    if model_mode != MODEL_MODE_AUTOREGRESSIVE and self.attention_type not in (
+        AttentionType.FULL,
+        AttentionType.COMPRESSED,
+        AttentionType.BLOCK_DIFFUSION,
+    ):
+      if use_segment_positions:
+        causal_mask = (position_col_ids <= position_row_ids)[:, None, None, :, :]
+      else:
+        mask_shape = (q_seq_len, kv_seq_len)
+        # row_ids indicates the position of query
+        # col_ids indicates the position of kv
+        row_ids = jax.lax.broadcasted_iota(jnp.int32, mask_shape, 0)
+        col_ids = jax.lax.broadcasted_iota(jnp.int32, mask_shape, 1)
+        # Attention mask for chunked prefill is generated in the same way
+        # as mentioned in SARATHI - https://arxiv.org/abs/2308.16369
+        causal_mask = (col_ids <= row_ids + next_pos)[None, None, None, :, :]
+
+    output_mask = None
+    if (mask is not None) and (causal_mask is not None):
+      output_mask = jnp.logical_and(mask, causal_mask)
+    elif mask is not None:
+      output_mask = mask
+    elif causal_mask is not None:
+      output_mask = causal_mask
+
+    if self.attention_type == AttentionType.LOCAL_SLIDING and output_mask is not None:
+      if self.sliding_window_size is None:
+        raise ValueError("Sliding_window_size must be set if Local Sliding attention type")
+
+      if use_segment_positions:
+        row_ids_sliding = position_row_ids
+        col_ids_sliding = position_col_ids
+      else:
+        row_ids_sliding = jax.lax.broadcasted_iota(jnp.int32, (q_seq_len, 1), 0) + next_pos
+        col_ids_sliding = jax.lax.broadcasted_iota(jnp.int32, (1, kv_seq_len), 1)
+      sliding_mask = (col_ids_sliding > (row_ids_sliding - self.sliding_window_size)) & (
+          col_ids_sliding <= row_ids_sliding
+      )
+      if use_segment_positions:
+        sliding_mask = sliding_mask[:, None, None, :, :]
+      output_mask = sliding_mask * output_mask
+    elif self.attention_type == AttentionType.COMPRESSED:
+      c_len = compressed_mask.shape[-1] if compressed_mask is not None else 0
+      s_len = kv_seq_len - c_len
+
+      def get_sliding_mask(s_len):
+        # Safely use segment_positions, or fall back to next_pos if None
+        if segment_positions is not None:
+          abs_q = segment_positions[:, :, None]
+        else:
+          local_next = next_pos[:, None] if isinstance(next_pos, jax.Array) else next_pos
+          abs_q = jnp.arange(q_seq_len)[None, :, None] + local_next
+
+        if model_mode == MODEL_MODE_AUTOREGRESSIVE and q_seq_len == 1:
+          if decoder_segment_ids is not None:
+            is_valid = decoder_segment_ids[:, :s_len] == DECODING_ACTIVE_SEQUENCE_INDICATOR
+            valid_indices = jnp.where(is_valid, jnp.arange(s_len)[None, :], -1)
+            max_valid = jnp.max(valid_indices, axis=-1, keepdims=True)  # [batch, 1]
+
+            # Let each sequence in the batch independently determine its AR vs prefill position
+            is_ar_cache = max_valid[:, :, None] >= 0  # [batch, 1, 1]
+
+            i = jnp.arange(s_len)[None, None, :]
+            abs_k_ar = abs_q - max_valid[:, :, None] + i
+            abs_k_prefill = jnp.broadcast_to(i, abs_k_ar.shape)
+
+            abs_k = jnp.where(is_ar_cache, abs_k_ar, abs_k_prefill)
+            distance = abs_q - abs_k
+            in_window = (distance < self.sliding_window_size) if self.sliding_window_size is not None else True
+            return in_window & (distance >= 0)
+
+        # For prefill and training phases (q_seq_len > 1)
+        if segment_positions is not None:
+          abs_k = segment_positions[:, None, :s_len]
+        else:
+          abs_k = jnp.arange(s_len)[None, None, :]
+        distance = abs_q - abs_k
+        in_window = (distance < self.sliding_window_size) if self.sliding_window_size is not None else True
+        return in_window & (distance >= 0)
+
+      uncompressed_mask = get_sliding_mask(s_len)
+
+      max_ndim = max(
+          uncompressed_mask.ndim,
+          compressed_mask.ndim if compressed_mask is not None else 0,
+          output_mask.ndim if output_mask is not None else 0,
+          4,
+      )
+
+      def _align_mask(m, target_ndim):
+        if m is None or m.ndim >= target_ndim:
+          return m
+        return m.reshape(m.shape[:1] + (1,) * (target_ndim - m.ndim) + m.shape[1:])
+
+      expanded_uncompressed_mask = _align_mask(uncompressed_mask, max_ndim)
+
+      if compressed_mask is None:
+        if output_mask is not None:
+          output_mask = _align_mask(output_mask, max_ndim)
+          output_mask = expanded_uncompressed_mask * output_mask
+        else:
+          output_mask = expanded_uncompressed_mask
+        return jnp.where(output_mask, 0.0, DEFAULT_MASK_VALUE)
+
+      compressed_mask = _align_mask(compressed_mask, max_ndim)
+      target_shape = compressed_mask.shape[:-1] + (s_len,)
+      expanded_uncompressed_mask = jnp.broadcast_to(expanded_uncompressed_mask, target_shape)
+
+      if pad_kv_total > 0 and compressed_mask is not None:
+        pad_width = [(0, 0)] * (compressed_mask.ndim - 1) + [(pad_kv_total, 0)]
+        compressed_mask = jnp.pad(
+            compressed_mask,
+            pad_width,
+            constant_values=DEFAULT_MASK_VALUE,
+        )
+
+      if output_mask is not None:
+        output_mask_aligned = _align_mask(output_mask, max_ndim)
+        expanded_uncompressed_mask = expanded_uncompressed_mask & output_mask_aligned[..., :s_len]
+        if output_mask_aligned.shape[-1] > s_len:
+          comp_seg_mask = output_mask_aligned[..., s_len : s_len + compressed_mask.shape[-1]]
+          compressed_mask = jnp.where(comp_seg_mask, compressed_mask, DEFAULT_MASK_VALUE)
+
+      expanded_uncompressed_mask = jnp.where(expanded_uncompressed_mask, 0.0, DEFAULT_MASK_VALUE).astype(
+          compressed_mask.dtype
+      )
+      return jnp.concatenate([expanded_uncompressed_mask, compressed_mask], axis=-1)
+
+    elif self.attention_type == AttentionType.CHUNK and output_mask is not None:
+      if use_segment_positions:
+        same_chunk = (position_row_ids // self.chunk_attn_window_size) == (
+            position_col_ids // self.chunk_attn_window_size
+        )
+        chunk_mask = (same_chunk & (position_row_ids >= position_col_ids))[:, None, None, :, :]
+      else:
+        chunk_mask = _generate_chunk_attention_mask(
+            mask_shape=(q_seq_len, kv_seq_len),
+            chunk_size=self.chunk_attn_window_size,
+            q_offset=next_pos,
+        )
+      output_mask = chunk_mask * output_mask
+
+    # For standard token-by-token autoregressive decoding, keep the existing
+    # causal mask path unchanged. BD3LM generation instead uses block-level
+    # parallel sampling.
+    elif self.attention_type == AttentionType.BLOCK_DIFFUSION and model_mode != MODEL_MODE_AUTOREGRESSIVE:
+      if use_segment_positions:
+        block_mask = ((position_row_ids // self.causal_block_size) >= (position_col_ids // self.causal_block_size))[
+            :, None, None, :, :
+        ]
+      else:
+        block_mask = _generate_block_causal_attention_mask(
+            mask_shape=(q_seq_len, kv_seq_len),
+            causal_block_size=self.causal_block_size,
+            q_offset=next_pos,
+        )[None, None, None, :, :]
+      output_mask = block_mask if output_mask is None else jnp.logical_and(output_mask, block_mask)
+
+    if bidirectional_mask is not None:
+      image_mask = _make_bidirectional_block_mask(bidirectional_mask)
+      output_mask = output_mask | image_mask[:, None, None, ...]
+
+    return jnp.where(output_mask, 0.0, DEFAULT_MASK_VALUE) if output_mask is not None else None
+
+  def calculate_moba_gate_logic(self, q_item, k_item, q_pos_item):
+    """Computes the block-level MoBA gating intermediates for one batch item.
+
+    Args:
+      q_item: Query tensor shaped `[q_len, n_q_heads, head_dim]`.
+      k_item: Key tensor shaped `[kv_len, n_kv_heads, head_dim]`.
+      q_pos_item: Absolute query positions shaped `[q_len]`, used to derive the
+        chunk index for each query. For example, during prefill after 128 tokens
+        have been processed `q_pos_item` is `jnp.arange(128, 128 + q_len)`,
+        while in autoregressive decode with a single query token it is
+        `jnp.array([kv_len - 1])`.
+
+    Returns:
+      `need_attend`, a boolean mask of shape `[n_kv_heads, g, q_len, num_block]`
+      indicating which key blocks each query should attend to. The additional
+      values in the returned tuple are debug intermediates used for logging and
+      diagnostics when inspecting the gating behaviour.
+    """
+    q_len, n_q_heads, head_dim = q_item.shape
+    kv_len, n_kv_heads, _ = k_item.shape
+    g = n_q_heads // n_kv_heads
+
+    q_item_f32 = q_item.astype(jnp.float32).reshape(q_len, n_kv_heads, g, head_dim)  # grouped-query attention (GQA)
+
+    moba_chunk_size = self.config.moba_chunk_size
+    moba_topk = self.config.moba_topk
+
+    num_block = math.ceil(kv_len / moba_chunk_size)
+
+    block_ids = jnp.arange(kv_len, dtype=jnp.int32) // moba_chunk_size  # chunk index for each key position
+    # Sum key vectors per chunk so we can later average within each block.
+    key_gate_weight_sum = jax.ops.segment_sum(
+        k_item.astype(jnp.float32), block_ids, num_segments=num_block
+    )  # [num_block, n_kv_heads, head_dim]
+    # Count how many tokens end up in each chunk so we can take the mean.
+    block_counts = jax.ops.segment_sum(
+        jnp.ones((kv_len,), dtype=jnp.float32),
+        block_ids,
+        num_segments=num_block,
+    )  # [num_block]
+    # Mean Pooling, Avoid division by zero for empty blocks.
+    key_gate_weight = key_gate_weight_sum / jnp.maximum(
+        block_counts[:, None, None], 1
+    )  # [num_block, n_kv_heads, head_dim]
+
+    # Take the dot product between each query and every key chunk to get a score.
+    gate = jnp.einsum("skgd,Nkd->kgsN", q_item_f32, key_gate_weight)  # [n_kv_heads, g, q_len, num_block]
+    gate_before_masking = gate
+
+    q_block_idx = q_pos_item // moba_chunk_size  # chunk id for each query
+    block_indices = jnp.arange(num_block)  # list every key chunk index
+
+    q_block_idx_b = jnp.expand_dims(q_block_idx, axis=-1)  # [q_len, 1]
+    block_indices_b = jnp.expand_dims(block_indices, axis=0)  # [1, num_block]
+
+    # Block-causal masking: a query can't attend to future key blocks,
+    # and must attend to its own key block.
+    mask_future = q_block_idx_b > block_indices_b
+    gate = jnp.where(mask_future, gate, -float("inf"))
+    mask_diag = q_block_idx_b == block_indices_b
+    gate = jnp.where(mask_diag, float("inf"), gate)
+    gate_after_masking = gate
+
+    k_for_topk = min(moba_topk, num_block)
+    gate_top_k_val, gate_top_k_idx = jax.lax.top_k(gate, k=k_for_topk)  # [n_kv_heads, g, q_len, k_for_topk]
+    gate_top_k_val_min = jnp.min(gate_top_k_val, axis=-1, keepdims=True)  # [n_kv_heads, g, q_len, 1]
+    need_attend_threshold_mask = gate >= gate_top_k_val_min  # [n_kv_heads, g, q_len, num_block]
+
+    # Tie-breaking: if multiple blocks have the same gate value as the k-th
+    # block, we only select the ones that appear in the top-k indices.
+    gate_idx_mask = jnp.sum(
+        jax.nn.one_hot(gate_top_k_idx, num_block, dtype=jnp.bool_), axis=-2
+    )  # [n_kv_heads, g, q_len, num_block]
+    need_attend = jnp.logical_and(need_attend_threshold_mask, gate_idx_mask)  # [n_kv_heads, g, q_len, num_block]
+
+    return (
+        key_gate_weight,
+        gate_before_masking,
+        gate_after_masking,
+        gate_top_k_val,
+        gate_top_k_idx,
+        gate_top_k_val_min,
+        need_attend_threshold_mask,
+        gate_idx_mask,
+        need_attend,  # [n_kv_heads, g, q_len, num_block]
+    )
+
+  def generate_moba_mask_single_item(self, q_item, k_item, q_positions):
+    """Generates the token-level MoBA additive mask for a single batch item."""
+    q_len, _, _ = q_item.shape
+    kv_len, _, _ = k_item.shape
+    moba_chunk_size = self.config.moba_chunk_size
+
+    # Run the gating logic to find which key blocks this query cares about.
+    *_, need_attend = self.calculate_moba_gate_logic(q_item, k_item, q_positions)
+
+    # Expand the block-level `need_attend` mask to a token-level mask.
+    k_block_indices = jnp.arange(kv_len, dtype=jnp.int32) // moba_chunk_size
+    token_level_need_attend = need_attend[..., k_block_indices]
+
+    # Convert the boolean mask to float mask values.
+    gate = jnp.where(token_level_need_attend, 0.0, -float("inf"))
+
+    # Apply a final per-token causal mask to ensure causality within chunks.
+    k_indices = jax.lax.broadcasted_iota(jnp.int32, (q_len, kv_len), 1)
+    q_indices = q_positions[:, None]
+    causal_mask = q_indices >= k_indices
+    gate = jnp.where(causal_mask, gate, -float("inf"))
+
+    # Return the additive mask for this batch item.
+    return gate
+
+  def _generate_moba_mask(self, query: Array, key: Array, q_positions: Array) -> Array:
+    """Builds the token-level MoBA additive mask for the whole batch.
+
+    Args:
+      query: Query tensor shaped `[batch, q_len, n_q_heads, head_dim]`.
+      key: Key tensor shaped `[batch, kv_len, n_kv_heads, head_dim]`.
+      q_positions: Absolute query positions shaped `[q_len]`, shared across the
+        batch, identifying the starting offset of each query token. For example,
+        in prefill after 128 tokens we pass `jnp.arange(128, 128 + q_len)`,
+        while in autoregressive decode with a single new token the vector is
+        `[kv_len - 1]` for each batch element.
+
+    Returns:
+      Additive attention mask with shape
+      `[batch, n_kv_heads, n_q_heads // n_kv_heads, q_len, kv_len]` containing
+      `0.` for permitted positions and `-inf` for masked ones.
+    """
+    # vmap over the batch dimension of query and key. q_positions is constant across the batch.
+    moba_mask = jax.vmap(self.generate_moba_mask_single_item, in_axes=(0, 0, None))(query, key, q_positions)
+    return moba_mask
+
+  def _validate_tpu_tokamax_ring_runtime(
+      self,
+      *,
+      model_mode: str,
+      previous_chunk: Any = None,
+      bidirectional_mask: Any = None,
+      sinks: Array | None = None,
+      indexer_mask: Array | None = None,
+      use_ragged_attention: bool = False,
+      record_max_logits: bool = False,
+  ) -> None:
+    """Validates runtime constraints for the TPU Tokamax ring path."""
+    if getattr(self.config, "use_indexer", False) and indexer_mask is None:
+      raise ValueError(
+          "`indexer_mask` cannot be None when `use_indexer` is True. "
+          "Ring Attention drops its static causal mask when use_indexer is True, "
+          "so passing None would result in no causal masking."
+      )
+    tokamax_ring_attention.validate_tokamax_ring_runtime(
+        model_mode=model_mode,
+        previous_chunk=previous_chunk,
+        sinks=sinks,
+        indexer_mask=indexer_mask,
+        use_ragged_attention=use_ragged_attention,
+        bidirectional_mask=bidirectional_mask,
+        record_max_logits=record_max_logits,
+    )
+
+  def _validate_tpu_ulysses_runtime(
+      self,
+      *,
+      model_mode: str,
+      previous_chunk: Any = None,
+      bidirectional_mask: Any = None,
+      sinks: Array | None = None,
+      indexer_mask: Array | None = None,
+      use_ragged_attention: bool = False,
+      record_max_logits: bool = False,
+  ) -> None:
+    """Validates runtime constraints for the TPU Ulysses path."""
+    ulysses_attention.validate_ulysses_runtime(
+        model_mode=model_mode,
+        previous_chunk=previous_chunk,
+        sinks=sinks,
+        indexer_mask=indexer_mask,
+        use_ragged_attention=use_ragged_attention,
+        bidirectional_mask=bidirectional_mask,
+        record_max_logits=record_max_logits,
+    )
+
+  def _validate_tpu_usp_runtime(
+      self,
+      *,
+      model_mode: str,
+      previous_chunk: Any = None,
+      bidirectional_mask: Any = None,
+      sinks: Array | None = None,
+      indexer_mask: Array | None = None,
+      use_ragged_attention: bool = False,
+      record_max_logits: bool = False,
+  ) -> None:
+    """Validates runtime constraints for the TPU USP path."""
+    usp_attention.validate_usp_runtime(
+        model_mode=model_mode,
+        previous_chunk=previous_chunk,
+        sinks=sinks,
+        indexer_mask=indexer_mask,
+        use_ragged_attention=use_ragged_attention,
+        bidirectional_mask=bidirectional_mask,
+        record_max_logits=record_max_logits,
+    )
+
+  def apply_attention(
+      self,
+      query: Array,
+      key: Array | KVTensor,
+      value: Array | KVTensor,
+      decoder_segment_ids: Array | None,
+      segment_positions: Array | None,
+      lengths: Array | None,
+      model_mode: str,
+      use_ragged_attention: bool = False,
+      previous_chunk: Any = None,
+      bidirectional_mask: Any = None,
+      sinks: Array | None = None,
+      indexer_mask: Array | None = None,
+      compressed_mask: Optional[Array] = None,
+      record_max_logits: bool = False,
+      decoder_segment_ids_kv: Optional[Array] = None,
+      *,
+      qk_product_einsum: Callable[..., Array],
+      wv_product_einsum: Callable[..., Array],
+  ):
+    """Apply attention"""
+    self.check_attention_inputs(query, key, value)
+    length = query.shape[-3]
+    target_hardware = self.mesh.devices[(0,) * self.mesh.devices.ndim].platform
+    if (
+        target_hardware == "tpu"
+        and tokamax_ring_attention.is_context_parallel_ring_requested(self.config)
+        and self.attention_kernel != "flash"
+    ):
+      raise ValueError("TPU Tokamax ring attention requires attention_kernel='flash'.")
+    if ulysses_attention.is_context_parallel_ulysses_requested(self.config):
+      if target_hardware != "tpu":
+        raise ValueError("Ulysses context parallelism (context_parallel_strategy='ulysses') is only supported on TPU.")
+      if self.attention_kernel != "flash":
+        raise ValueError("TPU Ulysses attention requires attention_kernel='flash'.")
+    if usp_attention.is_context_parallel_usp_requested(self.config):
+      if target_hardware != "tpu":
+        raise ValueError("USP context parallelism (context_parallel_strategy='usp') is only supported on TPU.")
+      if self.attention_kernel != "flash":
+        raise ValueError("TPU USP attention requires attention_kernel='flash'.")
+
+    if use_ragged_attention and model_mode == MODEL_MODE_AUTOREGRESSIVE:
+      if lengths is None:
+        lengths = jnp.sum(decoder_segment_ids, axis=-1)
+
+      if target_hardware == "tpu":
+        impl = self.tpu_ragged_attention
+      elif target_hardware == "gpu":
+        impl = self.gpu_ragged_attention
+      else:
+        raise NotImplementedError(target_hardware)
+
+      local_out, local_max, local_sum = impl(query, key, value, lengths, self.ragged_block_size)
+      if record_max_logits:
+        self.max_logits = nnx.Intermediate(local_max)
+      return local_out, local_max, local_sum
+
+    # 'vllm_rpa' uses the same dot-attention wrapper but routes to the vLLM
+    # ragged paged attention kernel in `Attention.__call__`.
+    elif (
+        self.attention_kernel == "dot_product"
+        or (self.attention_kernel == "autoselected" and model_mode == MODEL_MODE_AUTOREGRESSIVE)
+        or (self.attention_kernel == "autoselected" and length < 128)
+        or (self.attention_kernel == "autoselected" and target_hardware == "cpu")
+        or (self.attention_kernel == "paged")
+        or (self.attention_kernel in ("vllm_rpa", "vllm_batched_rpa"))
+    ):
+      return self.apply_attention_dot(
+          query,
+          key,
+          value,
+          decoder_segment_ids,
+          model_mode,
+          previous_chunk,
+          segment_positions=segment_positions,
+          bidirectional_mask=bidirectional_mask,
+          sinks=sinks,
+          indexer_mask=indexer_mask,
+          compressed_mask=compressed_mask,
+          record_max_logits=record_max_logits,
+          decoder_segment_ids_kv=decoder_segment_ids_kv,
+          qk_product_einsum=qk_product_einsum,
+          wv_product_einsum=wv_product_einsum,
+      )
+    elif self.attention_kernel in ("flash", "autoselected"):
+      if target_hardware == "tpu":
+        if isinstance(key, KVTensor):
+          key = key.dequant()
+        if isinstance(value, KVTensor):
+          value = value.dequant()
+
+        if model_mode == MODEL_MODE_AUTOREGRESSIVE:
+          raise ValueError(
+              """Decode not supported with flash attention.
+                              Use `dot_product` instead."""
+          )
+
+        out, max_logits = self.tpu_flash_attention(
+            query,
+            key,
+            value,
+            decoder_segment_ids,
+            self.attn_logits_soft_cap,
+            sinks,
+            indexer_mask=indexer_mask,
+            model_mode=model_mode,
+            previous_chunk=previous_chunk,
+            bidirectional_mask=bidirectional_mask,
+            use_ragged_attention=use_ragged_attention,
+            record_max_logits=record_max_logits,
+            decoder_segment_ids_kv=decoder_segment_ids_kv,
+        )
+        if max_logits is not None:
+          self.max_logits = nnx.Intermediate(max_logits)
+        return out, None, None
+
+      else:
+        if self.attention_type == AttentionType.BLOCK_DIFFUSION:
+          raise ValueError(
+              "Block-diffusion flash attention is supported only by TPU Splash; "
+              "use attention='dot_product' on other hardware."
+          )
+        if model_mode == MODEL_MODE_AUTOREGRESSIVE:
+          # fallback to dot_product as pallas gpu flash attention doesn't support decode stage
+          return self.apply_attention_dot(
+              query,
+              key,
+              value,
+              decoder_segment_ids,
+              model_mode,
+              bidirectional_mask=bidirectional_mask,
+              record_max_logits=record_max_logits,
+              qk_product_einsum=qk_product_einsum,
+              wv_product_einsum=wv_product_einsum,
+          )
+        else:
+          validate_gpu_flash_attention(sinks, record_max_logits)
+          mask = tokamax_attention_base.Mask(is_causal=True)
+          if decoder_segment_ids is not None:
+            seg_mask = decoder_segment_ids[:, :, None] == decoder_segment_ids[:, None, :]
+            mask = mask & tokamax_attention_base.Mask(seg_mask[:, None, :, :])
+          gpu_flash_attn = tokamax_pallas_triton.PallasTritonFlashAttention()
+          out = gpu_flash_attn(query, key, value, logits_scale=1.0, mask=mask)
+          return out, None, None
+    elif self.attention_kernel == "cudnn_flash_te":
+      validate_gpu_flash_attention(sinks, record_max_logits)
+      if isinstance(key, KVTensor):
+        key = key.dequant()
+      if isinstance(value, KVTensor):
+        value = value.dequant()
+      if model_mode == MODEL_MODE_AUTOREGRESSIVE:
+        raise ValueError(
+            """Decode not supported with flash attention.
+                           Use `dot_product` instead."""
+        )
+      return (
+          self.cudnn_flash_attention(query, key, value, decoder_segment_ids, segment_positions, model_mode),
+          None,
+          None,
+      )
+    elif self.attention_kernel == "cudnn_flash_jax":
+      validate_gpu_flash_attention(sinks, record_max_logits)
+      if isinstance(key, KVTensor):
+        key = key.dequant()
+      if isinstance(value, KVTensor):
+        value = value.dequant()
+      return (
+          *self.cudnn_jax_flash_attention(query, key, value, decoder_segment_ids, model_mode),
+          None,
+      )
+    else:
+      raise ValueError(f"Unexpected attention kernel {self.attention_kernel=}.")
+
+  def gpu_ragged_attention(
+      self,
+      q: Array,
+      k: Array | KVTensor,
+      v: Array | KVTensor,
+      lengths: Array,
+      block_size: int,
+  ):
+    """gpu ragged attention"""
+    batch_size, q_length, q_heads, head_dim = q.shape
+
+    # Define logical axis names - clearer and avoids repeated calls.
+    b = self._logical_to_mesh_axes(self.ragged_lengths_names)
+    bsnd = self._logical_to_mesh_axes(self.cache_logical_axis_names)
+    bht = self._logical_to_mesh_axes((CACHE_BATCH, CACHE_HEADS, CACHE_SEQUENCE))
+
+    @functools.partial(
+        jax.shard_map,
+        mesh=self.mesh,
+        in_specs=(bsnd, bsnd, bsnd, b, None),
+        out_specs=(bsnd, bht, bht),
+        check_vma=False,
+    )
+    def wrap_ragged_attention(
+        q: Array, k: Array, v: Array, lengths: Array, block_size: int
+    ) -> Tuple[Array, Array, Array]:
+      """Wraps the tokamax attention with appropriate sharding.
+
+      Args:
+          q: Query tensor [batch, 1, num_heads, head_dim].
+          k: Key tensor [batch, kv_seq_len, num_kv_heads, head_dim].
+          v: Value tensor [batch, kv_seq_len, num_kv_heads, head_dim].
+          lengths: Sequence lengths.
+          block_size: Block size for attention.
+
+      Returns:
+          A tuple containing the output, max, and sum tensors.
+      """
+      mask = tokamax_attention_base.Mask(
+          k_end=lengths[..., None],
+      )
+      gpu_flash_attn = tokamax_pallas_triton.PallasTritonFlashAttention()
+      local_out, (local_max, local_sum) = gpu_flash_attn(
+          q,
+          k,
+          v,
+          logits_scale=1.0,
+          mask=mask,
+          return_residuals=True,
+          normalize_output=False,
+      )
+      return local_out, local_max, local_sum
+
+    local_out, local_max, local_sum = wrap_ragged_attention(q, k, v, lengths, block_size)
+
+    # Reshape local_out, local_max and local_sum to match Maxtext requirements
+    local_out = local_out.reshape(batch_size, q_length, q_heads, head_dim)
+    local_max = local_max.reshape(batch_size, q_length, q_heads, 1)
+    local_sum = local_sum.reshape(batch_size, q_length, q_heads, 1)
+    return local_out, local_max, local_sum
+
+  def tpu_ragged_attention(
+      self,
+      query: Array,
+      key: Array | KVTensor,
+      value: Array | KVTensor,
+      lengths: Array,
+      block_size: int,
+  ) -> tuple[Array, Array, Array]:
+    """Ragged Attention."""
+    if isinstance(query, KVTensor):
+      raise TypeError("Ragged attention does not currently support quantized tensors.")
+    b = self._logical_to_mesh_axes(self.ragged_lengths_names)
+    bsnd = self._logical_to_mesh_axes(self.cache_logical_axis_names)
+
+    @functools.partial(
+        jax.shard_map,
+        mesh=self.mesh,
+        in_specs=(
+            bsnd,
+            bsnd,
+            bsnd,
+            b,
+            None,
+        ),
+        out_specs=bsnd,
+        check_vma=False,
+    )
+    def wrap_ragged_attention(query, key, value, lengths, block_size):
+      if query.shape[-2] == key.shape[-2]:
+        return ragged_mha(query, key, value, lengths, block_size=block_size)
+      else:
+        return ragged_gqa(query, key, value, lengths, block_size=block_size)
+
+    return wrap_ragged_attention(query, key, value, lengths, block_size)
+
+  def tpu_flash_attention(
+      self,
+      query: Array,
+      key: Array,
+      value: Array,
+      decoder_segment_ids: Array | None,
+      attn_logits_soft_cap: float | None = None,
+      sinks: Array | None = None,
+      indexer_mask: Array | None = None,
+      model_mode: str = MODEL_MODE_TRAIN,
+      previous_chunk: Any = None,
+      bidirectional_mask: Any = None,
+      use_ragged_attention: bool = False,
+      record_max_logits: bool = False,
+      decoder_segment_ids_kv: Array | None = None,
+  ) -> tuple[Array, Array]:
+    """TPU Flash Attention."""
+
+    use_tokamax_ring = tokamax_ring_attention.is_context_parallel_ring_requested(self.config)
+    use_ulysses = ulysses_attention.is_context_parallel_ulysses_requested(self.config)
+    use_usp = usp_attention.is_context_parallel_usp_requested(self.config)
+    cp_size = self._context_parallel_size()
+    load_balanced_context_parallel = self._load_balanced_context_parallel()
+    if use_tokamax_ring:
+      self._validate_tpu_tokamax_ring_runtime(
+          model_mode=model_mode,
+          previous_chunk=previous_chunk,
+          bidirectional_mask=bidirectional_mask,
+          sinks=sinks,
+          indexer_mask=indexer_mask,
+          use_ragged_attention=use_ragged_attention,
+          record_max_logits=record_max_logits,
+      )
+    elif use_ulysses:
+      self._validate_tpu_ulysses_runtime(
+          model_mode=model_mode,
+          previous_chunk=previous_chunk,
+          bidirectional_mask=bidirectional_mask,
+          sinks=sinks,
+          indexer_mask=indexer_mask,
+          use_ragged_attention=use_ragged_attention,
+          record_max_logits=record_max_logits,
+      )
+    elif use_usp:
+      self._validate_tpu_usp_runtime(
+          model_mode=model_mode,
+          previous_chunk=previous_chunk,
+          bidirectional_mask=bidirectional_mask,
+          sinks=sinks,
+          indexer_mask=indexer_mask,
+          use_ragged_attention=use_ragged_attention,
+          record_max_logits=record_max_logits,
+      )
+
+    # Transpose to ('batch', 'heads', 'length', 'kv')
+    query = jnp.transpose(query, axes=(0, 2, 1, 3))
+    key = jnp.transpose(key, axes=(0, 2, 1, 3))
+    value = jnp.transpose(value, axes=(0, 2, 1, 3))
+    segment_axis_names_q = None
+    segment_axis_names_kv = None
+    sink_axis_names = self._logical_to_mesh_axes((HEAD,))
+    if decoder_segment_ids is not None:
+      segment_axis_names_q = self._logical_to_mesh_axes((BATCH_ATTN, Q_LENGTH))
+      segment_axis_names_kv = self._logical_to_mesh_axes((BATCH_ATTN, KV_LENGTH))
+
+    axis_names_splash_kernel = self._logical_to_mesh_axes(self.flash_axis_names_splash_kernel)
+    axis_names_q = self._logical_to_mesh_axes(self.flash_axis_names_q)
+    axis_names_kv = self._logical_to_mesh_axes(self.flash_axis_names_kv)
+    indexer_mask_axis_names = self._logical_to_mesh_axes((BATCH_ATTN, Q_LENGTH, KV_LENGTH))
+    if use_tokamax_ring:
+      context_axis = self.config.context_sharding
+      segment_axis_names_q = tokamax_ring_attention.with_sequence_axis(
+          segment_axis_names_q,
+          context_axis,
+          sequence_dim=1,
+      )
+      axis_names_kv = tokamax_ring_attention.with_sequence_axis(
+          axis_names_kv,
+          context_axis,
+          sequence_dim=2,
+      )
+      segment_axis_names_kv = tokamax_ring_attention.with_sequence_axis(
+          segment_axis_names_kv,
+          context_axis,
+          sequence_dim=1,
+      )
+    elif use_ulysses:
+      context_axis = self.config.context_sharding
+      segment_axis_names_q = ulysses_attention.with_sequence_axis(
+          segment_axis_names_q,
+          context_axis,
+          sequence_dim=1,
+      )
+      axis_names_kv = ulysses_attention.with_sequence_axis(
+          axis_names_kv,
+          context_axis,
+          sequence_dim=2,
+      )
+      segment_axis_names_kv = ulysses_attention.with_sequence_axis(
+          segment_axis_names_kv,
+          context_axis,
+          sequence_dim=1,
+      )
+    elif use_usp:
+      ring_axis = self.config.context_sharding
+      ulysses_axis = self.config.ulysses_context_sharding
+      axis_names_kv = usp_attention.with_usp_sequence_axes(
+          axis_names_kv,
+          ring_axis,
+          ulysses_axis,
+          sequence_dim=2,
+      )
+
+    devices_in_data_fsdp = self.mesh.shape.get("data", 1) * self.mesh.shape.get("fsdp", 1)
+    assert (query.shape[0] / devices_in_data_fsdp).is_integer(), (
+        "Batch dimension should be shardable among the devices in data and fsdp"
+        " axis"
+        f" got {query.shape[0]=}/{devices_in_data_fsdp=}"
+    )
+
+    # create_splash_attention config
+    def create_sa_config(config, query, key, attn_logits_soft_cap):
+      if config.use_tokamax_splash:
+        sa_config = tokamax_splash_kernel.SplashConfig(
+            block_q=min(self.block_q, query.shape[2]),
+            block_kv=min(self.block_kv, key.shape[2]),
+            block_kv_compute=min(self.block_kv_compute, key.shape[2]),
+            block_q_dkv=min(self.block_q_dkv, query.shape[2]),
+            block_kv_dkv=min(self.block_kv_dkv, key.shape[2]),
+            block_kv_dkv_compute=min(self.block_kv_dkv_compute, key.shape[2]),
+            use_fused_bwd_kernel=True,  # tokamax only supports fused bwd kernel
+            q_layout=tokamax_splash_kernel.QKVLayout[self.q_layout],
+            k_layout=tokamax_splash_kernel.QKVLayout[self.k_layout],
+            v_layout=tokamax_splash_kernel.QKVLayout[self.v_layout],
+            attn_logits_soft_cap=attn_logits_soft_cap,
+            fuse_reciprocal=self.fuse_reciprocal,
+            use_base2_exp=self.use_base2_exp,
+            residual_checkpoint_name="context",
+            fwd_cost_estimate=pl.CostEstimate(
+                flops=config.cost_estimate_flops_fwd,
+                transcendentals=0,
+                bytes_accessed=0,
+            )
+            if config.cost_estimate_flops_fwd >= 0
+            else None,
+            bwd_cost_estimate=pl.CostEstimate(
+                flops=config.cost_estimate_flops_bwd,
+                transcendentals=0,
+                bytes_accessed=0,
+            )
+            if config.cost_estimate_flops_bwd >= 0
+            else None,
+            dq_reduction_steps=config.dq_reduction_steps if config.dq_reduction_steps > 0 else None,
+            use_experimental_scheduler=self.use_splash_scheduler,
+        )
+      else:
+        sa_config = splash_attention_kernel.BlockSizes(
+            block_q=min(self.block_q, query.shape[2]),
+            block_kv=min(self.block_kv, key.shape[2]),
+            block_kv_compute=min(self.block_kv_compute, key.shape[2]),
+            block_q_dkv=min(self.block_q_dkv, query.shape[2]),
+            block_kv_dkv=min(self.block_kv_dkv, key.shape[2]),
+            block_kv_dkv_compute=min(self.block_kv_dkv_compute, key.shape[2]),
+            block_q_dq=None if self.use_fused_bwd_kernel else min(self.block_q_dq, query.shape[2]),
+            block_kv_dq=None if self.use_fused_bwd_kernel else min(self.block_kv_dq, query.shape[2]),
+            use_fused_bwd_kernel=self.use_fused_bwd_kernel,
+            q_layout=splash_attention_kernel.QKVLayout[self.q_layout],
+            k_layout=splash_attention_kernel.QKVLayout[self.k_layout],
+            v_layout=splash_attention_kernel.QKVLayout[self.v_layout],
+        )
+      return sa_config
+
+    if use_tokamax_ring or use_usp:
+      sa_config, splash_kernel, segment_axis_names_splash_kernel = (
+          tokamax_ring_attention.make_sharded_ring_attention_kernel(
+              self.config,
+              query=query,
+              key=key,
+              context_parallel_size=cp_size,
+              ring_axis=self.config.context_sharding,
+              attn_logits_soft_cap=attn_logits_soft_cap,
+              maybe_shard_with_pspec=self._maybe_shard_with_pspec,
+              mask=None,
+          )
+      )
+    elif use_ulysses:
+      sa_config = create_sa_config(self.config, query, key, attn_logits_soft_cap)
+      if self.config.use_max_logit_estimate > 0:
+        sa_config = dataclasses.replace(sa_config, max_logit_const=self.config.use_max_logit_estimate)
+      mask_shape = (query.shape[2], key.shape[2])  # (q_seq_len, kv_seq_len)
+      mask = tokamax_splash_mask.CausalMask(shape=mask_shape)
+
+      @partial(
+          jax.jit,
+          static_argnames=[
+              "single_head_mask",
+          ],
+      )
+      def wrap_ulysses_splash_kernel(single_head_mask):
+        splash_kernel = tokamax_splash_kernel.make_splash_mha(
+            mask=single_head_mask,
+            config=sa_config,
+            q_seq_shards=1,
+        )
+        return splash_kernel
+
+      splash_kernel = wrap_ulysses_splash_kernel(mask)
+      # After the all-to-all every device runs the kernel over the full
+      # sequence, so its mask metadata is replicated (q_seq_shards=1) instead
+      # of sequence-sharded as in the all-gather path.
+      segment_axis_names_splash_kernel = jax.sharding.PartitionSpec(None)
+      splash_kernel = self._maybe_shard_with_pspec(splash_kernel, segment_axis_names_splash_kernel)
+    else:
+      sa_config = create_sa_config(self.config, query, key, attn_logits_soft_cap)
+      block_q = sa_config.block_q
+      block_kv = sa_config.block_kv
+
+      # Splash requires sequences to be padded to strict block-sized boundaries.
+      # If naturally divisible (condition false), it falls back to exact sequence lengths.
+      if self.attention_type == AttentionType.COMPRESSED and (
+          (query.shape[2] % block_q != 0) or (key.shape[2] % block_kv != 0)
+      ):
+        padded_q_len = ((query.shape[2] + block_q - 1) // block_q) * block_q
+        padded_kv_len = ((key.shape[2] + block_kv - 1) // block_kv) * block_kv
+        mask_shape = (padded_q_len, padded_kv_len)
+      else:
+        mask_shape = (query.shape[2], key.shape[2])  # (q_seq_len, kv_seq_len)
+
+      mask_module = tokamax_splash_mask if self.config.use_tokamax_splash else splash_attention_mask
+      use_load_balanced_cp = cp_size > 1 and load_balanced_context_parallel
+      if self.attention_type == AttentionType.FULL:
+        mask = mask_module.FullMask(mask_shape)
+      elif self.attention_type == AttentionType.BLOCK_DIFFUSION:
+        mask_type = LoadBalancedBlockCausalMask if use_load_balanced_cp else BlockCausalMask
+        mask_kwargs = {"cp_size": cp_size} if use_load_balanced_cp else {}
+        mask = mask_type(
+            shape=mask_shape,
+            causal_block_size=self.causal_block_size,
+            **mask_kwargs,
+        )
+      else:
+        mask = mask_module.CausalMask(shape=mask_shape)
+
+      if use_load_balanced_cp and self.attention_type not in (
+          AttentionType.FULL,
+          AttentionType.BLOCK_DIFFUSION,
+      ):
+        mask = LoadBalancedCausalMask(shape=mask_shape, cp_size=cp_size)
+
+      # Apply local masking if local sliding attention is enabled.
+      if self.attention_type == AttentionType.LOCAL_SLIDING:
+        if self.sliding_window_size is None:
+          raise ValueError("Sliding_window_size must be set if Local Sliding attention type")
+        local_window_size = (self.sliding_window_size - 1, self.sliding_window_size)
+        if use_load_balanced_cp:
+          mask &= LoadBalancedLocalMask(
+              shape=mask_shape,
+              window_size=local_window_size,
+              offset=0,
+              cp_size=cp_size,
+          )
+        else:
+          mask &= mask_module.LocalMask(
+              shape=mask_shape,
+              window_size=local_window_size,
+              offset=0,
+          )
+      elif self.attention_type == AttentionType.CHUNK:
+        if self.chunk_attn_window_size is None:
+          raise ValueError("chunk_attn_window_size must be set for chunk attention type")
+
+        if use_load_balanced_cp:
+          mask &= LoadBalancedChunkedCausalMask(
+              shape=mask_shape,
+              chunk_size=self.chunk_attn_window_size,
+              cp_size=cp_size,
+          )
+        else:
+          mask &= ChunkedCausalMask(
+              shape=mask_shape,
+              chunk_size=self.chunk_attn_window_size,
+          )
+    max_logit_value = None
+    if not use_tokamax_ring and not use_ulysses and not use_usp and self.config.use_tokamax_splash:
+      # Create mask
+      single_head_mask = mask  # tokamax now just uses a single mask and assumes broadcast to all heads
+      if self.config.use_max_logit_estimate > 0:
+        sa_config = dataclasses.replace(sa_config, max_logit_const=self.config.use_max_logit_estimate)
+
+      # Create the splash attention kernel object separately, jit it for performance
+      @partial(
+          jax.jit,
+          static_argnames=[
+              "single_head_mask",
+          ],
+      )
+      def wrap_tokamax_splash_kernel(single_head_mask):
+        splash_kernel = tokamax_splash_kernel.make_splash_mha(
+            mask=single_head_mask,
+            config=sa_config,
+            q_seq_shards=cp_size,  # axis for sequence sharding,
+        )
+        return splash_kernel
+
+      segment_axis_names_splash_kernel = self._logical_to_mesh_axes((Q_LENGTH,))
+      if indexer_mask is None:
+        splash_kernel = wrap_tokamax_splash_kernel(single_head_mask)
+        splash_kernel = self._maybe_shard_with_pspec(splash_kernel, segment_axis_names_splash_kernel)
+      else:
+        splash_kernel = None
+    elif not use_tokamax_ring and not use_ulysses and not use_usp and self.config.use_jax_splash:
+      if self.config.use_max_logit_estimate > 0:
+        sa_config = dataclasses.replace(sa_config, max_logit_const=self.config.use_max_logit_estimate)
+      segment_axis_names_splash_kernel = nn.logical_to_mesh_axes((Q_LENGTH,))
+    elif not use_tokamax_ring and not use_ulysses and not use_usp:
+      # Create multi-head mask
+      multi_head_mask = splash_attention_mask.MultiHeadMask(masks=(mask,) * query.shape[1])
+
+      # Create the splash attention kernel object separately, jit it for performance
+      @partial(
+          jax.jit,
+          static_argnames=[
+              "multi_head_mask",
+              "shard_head_size",
+          ],
+      )
+      def wrap_jax_splash_kernel(multi_head_mask, shard_head_size=1):
+        splash_kernel = splash_attention_kernel.make_splash_mha(
+            mask=multi_head_mask,
+            head_shards=shard_head_size,  # the size of the axis if sharding over heads
+            q_seq_shards=cp_size,  # axis for sequence sharding
+            block_sizes=sa_config,
+            attn_logits_soft_cap=attn_logits_soft_cap,
+            residual_checkpoint_name="context",
+        )
+        return splash_kernel
+
+      head_physical_axes = self._logical_to_mesh_axes((HEAD,))[0]
+      head_physical_axes = (head_physical_axes,) if isinstance(head_physical_axes, str) else (head_physical_axes or ())
+      shard_head_size = math.prod(self.mesh.shape.get(ax, 1) for ax in head_physical_axes)
+      splash_kernel = wrap_jax_splash_kernel(multi_head_mask, shard_head_size)
+      named_sharding = jax.sharding.NamedSharding(self.mesh, axis_names_splash_kernel)
+      segment_axis_names_splash_kernel = splash_kernel.manual_sharding_spec(named_sharding)
+      splash_kernel = jax.tree.map(
+          lambda arr, spec: None if arr is None else self._maybe_shard_with_pspec(arr, spec),
+          splash_kernel,
+          segment_axis_names_splash_kernel,
+          is_leaf=lambda x: x is None,
+      )
+
+    # wrap_flash_attention receives Q/K/V and mask metadata with the shardings
+    # specified in the shard_map in_specs below. For the all-gather path Q is
+    # sequence-sharded and K/V are replicated. For the Tokamax ring path Q, K,
+    # V, and segment IDs are all sequence-sharded over the context axis.
+    # For Ulysses Q/K/V are sequence-sharded at the boundary and head-sharded
+    # inside the local Splash call. USP performs the same Ulysses exchange over
+    # its ulysses axis and runs the ring kernel over the ring axis within each
+    # head subset.
+
+    if record_max_logits:
+      # max_logits will share similar sharding as query but last dim is unrelated to model
+      # Using None for the last dimension of max_logits sharding
+      if isinstance(axis_names_q, jax.sharding.PartitionSpec):
+        # max_logits is Rank 3 (batch, heads, seq), so drop the last dimension (d_kv)
+        max_logits_spec = jax.sharding.PartitionSpec(*axis_names_q[:-1])
+      else:
+        # Fallback if axis_names_q is not a PartitionSpec (unlikely in this context)
+        max_logits_spec = axis_names_q[:-1]
+      out_specs = (axis_names_q, max_logits_spec)
+    else:
+      # Safely pad the specs with None to match the (attention_output, None) return type
+      out_specs = (axis_names_q, None)
+
+    @functools.partial(
+        jax.shard_map,
+        mesh=self.mesh,
+        in_specs=(
+            axis_names_q,
+            axis_names_kv,
+            axis_names_kv,
+            segment_axis_names_q,
+            segment_axis_names_kv,
+            None,  # no sharding for config
+            segment_axis_names_splash_kernel,
+            None,  # no sharding for cp_size
+            None,  # no sharding for load_balanced_context_parallel
+            sink_axis_names,  # sharding align with query heads
+            indexer_mask_axis_names,
+        ),
+        out_specs=out_specs,
+        check_vma=False,
+    )
+    def wrap_flash_attention(
+        query,
+        key,
+        value,
+        decoder_segment_ids_q,
+        decoder_segment_ids_kv,
+        sa_config,
+        splash_kernel,
+        cp_size,
+        load_balanced_context_parallel,
+        sinks,
+        indexer_mask,
+    ):
+      if use_tokamax_ring:
+        attention_output = tokamax_ring_attention.call_ring_attention(
+            query,
+            key,
+            value,
+            decoder_segment_ids_q,
+            decoder_segment_ids_kv,
+            splash_kernel,
+            indexer_mask=indexer_mask,
+        )
+        return attention_output, None
+
+      if use_ulysses:
+        query = ulysses_attention.ulysses_all_to_all(query, context_axis)
+        key = ulysses_attention.ulysses_all_to_all(key, context_axis)
+        value = ulysses_attention.ulysses_all_to_all(value, context_axis)
+        if decoder_segment_ids_q is not None:
+          # Q and KV segment IDs are the same tensor in this train-only
+          # self-attention path, so one gather serves both kernel operands.
+          full_segment_ids = jax.lax.all_gather(
+              decoder_segment_ids_q,
+              context_axis,
+              axis=1,
+              tiled=True,
+          )
+          decoder_segment_ids_tuple = tokamax_splash_kernel.SegmentIds(
+              full_segment_ids,
+              full_segment_ids,
+          )
+        else:
+          decoder_segment_ids_tuple = None
+        kernel = partial(splash_kernel, max_logit_value=max_logit_value)
+        attention_output = jax.vmap(lambda q, k, v, d, s: kernel(q, k, v, d, sinks=s), in_axes=(0, 0, 0, 0, None))(
+            query, key, value, decoder_segment_ids_tuple, sinks
+        )
+        attention_output = ulysses_attention.inverse_ulysses_all_to_all(attention_output, context_axis)
+        return attention_output, None
+
+      if use_usp:
+        attention_output = usp_attention.call_usp_attention(
+            query,
+            key,
+            value,
+            decoder_segment_ids_q,
+            splash_kernel,
+            ulysses_axis,
+        )
+        return attention_output, None
+
+      # The load-balanced all-gather path restores K/V to contiguous order
+      # before calling Splash attention.
+      if cp_size > 1 and load_balanced_context_parallel:
+        key = max_utils.reorder_sequence(tensor=key, cp_size=cp_size, seq_dim=2, to_contiguous=True)
+        value = max_utils.reorder_sequence(tensor=value, cp_size=cp_size, seq_dim=2, to_contiguous=True)
+
+        decoder_segment_ids_unpermuted = max_utils.reorder_sequence(
+            tensor=decoder_segment_ids_kv,
+            cp_size=cp_size,
+            seq_dim=1,
+            to_contiguous=True,
+        )
+
+        if indexer_mask is not None:
+          indexer_mask = max_utils.reorder_sequence(
+              tensor=indexer_mask,
+              cp_size=cp_size,
+              seq_dim=2,
+              to_contiguous=True,
+          )
+
+      if decoder_segment_ids_q is not None:
+        if cp_size > 1 and load_balanced_context_parallel:
+          decoder_segment_ids_tuple = splash_attention_kernel.SegmentIds(
+              decoder_segment_ids_q, decoder_segment_ids_unpermuted
+          )
+        else:
+          # if cp=1, decoder_segment_ids_q is the same as decoder_segment_ids_kv
+          decoder_segment_ids_tuple = splash_attention_kernel.SegmentIds(decoder_segment_ids_q, decoder_segment_ids_kv)
+      else:
+        decoder_segment_ids_tuple = None
+
+      if self.config.use_tokamax_splash:
+        if indexer_mask is not None and cp_size > 1:
+          # Dynamic Tokamax Splash derives its Pallas grid from each shard-local
+          # mask, which is unsupported under sharding; the native block-sparse
+          # implementation consumes the runtime mask without a data-dependent
+          # device-local grid.
+          if sinks is not None:
+            # cp_size comes from the mesh axis named by context_sharding, which
+            # custom mesh rules can point at an axis the config validation does
+            # not cover.
+            raise ValueError(
+                "Sparse indexer with all-gather context parallelism for flash attention does not support"
+                " attention sinks."
+            )
+          indexer_mask = indexer_mask == 0.0
+          # sa_config blocks are clamped to the global sequence lengths; inside
+          # the shard map the query is a sequence shard, and the blocks must
+          # divide the sequence lengths the kernel sees exactly.
+          block_q = math.gcd(sa_config.block_q, query.shape[2])
+          block_kv = math.gcd(sa_config.block_kv, key.shape[2])
+          if record_max_logits:
+            attention_output, stats = jax_flash_attention.flash_attention_block_masked(
+                query,
+                key,
+                value,
+                decoder_segment_ids_tuple,
+                block_kv=block_kv,
+                block_q=block_q,
+                mask=indexer_mask,
+                mask_value=DEFAULT_MASK_VALUE,
+                cap=attn_logits_soft_cap,
+                save_residuals=True,
+                logits_dtype=query.dtype,
+                loop_unroll=False,
+                fuse_logits=False,
+            )
+            return attention_output, stats["max_logits"]
+
+          attention_output = jax_flash_attention.flash_attention_block_masked(
+              query,
+              key,
+              value,
+              decoder_segment_ids_tuple,
+              block_kv=block_kv,
+              block_q=block_q,
+              mask=indexer_mask,
+              mask_value=DEFAULT_MASK_VALUE,
+              cap=attn_logits_soft_cap,
+              logits_dtype=query.dtype,
+              loop_unroll=False,
+              fuse_logits=False,
+          )
+          return attention_output, None
+
+        if indexer_mask is not None:
+          # Convert additive float mask (0.0=attend, negative=masked) to boolean mask for Tokamax splash kernel
+          indexer_mask = indexer_mask == 0.0
+          padded_q_len = ((indexer_mask.shape[-2] + sa_config.block_q - 1) // sa_config.block_q) * sa_config.block_q
+          padded_kv_len = ((indexer_mask.shape[-1] + sa_config.block_kv - 1) // sa_config.block_kv) * sa_config.block_kv
+          pad_q = padded_q_len - indexer_mask.shape[-2]
+          pad_kv = padded_kv_len - indexer_mask.shape[-1]
+          if pad_q > 0 or pad_kv > 0:
+            pad_width = [(0, 0)] * (indexer_mask.ndim - 2) + [(0, pad_q), (0, pad_kv)]
+            indexer_mask = jnp.pad(
+                indexer_mask,
+                pad_width,
+                constant_values=False,
+            )
+
+          # Construct the splash kernel call with dynamic mask
+          def dynamic_mask_splash_kernel(q, k, v, segment, sinks, indexer_mask):
+            splash_kernel = tokamax_splash_kernel.make_dynamic_splash_mha(
+                mask=indexer_mask,
+                config=sa_config,
+            )
+            kernel = partial(splash_kernel, max_logit_value=max_logit_value)
+
+            if record_max_logits:
+              out, stats = kernel(q, k, v, segment, sinks=sinks, save_residuals=True)
+              return out, stats["max_logits"]
+            else:
+              return kernel(q, k, v, segment, sinks=sinks), None
+
+          # Iterate over batch dimension for (query, key, value, segment, sinks, mask)
+          attn_fn = jax.vmap(dynamic_mask_splash_kernel, (0, 0, 0, 0, None, 0))
+
+          if record_max_logits:
+            attention_output, max_logits = attn_fn(query, key, value, decoder_segment_ids_tuple, sinks, indexer_mask)
+            return attention_output, max_logits
+          else:
+            attention_output, _ = attn_fn(query, key, value, decoder_segment_ids_tuple, sinks, indexer_mask)
+            return attention_output, None
+        else:
+          kernel = partial(splash_kernel, max_logit_value=max_logit_value)
+
+          if record_max_logits:
+
+            def kernel_fn(q, k, v, d, s):
+              # Pass save_residuals=True to force stats generation
+              out, stats = kernel(q, k, v, d, sinks=s, save_residuals=True)
+              return out, stats["max_logits"]
+
+            attention_output, max_logits = jax.vmap(kernel_fn, in_axes=(0, 0, 0, 0, None))(
+                query, key, value, decoder_segment_ids_tuple, sinks
+            )
+            return attention_output, max_logits
+          else:
+            attention_output = jax.vmap(lambda q, k, v, d, s: kernel(q, k, v, d, sinks=s), in_axes=(0, 0, 0, 0, None))(
+                query, key, value, decoder_segment_ids_tuple, sinks
+            )
+            return attention_output, None
+
+      elif self.config.use_jax_splash:
+        materialized_mask = jnp.asarray(mask[:, :])
+        attention_output = jax_flash_attention.flash_attention_block_masked(
+            query,
+            key,
+            value,
+            decoder_segment_ids_tuple,
+            block_kv=self.block_kv,
+            block_q=self.block_q,
+            mask=materialized_mask,
+            mask_value=DEFAULT_MASK_VALUE,
+            cap=attn_logits_soft_cap,
+        )
+        if record_max_logits:
+          # The native JAX splash attention implementation does not currently expose the softmax statistics
+          # (e.g., max_logits) required for QK-Clip. Use tokamax splash attention if max logit recording is needed.
+          raise NotImplementedError("record_max_logits not supported for jax_splash")
+      else:
+        attention_output = jax.vmap(splash_kernel, in_axes=(0, 0, 0, 0, None))(
+            query, key, value, decoder_segment_ids_tuple, sinks
+        )
+        if record_max_logits:
+          raise NotImplementedError("record_max_logits not supported for legacy splash")
+
+      return attention_output, None
+
+    query = self._maybe_shard_with_pspec(query, axis_names_q)
+    key = self._maybe_shard_with_pspec(key, axis_names_kv)
+    value = self._maybe_shard_with_pspec(value, axis_names_kv)
+    decoder_segment_ids_q = self._maybe_shard_with_pspec(decoder_segment_ids, segment_axis_names_q)
+    decoder_segment_ids_kv_in = decoder_segment_ids_kv if decoder_segment_ids_kv is not None else decoder_segment_ids
+    decoder_segment_ids_kv = self._maybe_shard_with_pspec(decoder_segment_ids_kv_in, segment_axis_names_kv)
+    sinks = self._maybe_shard_with_pspec(sinks, sink_axis_names)
+    indexer_mask = self._maybe_shard_with_pspec(indexer_mask, indexer_mask_axis_names)
+
+    ret = wrap_flash_attention(
+        query,
+        key,
+        value,
+        decoder_segment_ids_q,
+        decoder_segment_ids_kv,
+        sa_config,
+        None if self.config.use_jax_splash else splash_kernel,
+        cp_size,
+        load_balanced_context_parallel,
+        sinks,
+        indexer_mask,
+    )
+
+    x, max_logits = ret
+    x = jnp.transpose(x, axes=(0, 2, 1, 3))
+
+    if record_max_logits:
+      # Max over sequence length (dim 2 of max_logits)
+      # max_logits from kernel is (batch, heads, q_len)
+      # output needs to be (batch, heads)
+      # Note: q_len is sharded. We first reduce locally.
+      max_logits_local = jnp.max(max_logits, axis=2)
+
+      return x, max_logits_local
+
+    return x, None
+
+  def cudnn_flash_attention(
+      self,
+      query: Array,
+      key: Array,
+      value: Array,
+      decoder_segment_ids: Array | None,
+      segment_positions: Array | None,
+      model_mode: str = MODEL_MODE_TRAIN,
+  ) -> Array:
+    """CUDNN Flash Attention with Transformer Engine.
+    1. Stable API, supports MHA, GQA, SWA, Packing and Context Parallelism
+    2. Context Parallelism currently only supports causal masking
+    3. Only Ring attention has packing support with striped load balancing
+      (context_parallel_strategy="ring" and context_parallel_load_balance=true)
+    4. Breaks with TE 2.12 and 2.13 (known bug); works with TE stable release <=2.11 or >=2.14.
+    """
+    # These imports are only meant to work in a GPU build.
+    # pylint: disable=import-outside-toplevel
+    from transformer_engine.jax.flax.transformer import DotProductAttention  # pytype: disable=import-error
+    from transformer_engine.jax.attention import SequenceDescriptor  # pytype: disable=import-error
+
+    _, _, _, head_dim = query.shape  # pylint: disable=unused-variable
+
+    using_context_parallelism = self.mesh.shape[self.config.context_sharding] > 1
+    using_load_balanced_ring_cp = (
+        using_context_parallelism
+        and self.config.context_parallel_strategy == "ring"
+        and self.config.context_parallel_load_balance
+    )
+    if using_context_parallelism and self.attention_type == AttentionType.CHUNK:
+      raise ValueError("Chunk attention is not supported with CUDNN context parallelism.")
+
+    # Initialize default attention configuration
+    sliding_window_size = None
+    mask_type = "padding_causal"
+    qkv_layout = "BSHD_BSHD_BSHD"  # Non-packed format: 'BS3HD', 'BSHD_BS2HD' or 'BSHD_BSHD_BSHD'
+    max_segments_per_seq = 1  # max number of segments per sequence; for non-packed its 1
+
+    # Handle local sliding window attention if configured
+    if self.attention_type == AttentionType.LOCAL_SLIDING:
+      sliding_window_size = [self.sliding_window_size, 0]
+
+    # Handle packing configurations
+    if self.config.packing and self.config.dataset_type != "synthetic":
+      if using_context_parallelism and not using_load_balanced_ring_cp:
+        raise ValueError("Packing is only supported for load balanced ring attention with context parallelism.")
+      qkv_layout = "THD_THD_THD"  # Packed format: 'T3HD', 'THD_T2HD' or 'THD_THD_THD'
+      if decoder_segment_ids is None:
+        decoder_segment_ids = jnp.ones(shape=query.shape[:2], dtype=jnp.int32)
+
+      # TE 2.12+ requires THD metadata; older TE versions infer it.
+      def _sequence_descriptor(segment_ids):
+        try:
+          return SequenceDescriptor.from_segment_ids_and_pos(
+              segment_ids=segment_ids,
+              segment_pos=segment_positions,
+              is_thd=True,
+              is_segment_ids_reordered=False,
+          )
+        except TypeError:
+          return SequenceDescriptor.from_segment_ids_and_pos(segment_ids=segment_ids, segment_pos=segment_positions)
+
+      attn_mask = _sequence_descriptor(decoder_segment_ids)
+      # Create dummy SequenceDescriptor for lazy_init
+      dummy_segment_ids = jnp.ones(shape=query.shape[:2], dtype=jnp.int32)
+      dummy_attn_mask = _sequence_descriptor(dummy_segment_ids)
+      max_segments_per_seq = self.config.max_segments_per_seq
+    elif using_context_parallelism:
+      if self.attention_type == AttentionType.LOCAL_SLIDING:
+        raise AssertionError(
+            "Sliding window attention requires context parallelism with load-balanced ring strategy "
+            "and packing enabled."
+        )
+      # Context parallelism without packing: only supports causal masking, but not sliding window attention
+      attn_mask = None
+      dummy_attn_mask = None
+      mask_type = "causal"
+    elif model_mode == MODEL_MODE_PREFILL and self.config.attention_kernel == "cudnn":
+      # Prefill with CUDNN attention does not support packing or context parallelism.
+      attn_mask = None
+      dummy_attn_mask = None
+      mask_type = "causal"
+    else:
+      # Default case: no packing, no context parallelism
+      dummy_attn_mask = jnp.zeros(
+          (1, 1, 1, self.max_target_length, self.max_target_length),
+          dtype=jnp.uint8,
+      )
+      attn_mask = self.generate_attention_mask(query, key, decoder_segment_ids, model_mode)
+      attn_mask = jnp.where((attn_mask >= DEFAULT_MASK_VALUE * 0.5), 0, 1).astype(jnp.uint8)
+
+    dpa_layer = DotProductAttention(
+        head_dim=head_dim,
+        num_attention_heads=self.num_query_heads,
+        num_gqa_groups=self.num_kv_heads,
+        attn_mask_type=mask_type,  # 'no_mask', 'padding', 'causal', or 'padding_causal'
+        attn_bias_type="no_bias",  # 'no_bias', 'pre_scale_bias' or 'post_scale_bias'
+        attention_dropout=self.dropout_rate,
+        dropout_rng_name="aqt",
+        dtype=self.dtype,
+        float32_logits=self.float32_logits,
+        qkv_layout=qkv_layout,
+        scale_factor=1.0,
+        transpose_batch_sequence=False,
+        window_size=sliding_window_size,
+        context_parallel_causal_load_balanced=self.config.context_parallel_load_balance,
+        context_parallel_axis=self.config.context_sharding,
+        context_parallel_strategy=self.config.context_parallel_strategy,
+        max_segments_per_seq=max_segments_per_seq,
+    )
+
+    dpa_layer = nnx_wrappers.ToNNX(dpa_layer, rngs=self.rngs)
+    dummy_query_prefill = jnp.zeros(
+        (1, self.max_target_length, self.num_query_heads, self.config.head_dim),
+        dtype=self.dtype,
+    )
+    dummy_key_prefill = jnp.zeros(
+        (1, self.max_target_length, self.num_kv_heads, self.config.head_dim),
+        dtype=self.dtype,
+    )
+    dummy_value_prefill = jnp.zeros(
+        (1, self.max_target_length, self.num_kv_heads, self.config.head_dim),
+        dtype=self.dtype,
+    )
+
+    dpa_layer.lazy_init(
+        dummy_query_prefill,
+        dummy_key_prefill,
+        dummy_value_prefill,
+        sequence_descriptor=dummy_attn_mask,
+    )
+    return dpa_layer(query, key, value, sequence_descriptor=attn_mask)
+
+  def cudnn_jax_flash_attention(
+      self,
+      query: Array,
+      key: Array,
+      value: Array,
+      decoder_segment_ids: Array | None,
+      model_mode: str = MODEL_MODE_TRAIN,
+  ) -> tuple[Array, Array]:
+    """CUDNN Flash Attention with JAX SDPA API."""
+    # These imports are only meant to work in a GPU build.
+    # pylint: disable=import-outside-toplevel
+    from jax._src.cudnn.fused_attention_stablehlo import (
+        dot_product_attention,
+        MaskType,
+    )
+
+    _, _, _, head_dim = query.shape  # pylint: disable=unused-variable
+
+    if model_mode == MODEL_MODE_AUTOREGRESSIVE:
+      lengths = jnp.sum(decoder_segment_ids, axis=-1)
+
+      output, lse = dot_product_attention(
+          query,
+          key,
+          value,
+          q_seqlen=lengths,
+          kv_seqlen=lengths,
+          mask_type=MaskType.PADDING,
+          scale=1.0,
+          dropout_rate=self.dropout_rate,
+          qkv_layout="BTNH",
+          return_residual=True,
+      )
+    else:
+      output, lse = dot_product_attention(
+          query,
+          key,
+          value,
+          mask_type=MaskType.CAUSAL,
+          scale=1.0,
+          dropout_rate=self.dropout_rate,
+          qkv_layout="BTNH",
+          return_residual=True,
+      )
+    output = checkpoint_name(output, "context")
+    lse = checkpoint_name(lse, "context")
+    return output, lse
+
+  def compute_local_attention(
+      self,
+      attn_weights: Array,
+      value: Array | KVTensor,
+      q_seq_len: int,
+      model_mode: str,
+      wv_product_einsum: Callable[..., Array],
+      sinks: Array | None = None,
+  ) -> tuple[Array, Array, Array]:
+    """Computes the attention of a local subset of the kv cache.
+
+    Local attention results will need to be combined with any other local
+    attentions and normalized Based on
+    https://github.com/google-research/google-research/blob/master/scaling_transformer_inference_efficiency/attention.py
+
+    Args:
+        attn_weights (Array): Product of query and key
+        value (Array): Current value
+        aqt_rng (PRNGKey | None): Optional rng
+
+    Returns:
+        (local_out, local_max,): where
+          local_out is local unnormalized output
+          local_max is the local max of exponentials
+          local_sum is the sum of exponentials for this chunk, divided by
+          exp(local_max).
+    """
+    b, n_kv, g, t, s = attn_weights.shape
+    n_q = n_kv * g
+    logits = jnp.reshape(attn_weights, (b, n_q, t, s))
+    if sinks is not None:
+      # broadcast sinks to match the attn weights dimension and combine
+      sinks_param = sinks.astype(attn_weights.dtype)  # (n_q,)
+      sinks_logits = sinks_param[jnp.newaxis, :, jnp.newaxis, jnp.newaxis]  # (1, n_q, 1, 1)
+      sinks_logits = jnp.broadcast_to(sinks_logits, (b, n_q, t, 1))
+      logits = jnp.concatenate([logits, sinks_logits], axis=-1)
+
+    # softmax
+    local_max = jnp.max(logits, axis=-1, keepdims=True)
+    local_exps_combined = jnp.exp(logits - local_max)
+    local_sum = jnp.sum(local_exps_combined, axis=-1, keepdims=True)
+
+    # reshape and transpose
+    local_exps = local_exps_combined[..., :s]
+    local_exps = jnp.reshape(local_exps, (b, n_kv, g, t, s))
+    local_max = jnp.transpose(local_max, (0, 2, 1, 3))  # (b, t, n_q, 1)
+    local_sum = jnp.transpose(local_sum, (0, 2, 1, 3))  # (b, t, n_q, 1)
+
+    local_out = self.wv_product(local_exps, value, model_mode, wv_product_einsum)
+    if model_mode == MODEL_MODE_AUTOREGRESSIVE and self.is_partition_in_decode(q_seq_len):
+      local_out = partitioning.with_sharding_constraint(local_out, (DECODE_BATCH, DECODE_LENGTH, HEAD, D_KV))
+    elif model_mode == MODEL_MODE_PREFILL:
+      local_out = partitioning.with_sharding_constraint(local_out, (BATCH_ATTN, KV_LENGTH, HEAD, D_KV))
+
+    if self.reshape_q and q_seq_len == 1:
+      local_max = local_max[:, 0:1, :, :]
+      local_sum = local_sum[:, 0:1, :, :]
+      local_out = local_out[:, 0:1, :, :]
+
+    if model_mode == MODEL_MODE_AUTOREGRESSIVE and self.is_partition_in_decode(q_seq_len):
+      local_max = partitioning.with_sharding_constraint(local_max, (DECODE_BATCH, DECODE_LENGTH, HEAD, D_KV))
+      local_sum = partitioning.with_sharding_constraint(local_sum, (DECODE_BATCH, DECODE_LENGTH, HEAD, D_KV))
+      local_out = partitioning.with_sharding_constraint(local_out, (DECODE_BATCH, DECODE_LENGTH, HEAD, D_KV))
+
+    return local_out, local_max, local_sum
+
+  def is_partition_in_decode(self, seq_len):
+    return self.config.ici_context_autoregressive_parallelism > 0 and seq_len == 1
+
+  def apply_attention_dot(
+      self,
+      query: Array,
+      key: Array | KVTensor,
+      value: Array | KVTensor,
+      decoder_segment_ids: Array | None,
+      model_mode: str = MODEL_MODE_TRAIN,
+      previous_chunk: Any = None,
+      segment_positions: Array | None = None,
+      bidirectional_mask: Any = None,
+      sinks: Array | None = None,
+      indexer_mask: Array | None = None,
+      compressed_mask: Optional[Array] = None,
+      record_max_logits: bool = False,
+      decoder_segment_ids_kv: Optional[Array] = None,
+      *,
+      qk_product_einsum: Callable[..., Array],
+      wv_product_einsum: Callable[..., Array],
+  ):
+    """Apply Attention."""
+    validate_compute_axis_order(self.compute_axis_order)
+    # Casting qk_product and softmaxt computation for float32 for model stability.
+    if self.float32_qk_product:
+      if isinstance(key, KVTensor):
+        key = key.dequant()
+      query = query.astype(jnp.float32)
+      key = key.astype(jnp.float32)
+
+    # special sharding for decode
+    q_seq_len = query.shape[1]
+    prefill_qkv_sharding = (BATCH_ATTN, PREFILL_LENGTH, HEAD, D_KV)
+    decode_qkv_sharding = (DECODE_BATCH, DECODE_LENGTH, HEAD, D_KV)
+    if self.is_partition_in_decode(q_seq_len):
+      query = partitioning.with_sharding_constraint(query, decode_qkv_sharding)
+      # avoid sharding scale tensor when using kv cache quantization
+      if self.kv_quant and isinstance(key, KVTensor) and isinstance(value, KVTensor):
+        key.qvalue = partitioning.with_sharding_constraint(key.qvalue, decode_qkv_sharding)
+        value.qvalue = partitioning.with_sharding_constraint(value.qvalue, decode_qkv_sharding)
+      else:
+        key = partitioning.with_sharding_constraint(key, decode_qkv_sharding)
+        value = partitioning.with_sharding_constraint(value, decode_qkv_sharding)
+    elif model_mode == MODEL_MODE_PREFILL:
+      query = partitioning.with_sharding_constraint(query, prefill_qkv_sharding)
+      # avoid sharding scale tensor when using kv cache quantization
+      if self.kv_quant and isinstance(key, KVTensor) and isinstance(value, KVTensor):
+        key.qvalue = partitioning.with_sharding_constraint(key.qvalue, prefill_qkv_sharding)
+        value.qvalue = partitioning.with_sharding_constraint(value.qvalue, prefill_qkv_sharding)
+      else:
+        key = partitioning.with_sharding_constraint(key, prefill_qkv_sharding)
+        value = partitioning.with_sharding_constraint(value, prefill_qkv_sharding)
+
+    attn_weights = self.qk_product(query, key, q_seq_len, model_mode, qk_product_einsum)
+    if self.is_partition_in_decode(q_seq_len):
+      attn_weights = partitioning.with_sharding_constraint(attn_weights, (KV_LENGTH, HEAD, None, None, None))
+    elif model_mode == MODEL_MODE_PREFILL:
+      attn_weights = partitioning.with_sharding_constraint(
+          attn_weights, (BATCH_ATTN, HEAD, None, PREFILL_LENGTH, KV_LENGTH)
+      )
+
+    if self.attn_logits_soft_cap:
+      attn_weights = jnp.tanh(attn_weights / self.attn_logits_soft_cap)
+      attn_weights = attn_weights * self.attn_logits_soft_cap
+
+    # Casting softmaxt computation for float32 for model stability.
+    if self.float32_logits:
+      attn_weights = attn_weights.astype(jnp.float32)
+
+    attn_mask = self.generate_attention_mask(
+        query,
+        key,
+        decoder_segment_ids,
+        model_mode,
+        previous_chunk,
+        bidirectional_mask,
+        compressed_mask=compressed_mask,
+        segment_positions=segment_positions,
+        decoder_segment_ids_kv=decoder_segment_ids_kv,
+    )
+
+    if self.config.moba:
+      kv_seq_len = key.shape[1]
+      # This logic for `next_pos` is duplicated from `generate_attention_mask`.
+      # It determines the starting position of the query sequence.
+      next_pos = 0
+      if previous_chunk is not None:
+        next_pos = previous_chunk.shape[1]
+      elif model_mode == MODEL_MODE_AUTOREGRESSIVE and q_seq_len == 1:
+        next_pos = kv_seq_len - 1
+      q_positions = jnp.arange(next_pos, next_pos + q_seq_len)
+
+      # The gate calculation in MoBA uses the unscaled query.
+      # With scaled query, the gate values are scaled, but since the top-k selection
+      # is scale-invariant, we can use the scaled query directly.
+      moba_mask = self._generate_moba_mask(query, key, q_positions)
+      attn_weights += moba_mask
+
+    # Apply index mask, deepseek sparse attention
+    # index mask contains 0.0 for kept tokens and large negative for masked tokens.
+    if indexer_mask is not None:
+      # indexer_mask: from [b, q_len, kv_len] to [b, 1, 1, q_len, kv_len]
+      indexer_mask = indexer_mask[:, None, None, :, :]
+      # attn_weights: [b, n_kv, n_q // n_kv, q_len, kv_len]
+      attn_weights = apply_mask_to_logits(attn_weights, indexer_mask)
+
+    if self.is_partition_in_decode(q_seq_len):
+      attn_mask = partitioning.with_sharding_constraint(attn_mask, (KV_LENGTH, HEAD, None, None, None))
+    elif model_mode == MODEL_MODE_PREFILL:
+      attn_mask = partitioning.with_sharding_constraint(attn_mask, (BATCH_ATTN, HEAD, None, PREFILL_LENGTH, KV_LENGTH))
+    if attn_mask is not None:
+      attn_weights = apply_mask_to_logits(attn_weights, attn_mask)
+
+    # We record max logits AFTER soft-capping and masking to match Flash/Splash attention behavior.
+    if record_max_logits:
+      # attn_weights shape: [b, n_kv, g, t, s]
+      # Max over t (query len) and s (key len)
+      # Result shape: [b, n_kv, g] -> reshape to [b, n_heads]
+      # Note: Masked values are large negatives (DEFAULT_MASK_VALUE), so max() correctly ignores them.
+      max_logits_per_group = jnp.max(attn_weights, axis=(-2, -1))
+      b, n_kv, g = max_logits_per_group.shape
+      max_logits = max_logits_per_group.reshape(b, n_kv * g)
+      self.max_logits = nnx.Intermediate(max_logits)
+
+    return self.compute_local_attention(attn_weights, value, q_seq_len, model_mode, wv_product_einsum, sinks)
+
+  def qk_product(
+      self,
+      query: Array,
+      key: Array | KVTensor,
+      q_seq_len: int,
+      model_mode: str,
+      einsum: Callable[..., Array],
+  ) -> Array:
+    """Query-Key product.
+
+    Args:
+      query: Query projection, in shape of [b, t, n, d]
+      key: Key projection in shape of [b, s, n_kv, d]
+
+    Returns:
+      results in shape [b, n_kv, n // n_kv, t, s].
+
+    Annotations:
+      b: batch size
+      t: query length
+      s: key / value length
+      d: head / kv dimension
+      n: number of query heads
+      n_kv: number of kv heads, sometimes annotated as k
+      n // n_kv: number of group for query, sometimes annotated with g
+    """
+    b, t, n, d = query.shape
+    n_kv = key.shape[-2]
+    assert n_kv == self.num_kv_heads
+    precision_kwargs = {"precision": self.config.matmul_precision} if einsum is jnp.einsum else {}
+    if model_mode == MODEL_MODE_TRAIN or self.compute_axis_order == (
+        0,
+        1,
+        2,
+        3,
+    ):
+      query = jnp.reshape(query, (b, t, n_kv, n // n_kv, d))
+      if self.reshape_q and q_seq_len == 1:
+        query = jnp.broadcast_to(query, (b, 2, n_kv, n // n_kv, d))
+      result = einsum("btkgd,bskd->bkgts", query, key, **precision_kwargs)
+    elif self.compute_axis_order == (0, 2, 1, 3):
+      query = jnp.transpose(query, axes=self.compute_axis_order)
+      key = jax.tree.map(lambda x: jnp.transpose(x, axes=self.compute_axis_order), key)
+      query = jnp.reshape(query, (b, n_kv, n // n_kv, t, d))
+      if self.reshape_q and q_seq_len == 1:
+        query = jnp.broadcast_to(query, (b, n_kv, n // n_kv, 2, d))
+      result = einsum("bkgtd,bksd->bkgts", query, key, **precision_kwargs)
+    else:
+      raise NotImplementedError(self.compute_axis_order)
+    return result
+
+  def wv_product(
+      self,
+      attn_weights: Array,
+      value: Array | KVTensor,
+      model_mode: str,
+      einsum: Callable[..., Array],
+  ) -> Array:
+    """weighted value product.
+
+    Args:
+      attn_weights: Computed results of qk_einsum, in shape [b, n_kv, n // n_kv,
+        t, s]
+      value: Value projection, in shape of [b, s, n_kv, d]
+
+    Returns:
+      result in shape [b, t, n, d]
+
+    Annotations:
+      b: batch size
+      t: query length
+      s: key / value length
+      d: head / kv dimension
+      n: number of query heads
+      n_kv: number of kv heads, sometimes annotated as k
+      n // n_kv: number of group for query, sometimes annotated with g
+    """
+
+    precision_kwargs = {"precision": self.config.matmul_precision} if einsum is jnp.einsum else {}
+    if self.kv_quant:
+      # manually cast to bf16 to avoid the fp32 XLA ops for speedup
+      if isinstance(value, KVTensor) and self.kv_quant.dtype == jnp.float8_e4m3fn:
+        value.qvalue = value.qvalue.astype(jnp.bfloat16)
+    if model_mode == MODEL_MODE_TRAIN or self.compute_axis_order == (
+        0,
+        1,
+        2,
+        3,
+    ):
+      out = einsum("bkgts,bskd->btkgd", attn_weights, value, **precision_kwargs)
+      b, t, n_kv, g, d = out.shape
+      result = jnp.reshape(out, (b, t, n_kv * g, d))
+    elif self.compute_axis_order == (0, 2, 1, 3):
+      value = jax.tree.map(lambda x: jnp.transpose(x, axes=self.compute_axis_order), value)
+      out = einsum("bkgts,bksd->bkgtd", attn_weights, value, **precision_kwargs)
+      b, n_kv, g, t, d = out.shape
+      result = jnp.reshape(out, (b, n_kv * g, t, d))
+      result = self.reverse_transepose(result, self.compute_axis_order)
+    return result
+
+  def reverse_transepose(self, transposed_array, transpose_axis_order):
+    return jax.numpy.moveaxis(transposed_array, (0, 1, 2, 3), transpose_axis_order)
+
+  def normalize_cudnn_attention(self, local_outs, local_stats):
+    """Normalize across two cuDNN attentions
+
+    Args:
+        local_outs (list): List of outputs entries for each cudnn attention in
+          shape [b, t, n, d].
+        local_stats (list): List of logsumexp entries for each cudnn attention
+          in shape [b, n, t].
+
+    Returns:
+        Array: Combined attention that has been normalized in shape [b, t, n,
+        d].
+    """
+    # reshape stat to have shape [b, n, t, 1]
+    stat0 = local_stats[0].reshape((*local_stats[0].shape, 1))
+    stat1 = local_stats[1].reshape((*local_stats[1].shape, 1))
+    global_stat = jnp.log(jnp.exp(stat0) + jnp.exp(stat1))
+    # # transpose stat to have shape [b, t, n, 1] for elemenwise multiplication
+    attn_out = local_outs[0].astype(jnp.float32) * jnp.exp(stat0 - global_stat).transpose((0, 2, 1, 3)) + local_outs[
+        1
+    ].astype(jnp.float32) * jnp.exp(stat1 - global_stat).transpose((0, 2, 1, 3))
+    return attn_out.astype(local_stats[0].dtype)
+
+  def normalize_attention(self, local_outs, local_maxes, local_sums):
+    """Normalize across multiple localized attentions
+
+    Args:
+        local_outs (list): List of unnormalized outputs entries for each local
+          attention
+        local_maxes (list): List of max exponentials entries for each local
+          attention
+        local_sums (list): List of exponential sum entries for each local
+          attention
+
+    Returns:
+        Array: Combined attention that has been normalized
+    """
+    # Based on https://github.com/google-research/google-research/blob/master/scaling_transformer_inference_efficiency/attention.py
+    global_max = functools.reduce(jnp.maximum, local_maxes)
+    global_sum = sum(
+        (jnp.exp(local_max - global_max) * local_sum for (local_sum, local_max) in zip(local_sums, local_maxes))
+    )
+
+    attn_out = 0
+    for local_max, local_out in zip(local_maxes, local_outs):
+      local_normalizer = jnp.exp(local_max - global_max) / global_sum
+      attn_out += local_normalizer * local_out
+    return attn_out
+
+  def __call__(
+      self,
+      query,
+      key,
+      value,
+      decoder_segment_ids,
+      inputs_positions,
+      model_mode,
+      cached_values=None,
+      previous_chunk=None,
+      bidirectional_mask=None,
+      sinks=None,
+      indexer_mask: Optional[Array] = None,
+      compressed_mask: Optional[Array] = None,
+      compressed_kv: Optional[Array] = None,
+      slot: Optional[int] = None,
+      record_max_logits: bool = False,
+      decoder_segment_ids_kv: Optional[Array] = None,
+  ):
+    if cached_values is None:
+      prefill_kv_cache, ar_kv_cache = None, None
+    else:
+      prefill_kv_cache, ar_kv_cache = cached_values[0], cached_values[1]
+    if model_mode != MODEL_MODE_TRAIN:
+      assert prefill_kv_cache
+      key, value, decoder_segment_ids = prefill_kv_cache
+    pass_comp_to_prefill = (compressed_kv is not None) and (ar_kv_cache is None)
+    k_prefill = key
+    v_prefill = value
+    if pass_comp_to_prefill:
+      k_prefill = jnp.concatenate([k_prefill, compressed_kv], axis=1)
+      v_prefill = jnp.concatenate([v_prefill, compressed_kv], axis=1)
+
+    indexer_mask_prefill = None
+    indexer_mask_ar = None
+    if indexer_mask is not None:
+      if pass_comp_to_prefill:
+        # Pass the compressed KV blocks into the prefill/training attention
+        # Forward full (L + C) mask for Compressed Attention
+        indexer_mask_prefill = indexer_mask
+      else:
+        # Use prefill and autoregressive split
+        prefill_len = key.shape[1]  # Use original key shape before concat
+        indexer_mask_prefill = indexer_mask[:, :, :prefill_len]
+        if ar_kv_cache is not None:
+          indexer_mask_ar = indexer_mask[:, :, prefill_len:]
+
+    prefill_unnormalized_output, prefill_exponentials_max, prefill_exponentials_sum = self.apply_attention(
+        query=query,
+        key=k_prefill,
+        value=v_prefill,
+        decoder_segment_ids=decoder_segment_ids,
+        segment_positions=inputs_positions,
+        lengths=None,
+        model_mode=model_mode,
+        use_ragged_attention=self.use_ragged_attention,
+        previous_chunk=previous_chunk,
+        bidirectional_mask=bidirectional_mask,
+        sinks=sinks,
+        indexer_mask=indexer_mask_prefill,
+        compressed_mask=compressed_mask if pass_comp_to_prefill else None,
+        record_max_logits=record_max_logits,
+        qk_product_einsum=self.AqtEinsum_0,
+        wv_product_einsum=self.AqtEinsum_1,
+        decoder_segment_ids_kv=decoder_segment_ids_kv,
+    )
+
+    if ar_kv_cache is None:
+      if prefill_exponentials_sum is not None:
+        return prefill_unnormalized_output / prefill_exponentials_sum
+      return prefill_unnormalized_output
+
+    key_ar, value_ar, decoder_segment_ids_ar, lengths = ar_kv_cache
+
+    if compressed_kv is not None:
+      key_ar = jnp.concatenate([key_ar, compressed_kv], axis=1)
+      value_ar = jnp.concatenate([value_ar, compressed_kv], axis=1)
+
+    ar_unnormalized_output, ar_exponentials_max, ar_exponentials_sum = self.apply_attention(
+        query=query,
+        key=key_ar,
+        value=value_ar,
+        decoder_segment_ids=decoder_segment_ids_ar,
+        segment_positions=inputs_positions,
+        lengths=lengths,
+        model_mode=model_mode,
+        use_ragged_attention=self.use_ragged_attention,
+        bidirectional_mask=bidirectional_mask,
+        indexer_mask=indexer_mask_ar,
+        compressed_mask=compressed_mask,
+        qk_product_einsum=self.AqtEinsum_2,
+        wv_product_einsum=self.AqtEinsum_3,
+    )
+
+    if ar_unnormalized_output is not None:
+      unnormalized_outputs = [
+          prefill_unnormalized_output,
+          ar_unnormalized_output,
+      ]
+      exponentials_maxes = [prefill_exponentials_max, ar_exponentials_max]
+      exponentials_sums = [prefill_exponentials_sum, ar_exponentials_sum]
+      if prefill_exponentials_max is not None and prefill_exponentials_sum is None:
+        prefill_stat = prefill_exponentials_max
+        ar_stat = ar_exponentials_max
+        stats = [prefill_stat, ar_stat]
+        return self.normalize_cudnn_attention(unnormalized_outputs, stats)
+      else:
+        return self.normalize_attention(unnormalized_outputs, exponentials_maxes, exponentials_sums)
+    else:
+      return prefill_unnormalized_output / prefill_exponentials_sum
+
+
+def _load_balanced_q_sequence(shape: tuple[int, int], cp_size: int):
+  """Reorders query positions the same way as load-balanced input tokens."""
+  arr = np.arange(shape[0])
+  return max_utils.reorder_mask_load_balancing(arr, cp_size, 0)
+
+
+# pylint: disable=protected-access
+class LoadBalancedCausalMask(splash_attention_mask._ComputableMask):
+  """Lazy causal mask, prevents the model from attending to future tokens.
+
+  Attributes:
+    offset: Offset of q start wrt kv. A positive offset shifts the bottom
+      triangle upward, a negative one shifts it downward. A negative offset
+      makes the first 'offset' rows of the attention matrix all 0s which leads
+      to undefined softmax.
+  """
+
+  offset: int
+  shape: tuple[int, int]
+  cp_size: int
+
+  def __init__(
+      self,
+      shape: tuple[int, int],
+      offset: int = 0,
+      shard_count: int = 1,
+      cp_size: int = 4,
+  ):
+    self.offset = offset
+
+    def causal_mask_function(q_ids, kv_ids):
+      if self.offset == 0:
+        return q_ids >= kv_ids
+      else:
+        return q_ids + self.offset >= kv_ids
+
+    mask_function = causal_mask_function
+
+    super().__init__(
+        shape=shape,
+        mask_function=mask_function,
+        shard_count=shard_count,
+    )
+    self.q_sequence = _load_balanced_q_sequence(shape, cp_size)
+
+  def __eq__(self, other: object):
+    if not isinstance(other, type(self)):
+      return NotImplemented
+
+    return self.shape == other.shape and self.offset == other.offset and np.array_equal(self.q_sequence, other.q_sequence)
+
+  def __hash__(self):
+    return hash(
+        (
+            type(self),
+            self.shape,
+            self.offset,
+            self.q_sequence.tobytes() if self.q_sequence is not None else None,
+        )
+    )
+
+
+class LoadBalancedLocalMask(splash_attention_mask.LocalMask):
+  """Lazy local mask with load-balanced query positions."""
+
+  def __init__(
+      self,
+      shape: tuple[int, int],
+      window_size: tuple[int | None, int | None],
+      offset: int,
+      shard_count: int = 1,
+      cp_size: int = -1,
+  ):
+    super().__init__(
+        shape=shape,
+        window_size=window_size,
+        offset=offset,
+        shard_count=shard_count,
+    )
+    # LocalMask uses shard_count for mask-shard validation. cp_size is the
+    # context-parallel size used for the load-balanced query order.
+    self.q_sequence = _load_balanced_q_sequence(shape, cp_size)
+
+
+class LoadBalancedChunkedCausalMask(ChunkedCausalMask):
+  """Lazy chunked mask with load-balanced query positions."""
+
+  def __init__(
+      self,
+      shape: tuple[int, int],
+      chunk_size: int,
+      cp_size: int,
+      shard_count: int = 1,
+  ):
+    super().__init__(
+        shape=shape,
+        chunk_size=chunk_size,
+        shard_count=shard_count,
+    )
+    self.q_sequence = _load_balanced_q_sequence(shape, cp_size)
+
+
+class LoadBalancedBlockCausalMask(BlockCausalMask):  # pylint: disable=abstract-method
+  """Lazy block-causal mask with load-balanced query positions."""
+
+  def __init__(
+      self,
+      shape: tuple[int, int],
+      causal_block_size: int,
+      cp_size: int,
+      shard_count: int = 1,
+  ):
+    super().__init__(
+        shape=shape,
+        causal_block_size=causal_block_size,
+        shard_count=shard_count,
+    )
+    self.q_sequence = _load_balanced_q_sequence(shape, cp_size)

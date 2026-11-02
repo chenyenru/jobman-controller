@@ -1,0 +1,434 @@
+{
+  "at": 1791773985.6366303,
+  "zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+  ],
+  "launch_zones": [
+    "us-east5-b",
+    "europe-west4-a",
+    "us-central1-b"
+  ],
+  "scan_scope": "launch-eligible zones only; nodes and queued resources in other locations are not enumerated",
+  "name_contains": "rebecca",
+  "nodes": [
+    {
+      "node": {
+        "name": "projects/vision-mix/locations/us-east5-b/nodes/rebecca-jobman-us-east5-v6e32-five-2026-r0a12fadacd5ac27e68cc",
+        "acceleratorType": "v6e-32",
+        "state": "PREEMPTED",
+        "healthDescription": "The TPU had a maintenance event at 2026-10-12T02:05:09.688013321Z",
+        "runtimeVersion": "v2-alpha-tpuv6e",
+        "cidrBlock": "10.202.0.0/20",
+        "createTime": "2026-10-12T01:45:21.841139393Z",
+        "schedulingConfig": {
+          "spot": true
+        },
+        "networkEndpoints": [
+          {
+            "ipAddress": "10.202.0.56",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "8.234.34.214"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.61",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.162.117.148"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.53",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "8.234.38.154"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.60",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "136.83.59.200"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.59",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "136.83.15.51"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.52",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.162.109.201"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.54",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.162.222.131"
+            }
+          },
+          {
+            "ipAddress": "10.202.0.57",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "136.83.46.193"
+            }
+          }
+        ],
+        "labels": {
+          "jobman-recovery": "0a12fadacd5ac27e68cc"
+        },
+        "id": "2840377080612874184",
+        "networkConfig": {
+          "network": "projects/vision-mix/global/networks/default",
+          "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default",
+          "enableExternalIps": true
+        },
+        "serviceAccount": {
+          "email": "289186856710-compute@developer.gserviceaccount.com",
+          "scope": [
+            "https://www.googleapis.com/auth/devstorage.read_write",
+            "https://www.googleapis.com/auth/logging.write",
+            "https://www.googleapis.com/auth/service.management",
+            "https://www.googleapis.com/auth/servicecontrol",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/pubsub"
+          ]
+        },
+        "apiVersion": "V2_ALPHA1",
+        "shieldedInstanceConfig": {},
+        "acceleratorConfig": {
+          "type": "V6E",
+          "topology": "4x8"
+        },
+        "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-r0a12fadacd5ac27e68cc"
+      },
+      "workers": [],
+      "trust_skipped": "state=PREEMPTED",
+      "resource_id": "us-east5-v6e32-five-20260914:4",
+      "verified_idle": false
+    }
+  ],
+  "queued_resources": [
+    {
+      "name": "projects/vision-mix/locations/europe-west4-a/queuedResources/rebecca-europe-west4-a-v6e8-machine-2-r-rb104f35ed7361a00f09d",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/europe-west4-a",
+            "nodeId": "rebecca-europe-west4-a-v6e8-machine-2-r-rb104f35ed7361a00f09d",
+            "node": {
+              "acceleratorType": "v6e-8",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "b104f35ed7361a00f09d"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/europe-west4-a/queuedResources/rebecca-europe-west4-a-v6e8-machine-2-r-rb104f35ed7361a00f09d",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-11T18:06:30.263933942Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/europe-west4-a/queuedResources/rebecca-jobman-europe-west4-v6e8-extra--rba1432d0c869e07c9860",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/europe-west4-a",
+            "nodeId": "rebecca-jobman-europe-west4-v6e8-extra--rba1432d0c869e07c9860",
+            "node": {
+              "acceleratorType": "v6e-8",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "ba1432d0c869e07c9860"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/europe-west4-a/queuedResources/rebecca-jobman-europe-west4-v6e8-extra--rba1432d0c869e07c9860",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-11T17:38:08.608685853Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-re542fd3c423fdc5d8280",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-us-east5-v6e32-five-2026-re542fd3c423fdc5d8280",
+            "node": {
+              "acceleratorType": "v6e-32",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "e542fd3c423fdc5d8280"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-re542fd3c423fdc5d8280",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "WAITING_FOR_RESOURCES"
+      },
+      "createTime": "2026-10-12T02:57:39.402506049Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-rc225b1da8cd5fc740baa",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-us-east5-v6e32-five-2026-rc225b1da8cd5fc740baa",
+            "node": {
+              "acceleratorType": "v6e-32",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "c225b1da8cd5fc740baa"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-rc225b1da8cd5fc740baa",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-11T23:43:59.971150741Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-olmo3-v6e8-retry4-east5b-r2dc1ee77ccb9765a8c5a",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r2dc1ee77ccb9765a8c5a",
+            "node": {
+              "acceleratorType": "v6e-8",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "2dc1ee77ccb9765a8c5a"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-olmo3-v6e8-retry4-east5b-r2dc1ee77ccb9765a8c5a",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-12T02:09:18.073341193Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-r7f8926c2fd4f4db52dea",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-us-east5-v6e32-five-2026-r7f8926c2fd4f4db52dea",
+            "node": {
+              "acceleratorType": "v6e-32",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "7f8926c2fd4f4db52dea"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-r7f8926c2fd4f4db52dea",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-12T01:36:34.525650169Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-ref8aa4570093d64f4d86",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-us-east5-v6e32-five-2026-ref8aa4570093d64f4d86",
+            "node": {
+              "acceleratorType": "v6e-32",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "ef8aa4570093d64f4d86"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-ref8aa4570093d64f4d86",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-12T01:24:36.184192176Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-us-east5-v6e-8-machine-7-r74394-r8e6cf6eedd4287269e05",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-us-east5-v6e-8-machine-7-r74394-r8e6cf6eedd4287269e05",
+            "node": {
+              "acceleratorType": "v6e-8",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "8e6cf6eedd4287269e05"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-us-east5-v6e-8-machine-7-r74394-r8e6cf6eedd4287269e05",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-12T01:45:09.618458251Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-r0a12fadacd5ac27e68cc",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-us-east5-v6e32-five-2026-r0a12fadacd5ac27e68cc",
+            "node": {
+              "acceleratorType": "v6e-32",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "0a12fadacd5ac27e68cc"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-v6e32-five-2026-r0a12fadacd5ac27e68cc",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "SUSPENDED",
+        "stateInitiator": "SERVICE"
+      },
+      "createTime": "2026-10-12T01:19:44.560904787Z"
+    },
+    {
+      "name": "projects/vision-mix/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-b-v6e32-extra-2-r8f475f57a0ca1b6c7bc5",
+      "tpu": {
+        "nodeSpec": [
+          {
+            "parent": "projects/289186856710/locations/us-east5-b",
+            "nodeId": "rebecca-jobman-us-east5-b-v6e32-extra-2-r8f475f57a0ca1b6c7bc5",
+            "node": {
+              "acceleratorType": "v6e-32",
+              "runtimeVersion": "v2-alpha-tpuv6e",
+              "schedulingConfig": {},
+              "labels": {
+                "jobman-recovery": "8f475f57a0ca1b6c7bc5"
+              },
+              "networkConfig": {
+                "network": "default",
+                "enableExternalIps": true
+              },
+              "serviceAccount": {},
+              "queuedResource": "projects/289186856710/locations/us-east5-b/queuedResources/rebecca-jobman-us-east5-b-v6e32-extra-2-r8f475f57a0ca1b6c7bc5",
+              "shieldedInstanceConfig": {}
+            }
+          }
+        ]
+      },
+      "bestEffort": {},
+      "state": {
+        "state": "PROVISIONING"
+      },
+      "createTime": "2026-10-11T23:25:48.064125330Z"
+    }
+  ],
+  "errors": {}
+}

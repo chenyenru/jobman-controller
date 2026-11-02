@@ -1,0 +1,45 @@
+{
+ "uid": "code-deepcoder-primeintellect-1-2-992",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "deepcoder",
+ "attempt": 1,
+ "completed_at": 1792751229.343247,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.001227,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 541,
+  "completion_tokens": 1909,
+  "total_tokens": 2450,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1557
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 541
+ },
+ "id": "3d9da599-d70b-4cfd-9be4-697492e5a0a3",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\n\ndef solve() -> None:\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    idx = 0\n\n    n = data[idx]\n    idx += 1\n\n    capacity = [0] + data[idx:idx + n]\n    idx += n\n\n    m = data[idx]\n    idx += 1\n\n    water = [0] * (n + 1)\n\n    # parent[i] = first vessel >= i that is not full, or n + 1 if none\n    parent = list(range(n + 2))\n\n    def find(x: int) -> int:\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    answers = []\n\n    for _ in range(m):\n        query_type = data[idx]\n        idx += 1\n\n        if query_type == 1:\n            p = data[idx]\n            x = data[idx + 1]\n            idx += 2\n\n            p = find(p)\n\n            while p <= n and x > 0:\n                free_space = capacity[p] - water[p]\n\n                if x < free_space:\n                    water[p] += x\n                    x = 0\n                else:\n                    water[p] = capacity[p]\n                    x -= free_space\n\n                    next_vessel = find(p + 1)\n                    parent[p] = next_vessel\n                    p = next_vessel\n\n        else:\n            k = data[idx]\n            idx += 1\n            answers.append(str(water[k]))\n\n    sys.stdout.write(\"\\n\".join(answers))\n\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need solve. Need provide code likely with explanation? User asks solve provide code. Need final answer code probably. Need think thoroughly.\n\nProblem known Codeforces 371E? Actually \"Vessels\" CF 371D? Yes Codeforces 371D Vessels. n up to 2e5, m 2e5. Need simulate pouring with overflow downward and queries amount.\n\nClassic solution using DSU \"next non-full vessel\" or set. For each add to p with x: while x>0 and p<=n: find first not full vessel >= p using DSU. Add min(cap-current, x), update, if full union to p+1. Or simpler set of non-full indices, use lower_bound; but Python set can't lower_bound easily, but DSU or sorted list. DSU next non-full: parent[i] = first non-full index >= i, with sentinel n+1. For add p,x:\nwhile x>0:\n p=find(p)\n if p>n break\n space = a[p]-water[p]\n if x < space: water[p]+=x; x=0\n else: water[p]=a[p]; x-=space; parent[p]=find(p+1); p=p+1? (find(parent[p]) after union)\nNeed capacity and water arrays 1-index. find iterative/path compression.\n\nQueries type 2 print water[k].\n\nCheck overflow behavior with possible capacities arbitrary, full definition. When adding to p, if p already full, find skips. If x spills into lower. This is sufficient because water only added, never removed. The eventual state after each add indeed all overflow flows down, and only unfilled vessels matter. Good.\n\nNeed code reading stdin. n, array a, m, queries. Process. Need be careful large, ints Python.\n\nPotential pitfall: In add, we don't actually simulate overflow among existing water? Initially all water introduced and always overflow. If vessel not full, it holds water, overflow only occurs when pour exceeds capacity. Since no removal, state represented by current water and capacities. Query answer current amount. Good.\n\nLet's verify sample 2:\nn3 cap5,10,8\nadd1 12: p1 cap5, x7, full union; p2 space10, fill7 water2=7. q2 =>7. add1 6: find(1)=2, add3 water2=10 full. add3 2: p3 space8 add2. q2=10 q3=2? sample output says q after? Input:\n3\n5 10 8\n6\n1 1 12\n2 2 ->7\n1 1 6\n1 3 2\n2 2 ->10\n2 3 ->5 (because first add filled p2 7, second 6: p2 has 3 space then p3 gets3? Wait compute: initial add 1 12: p1 full5, p2 receives7. Then add 1 6: find p2, space3, p2 full10, x3 overflows to p3. p3 water3. Then add 3 2 to vessel3, it has water3 capacity8 -> becomes5. q3=5. yes.\n\nImplementation details:\n\ndef solve():\n data=list(map(int, sys.stdin.buffer.read().split()))\n it? Since need parse with queries variable. Could use index pointer.\n idx=0\n n=data[idx]; idx+=1\n cap=[0]+data[idx:idx+n]; idx+=n\n m=data[idx]; idx+=1\n parent=list(range(n+2))  # 1..n+1\n water=[0]*(n+1)\n def find(x):\n   while parent[x]!=x:\n      parent[x]=parent[parent[x]]\n      x=parent[x]\n   return x\n out=[]\n for _ in range(m):\n   t=data[idx]; idx+=1\n   if t==1:\n      p=data[idx]; x=data[idx+1]; idx+=2\n      p=find(p)\n      while p<=n and x>0:\n          space=cap[p]-water[p]\n          if x < space:\n             water[p]+=x\n             x=0\n          else:\n             water[p]=cap[p]\n             x-=space\n             # union p to next\n             parent[p]=find(p+1)\n             p=parent[p] # or find(p)\n      # if x remains and p=n+1, discarded\n   else:\n      k=data[idx]; idx+=1\n      out.append(str(water[k]))\n print('\\n'.join(out))\n\nSubtle: condition x < space vs <=. If x==space fill and union. If using if x < space else fill. fine. space can be 0? p=find(p) should never point to full (except sentinel), because when full parent[p]=next. But parent path maybe p? Let's see initially all unfilled. After fill p, parent[p]=find(p+1). find for p can return later. So no full returned except? What if capacity and water already full due to additions but parent not set? We set when full. Could be p was not directly filled to cap due to x<space no full. Later if x exactly fills, set. Fine. Space positive. But if p initially maybe full? find skip. So no zero. Yet safe.\n\nMemory okay.\n\nBut wait, Codeforces 371D has m up to 2e5 and n 2e5. This DSU solution is accepted. Need final code only perhaps. But let's consider if any tricky issue about simultaneous overflow? Query sequential, when add water to p, water pours and overflow immediately. If p already full, skip. If some lower vessel partially filled, etc. DSU handles. Existing water in a vessel never leaves unless vessel full? Actually if water overflows from upper, it may pass through full ones. Existing water in partial lower vessel remains. Good.\n\nNow final answer: include code. The final likely just code block. Need ensure no explanation? They ask provide code. We can provide code. But maybe desired answer must be standalone. Fine.\n\nLet's produce code with main.\n\nDouble-check indexing and parse. data length. Use local find for speed. Recursive find could depth if many unions? Use iterative with path halving. In while:\np=find(p)\nwhile p<=n and x:\n space=...\n if x<space: ...\n else:\n    ...\n    nxt=find(p+1)\n    parent[p]=nxt\n    p=nxt  # since nxt first unfilled. But note if nxt==p? p+1 maybe p? no. For p=n, p+1=n+1. good.\nNo need call find again after setting? p=nxt already. But if p+1 full and find returns later. yes. If p maybe path compressed. Fine.\n\nPotential issue if x=0 initially? constraints xi>=1. But after fill, loop ends when x=0. p not used. okay.\n\nIf x > total empty, p eventually n+1 and discarded. parent[n+1]=n+1.\n\nThe output for type2 simply water[k]. Since all queries final? It says when reply second request assume all water poured already overflown. We process additions and overflows immediately. Query sees current. fine.\n\nLet's final. ",
+ "latency_s": 11.6,
+ "time_to_first_token_s": 1.3
+}

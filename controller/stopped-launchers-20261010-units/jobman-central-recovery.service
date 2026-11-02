@@ -1,0 +1,13 @@
+[Unit]
+Description=Central Qwen3-VL, DeepScaleR and Gemma SFT evaluation recovery
+After=network-online.target
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/controller/central-recovery-20260920
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/controller/central-recovery-20260920/controller.py
+Restart=always
+RestartSec=15
+UMask=0077
+[Install]
+WantedBy=default.target

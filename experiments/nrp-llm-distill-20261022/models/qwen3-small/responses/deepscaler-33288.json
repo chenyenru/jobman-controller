@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-33288",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676557.191651,
+ "manifest_sha256": "d284e3ab9f0d7a003eb9b51d2541cf9ea3d78b07b29fe9409b24c20e3b95bd79",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 91,
+  "total_tokens": 256,
+  "completion_tokens": 165,
+  "completion_tokens_details": {
+   "reasoning_tokens": 66
+  }
+ },
+ "id": "chatcmpl-50367a67-7d98-996b-b879-31747c8b39a4",
+ "model": "Qwen/Qwen3.8-27B",
+ "system_fingerprint": "vllm-0.30.0-94b4d640",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "25"
+ },
+ "content": "\n\nThe distance between \\((1, -1)\\) and \\((7, 7)\\) is\n\n\\[\n\\sqrt{(7-1)^2 + (7-(-1))^2}\n= \\sqrt{6^2 + 8^2}\n= \\sqrt{36+64}\n= \\sqrt{100}\n= 10.\n\\]\n\n\\[\n\\boxed{10}\n\\]",
+ "reasoning": "We need answer simple distance. Need final with boxed. Compute distance between (1,-1) and (7,7). Differences: dx=6, dy=8. distance sqrt(36+64)=sqrt100=10. Need step-by-step maybe concise. Final boxed{10}.\n",
+ "n_stream_chunks": 86,
+ "started_at": 1792676555.2119966,
+ "latency_s": 1.98,
+ "time_to_first_token_s": 0.41
+}

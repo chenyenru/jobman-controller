@@ -1,0 +1,19 @@
+{
+ "evidence_results": {
+  "C2_exact_on_policy_gradients": "analysis/correctness3: mb2 error vs fp32 = 0.65x mb1 (cos 0.878 vs 0.728; criterion <= 1.5x); repeat bit-identical; PASS",
+  "C3_padding_buckets": "analysis/correctness3: buckets 2048-5120 PASS (row b 3072 vs 4096 cos 0.993; row c 2048 vs 3072 difference below each bucket's error vs fp32). analysis/correctness3b: width 384 vs 1024 identical in fp32 at logged precision (logps max |d| 0.0) and rel 1e-5 (gradients); bf16 bucket 1024 at width 384 bitwise identical logps to bucket 2048 at width 1024; buckets 1536/4480 gradient errors vs fp32 0.636 / 0.404 (old buckets 0.614 / 0.780); PASS",
+  "C4_sampler_vs_trainer_spread": "analysis/c4cb: merged 2026-10-12 numerics halve the per-token spread vs pre-merge (mean |d| 0.0150-0.0196 -> 0.0073-0.0094; outside clip 0.28-0.43% -> 0.02-0.06%); PASS",
+  "C7_continuous_batching": "analysis/cb-check (3,072 answers, same seeds: 19.4% token-identical vs 20.5% slot-permutation control; accuracy 55.86% vs 56.15% +- 0.57%; reused slots and late rows unchanged) and analysis/c4cb + c4p384 (every token: CB's per-token error distribution matches grouped decode's, mean |d| 0.0082-0.0089, outside clip 0.036-0.045%, incl. fresh/reused slots and positions >= 3072); PASS",
+  "prompt_width_384": "CPU tests/prompt_width_test.py; correctness3b (fp32 inert on real image rows: logps 0.0 at logged precision, gradients rel 1e-5); c4p384 (per-token spread identical); integ-p384 trainer run finite, ratio mean ~1 (one ratio-13.5 token attributed to the bf16 single-token tail also seen under grouped decode (c4cb; an inference))",
+  "cpu_suite": "analysis/merge-20261013/merge-20261013-suite.log: 419 passed, 6 failed (all pre-existing, as in branch-6bd23eb), 12 skipped; grad_sharding_test 3 passed; paged_decode_test not run (unused)",
+  "reviews": "Fable + Codex: review5 (CB code), review6 (CB evidence), review7 (merge: GO / conditional GO; findings resolved in analysis/merge-20261013/NOTES.md)"
+ },
+ "open_items": [
+  "first production exercise of continuous batching together with the step-0 held-out eval at prompt width 1024 (eval executables + CB pool in one process; integ runs skipped the eval), checkpoint save and W&B logging",
+  "first rollout step pays ~3 extra compiles (16-row admission prefill, ring decode loop per pool size 128/64/32)",
+  "W&B progress/last_chunk_seconds is the whole pool duration / 6 under continuous batching (reported at the end of the rollout)",
+  "pre-existing: bf16 gradient cosine to fp32 ~0.73 (mb1) / 0.88 (mb2) on exactly on-policy rows (correctness2/3)",
+  "the 2026-10-12 record's open item about production bucket 2048 is superseded: buckets are now [1024,1536,3072,4096,4480]",
+  "launch_train.py verifies only protocol-train.sha256 on workers; per-file sha256 of the 13 changed files is verified by the restage step of this merge"
+ ]
+}

@@ -1,0 +1,3 @@
+Superseded: do not deploy this proposal. The active protocol uses bucket-only durable checkpoints every 80 steps plus final, with worker-local RAM handoffs. HF and NFS are disabled.
+
+Prepared change: durable full-state GCS checkpoints every four optimizer steps plus final; intermediate state uses a private NFS export restricted to the eight worker IPs, on the coordinator boot disk. Temporary handoff is not durable. Retire the previous handoff only after all workers have restored it. Track measured and durable progress separately; recover from the last durable commit. Pending explicit approval of NFS setup after automatic approval review rejection. Five focused policy tests passed. Not deployed.

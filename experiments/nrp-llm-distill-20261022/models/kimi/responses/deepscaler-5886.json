@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-5886",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673334.7383978,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 71,
+  "total_tokens": 264,
+  "completion_tokens": 193
+ },
+ "id": "chatcmpl-1e508dec-b269-96b3-99cf-5c0a67b2e7c0",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "17"
+ },
+ "content": " Step by step:\n\n- \\(\\frac{60}{12} = 5\\) — whole number  \n- \\(\\frac{60}{8} = 7.5\\) — **not** a whole number  \n- \\(\\frac{60}{5} = 12\\) — whole number  \n- \\(\\frac{60}{4} = 15\\) — whole number  \n- \\(\\frac{60}{3} = 20\\) — whole number  \n\nSo the division that is not equal to a whole number is:\n\n\\[\n\\boxed{\\frac{60}{8}}\n\\]",
+ "reasoning": " We need answer math question. Need think step by step. We can explain. Need identify division not equal to whole number. 60/12=5 whole; 60/8=7.5 not whole; 60/5=12; 60/4=15; 60/3=20. Answer 60/8. Final answer in boxed.",
+ "n_stream_chunks": 193,
+ "started_at": 1792673323.435714,
+ "latency_s": 11.3,
+ "time_to_first_token_s": 0.43
+}

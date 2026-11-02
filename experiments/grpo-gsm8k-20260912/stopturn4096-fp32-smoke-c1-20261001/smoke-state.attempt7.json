@@ -1,0 +1,545 @@
+{
+  "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+  "node": {
+    "name": "projects/vision-mix/locations/us-central1-a/nodes/zhuangl-v5p-64",
+    "id": "3244262602847385061",
+    "acceleratorType": "v5p-64",
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.58.81.162"
+        },
+        "ipAddress": "10.128.0.23",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.10.203.114"
+        },
+        "ipAddress": "10.128.0.26",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.113.35.70"
+        },
+        "ipAddress": "10.128.0.28",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.61.3.78"
+        },
+        "ipAddress": "10.128.0.34",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "35.238.16.72"
+        },
+        "ipAddress": "10.128.0.31",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.173.128.162"
+        },
+        "ipAddress": "10.128.0.33",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.111.193.139"
+        },
+        "ipAddress": "10.128.0.25",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.114.80.1"
+        },
+        "ipAddress": "10.128.0.32",
+        "port": 8470
+      }
+    ]
+  },
+  "started_at": 1790893013.9736793,
+  "resolved_plan": {
+    "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+    "command": [
+      "/home/rebecca/grpo-gsm8k-runtime/venv/bin/python",
+      "-u",
+      "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py",
+      "src/maxtext/configs/post_train/rl_gsm8k_gemma4_26b_a4b_base_start.yml",
+      "run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+      "base_output_directory=gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+      "num_batches=233",
+      "batch_size=32",
+      "rollout_micro_batch_size=16",
+      "num_test_batches=0",
+      "rl.num_generations=8",
+      "learning_rate_schedule_steps=233",
+      "checkpoint_period=5",
+      "max_num_checkpoints_to_keep=2",
+      "enable_tunix_perf_metrics=false",
+      "wandb_project_name=gsm8k-grpo-maxtext-tunix",
+      "wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+      "log_period=1",
+      "async_scheduling=false",
+      "ici_tensor_parallelism=2",
+      "ici_expert_parallelism=1",
+      "rollout_data_parallelism=1",
+      "rollout_tensor_parallelism=2",
+      "rollout_expert_parallelism=16",
+      "enable_expert_parallel=true",
+      "enable_dp_attention=true",
+      "max_prefill_predict_length=256",
+      "max_target_length=4096",
+      "hbm_utilization_vllm=0.6",
+      "use_weight_converter=false",
+      "sa_block_q=256",
+      "sa_block_kv=256",
+      "sa_block_kv_compute=256",
+      "sa_block_q_dkv=256",
+      "sa_block_kv_dkv=256",
+      "sa_block_kv_dkv_compute=256",
+      "sa_block_q_dq=256",
+      "sa_block_kv_dq=256",
+      "local_sa_block_q=256",
+      "local_sa_block_kv=256",
+      "local_sa_block_kv_compute=256",
+      "local_sa_block_q_dkv=256",
+      "local_sa_block_kv_dkv=256",
+      "local_sa_block_kv_dkv_compute=256",
+      "local_sa_block_q_dq=256",
+      "local_sa_block_kv_dq=256",
+      "save_checkpoint_on_completion=true",
+      "load_parameters_path=gs://rebecca_central1/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-central-v1/0/items",
+      "weight_dtype=float32",
+      "mu_dtype=float32",
+      "grad_dtype=float32",
+      "dtype=bfloat16",
+      "skip_jax_distributed_system=true",
+      "train_micro_batch_size=8",
+      "ici_fsdp_parallelism=16",
+      "max_num_seqs=16",
+      "rl_offload_to_cpu=true",
+      "vllm_num_gpu_blocks_override=640"
+    ],
+    "env": {
+      "TPU_ZONE": "us-central1-a",
+      "TPU_ACCELERATOR": "v5p-64",
+      "GEMMA_GRPO_MEMORY_FIXES": "1",
+      "JAX_COMPILATION_CACHE_DIR": "/home/rebecca/grpo-gsm8k-runtime/jax-cache-gemma-v6e16-production",
+      "WANDB_SILENT": "true",
+      "WANDB_PROJECT": "gsm8k-grpo-maxtext-tunix",
+      "JAX_PLATFORMS": "tpu,cpu",
+      "WANDB_MODE": "online",
+      "WANDB_ENTITY": "yec01764",
+      "GEMMA_GRPO_HOST_OPTIMIZER": "0",
+      "TPU_WORKER_COUNT": "8",
+      "GEMMA_GRPO_PRODUCTION": "1",
+      "JOB_ID": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+      "WANDB_RUN_ID": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+      "WANDB_RESUME": "allow",
+      "PYTHONUNBUFFERED": "1",
+      "MAXTEXT_VLLM_GLOBAL_MESH": "1",
+      "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+      "NEW_MODEL_DESIGN": "1",
+      "NUM_PRECOMPILE_WORKERS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "cwd": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28",
+    "output_uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+    "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-stopturn4096-fp32-smoke-c1-20261001",
+    "resource_id": "manual:zhuangl-v5p-64",
+    "total_steps": 233,
+    "fresh_start": true,
+    "entry_sha256": "65274d71b9443cdf73076d250c7cde5f72d483d7ae53f5d4180130ebf71059e1",
+    "checkpoint_period": 5,
+    "final_checkpoint": true,
+    "verification": "Prepared only: eight hosts, 32 chips, FSDP16/TP2, rollout EP16/TP2, fp32 master weights + bf16 compute, batch32 x8 generations. Runtime not verified.",
+    "checkpoint_publication": {
+      "enabled": false,
+      "reason": "smoke"
+    },
+    "training_memory_fix": {
+      "failure": "First actor train_step required 32.98GiB HLO memory versus31.24GiB device limit",
+      "change": "Separate native backward/gradient accumulation and native optimizer update into two JIT stages; explicit completion barrier and preserved shardings",
+      "precision": "fp32 master weights, Adam moments and gradient accumulation; bf16 compute",
+      "effective_batch": "32 prompts x8 generations, four eight-prompt training microbatches",
+      "regression": "split-multihost-test.json is not carried into this directory; the two-stage train step is verified only by the first v5p-64 launch",
+      "tpu_memory_fit_verified": false,
+      "execution": "Authorized central v5p-64 attempt; TPU memory fit unverified"
+    },
+    "intermediate_cache": {
+      "root": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/intermediate-cache",
+      "storage": "local host disk; survives process restart, not TPU replacement",
+      "rollouts": "atomic full tokens, padded prompts, text and raw logprobs; all-host key/payload agreement before replay",
+      "replay": "cross-attempt only unchanged base policy at optimizer step zero; later caches attempt-scoped",
+      "prepared_batches": "atomic per-worker local shard snapshots before update; native preparation recomputed on raw rollout replay",
+      "prior_failure_outputs": "text/token audit lacks raw logprobs; cannot safely replay"
+    },
+    "durability": {
+      "recovery_tier": "same-region bucket fallback",
+      "bucket": "rebecca_central1",
+      "save_interval_optimizer_steps": 5,
+      "bucket_upload_interval_optimizer_steps": 5,
+      "reason": "No verified writable durable shared filesystem registered for this eight-host placement",
+      "target_max_lost_progress_seconds": 3000,
+      "cadence_change_20261001": "every 5 steps from the start; full-state fp32 checkpoint ~312 GB, keep 2",
+      "cadence_verification": "Awaiting measured optimizer speed",
+      "hf_upload_interval_seconds": 3600,
+      "hf_first_and_final": true
+    },
+    "placement_policy": "one-active-placement-per-topology",
+    "shard_id": "gsm8k-grpo-stopturn4096-fp32-smoke",
+    "hbm_tuning": {
+      "authorization": "yes apply that",
+      "settings": {
+        "train_micro_batch_size": "8",
+        "max_num_seqs": "16",
+        "vllm_num_gpu_blocks_override": "640",
+        "rl_offload_to_cpu": "false"
+      },
+      "effective_batch": "32 prompts x8 generations, four eight-prompt training microbatches",
+      "precision": "fp32 master weights/moments/grads, bf16 compute (2026-10-01); vLLM HBM share lowered 0.75 -> 0.6 to leave room",
+      "resume": "native model+optimizer and recalculated data skip from same actor checkpoint root",
+      "status": "PREPARED"
+    },
+    "capacity_policy": {
+      "accelerator": "v5p-64",
+      "name_contains": "rebecca",
+      "zone": "us-central1-a",
+      "resume": "same full-state checkpoint root; preserve v6e-16 branch",
+      "user_authorized": true
+    },
+    "rollout_audit": {
+      "upload_every_optimizer_steps": 5,
+      "destination": "<output_uri>/rollouts/<run_id12>/steps-SSSS-EEEE.jsonl",
+      "accuracy_reward": "built-in check_numbers on the model turn (generation stops at end of turn)"
+    },
+    "protocol_change": {
+      "date": "2026-10-01",
+      "from_experiment": "gemma4-26b-a4b-gsm8k-grpo-stopturn4096-20260922",
+      "changes": [
+        "weight_dtype/mu_dtype/grad_dtype bfloat16 -> float32 (bf16 weights could not absorb 5e-7 Adam steps; ~0.5% of weights changed in 35 steps)",
+        "v5p-64 only (us-central1-a); the v6e-32 layout is not sized for fp32 state",
+        "checkpoint_period 5 (was 1); max_num_checkpoints_to_keep 2 (~312 GB per full-state checkpoint)",
+        "hbm_utilization_vllm 0.75 -> 0.6",
+        "runtime precision census before the first optimizer step (resolved-precision.json); refuses to train unless params, Adam moments and accumulator are all float32",
+        "rl_offload_to_cpu false -> true on v5p-64 (2026-10-01 smoke: resident vLLM corrupted reference logprobs for 31/64 rows of microbatch 1, KL~10 at step 1; forward verified identical fp32/bf16 and clean in isolation; offload=true is the configuration of every run that ever trained)"
+      ],
+      "unchanged": "stop_token_ids [1,105,106], 4096 context, batch 32 x 8 generations, lr 5e-7 schedule, KL beta, reward weights, base checkpoint, 233 optimizer steps, FSDP16/TP2 layout",
+      "authorized_by": "user 2026-10-01: fresh stopturn-style run on v5p-64 with fp32 master weights"
+    },
+    "layouts": {
+      "source": "layouts.py",
+      "v5p-64": "us-central1-a; micro 8, FSDP16xTP2, 16 seqs, 640 KV blocks; bf16 peak was 15.7 of 95.7 GiB/chip, fp32 state adds ~8 GiB/chip",
+      "placement": "v5p-64 only"
+    },
+    "smoke": {
+      "purpose": "few-step precision/HBM/sync smoke of the fp32 recipe on us-central1-a/zhuangl-v5p-64 (user-authorized 2026-10-01); stop after the step-5 checkpoint commits; not a production run",
+      "stop_after_step": 1,
+      "cleanup": "delete the central1 output prefix after inspection"
+    },
+    "layout": "v5p-64"
+  },
+  "workers": [
+    {
+      "worker": 0,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w0"
+    },
+    {
+      "worker": 1,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w1"
+    },
+    {
+      "worker": 2,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w2"
+    },
+    {
+      "worker": 3,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w3"
+    },
+    {
+      "worker": 4,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w4"
+    },
+    {
+      "worker": 5,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w5"
+    },
+    {
+      "worker": 6,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w6"
+    },
+    {
+      "worker": 7,
+      "unit": "gemma-rlvr32-a2b6deb2bcb8-w7"
+    }
+  ],
+  "released": true,
+  "phase": "SMOKE_FAILED",
+  "optimizer_step": 0,
+  "workers_latest": [
+    {
+      "status": {
+        "child_pid": 459978,
+        "exit_code": 1,
+        "finished_at": 1790893017.6919897,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893017.684621,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.184329,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893017.6919897,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 0,
+        "wrapper_pid": 459977
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 0,
+        "ready_at": 1790893013.2105544
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=0 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 3563530,
+        "exit_code": 1,
+        "finished_at": 1790893017.845306,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893017.8379126,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.302572,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893017.845306,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 1,
+        "wrapper_pid": 3563529
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 1,
+        "ready_at": 1790893013.3396854
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=1 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 3014098,
+        "exit_code": 1,
+        "finished_at": 1790893018.1438305,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893018.1363902,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.5973105,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893018.1438305,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 2,
+        "wrapper_pid": 3014097
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 2,
+        "ready_at": 1790893013.6428773
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=2 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 3088123,
+        "exit_code": 1,
+        "finished_at": 1790893018.3373425,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893018.3298028,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.7924397,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893018.3373425,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 3,
+        "wrapper_pid": 3088122
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 3,
+        "ready_at": 1790893013.8245697
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=3 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 296389,
+        "exit_code": 1,
+        "finished_at": 1790893018.3719585,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893018.3642511,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.8434098,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893018.3719585,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 4,
+        "wrapper_pid": 296387
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 4,
+        "ready_at": 1790893013.8781757
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=4 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 2908835,
+        "exit_code": 1,
+        "finished_at": 1790893018.2498024,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893018.2424817,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.730604,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893018.2498024,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 5,
+        "wrapper_pid": 2908834
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 5,
+        "ready_at": 1790893013.7563405
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=5 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 3030220,
+        "exit_code": 1,
+        "finished_at": 1790893018.5173175,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893018.5098627,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.9815361,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893018.5173175,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 6,
+        "wrapper_pid": 3030219
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 6,
+        "ready_at": 1790893014.0076697
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=6 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    },
+    {
+      "status": {
+        "child_pid": 3243506,
+        "exit_code": 1,
+        "finished_at": 1790893018.521989,
+        "job_id": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+        "last_log_at": 1790893018.5143955,
+        "optimizer_step": null,
+        "phase": "failed",
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "schema_version": 1,
+        "started_at": 1790893013.9848037,
+        "state": "FAILED",
+        "total_optimizer_steps": 233,
+        "updated_at": 1790893018.521989,
+        "wandb": {
+          "project": "gsm8k-grpo-maxtext-tunix",
+          "run_name": "gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1",
+          "url": null
+        },
+        "worker": 7,
+        "wrapper_pid": 3243505
+      },
+      "progress": null,
+      "ready": {
+        "run_id": "a2b6deb2bcb88c9a022b0bf1838a52da",
+        "worker": 7,
+        "ready_at": 1790893014.0107899
+      },
+      "tail": "TRACKED_RUN_START run_id=a2b6deb2bcb88c9a022b0bf1838a52da job_id=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1 worker=7 total_optimizer_steps=233 wandb_project=gsm8k-grpo-maxtext-tunix wandb_run_name=gemma4-grpo-stopturn4096-fp32-smoke-c1-20261001-r1\n/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/google/auth/transport/grpc.py:44: FutureWarning: grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In October 2026, google-auth will raise its minimum requirements to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography\n  warnings.warn(\nGRPO_STALE_TPU_LOCK_REMOVED\nGRPO_PHASE=STARTING_PRODUCTION\n  File \"/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_entry_20260919.py\", line 310\n    print('GRPO_WEIGHT_CHECK '+json.dumps(dict(leaves=len(rows),max_abs_diff=max(r[1] for r in rows),n_leaves_diff_gt_1e-3=sum(1 for r in rows if r[1]>1e-3),shape_mismatch=sum(1 for r in rows if not r[5]),worst=[dict(name=r[0],max_abs_diff=r[1],ref_max_abs=r[2],ref_dtype=r[3],actor_dtype=r[4]) for r in big])),flush=True)\n                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expression cannot contain assignment, perhaps you meant \"==\"?\n",
+      "active": false
+    }
+  ],
+  "observed_at": 1790893087.611888,
+  "audit": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/smoke-audit"
+}

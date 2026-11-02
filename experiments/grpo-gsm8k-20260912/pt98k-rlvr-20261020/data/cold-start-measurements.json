@@ -1,0 +1,171 @@
+{
+ "schema": "pt98k-cold-start-v1",
+ "note": "Per-stage times from worker-0 logs (UTC, 2026-10-22). before = old code (exact bounded init, no shared compile cache).",
+ "before": [
+  {
+   "run": "A",
+   "attempt": "b273233167df",
+   "slice": "us-east5-v6e32-five-20260914:4 (v6e-32)",
+   "launch": "12:17:16",
+   "stages_min": {
+    "staging_to_starting_production": 1.1,
+    "actor_bounded_init_121_groups": 14.0,
+    "actor_checkpoint_load": 0.5,
+    "reference_bounded_init_121_groups": 14.4,
+    "reference_checkpoint_load": 0.3,
+    "vllm_model_bounded_init_62_groups": 28.9,
+    "vllm_warmup_compile": 5.7,
+    "adam_init_optimizer_restore_sync": 1.3
+   },
+   "launch_to_learner_ready_min": 67.6,
+   "learner_ready": "13:24:55",
+   "restore": {
+    "optimizer_step": 45,
+    "restored_global_step": 45,
+    "restored_microbatches": 1440,
+    "rollout_synced": true,
+    "sync_seconds": 3.3,
+    "check": "ACCEPTED"
+   }
+  },
+  {
+   "run": "B",
+   "attempt": "a4683ff816be",
+   "slice": "us-east5-b-v6e32-three-20261020:0 (v6e-32)",
+   "launch": "10:05",
+   "stages_min": {
+    "actor_bounded_init_121_groups": 13.8,
+    "reference_bounded_init_121_groups": 14.2,
+    "vllm_model_bounded_init_62_groups": 30.5,
+    "vllm_warmup_compile": 5.2
+   },
+   "launch_to_learner_ready_min": 67
+  }
+ ],
+ "after": [
+  {
+   "run": "A",
+   "attempt": "e6b46d4cfb20",
+   "slice": "us-east5-b-v6e32-three-20261020:0 (v6e-32)",
+   "launch": "14:12:37",
+   "code": "entry d42d6e1cd7a7: actor/reference fast path; rollout fast path NOT engaged (vLLM plugin class not patched; fixed 14:48)",
+   "stages_min": {
+    "staging_to_starting_production": 1.3,
+    "actor_fast_init": 0.13,
+    "actor_checkpoint_load": 0.2,
+    "reference": "skipped (beta 0)",
+    "vllm_model_bounded_init_62_groups_exact": 28.8,
+    "vllm_warmup_compile_cold_cache": 5.4,
+    "adam_init_optimizer_restore_sync": 1.1
+   },
+   "launch_to_learner_ready_min": 37.5,
+   "learner_ready": "14:50:04",
+   "compile_cache": "cold (no artifact yet)"
+  },
+  {
+   "run": "C",
+   "attempt": "45f7d01b9ded",
+   "slice": "us-east5-b-v6e32-extra-20260915:0 (v6e-32, fresh host)",
+   "launch": "15:20:04",
+   "code": "entry 73983350cfdf: full fast path (actor + vLLM fast init, no reference model, optimizer offload, step-end recovery); compile cache cold (key d482f0f7dff51ca130146eb5)",
+   "stages_min": {
+    "staging_fresh_host": 2.2,
+    "actor_fast_init": 0.14,
+    "actor_checkpoint_load_and_vllm_engine_start": 0.6,
+    "reference": "skipped (beta 0)",
+    "vllm_model_fast_init": 0.28,
+    "vllm_warmup_compile_cold_cache": 5.4,
+    "adam_init_sync_kv": 0.5
+   },
+   "launch_to_learner_ready_min": 9.7,
+   "learner_ready": "15:29:44",
+   "evidence": [
+    "GRPO_FAST_INIT mode=rollout_sync zero_filled=655 zero_gib=65.04 exact=66 groups=2 seconds=17.0",
+    "GEMMA_DIRECT_SYNC_LAYER_COVERAGE parameters=655"
+   ]
+  },
+  {
+   "run": "C",
+   "attempt": "3cb467df4ab4",
+   "slice": "us-east5-v6e32-five-20260914:4 (v6e-32)",
+   "launch": "17:24:10",
+   "code": "entry 73983350cfdf, full fast path; WARM compile cache: A.tar (key d482f0f7dff51ca130146eb5, generation 1792685541345648, 19 entries, 678 MB)",
+   "stages_min": {
+    "staging_incl_cache_restore": 1.3,
+    "cache_restore_per_worker_s": "3.4-5.7 (all 8 identical generation)",
+    "runtime_and_actor_fast_init": 1.1,
+    "checkpoint_load_and_vllm_engine_start": 0.6,
+    "vllm_model_fast_init": 0.25,
+    "vllm_warmup_compile_warm_cache": 0.94,
+    "adam_init_sync_kv": 0.4
+   },
+   "launch_to_learner_ready_min": 4.9,
+   "learner_ready": "17:29:02",
+   "vllm_warmup_seconds": {
+    "cold": 324.19,
+    "warm": 56.22
+   }
+  },
+  {
+   "run": "B",
+   "attempt": "v5p-64 relaunch 16:28:09",
+   "slice": "east5-v5p64-extra-20260915:0 (v5p-64)",
+   "launch": "16:28:09",
+   "code": "entry 73983350cfdf full fast path; cold cache (v5p-64 key)",
+   "stages_min": {
+    "staging": 1.6,
+    "runtime_and_actor_fast_init": 0.8,
+    "checkpoint_load_and_vllm_fast_init": 0.9,
+    "vllm_warmup_compile_cold": 10.7,
+    "optimizer_restore_and_sync": 1.2
+   },
+   "launch_to_learner_ready_min": 15.2,
+   "learner_ready": "16:43:22",
+   "step_time_min": 7.1
+  },
+  {
+   "run": "A",
+   "attempt": "v5p-32 relaunch 16:28:40",
+   "slice": "east5-v5p32-extra-20260915:0 (v5p-32)",
+   "launch": "16:28:40",
+   "code": "entry 73983350cfdf full fast path; cold cache (v5p-32 key)",
+   "stages_min": {
+    "staging": 1.5,
+    "runtime_and_actor_fast_init": 1.75,
+    "checkpoint_load_and_vllm_fast_init": 1.0,
+    "vllm_warmup_compile_cold": 9.5,
+    "optimizer_restore_94GiB_and_sync": 1.55
+   },
+   "launch_to_learner_ready_min": 15.3,
+   "learner_ready": "16:43:57",
+   "step_time_min": 12.2
+  }
+ ],
+ "compile_cache_artifacts": [
+  {
+   "uri": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/compile-cache/2bfe14d72b859687af313d86/B.tar",
+   "bytes": 735457280,
+   "entries": 79,
+   "source": "B 7b480c0ba437 (14:12 code) at step 2, from worker 0 (JAX process 0)",
+   "note": "key of the 14:12 code; current launches use key d482f0f7..."
+  },
+  {
+   "uri": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/compile-cache/d482f0f7dff51ca130146eb5/A.tar",
+   "layout": "v6e-32",
+   "bytes": 678277120,
+   "entries": 19
+  },
+  {
+   "uri": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/compile-cache/3ee0f9901b96ae36844ffce0/A.tar",
+   "layout": "v5p-32",
+   "bytes": 745635840,
+   "entries": 18
+  },
+  {
+   "uri": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/compile-cache/3ea478d367b3abca194865ec/B.tar",
+   "layout": "v5p-64",
+   "bytes": 842506240,
+   "entries": 24
+  }
+ ]
+}

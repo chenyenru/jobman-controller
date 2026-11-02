@@ -1,0 +1,10 @@
+version: 4
+name: four-experiment-capacity-hold-20260905
+retry_for: 3650d
+source:
+  repo: https://github.com/octocat/Hello-World.git
+  ref: 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d
+environment: {}
+run:
+  script: hold.sh
+  workers: all

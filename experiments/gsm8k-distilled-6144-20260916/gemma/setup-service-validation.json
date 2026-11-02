@@ -1,0 +1,27 @@
+{
+  "at": 1789686070.2517905,
+  "state": "SETUP_SERVICE_CODE_PREPARED",
+  "interpreter_tests_passed": 5,
+  "remote_program_compiles": true,
+  "live_setup_validated": false,
+  "tpu_smoke_passed": false,
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/start_bootstrap.py",
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/start_bootstrap.py --run-id EXISTING_EXCLUSIVE_SFT_CLAIM",
+  "bounds": {
+    "ssh_seconds": 600,
+    "setup_service_seconds": 5400,
+    "single_use": true
+  },
+  "hashes": {
+    "start_bootstrap.py": "46bd14758845a361dd4e4cf669a14bd3998211bd91088c803c9474d7c417b0fa",
+    "install_interpreter.py": "a050bfb87df69c19833e7afae5ec3a0fb0b0869d3d1c41fa4f858315ea4e1833",
+    "test_install_interpreter.py": "1c683fa45fd999c7853528b7fe719f07c1b65bb432feb82299a55b1d28d70b99"
+  },
+  "remaining": [
+    "Verify compatible capacity and allocate exclusive claim",
+    "Run staged setup and validate installed runtime end-to-end",
+    "Produce fresh independently verified prerequisites",
+    "Exact TPU smoke and step-one full-state restore",
+    "Production checkpoint cadence"
+  ]
+}

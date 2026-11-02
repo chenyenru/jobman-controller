@@ -1,0 +1,69 @@
+{
+  "experiment_id": "posttraining88k-rlvr-grpo-20260905",
+  "state": "WAITING_PRODUCTION_VALIDATION",
+  "reason": "Retry 9.8K validation with verified local model reuse and destination-scoped mount checks; prior attempts failed in setup before training.",
+  "reserved_resource_id": "suspended-refresh-east5a-v5p128-x2-20260905-r1:0",
+  "tpu_name": "rebecca-jobman-suspended-refresh-east5a-v5p128-x2-20260905-r1-1",
+  "project": "vision-mix",
+  "zone": "us-east5-a",
+  "accelerator": "v5p-128",
+  "dataset": {
+    "repo_id": "dureduck/PostTraining9.8k",
+    "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+    "train_rows": 9888,
+    "validation_rows": 0,
+    "train_sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469",
+    "visibility": "preserve existing private dataset visibility",
+    "receipt": "/home/rebecca/repo/AfterPretraining/data/publish/posttraining_9_8k/published.json",
+    "note": "Train-only published dataset; historical 445-row held-out split not included."
+  },
+  "starting_model": {
+    "repo_id": "allenai/Olmo-3-1025-7B",
+    "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+    "tokenizer_repo_id": "allenai/Olmo-3-7B-Think-SFT",
+    "tokenizer_revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66"
+  },
+  "training_schedule": {
+    "unique_rows": 9888,
+    "scheduled_rows": 9888,
+    "global_prompt_batch": 8,
+    "optimizer_updates": 1236,
+    "learning_rate": 1e-06,
+    "kl_beta": 0.04,
+    "completion_tokens": 1792,
+    "prompt_cap": 1612,
+    "prompt_measurement_receipt": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-prompt-measurement-20260907.json",
+    "padding_policy": "No padding required: 9888 rows divide exactly into 1236 global prompt batches of 8.",
+    "checkpoint_interval_updates": 25
+  },
+  "durability": {
+    "regional_checkpoint_prefix": "gs://rebecca_east5/afterpretraining/rlvr/olmo3-base-posttraining98k-20260907-r1",
+    "regional_checkpoint_policy": "immutable step-numbered full optimizer checkpoints in the verified US-EAST5 bucket; deterministic metadata reads only, no prefix listings",
+    "public_final_model_repo": "dureduck/Olmo-3-7B-PostTraining9.8K-RLVR-GRPO",
+    "public_final_model_policy": "upload the validated final model directly from the producing East5 TPU to Hugging Face; do not relay through another GCP region"
+  },
+  "deployment": {
+    "contract": "rlvr-east5-v5p128-controller-v1",
+    "preparation_deadline_seconds": 7200,
+    "launch_barrier_seconds": 300,
+    "source": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-artifacts-v5p128-20260907-r3/rlvr-source.tar.gz",
+      "sha256": "62fa6221bf7cc211d0aa7c87269a2e9c09e41fe16fe22faac7ee45fef9179c81"
+    },
+    "config": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-artifacts-v5p128-20260907-r3/rlvr-config.json",
+      "sha256": "029516f537a991e40698247109ea34d69c3d65ea01b0963724945485e8adad8c"
+    },
+    "controller_launcher": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-artifacts-v5p128-20260907-r3/controller-launcher.py",
+      "sha256": "2735ea8568f44c7ec0b7039a5867e9074025cfab541720049156013944d080cc"
+    }
+  },
+  "spot_recovery": {
+    "policy": "After a positively LOST attempt, resume only from the newest exact completed cadence marker at or below trustworthy progress, selected and revalidated on the replacement East5 TPU. Never list checkpoint prefixes or cold-restart after prior progress.",
+    "first_takeover_checkpoint": 25,
+    "pre_step_25_behavior": "Fail closed and wait for user direction; no automatic cold restart."
+  },
+  "storage_policy": "No cross-region Google Cloud Storage access. Fetch model and dataset from Hugging Face. Keep transient logs and fine-grained recovery state TPU-local; choose durable checkpoint publication cadence during training configuration.",
+  "launch_authorization": "User explicitly authorized switching the selected v5p-128 RLVR experiment to PostTraining9.8k on 2026-09-07. One logical training job, 9888 unique rows, batch8,1236 updates. No prior production progress exists. Launch only after fresh all-worker ownership checks and new dataset-bound full-state continuation validation. Preserve other TPU allocations. User explicitly authorized checkpoint resume if available, otherwise a fresh run on 2026-09-07. Durable production attempt index is empty."
+}

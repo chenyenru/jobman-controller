@@ -1,0 +1,16 @@
+{
+ "addendum": "layout-addendum-v6e64",
+ "applies_to_manifest_sha256": "2652159335edb57dec2ce0459e4d8d830dd2c72c166d81da88f05f068803d43e",
+ "created_utc": "2026-10-15T04:30:04Z",
+ "evidence": [
+  "2026-10-15 one-host probe on host 0: 1 process, 4 devices, exact ICI all-reduce, slice stayed READY/HEALTHY",
+  "2026-10-15 16-host concurrent probe: see README"
+ ],
+ "layout": {
+  "v6e-64": "16 independent single-host parts; per part 4 dev (2x2 chips), ep2 tp2 fsdp1, pdbs 1, decode batch 4, 1 question/shard (8 samples refill 4 slots); libtpu TPU_PROCESS_BOUNDS=1,1,1 TPU_CHIPS_PER_PROCESS_BOUNDS=2,2,1 TPU_VISIBLE_CHIPS=0,1,2,3 TPU_PROCESS_ADDRESSES=127.0.0.1:8476"
+ },
+ "requested_by": "user 2026-10-15: run the us-east5-b v6e-64 as independent single-host workers",
+ "rollout": "canary part 0 first with the greedy patch check forced; other parts only after the canary collects a shard; any failure before that disables v6e-64 only",
+ "semantics_note": "manifest engine.layout_note: samples are keyed by (seed, question, position), not by slot, so they do not depend on batch slot or topology; bf16 logits vary slightly with the layout, as between the v5p and v6e layouts already in use. Each shard records its actual topology, decode batch and per-device batch size in its protocol.",
+ "unchanged": "prompts, templates, data subset, seeds, sampling key, temperature, token budgets, stops, precision, scoring, worker and behavior_sampling code"
+}

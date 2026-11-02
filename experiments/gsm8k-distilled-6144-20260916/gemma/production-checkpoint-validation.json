@@ -1,0 +1,33 @@
+{
+  "at": 1789693789.825331,
+  "state": "PERIODIC_CHECKPOINT_HELPER_PREPARED",
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/production_checkpoints.py",
+  "tests_passed": 6,
+  "runtime_callback_connected": false,
+  "native_runtime_validated": true,
+  "tpu_smoke_passed": false,
+  "production_enabled": false,
+  "cadence": {
+    "interval_optimizer_updates": 10,
+    "final_optimizer_update": 233,
+    "immutable_commits": 24
+  },
+  "storage_tradeoff": "Publish immutable full-state checkpoints every ten updates and at completion; retain fine-grained worker-local checkpoints. Fewer Class A writes than every-step uploads, with intervening updates subject to recomputation after preemption.",
+  "remaining": [
+    "Validate helper against native pinned checkpoint API",
+    "Connect callback under production gate and resolve synchronous checkpoint configuration",
+    "Repeat exact-topology smoke with resolved configuration before production"
+  ],
+  "validation_command": "/home/rebecca/.venvs/jobman-v4/bin/python -m unittest test_production_checkpoints -v",
+  "native_validation": {
+    "optimizer_step": 10,
+    "local_only": true,
+    "at": 1789694891.909531,
+    "state": "NATIVE_PERIODIC_CHECKPOINT_CPU_ROUNDTRIP_PASSED",
+    "microbatches": 40,
+    "optimizer_updates": 10,
+    "model_and_optimizer_equal": true,
+    "tpu_smoke_passed": false,
+    "cloud_publication_tested": false
+  }
+}

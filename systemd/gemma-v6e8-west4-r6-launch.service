@@ -1,0 +1,11 @@
+[Unit]
+Description=Authorized replacement v6e8 serialized GRPO smoke
+StartLimitIntervalSec=7200
+StartLimitBurst=3
+[Service]
+Type=oneshot
+Environment=PYTHONPATH=/home/rebecca/repo/jobman:/home/rebecca/grpo-gsm8k-20260912
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/grpo-gsm8k-20260912/launch_europe_replacement_r6.py
+TimeoutStartSec=1800
+Restart=on-failure
+RestartSec=60

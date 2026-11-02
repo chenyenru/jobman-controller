@@ -1,0 +1,11 @@
+{
+  "checked_at": 1789659756.9448183,
+  "sources": {
+    "sft__sharding_utils.py": "d9ba88a05d0c17ac8fd2da5b4dbcafd6ea3de0e8cdfbe981ede34da892cd782c",
+    "rl__rl_cluster.py": "9e7953c766811ba96a105bd6f9313f3d29bb32825d2066d94b8e974febc0e1cf",
+    "rl__common.py": "219129031e96ab8bf90fd437f7e45c7ec5b4686a1077a3a0684a75f324533b9f"
+  },
+  "provenance": "Read from exact generation9 TPU through existing strict SSH trust; no remote writes or accelerator execution",
+  "finding": "Installed shard_input treats host arrays as process-local. Actor scorer obtains batch_size before sharding and slices the resulting distributed arrays using that size. Need reproduce actual mesh row ordering before attributing parity failure or changing code.",
+  "next_validation": "Bounded CPU multi-process scalar row-ID fixture using the installed shard_input and actual diagnostic mesh; compare gathered rows with intended global batch16."
+}

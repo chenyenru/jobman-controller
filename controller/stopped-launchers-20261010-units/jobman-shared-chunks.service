@@ -1,0 +1,14 @@
+[Unit]
+Description=Authenticated loopback broker for unfinished OLMo inference chunks
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/controller/four-experiments-20260905/shared_chunk_broker.py --root /home/rebecca/.local/state/jobman/shared-inference --host 127.0.0.1 --port 8791
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,47 @@
+include: chartqa_direct_answer.yaml
+
+task: "chartqa_direct_answer_pass@10"
+
+generation_kwargs:
+  max_new_tokens: 16
+  temperature: 0.5
+  do_sample: True
+
+repeats: 10
+
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 10
+
+process_results: !function utils_passk.pass_at_k
+metric_list:
+  - metric: relaxed_overall
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_augmented_split
+    aggregation: mean
+    higher_is_better: true
+
+  - metric: pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10_augmented_split
+    aggregation: mean
+    higher_is_better: true

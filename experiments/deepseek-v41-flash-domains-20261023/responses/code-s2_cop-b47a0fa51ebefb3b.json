@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_cop-b47a0fa51ebefb3b",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_cop",
+ "attempt": 1,
+ "completed_at": 1792751099.4090197,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000939,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 1592,
+  "completion_tokens": 1167,
+  "total_tokens": 2759,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1093
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1592
+ },
+ "id": "9057fd5c-599e-46de-af01-c25543fcaac2",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "{\"code_output\":{\"noshow_score\":30,\"risk_category\":\"low\",\"risk_factors\":[{\"factor\":\"elderly_patient\",\"impact\":10},{\"factor\":\"high_noshow_rate\",\"impact\":25},{\"factor\":\"recent_noshows\",\"impact\":24}],\"protective_factors\":[],\"recommendations\":[\"Offer telehealth option\"]}}",
+ "reasoning": "We need answer compute. Need be careful exact. Need output JSON only likely. Need calculate.\n\nWe have patient_data input:\nage72 male\nhistory 4 entries: no-show,no-show,attended,no-show\nappointment_details day_of_week5 hour16 lead45 doctor3 reminder_confirmed False\ndistance25\ninsurance medicare\nhas_transportation False\n\nNeed execute function.\n\nInitialize demographic_score=0 history=0 appointment=0 social=0 risk/protect lists.\n\nAge=72. age<18 no, <25 no, >65 yes +10. risk append elderly_patient impact10. demographic_score 10.\n\nGender male => +3 demographic_score=13. no risk factor for gender (not appended).\n\nHistory list non-empty.\nnoshows status no-show: positions1,2,4 =3. total=4. noshow_rate=(3*100)//4=75. recent = last 3 = entries positions 2? History: [NS,NS,attended,NS]; last3 = [NS, attended, NS] = 2 noshows. recent_noshows=2.\n\nif noshow_rate >30 yes impact25 history_score +=25 append high_noshow_rate 25.\nelif not.\nrecent_noshows>0 yes impact=2*12=24. history_score +=24 =>49. append recent_noshows impact24.\nconsecutive: reversed history: last is NS, loop if status attended then consecutive else break. first reversed NS => break. consecutive=0. no consistent.\n\nAppointment:\nappt dict.\nday=5. if day in [1,5] yes +8 appointment_score=8 append high_noshow_day impact8.\nelif not.\nhour=16. if <9 no; elif >=16 yes +8 appointment_score=16 append late_afternoon impact8.\nlead=45 >30 +15 appointment_score=31 append long_lead_time impact15.\ndoctor_id=3. doctor_factor=(3*17)%15 =51%15=6. if >8 false, no add.\n\ndistance=25. if >20: impact=min((25-20)//5 *4,20). (5//5=1)*4=4. min4. social_score +=4. append long_distance impact4.\ninsurance medicare. if uninsured no, elif medicaid no. nothing.\nnot has_transportation? input False. patient_data.get(\"has_transportation\", True) returns False; not False = True. +12 social_score=16. append no_transportation impact12.\nreminder_confirmed False => if appt.get(... False) false; no protective.\n\nfinal_score = ((demo*20)+(history*35)+(appt*25)+(social*20)) //100.\ndemo=13*20=260\nhistory=49*35=1715\nappt=31*25=775\nsocial=16*20=320\nsum=260+1715=1975; +775=2750; +320=3070. //100 =30 (since int floor positive). final_score=30. min max 30.\n\nRisk categories:\n<20 no, <40 yes => \"low\" (because 30 <40 and >=20). Good.\n\nrecommendations:\nif final_score>50 false.\nif >70 false.\nif \"long_distance\" in factors list: risk_factors includes? Let's list full:\n1 elderly_patient\n2 high_noshow_rate\n3 recent_noshows\n4 high_noshow_day\n5 late_afternoon\n6 long_lead_time\n7 long_distance\n8 no_transportation\nYes contains long_distance => append \"Offer telehealth option\".\nif not reminder_confirmed and final_score>30: not false? appt.get reminder False -> not False True; final_score>30? 30 > 30 false. So no.\nrecommendations = [\"Offer telehealth option\"].\n\nReturn:\n\"noshow_score\":30\n\"risk_category\":\"low\"\n\"risk_factors\": risk_factors[:3] = first 3:\nelderly_patient 10\nhigh_noshow_rate 25\nrecent_noshows 24\nprotective_factors[:2] = [] (none)\nrecommendations as above.\n\nNeed ensure if any nuance: no protective factors. yes.\n\nNeed return JSON inside JSON key code_output containing output. Exact:\n{\"code_output\": {\"noshow_score\": 30, \"risk_category\": \"low\", \"risk_factors\": [{\"factor\": \"elderly_patient\", \"impact\": 10}, {\"factor\": \"high_noshow_rate\", \"impact\": 25}, {\"factor\": \"recent_noshows\", \"impact\": 24}], \"protective_factors\": [], \"recommendations\": [\"Offer telehealth option\"]}}\nNeed valid JSON. Only final. \nLet's double-check no issue with integer division in Python for final score. All positive, sum 3070//100=30. Yes.\n\nPotential: recommendation condition: if not appt.get(\"reminder_confirmed\", False) and final_score > 30. final_score exactly 30 no. Good.\n\nNeed answer. ",
+ "latency_s": 7.0,
+ "time_to_first_token_s": 1.5
+}

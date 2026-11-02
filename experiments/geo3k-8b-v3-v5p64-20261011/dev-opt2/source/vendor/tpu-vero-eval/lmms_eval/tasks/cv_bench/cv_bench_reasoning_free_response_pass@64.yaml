@@ -1,0 +1,35 @@
+include: cv_bench_reasoning_free_response.yaml
+
+task: "cv_bench_reasoning_free_response_pass@64"
+repeats: 64
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 64
+process_results: !function utils_passk.pass_at_k_free_response
+metric_list:
+  - metric: cv_bench_acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@1
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@3
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@16
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@32
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@64
+    aggregation: mean
+    higher_is_better: true

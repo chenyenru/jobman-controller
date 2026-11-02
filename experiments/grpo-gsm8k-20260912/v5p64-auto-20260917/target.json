@@ -1,0 +1,115 @@
+{
+  "resource_id": "east5-v5p64-extra-20260915:0",
+  "identity": {
+    "tpu_name": "rebecca-jobman-east5-v5p64-extra-202609-r5145e53fb091378a1488",
+    "generation": 8,
+    "queue_name": "east5-v5p64-extra-20260915",
+    "config_hash": "fbaac4372318f2dbe28d2fdeb19c273087ff1c5cf3cfbb5a82de4546af353042",
+    "project": "vision-mix",
+    "zone": "us-east5-a",
+    "accelerator": "v5p-64"
+  },
+  "node": {
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/rebecca-jobman-east5-v5p64-extra-202609-r5145e53fb091378a1488",
+    "acceleratorType": "v5p-64",
+    "state": "READY",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-17T04:10:59.383912366Z",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "networkEndpoints": [
+      {
+        "ipAddress": "10.202.0.218",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.127.172.131"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.214",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.57.155"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.216",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.20.103"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.226",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.153.17.223"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.220",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "8.234.48.32"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.213",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.63.233"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.217",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.162.227.185"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.215",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.52.196"
+        }
+      }
+    ],
+    "health": "HEALTHY",
+    "labels": {
+      "jobman-recovery": "5145e53fb091378a1488"
+    },
+    "id": "3254626160492556363",
+    "networkConfig": {
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default",
+      "enableExternalIps": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "apiVersion": "V2_ALPHA1",
+    "shieldedInstanceConfig": {},
+    "acceleratorConfig": {
+      "type": "V5P",
+      "topology": "2x4x4"
+    },
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/rebecca-jobman-east5-v5p64-extra-202609-r5145e53fb091378a1488"
+  },
+  "checked_at": 1789621182.4457471,
+  "workers": 8,
+  "devices": 32,
+  "fsdp": 16,
+  "micro": 2,
+  "attention_batch_shards": 4
+}

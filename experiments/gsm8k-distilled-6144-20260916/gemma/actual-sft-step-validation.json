@@ -1,0 +1,27 @@
+{
+  "checked_at": 1789641139.8805354,
+  "state": "PINNED_SFT_JITTED_BACKWARD_CPU_PASSED",
+  "source_sha256": "072742cf8fcbfab3f1d5a38ae79cbf9fa1fd7c369d916d94cb85ba2674c2053a",
+  "method_sha256": "e41ad9c4985d12f672f81f06e18bfd57b96945f5bcc4674d92108955175638dc",
+  "jax": "0.11.0",
+  "microbatches": 4,
+  "adam_updates": 1,
+  "losses": [
+    5.67779541015625,
+    7.77886962890625,
+    10.21002197265625,
+    12.97125244140625
+  ],
+  "integer_optimizer_counters": [
+    1,
+    1,
+    0,
+    4
+  ],
+  "model_dtype": "bfloat16",
+  "optimizer_mu_dtype": "bfloat16",
+  "tpu_smoke_passed": false,
+  "scope": "Exact pinned MaxText create_train_step_fn; tiny CPU fixture, excludes full trainer loop, full-model memory and TPU execution",
+  "fixture_sha256": "4c657ed319b4b66a6bbc92ab5a7043e6bf529d0fe70f05c33f4dec5ccc262eb1",
+  "counter_interpretation": "One Adam update, one MultiSteps gradient update, zero remaining microsteps, four optimizer calls"
+}

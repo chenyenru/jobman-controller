@@ -1,0 +1,25 @@
+{
+  "validated_at": 1789684228.1899471,
+  "state": "LOCAL_EXTRACTION_TESTS_PASSED",
+  "tests_passed": 6,
+  "remote_installed": false,
+  "tpu_smoke_passed": false,
+  "files": {
+    "extract_payload.py": "f1c305f6898d1711ddd83051eaa010a9e2ee8c55d95fe1dd910f0c45ae81945e",
+    "install_payload.py": "7dced1f000722d1865bbca18fa04ba90a92560a5da5c7a85574c858a0c511094",
+    "test_extract_payload.py": "eccf796986f4fe5711c448f88ad22abcfecfc45362a00f6ad3a3d5c8aca4dcbf"
+  },
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/install_payload.py --run-id EXISTING_EXCLUSIVE_SFT_CLAIM",
+  "bounds": {
+    "ssh_seconds": 180,
+    "archive_bytes": 67108864
+  },
+  "prerequisites": "Same prepared east5-b v6e-8 claim and verified stage_payload receipt; existing exact-node SSH trust; worker-launch lock",
+  "remaining": [
+    "Claim acquisition on verified compatible capacity",
+    "Pinned runtime bootstrap",
+    "Fresh launch prerequisites and dispatch wiring",
+    "Exact TPU smoke and full-state restore",
+    "Production checkpoint cadence"
+  ]
+}

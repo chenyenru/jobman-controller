@@ -1,0 +1,183 @@
+{
+ "at": 1792831786.437344,
+ "experiment": "qwen38-27b-vero-chartqa-20261023",
+ "phase": "COMPLETED",
+ "lifecycle": "COMPLETED",
+ "manifest_sha256": "c8f7c2be1ab0190af876c3c61c7212a356c50b61069f88f90dd5c0e43b149f68",
+ "controller": {
+  "code_sha": "4a5f103e226fb515",
+  "pid": 3934446
+ },
+ "progress": {
+  "completed": 2500,
+  "total": 2500,
+  "unit": "scored ChartQA docs",
+  "scored": {
+   "total": 2500,
+   "correct": 1181,
+   "relaxed_overall": 0.4724,
+   "relaxed_human_split": 0.4336,
+   "human": 1250,
+   "relaxed_augmented_split": 0.5112,
+   "augmented": 1250,
+   "truncated": 14,
+   "think_unclosed": 13,
+   "empty_extraction": 0,
+   "lenient_correct": 1610,
+   "lenient_overall": 0.644,
+   "lenient_human": 0.6208,
+   "lenient_augmented": 0.6672
+  }
+ },
+ "last_collect_age_s": 132.21659517288208,
+ "inspection": {
+  "passed": true,
+  "at": 1792819860.4800246,
+  "checks": {
+   "all_nonempty": true,
+   "truncated_at_most_2": true,
+   "think_closed_6_of_8": true,
+   "extraction_6_of_8": true,
+   "completion_only": true
+  }
+ },
+ "pool": "placed; no pending docs",
+ "verdicts": {},
+ "wandb": "https://wandb.ai/yec01764/qwen38-vero-chartqa/runs/fe2fa866",
+ "node_failures": {
+  "8771921244729185981": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r8d6bfd3e12fe911000d1",
+   "last": {
+    "at": 1792785619.429952,
+    "session": "8cec37611153",
+    "reason": "slice gone or replaced (PREEMPTED, id 8771921244729185981)"
+   }
+  },
+  "8880929939660847250": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-r8f6f82a822db52113d0f",
+   "last": {
+    "at": 1792789354.2552068,
+    "session": "1c6710f60059",
+    "reason": "slice gone or replaced (PREEMPTED, id 8880929939660847250)"
+   }
+  },
+  "6384611389197417673": {
+   "count": 0,
+   "tpu": "rebecca-us-east5-v6e-8-machine-7-r74394-re09a116abe8d27ceb97e",
+   "last": {
+    "at": 1792791575.0725381,
+    "session": "5b2d2da5e40a",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "3130762563209399359": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-ra6371d63e303042f3e92",
+   "last": {
+    "at": 1792802614.9748573,
+    "session": "75d21f6c9071",
+    "reason": "slice gone or replaced (PREEMPTED, id 3130762563209399359)"
+   }
+  },
+  "3795692135585375896": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-rdda2b16b0a32f3aba6c9",
+   "last": {
+    "at": 1792803094.492575,
+    "session": "1d6f7e1dd7ff",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "8840441157626920152": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-r6925d6615f7f0f66904a",
+   "last": {
+    "at": 1792804654.721148,
+    "session": "7901c680a6f4",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "5006316629558371458": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e64-one-2026101-r142467ee5f6a3663b0d7",
+   "last": {
+    "at": 1792806111.871812,
+    "session": "9d9239161cbf",
+    "reason": "slice gone or replaced (PREEMPTED, id 5006316629558371458)"
+   }
+  },
+  "4734057614106634688": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5-v5p32-extra-202609-r18cdd467134d5cdd219a",
+   "last": {
+    "at": 1792813670.5091767,
+    "session": "4f7a5894a860",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "9111423615966504065": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026101-ra0989b8003888479a897",
+   "last": {
+    "at": 1792815415.7086232,
+    "session": "e658727159c3",
+    "reason": "slice gone or replaced (PREEMPTED, id 9111423615966504065)"
+   }
+  },
+  "2445378280843674778": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026101-re8175eadc19faa9f2c4f",
+   "last": {
+    "at": 1792820887.612449,
+    "session": "d4c39cf41897",
+    "reason": "slice gone or replaced (PREEMPTED, id 2445378280843674778)"
+   }
+  },
+  "7062082896667754771": {
+   "count": 0,
+   "tpu": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r1d1063b90b81428662de",
+   "last": {
+    "at": 1792820650.1396363,
+    "session": "62ac4e1976af",
+    "reason": "slice gone or replaced (DELETING, id 7062082896667754771)"
+   }
+  },
+  "3562494616464572420": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5-v5p64-extra-202609-r1a22bde3b03ed932b195",
+   "last": null
+  }
+ },
+ "placements": [],
+ "final": {
+  "total": 2500,
+  "correct": 1181,
+  "relaxed_overall": 0.4724,
+  "relaxed_human_split": 0.4336,
+  "human": 1250,
+  "relaxed_augmented_split": 0.5112,
+  "augmented": 1250,
+  "truncated": 14,
+  "think_unclosed": 13,
+  "empty_extraction": 0,
+  "lenient_correct": 1610,
+  "lenient_overall": 0.644,
+  "lenient_human": 0.6208,
+  "lenient_augmented": 0.6672,
+  "manifest_sha256": "c8f7c2be1ab0190af876c3c61c7212a356c50b61069f88f90dd5c0e43b149f68",
+  "scoring_addendum": "/home/rebecca/qwen38-27b-vero-chartqa-20261023/code/scoring-addendum-v1.json",
+  "scoring_addendum_sha256": "2f6a8176ad86771cefd03d3c248dd3cbd42d00181d58584ac2290c2da618a3ae",
+  "manifest": "/home/rebecca/qwen38-27b-vero-chartqa-20261023/code/manifest.json",
+  "generations": "/home/rebecca/qwen38-27b-vero-chartqa-20261023/results/generations.jsonl",
+  "generations_sha256": "225a78a6266ddc0c3b4aac33d0a36933a0a42724bedc5233fe613a41ea5d811a",
+  "generations_uri": "gs://rebecca_east5/evals/qwen38-27b-vero-chartqa-20261023/c8f7c2be1ab0/generations.jsonl",
+  "model": "Qwen/Qwen3.8-27B@1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "shots": 0,
+  "max_new_tokens": 16384,
+  "metric": "relaxed accuracy (Vero chartqa_reasoning)",
+  "wandb": "https://wandb.ai/yec01764/qwen38-vero-chartqa/runs/fe2fa866",
+  "completed_at": 1792831661.896946
+ }
+}

@@ -1,0 +1,1 @@
+Memory fix staged; exact CPU parameter and RNG parity passed. Production retry has NOT launched. Automatic approval review requires explicit approval to retry after the three-failure recovery pause. Candidate: gemma4-base-grpo-production-20260919-r2, fresh base, 233 updates, Europe v6e-8. Prior failure count stays 3 until measured optimizer progress.

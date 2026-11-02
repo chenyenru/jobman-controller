@@ -1,0 +1,67 @@
+{
+  "experiment_id": "posttraining88k-rlvr-grpo-20260905",
+  "state": "WAITING_PRODUCTION_VALIDATION",
+  "reason": "User authorized v5p-128 topology port on 2026-09-07. Validate all 16 hosts, the unchanged full-mixture schedule, and exact optimizer-state resume before production launch.",
+  "reserved_resource_id": "suspended-refresh-east5a-v5p128-x2-20260905-r1:0",
+  "tpu_name": "rebecca-jobman-suspended-refresh-east5a-v5p128-x2-20260905-r1-1",
+  "project": "vision-mix",
+  "zone": "us-east5-a",
+  "accelerator": "v5p-128",
+  "dataset": {
+    "repo_id": "dureduck/PostTraining8.8K",
+    "revision": "c4ac8104b9e6114899b973e4fe57ee3b741f072f",
+    "train_rows": 8447,
+    "validation_rows": 445,
+    "visibility": "preserve existing private dataset visibility",
+    "receipt": "/home/rebecca/repo/AfterPretraining/data/publish/posttraining_8_8k/published.json"
+  },
+  "starting_model": {
+    "repo_id": "allenai/Olmo-3-1025-7B",
+    "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+    "tokenizer_repo_id": "allenai/Olmo-3-7B-Think-SFT",
+    "tokenizer_revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66"
+  },
+  "training_schedule": {
+    "unique_rows": 8447,
+    "scheduled_rows": 8448,
+    "global_prompt_batch": 8,
+    "optimizer_updates": 1056,
+    "learning_rate": 1e-6,
+    "kl_beta": 0.04,
+    "completion_tokens": 1792,
+    "prompt_cap": 1799,
+    "prompt_measurement_receipt": "/home/rebecca/controller/four-experiments-20260905/rlvr-prompt-measurement-20260906.json",
+    "padding_policy": "Repeat exactly one deterministic canonical row with normal GRPO weight; record its ID in the run manifest.",
+    "checkpoint_interval_updates": 25
+  },
+  "durability": {
+    "regional_checkpoint_prefix": "gs://rebecca_east5/afterpretraining/rlvr/olmo3-base-posttraining88k-20260906-r1",
+    "regional_checkpoint_policy": "immutable step-numbered full optimizer checkpoints in the verified US-EAST5 bucket; deterministic metadata reads only, no prefix listings",
+    "public_final_model_repo": "dureduck/Olmo-3-7B-PostTraining8K-RLVR-GRPO",
+    "public_final_model_policy": "upload the validated final model directly from the producing East5 TPU to Hugging Face; do not relay through another GCP region"
+  },
+  "deployment": {
+    "contract": "rlvr-east5-v5p128-controller-v1",
+    "preparation_deadline_seconds": 7200,
+    "launch_barrier_seconds": 300,
+    "source": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr-artifacts-v5p128-20260907-r1/rlvr-source.tar.gz",
+      "sha256": "eb5146e76b5d63f3777fc6addf7cf8bfbcf544b2670211c00f4c20c4cbfef723"
+    },
+    "config": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr-artifacts-v5p128-20260907-r1/rlvr-config.json",
+      "sha256": "7744c6d746f86d0ce7a864158ea78803b56e87351ad6b5d772cffac74fdcb1d1"
+    },
+    "controller_launcher": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr-artifacts-v5p128-20260907-r1/controller-launcher.py",
+      "sha256": "148941d8417f79f1d1fd7d6d4a5afd068a7bc98ea9f43b3aefc862a377a05ab6"
+    }
+  },
+  "spot_recovery": {
+    "policy": "After a positively LOST attempt, resume only from the newest exact completed cadence marker at or below trustworthy progress, selected and revalidated on the replacement East5 TPU. Never list checkpoint prefixes or cold-restart after prior progress.",
+    "first_takeover_checkpoint": 25,
+    "pre_step_25_behavior": "Fail closed and wait for user direction; no automatic cold restart."
+  },
+  "storage_policy": "No cross-region Google Cloud Storage access. Fetch model and dataset from Hugging Face. Keep transient logs and fine-grained recovery state TPU-local; choose durable checkpoint publication cadence during training configuration.",
+  "launch_authorization": "User explicitly authorized porting this RLVR experiment to the named East5 v5p-128 on 2026-09-07. One logical training run; preserve global prompt batch 8 and 1056 optimizer updates. Launch only after fresh all-16-worker ownership checks and topology-specific full-mixture/exact-resume validation. No prior production claim exists; do not stop or delete TPU capacity."
+}

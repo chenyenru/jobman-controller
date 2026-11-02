@@ -1,0 +1,21 @@
+{
+  "at": 1789692811.8219438,
+  "state": "INITIAL_AND_STEP_ONE_PIPELINES_CONNECTED",
+  "tests_passed": 6,
+  "live_validated": false,
+  "tpu_smoke_passed": false,
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/validate_and_dispatch.py",
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/validate_and_dispatch.py --run-id EXISTING_SFT_CLAIM --restore-step 1",
+  "required_before_command": "Initial smoke successful, durable step-one receipt indexed, same-claim restore1 attempt prepared",
+  "bounds_seconds": {
+    "handoff": 150,
+    "preflight": 660,
+    "collection": 360,
+    "dispatch": 150
+  },
+  "automatic_launch": false,
+  "remaining": [
+    "Live exact-topology smoke and native restore validation",
+    "Production checkpoint cadence"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "manifest_sha256": "f71a27f78565fd429e20d048d459d6954e7523f093abb1daae34305697120c1d",
+  "items": 207,
+  "max_new_tokens": 4096,
+  "finished": 56,
+  "still_truncated": 151,
+  "still_truncated_looping": 103,
+  "correct": 33.0,
+  "correct_among_newly_finished": 32.0,
+  "extraction_failures": 146,
+  "by_2048_loop_label": {
+    "looping": {
+      "n": 58,
+      "finished": 17,
+      "correct": 9.0
+    },
+    "not_looping": {
+      "n": 149,
+      "finished": 39,
+      "correct": 24.0
+    }
+  },
+  "newly_finished_tokens": {
+    "p50": 2369,
+    "p90": 3791,
+    "max": 4048,
+    "within_2560": 32,
+    "within_3072": 42,
+    "within_3584": 47
+  },
+  "full_set_projection": {
+    "correct_at_2048": 322.0,
+    "correct_at_4096": 352.0,
+    "truncated_at_2048": 207,
+    "truncated_at_4096": 151,
+    "total": 601
+  },
+  "prefix_matches_2048_run": 0,
+  "generation_seconds_per_rank": [
+    327.4559931755066,
+    328.08539390563965,
+    326.9767849445343,
+    327.4458830356598,
+    316.5178782939911,
+    328.2442669868469,
+    327.9386668205261,
+    327.90003180503845
+  ],
+  "uploads": [
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-0.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-1.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-2.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-3.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-4.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-5.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-6.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/diag4096/rank-7.jsonl"
+  ],
+  "observed_at": 1791527458.5112832
+}

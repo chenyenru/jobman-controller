@@ -1,0 +1,9 @@
+include: cv_bench_reasoning_samplingq3.yaml
+
+task: "cv_bench_reasoning_samplingq3_free_response"
+doc_to_text: !function utils.cv_bench_doc_to_text_free_response
+process_results: !function utils.cv_bench_process_results_free_response
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "Answer the question with the value directly."

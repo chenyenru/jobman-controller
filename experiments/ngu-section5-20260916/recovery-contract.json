@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "logical_workload": "qwen3-4b-base-deepscaler32-20260916",
+  "availability_check_interval_seconds": 45,
+  "transport_timeout_seconds": 180,
+  "single_active_placement": true,
+  "resource_id": "europe-west4-v6e8-extra-20260914:0",
+  "required_accelerator": "v6e-8",
+  "workers": 1,
+  "devices": 8,
+  "protocol": "/home/rebecca/ngu-section5-20260916/protocol-v4.json",
+  "prepare_adapter": "/home/rebecca/ngu-section5-20260916/prepare.py",
+  "launch_adapter": "/home/rebecca/ngu-section5-20260916/wrapper.py",
+  "result_resume": "Deterministic problem-00000 through problem-09999 JSON files; reuse only identical protocol hashes; completed samples never intentionally discarded",
+  "replacement_policy": "Fail closed until exact identity, trusted SSH, matching runtime/source hashes, pinned base checkpoint, exclusive claim, and all eight devices idle are verified. No trust bootstrap or credential staging is authorized beyond the requested destination.",
+  "unsupported_recovery_blocker": "Fresh replacement runtime/SSH trust provisioning is not implemented by this workload adapter; keep results and pending work and report RECOVERY_BLOCKED. Do not label the verification loop automatic launch."
+}

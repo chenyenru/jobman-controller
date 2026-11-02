@@ -1,0 +1,54 @@
+{
+  "checked_at": 1789625310.1639555,
+  "fake_bucket_regression_tests": 11,
+  "native_checkpoint_transport": {
+    "status": "CPU_NATIVE_TRANSPORT_NEXT_UPDATE_PASSED",
+    "jax": "0.11.0",
+    "checkpoint_source": "/home/rebecca/repo/qwen3vl-tpu/vendor/tunix/tunix/sft/checkpoint_manager.py",
+    "limits": "Native Tunix tiny CPU fixture with in-memory object transport; identical model/Adam state and next update after downloaded checkpoint restore. Not full-model TPU or live GCS validation."
+  },
+  "live_gcs_validated": false,
+  "tpu_smoke_validated": false,
+  "source_sha256": {
+    "regional_checkpoint.py": "31948d362cabcb42ec8d5ce682610ea30f4f08d54ba29cad6db06e277dc671fd",
+    "test_regional_checkpoint.py": "51ecf03eaf817b193bb83d31a8b49eab40628cbdd377891677575662c310ac24",
+    "check_checkpoint_transport.py": "b0f4074f4828c0a7c272143e69483713d6e26294cd006467893e7af37677043b"
+  },
+  "worker_lifecycle_tests": 7,
+  "worker_integration_checked_at": 1789625992.6880164,
+  "worker_source_sha256": {
+    "checkpoint_lifecycle.py": "e795de32e735c2983bec10ac7f2f1534d9e7cb13446613dd85eaf206e36f162a",
+    "run_train.py": "4cb24510278551c3959c24f195cbd1c71867a67c40586e5a15aef769fac84b87",
+    "tracked_entry.py": "7c58dc74f259b7953da346971a123165afd0075baf1b7615495a7f87ba00d042",
+    "smoke_v6e8.sh": "a80257d56d06e0ca8d50b9fb9f641d097c9aa0ecbab996cfd16c5b77ba6c864e",
+    "test_checkpoint_lifecycle.py": "377411be3276c18d58e065b95943d4466d320c08ce777cce9817906f9fccfce6"
+  },
+  "controller_receipt_tests": 5,
+  "physical_identity_tests": 4,
+  "controller_checked_at": 1789626840.355296,
+  "controller_source_sha256": {
+    "controller_receipts.py": "a2bfb26573f646378037a5b2ab1314f0d55dba0e0c380a4c8ede41d3a458b67d",
+    "collect_receipt.py": "401403351e8acd1297ac072732c480d7d246b653d43396afb8e37de4acd71703",
+    "test_controller_receipts.py": "254840082cac2550a9f0b294d87077cb82c6ed38e2d75f8bfb89fa5b502a1c8c",
+    "test_collect_receipt.py": "52a7cae7545af710125fb2e0f5976cb8ff727b1b6265a4f4cf42bd0250cea35b"
+  },
+  "actual_tracked_wrapper_fixture": "passed",
+  "actual_tracked_wrapper_checked_at": 1789627094.1241286,
+  "exact_pinned_native_checkpoint": {
+    "status": "CPU_NATIVE_TRANSPORT_NEXT_UPDATE_PASSED",
+    "jax": "0.11.0",
+    "checkpoint_source": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/runtime-source-review/tunix-pinned/checkpoint_manager.py",
+    "limits": "Native Tunix tiny CPU fixture with in-memory object transport; identical model/Adam state and next update after downloaded checkpoint restore. Not full-model TPU or live GCS validation.",
+    "checked_at": 1789637396.2476401,
+    "strict_restore_hook_included": true,
+    "guard_tests_passed": 2,
+    "tunix_revision": "c4ec573d29e4c3a3955b348256d464b119c8a6d1",
+    "source_sha256": {
+      "native_restore.py": "0957e0d60dda1dd5cd4ce5d461ee27f5d45e491e263cf412a1e9d99d565887db",
+      "run_train.py": "92ec384fd610b463b8da2b8ee094b829ccf1b82a504d645644d18627acbd76d2",
+      "check_pinned_checkpoint_transport.py": "776fb5bd91abfab490f9aa546efc2d5425b83fa9f31ea11d91333d9df4e99124",
+      "runtime-source-review/tunix-pinned/checkpoint_manager.py": "c609aa5caab2c30a34615cc48944a31d91ac83cdbb786657b6eb113ca3b7a211",
+      "runtime-source-review/tunix-pinned/checkpoint_options.py": "4a656b32f1794f05d407451e012de835e0bee4de9ac3b61e0a64237ae618b5e3"
+    }
+  }
+}

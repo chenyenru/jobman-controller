@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-09-16T06:30:35.403737+00:00",
+  "job": "gemma4-base-grpo-v6e8-host-optimizer-smoke-20260916-r6",
+  "resource": "us-east5-v6e-8-machine:0",
+  "tpu": "rebecca-us-east5-v6e-8-machine-7",
+  "region": "us-east5",
+  "accelerator": "v6e-8",
+  "workers": 1,
+  "devices": 8,
+  "mode": "one-update-smoke-only",
+  "model": "Gemma4 26B-A4B base",
+  "checkpoint": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/items",
+  "checkpoint_step": 0,
+  "batch_prompts": 32,
+  "generations_per_prompt": 8,
+  "actor_microbatch_prompts": 1,
+  "reference_microbatch_expanded_sequences": 8,
+  "rollout_microbatch_prompts": 16,
+  "actor_mesh": {
+    "fsdp": 4,
+    "tp": 2,
+    "ep": 1
+  },
+  "rollout_mesh": {
+    "dp": 1,
+    "tp": 2,
+    "ep": 4
+  },
+  "prompt_tokens": 256,
+  "new_tokens": 1024,
+  "total_context": 1280,
+  "active_sequences": 4,
+  "kv_blocks": 64,
+  "kv_page_size": 128,
+  "adam_and_gradient_accumulation": "CPU",
+  "weight_dtype": "bfloat16",
+  "accumulator_dtype": "float32",
+  "wandb_project": "gsm8k-grpo-maxtext-tunix",
+  "production_authorized": false,
+  "source_sha256": {
+    "host_offload.py": "ca8e57ac7fc386cadc467d3d2726a6851e5cf50f7c8495579d754538282b1385",
+    "memory_diagnostic.py": "7b0e552c835b09aa5f3e53688673fe52e3669538fdfe4edab7591ab9d6d5e0dd",
+    "runtime_patch.py": "68ff466b3ea5caa8178ac6fa8bfc0076fe06162919d64d54ff804c8eda8c5164",
+    "run_nonpathways.sh": "b42effb931ad7c5dc67286ac60fad76c99758958dc86d071c8eac5d3077d0990",
+    "launch_gemma_host_smoke.py": "bce387a3992055f145b936b9056b0e82eef84de392d256dd69f95edcb33bd0e5",
+    "launch_gemma_v6e8_smoke.py": "91d89c9efc4782a13a94676eaa6b04f610064b740e1fa1f560a6534b7c5cfd8f",
+    "test_host_offload.py": "9507ef27767793ee7295dc86f001c36d8a14817a41468989f9ee586ae25de606",
+    "retry_gemma_host_smoke.py": "f0e1e013d885979e5b60b885904d916ea154b6306bd0b4006b5fc75ce13726d6"
+  },
+  "checks": {
+    "actor_batch_divisibility": true,
+    "reference_batch_divisibility": true,
+    "rollout_batch_divisibility": true,
+    "kv_capacity": true,
+    "attention_tiles": true,
+    "cpu_numerical_tests_passed": 19,
+    "donation_tests_passed": 10
+  },
+  "runtime_resolved_configuration": "Capture exact Config param dump from worker log; verify derived fields before declaring smoke passed.",
+  "retry": "same exclusive claim; r5 failed with zero updates; only buffer donation changed"
+}

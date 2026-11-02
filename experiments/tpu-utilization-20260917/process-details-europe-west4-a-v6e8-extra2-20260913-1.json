@@ -1,0 +1,88 @@
+{
+  "resource_id": "europe-west4-a-v6e8-extra2-20260913:1",
+  "identity": {
+    "tpu_name": "rebecca-europe-west4-a-v6e8-machine-2-r-rfbd4770e39c1f8c1e2ec",
+    "generation": 21,
+    "queue_name": "europe-west4-a-v6e8-extra2-20260913",
+    "config_hash": "fa35e4814d9a596e5d9487a7479397f7552c5256c6b42e96994386d23b1e1583",
+    "project": "vision-mix",
+    "zone": "europe-west4-a",
+    "accelerator": "v6e-8"
+  },
+  "cloud_node_id": "8158810171754050843",
+  "checked_at": 1789675668.4921162,
+  "workers": [
+    {
+      "observed_at": 1789675670.263961,
+      "process_details": [
+        {
+          "pid": 2817,
+          "exe": "/usr/bin/python3.10",
+          "cwd": "/",
+          "path_arguments": [
+            "/usr/bin/python3",
+            "/usr/share/unattended-upgrades/unattended-upgrade-shutdown"
+          ],
+          "cgroup": "0::/system.slice/unattended-upgrades.service\n",
+          "start_ticks": "1397"
+        },
+        {
+          "pid": 3992,
+          "exe": "/usr/bin/python3.10",
+          "cwd": "/",
+          "path_arguments": [
+            "/usr/bin/python3",
+            "/usr/bin/networkd-dispatcher"
+          ],
+          "cgroup": "0::/system.slice/networkd-dispatcher.service\n",
+          "start_ticks": "1601"
+        },
+        {
+          "pid": 5328,
+          "exe": "/usr/bin/dash",
+          "cwd": "/",
+          "path_arguments": [
+            "/bin/sh",
+            "/var/scripts/bootstrap-agent.sh"
+          ],
+          "cgroup": "0::/system.slice/cloud-ssa-agents.service\n",
+          "start_ticks": "1924"
+        },
+        {
+          "pid": 6573,
+          "exe": "/bin/dash",
+          "cwd": "/",
+          "path_arguments": [
+            "/bin/sh"
+          ],
+          "cgroup": "0::/system.slice/docker-6ff1b0458199aefb4d05043326b2867b3bca9e59d1722d6d153da3055f2f931e.scope\n",
+          "start_ticks": "4972"
+        },
+        {
+          "pid": 6619,
+          "exe": "/bin/bash",
+          "cwd": "/",
+          "path_arguments": [
+            "/collectd/run.sh"
+          ],
+          "cgroup": "0::/system.slice/docker-6ff1b0458199aefb4d05043326b2867b3bca9e59d1722d6d153da3055f2f931e.scope\n",
+          "start_ticks": "4979"
+        },
+        {
+          "pid": 6632,
+          "exe": "/opt/collectd/sbin/collectd",
+          "cwd": "/opt/collectd/var/lib/collectd",
+          "path_arguments": [
+            "/opt/collectd/sbin/collectd",
+            "/opt/collectd/etc/collectd.conf"
+          ],
+          "cgroup": "0::/system.slice/docker-6ff1b0458199aefb4d05043326b2867b3bca9e59d1722d6d153da3055f2f931e.scope\n",
+          "start_ticks": "4984"
+        }
+      ]
+    }
+  ],
+  "verified_idle": false,
+  "physical_identity_rechecked": true,
+  "completed_at": 1789675670.5481613
+}

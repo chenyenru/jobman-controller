@@ -1,0 +1,13 @@
+[Unit]
+Description=Qwen3.8-27B teacher SFT traces (Vero-600k chart/OCR + spatial, manifest v1 8c2edbee; qwen38-27b-vero-sft-traces-20261024; us-east5 pool TOP + Europe)
+
+[Service]
+WorkingDirectory=/home/rebecca/qwen38-27b-vero-sft-traces-20261024
+ExecStart=/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/venv/bin/python -u /home/rebecca/qwen38-27b-vero-sft-traces-20261024/code/supervisor.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/qwen38-27b-vero-sft-traces-20261024/supervisor.log
+StandardError=append:/home/rebecca/qwen38-27b-vero-sft-traces-20261024/supervisor.log
+
+[Install]
+WantedBy=default.target

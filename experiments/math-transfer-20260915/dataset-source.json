@@ -1,0 +1,419 @@
+{
+  "_id": "65036d0869558920757dd01e",
+  "id": "EleutherAI/hendrycks_math",
+  "author": "EleutherAI",
+  "sha": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+  "lastModified": "2025-01-12T19:39:12.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "license:mit",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nMATH dataset from https://github.com/hendrycks/math\n\n\t\n\t\t\n\t\n\t\n\t\tCitation Information\n\t\n\n@article{hendrycksmath2021,\n  title={Measuring Mathematical Problem Solving With the MATH Dataset},\n  author={Dan Hendrycks and Collin Burns and Saurav Kadavath and Akul Arora and Steven Basart and Eric Tang and Dawn Song and Jacob Steinhardt},\n  journal={NeurIPS},\n  year={2021}\n}\n\n",
+  "downloads": 234899,
+  "likes": 110,
+  "cardData": {
+    "license": "mit",
+    "dataset_info": [
+      {
+        "config_name": "algebra",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 955021,
+            "num_examples": 1744
+          },
+          {
+            "name": "test",
+            "num_bytes": 648291,
+            "num_examples": 1187
+          }
+        ],
+        "download_size": 858300,
+        "dataset_size": 1603312
+      },
+      {
+        "config_name": "counting_and_probability",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 667385,
+            "num_examples": 771
+          },
+          {
+            "name": "test",
+            "num_bytes": 353803,
+            "num_examples": 474
+          }
+        ],
+        "download_size": 504386,
+        "dataset_size": 1021188
+      },
+      {
+        "config_name": "geometry",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 1077241,
+            "num_examples": 870
+          },
+          {
+            "name": "test",
+            "num_bytes": 523126,
+            "num_examples": 479
+          }
+        ],
+        "download_size": 813223,
+        "dataset_size": 1600367
+      },
+      {
+        "config_name": "intermediate_algebra",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 1157476,
+            "num_examples": 1295
+          },
+          {
+            "name": "test",
+            "num_bytes": 795070,
+            "num_examples": 903
+          }
+        ],
+        "download_size": 969951,
+        "dataset_size": 1952546
+      },
+      {
+        "config_name": "number_theory",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 595793,
+            "num_examples": 869
+          },
+          {
+            "name": "test",
+            "num_bytes": 349455,
+            "num_examples": 540
+          }
+        ],
+        "download_size": 490656,
+        "dataset_size": 945248
+      },
+      {
+        "config_name": "prealgebra",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 715611,
+            "num_examples": 1205
+          },
+          {
+            "name": "test",
+            "num_bytes": 510195,
+            "num_examples": 871
+          }
+        ],
+        "download_size": 651355,
+        "dataset_size": 1225806
+      },
+      {
+        "config_name": "precalculus",
+        "features": [
+          {
+            "name": "problem",
+            "dtype": "string"
+          },
+          {
+            "name": "level",
+            "dtype": "string"
+          },
+          {
+            "name": "type",
+            "dtype": "string"
+          },
+          {
+            "name": "solution",
+            "dtype": "string"
+          }
+        ],
+        "splits": [
+          {
+            "name": "train",
+            "num_bytes": 816245,
+            "num_examples": 746
+          },
+          {
+            "name": "test",
+            "num_bytes": 552893,
+            "num_examples": 546
+          }
+        ],
+        "download_size": 595986,
+        "dataset_size": 1369138
+      }
+    ],
+    "configs": [
+      {
+        "config_name": "algebra",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "algebra/train-*"
+          },
+          {
+            "split": "test",
+            "path": "algebra/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "counting_and_probability",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "counting_and_probability/train-*"
+          },
+          {
+            "split": "test",
+            "path": "counting_and_probability/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "geometry",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "geometry/train-*"
+          },
+          {
+            "split": "test",
+            "path": "geometry/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "intermediate_algebra",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "intermediate_algebra/train-*"
+          },
+          {
+            "split": "test",
+            "path": "intermediate_algebra/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "number_theory",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "number_theory/train-*"
+          },
+          {
+            "split": "test",
+            "path": "number_theory/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "prealgebra",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "prealgebra/train-*"
+          },
+          {
+            "split": "test",
+            "path": "prealgebra/test-*"
+          }
+        ]
+      },
+      {
+        "config_name": "precalculus",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "precalculus/train-*"
+          },
+          {
+            "split": "test",
+            "path": "precalculus/test-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "algebra/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "algebra/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "counting_and_probability/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "counting_and_probability/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "geometry/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "geometry/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "intermediate_algebra/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "intermediate_algebra/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "number_theory/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "number_theory/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "prealgebra/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "prealgebra/train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "precalculus/test-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "precalculus/train-00000-of-00001.parquet"
+    }
+  ],
+  "createdAt": "2023-09-14T20:28:56.000Z",
+  "usedStorage": 36690722
+}

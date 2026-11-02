@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-39530",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676721.7234576,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 208,
+  "total_tokens": 530,
+  "completion_tokens": 322,
+  "completion_tokens_details": {
+   "reasoning_tokens": 162
+  }
+ },
+ "id": "chatcmpl-47ecff82-8846-9b17-8cd3-21275f11b17e",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "43"
+ },
+ "content": "The quarters are worth \\$10.00, so there are:\n\n\\[\n10.00 \\div 0.25 = 40 \\text{ quarters}\n\\]\n\nThe nickels are worth \\$10.00, so there are:\n\n\\[\n10.00 \\div 0.05 = 200 \\text{ nickels}\n\\]\n\nThe pennies are worth \\$10.00, so there are:\n\n\\[\n10.00 \\div 0.01 = 1000 \\text{ pennies}\n\\]\n\nTotal coins:\n\n\\[\n40 + 200 + 1000 = 1240\n\\]\n\nProbability of choosing a quarter:\n\n\\[\n\\frac{40}{1240} = \\frac{1}{31}\n\\]\n\n\\[\n\\boxed{\\frac{1}{31}}\n\\]",
+ "reasoning": "We need answer problem. Need think step by step but final answer within boxed. We need solve. Let's parse.\n\nJar contains quarters, nickels, pennies. The value of quarters is $10.00. Value of nickels $10.00. Value pennies $10.00. Random chooses one coin. Probability quarter?\n\nNeed number coins of each. Quarters value $10 = 1000 cents /25 = 40 quarters. Nickels: $10 = 1000 cents /5 = 200 nickels. Pennies: $10 = 1000 cents /1 = 1000 pennies. Total coins = 1240. Probability = 40/1240 = 1/31. Need perhaps step by step and final \\boxed{1/31}.",
+ "n_stream_chunks": 313,
+ "started_at": 1792676717.3324163,
+ "latency_s": 4.39,
+ "time_to_first_token_s": 0.34
+}

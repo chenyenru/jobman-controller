@@ -1,0 +1,169 @@
+# Copyright 2023–2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""
+Utilities for monitoring and recording job's goodput.
+
+This module provides methods to monitor and record goodput metrics
+to various logging platforms, including cloud logging and TensorBoard.
+"""
+
+import contextlib
+import jax
+from enum import Enum
+from maxtext.utils import max_logging
+from maxtext.common.gcloud_stub import goodput_modules
+
+goodput, monitoring, _GOODPUT_STUB = goodput_modules()
+
+
+class GoodputEvent(Enum):
+  JOB = "job"
+  TPU_INIT = "tpu_init"
+  TRAINING_PREPARATION = "training_preparation"
+  DATA_LOADING = "data_loading"
+  STEP = "step"
+
+
+# Recorder method name constants for explicit job start/end recording.
+# Derived from the enum so they stay in sync if the value ever changes.
+RECORD_JOB_START_TIME = f"record_{GoodputEvent.JOB.value}_start_time"
+RECORD_JOB_END_TIME = f"record_{GoodputEvent.JOB.value}_end_time"
+
+
+def _construct_goodput_monitor(config, common_kwargs):
+  """Constructs a GoodputMonitor, preferring the elastic-aware monitor when applicable."""
+  if config.elastic_enabled:
+    try:
+      from maxtext.utils import elastic_utils  # pylint: disable=import-outside-toplevel
+
+      if elastic_utils.should_use_elastic(config):
+        from ml_goodput_measurement import monitoring_elastic  # pylint: disable=import-outside-toplevel
+
+        monitor = monitoring_elastic.ElasticGoodputMonitor(include_slice_efficiency=True, **common_kwargs)
+        max_logging.log(f"Goodput: using ElasticGoodputMonitor for job: {config.run_name}")
+        return monitor
+    except Exception as e:  # pylint: disable=broad-exception-caught
+      max_logging.log(f"Goodput: could not create elastic goodput monitor, falling back to base monitor: {e}")
+
+  monitor = monitoring.GoodputMonitor(pathway_enabled=config.enable_pathways_goodput, **common_kwargs)
+  max_logging.log(f"Goodput: using GoodputMonitor for job: {config.run_name}")
+  return monitor
+
+
+@contextlib.contextmanager
+def maybe_monitor_goodput(config):
+  """Monitor cumulative goodput if enabled on the lead host.
+
+  When the goodput module is stubbed or monitoring is disabled, this
+  becomes a lightweight no-op context manager.
+  """
+  if _GOODPUT_STUB:
+    if config.monitor_goodput and jax.process_index() == 0:
+      max_logging.log("[GOODPUT NO-OP] monitoring disabled (decoupled stub).")
+    yield
+    return
+  if not config.monitor_goodput or jax.process_index() != 0:
+    yield
+    return
+  goodput_monitor = None
+  try:
+    if config.report_performance_metric_for_gcp_monitoring:
+      config.enable_gcp_step_deviation_metrics = False
+
+    gcp_options = monitoring.GCPOptions(
+        enable_gcp_goodput_metrics=config.enable_gcp_goodput_metrics,
+        enable_gcp_step_deviation_metrics=config.enable_gcp_step_deviation_metrics,
+    )
+
+    common_kwargs = {
+        "job_name": config.run_name,
+        "logger_name": f"goodput_{config.run_name}",
+        "tensorboard_dir": config.tensorboard_dir,
+        "upload_interval": config.goodput_upload_interval_seconds,
+        "monitoring_enabled": True,
+        "include_badput_breakdown": True,
+        "include_step_deviation": config.monitor_step_time_deviation,
+        "step_deviation_interval_seconds": config.step_deviation_interval_seconds,
+        "gcp_options": gcp_options,
+    }
+
+    goodput_monitor = _construct_goodput_monitor(config, common_kwargs)
+    goodput_monitor.start_goodput_uploader()
+    max_logging.log("Started Goodput upload to Tensorboard & GCM in the background!")
+    yield
+  finally:
+    if goodput_monitor:
+      goodput_monitor.stop_goodput_uploader()
+      max_logging.log("Flushed final metrics and safe exited from Goodput monitoring.")
+
+
+@contextlib.contextmanager
+def maybe_record_goodput(recorder, event_name, *args):
+  """Record goodput if `enable_goodput_recording=True`.
+
+  The end-time event is only recorded when the wrapped block exits without
+  raising an exception (i.e. the event truly completed).  Callers that need
+  explicit end-time control — e.g. GoodputEvent.JOB under elastic training
+  where the elastic manager may suppress the JAX exception internally —
+  should call record_goodput directly rather than using this context manager.
+  """
+  record_goodput(recorder, f"record_{event_name.value}_start_time", *args)
+  completed = False
+  try:
+    yield
+    completed = True
+  finally:
+    if completed:
+      record_goodput(recorder, f"record_{event_name.value}_end_time", *args)
+
+
+def record_goodput(recorder, event_name, *args):
+  """Record goodput to cloud logging."""
+  if recorder:
+    record_func = getattr(recorder, event_name, None)
+    if record_func:
+      record_func(*args)
+
+
+def create_goodput_recorder(config):
+  """Create goodput recorder if `enable_goodput_recording=True`."""
+  if _GOODPUT_STUB:
+    if config.enable_goodput_recording and jax.process_index() == 0:
+      max_logging.log("[GOODPUT NO-OP] recorder skipped (decoupled stub).")
+    return None
+
+  if not config.enable_goodput_recording:
+    return None
+
+  logger_name = f"goodput_{config.run_name}"
+
+  # Detect if we should use the elastic-aware recorder
+  if config.elastic_enabled:
+    try:
+      from maxtext.utils import elastic_utils  # pylint: disable=import-outside-toplevel
+
+      if elastic_utils.should_use_elastic(config):
+        from ml_goodput_measurement import goodput_elastic  # pylint: disable=import-outside-toplevel
+
+        recorder = goodput_elastic.ElasticGoodputRecorder(config.run_name, logger_name, jax.process_index() == 0)
+        elastic_utils.record_slice_state(recorder)
+        max_logging.log(f"Goodput: created ElasticGoodputRecorder for job: {config.run_name}")
+        return recorder
+    except Exception as e:  # pylint: disable=broad-exception-caught
+      max_logging.log(f"Goodput: could not create elastic goodput recorder, falling back to base recorder: {e}")
+
+  recorder = goodput.GoodputRecorder(config.run_name, logger_name, jax.process_index() == 0)
+  max_logging.log(f"Goodput: created base GoodputRecorder for job: {config.run_name}")
+  return recorder

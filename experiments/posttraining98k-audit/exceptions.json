@@ -1,0 +1,812 @@
+[
+  {
+    "row": 321,
+    "id": "math:train_algebra_1771",
+    "gold": "(0, 1)",
+    "reasoning_answer": {
+      "raw": "(-2, 23), (0, 1)",
+      "normalized": "(-2,23),(0,1)",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "(0, 1)",
+      "normalized": "(0,1)",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Two parabolas are the graphs of the equations $y=2x^2-7x+1$ and $y=8x^2+5x+1$. Give all points where they intersect.  List the points in order of increasing $x$-coordinate, separated by semicolons.",
+    "reasoning": "To find the points where the parabolas \\( y = 2x^2 - 7x + 1 \\) and \\( y = 8x^2 + 5x + 1 \\) intersect, we set the equations equal to each other:\n\n\\[\n2x^2 - 7x + 1 = 8x^2 + 5x + 1\n\\]\n\nSubtracting \\(8x^2 + 5x + 1\\) from both sides, we get:\n\n\\[\n2x^2 - 7x + 1 - 8x^2 - 5x - 1 = 0\n\\]\n\nSimplifying the left side, we combine like terms:\n\n\\[\n-6x^2 - 12x = 0\n\\]\n\nFactoring out the common term \\(-6x\\):\n\n\\[\n-6x(x + 2) = 0\n\\]\n\nSetting each factor equal to zero gives the solutions:\n\n\\[\n-6x = 0 \\implies x = 0\n\\]\n\\[\nx + 2 = 0 \\implies x = -2\n\\]\n\nNext, we find the corresponding \\(y\\)-values for each \\(x\\) by substituting back into one of the original equations. Using \\( y = 2x^2 - 7x + 1 \\):\n\nFor \\( x = -2 \\):\n\\[\ny = 2(-2)^2 - 7(-2) + 1 = 8 + 14 + 1 = 23\n\\]\n\nFor \\( x = 0 \\):\n\\[\ny = 2(0)^2 - 7(0) + 1 = 1\n\\]\n\nVerifying with the other equation \\( y = 8x^2 + 5x + 1 \\) confirms the same \\(y\\)-values. Therefore, the points of intersection are \\((-2, 23)\\) and \\((0, 1)\\).\n\nListing the points in order of increasing \\(x\\)-coordinate, we have:\n\n\\[\n\\boxed{(-2, 23)};\\boxed{(0, 1)}\n\\]",
+    "reference_solution": "First, set the two equations equal to each other to get $2x^2-7x+1=8x^2+5x+1$. Combine like terms to get $6x^2+12x=0$. Then, we can divide by $6$ to get $x^2+2x=0$. To complete the square, we need to add $\\left(\\dfrac{2}{2}\\right)^2=1$ to both sides, giving $(x+1)^2=1$.\n\nSo we have $x+1=\\pm1$. Solving for $x$ gives us $x=-2$ or $0$. Using these in our original parabolas, we find the points of intersection to be $\\boxed{(-2, 23)}$ and $\\boxed{(0, 1)}$."
+  },
+  {
+    "row": 1918,
+    "id": "math:train_intermediate_algebra_1113",
+    "gold": "-2x-1",
+    "reasoning_answer": {
+      "raw": "2x + 1, -2x - 1",
+      "normalized": "2x+1,-2x-1",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "-2x - 1",
+      "normalized": "-2x-1",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Suppose $f(x) = x^2,$ and $g(x)$ is a polynomial such that $f(g(x)) = 4x^2 + 4x + 1$. Enter all possible polynomials $g(x),$ separated by commas.",
+    "reasoning": "Given \\( f(x) = x^2 \\) and \\( g(x) \\) is a polynomial such that \\( f(g(x)) = 4x^2 + 4x + 1 \\), we need to find all possible polynomials \\( g(x) \\).\n\nFirst, we know that \\( f(g(x)) = (g(x))^2 \\). Therefore, we have the equation:\n\\[\n(g(x))^2 = 4x^2 + 4x + 1\n\\]\n\nSince \\( g(x) \\) must be a polynomial, and the right-hand side is a quadratic polynomial, \\( g(x) \\) must be a linear polynomial. Assume \\( g(x) = ax + b \\). Then:\n\\[\n(ax + b)^2 = a^2x^2 + 2abx + b^2\n\\]\n\nEquating the coefficients of corresponding powers of \\( x \\), we get:\n1. \\( a^2 = 4 \\)\n2. \\( 2ab = 4 \\)\n3. \\( b^2 = 1 \\)\n\nSolving these equations:\n1. From \\( a^2 = 4 \\), we get \\( a = 2 \\) or \\( a = -2 \\).\n2. From \\( b^2 = 1 \\), we get \\( b = 1 \\) or \\( b = -1 \\).\n3. Using \\( 2ab = 4 \\), we get \\( ab = 2 \\).\n\nChecking the combinations:\n- If \\( a = 2 \\), then \\( b = 1 \\) because \\( 2 \\cdot 1 = 2 \\).\n- If \\( a = -2 \\), then \\( b = -1 \\) because \\( (-2) \\cdot (-1) = 2 \\).\n\nThus, the possible polynomials \\( g(x) \\) are \\( 2x + 1 \\) and \\( -2x - 1 \\).\n\nVerifying:\n- For \\( g(x) = 2x + 1 \\), \\( (2x + 1)^2 = 4x^2 + 4x + 1 \\).\n- For \\( g(x) = -2x - 1 \\), \\( (-2x - 1)^2 = 4x^2 + 4x + 1 \\).\n\nTherefore, the possible polynomials \\( g(x) \\) are \\(\\boxed{2x + 1}\\) and \\(\\boxed{-2x - 1}\\).",
+    "reference_solution": "Since $f(x)=x^2$, $f(g(x))=g(x)^2$. Therefore, $g(x)^2=4x^2+4x+1=(2x+1)^2$ and $g(x)=\\boxed{2x+1}$ or $g(x)=\\boxed{-2x-1}$."
+  },
+  {
+    "row": 2090,
+    "id": "math:train_intermediate_algebra_1486",
+    "gold": "-\\frac{5}{2}",
+    "reasoning_answer": {
+      "raw": "\\frac{1}{3}, -\\frac{5}{2}",
+      "normalized": "\\frac{1}{3},-\\frac{5}{2}",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "-\\frac{5}{2}",
+      "normalized": "-\\frac{5}{2}",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all $t$ such that $x-t$ is a factor of $6x^2+13x-5.$\n\nEnter your answer as a list separated by commas.",
+    "reasoning": "To find all values of \\( t \\) such that \\( x - t \\) is a factor of \\( 6x^2 + 13x - 5 \\), we use the Factor Theorem. This theorem states that if \\( x - t \\) is a factor, then substituting \\( x = t \\) into the polynomial results in zero. Therefore, we need to solve the quadratic equation:\n\n\\[ 6t^2 + 13t - 5 = 0 \\]\n\nUsing the quadratic formula \\( t = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\) where \\( a = 6 \\), \\( b = 13 \\), and \\( c = -5 \\):\n\n1. Compute the discriminant:\n   \\[\n   \\Delta = 13^2 - 4 \\cdot 6 \\cdot (-5) = 169 + 120 = 289\n   \\]\n2. The discriminant is a perfect square, \\( \\sqrt{289} = 17 \\).\n3. Substitute into the quadratic formula:\n   \\[\n   t = \\frac{-13 \\pm 17}{12}\n   \\]\n4. This gives two solutions:\n   \\[\n   t = \\frac{-13 + 17}{12} = \\frac{4}{12} = \\frac{1}{3}\n   \\]\n   \\[\n   t = \\frac{-13 - 17}{12} = \\frac{-30}{12} = -\\frac{5}{2}\n   \\]\n\nVerification by factoring the polynomial \\( 6x^2 + 13x - 5 \\):\n1. The polynomial factors as \\( (3x - 1)(2x + 5) \\).\n2. The roots are \\( x = \\frac{1}{3} \\) and \\( x = -\\frac{5}{2} \\), confirming the values of \\( t \\).\n\nThus, the values of \\( t \\) are \\(\\boxed{\\frac{1}{3}}\\) and \\(\\boxed{-\\frac{5}{2}}\\).",
+    "reference_solution": "From the Factor theorem, if $x-t$ is a factor of $ 6x^2+13x-5$ we know that\n$$6t^2+13t - 5 = 0$$Factoring gives us\n$$(2t+5)(3t-1) = 0$$Hence $t = \\boxed{\\frac{1}{3}}$ or $t = \\boxed{-\\frac{5}{2}}$."
+  },
+  {
+    "row": 2316,
+    "id": "math:train_intermediate_algebra_1964",
+    "gold": "9",
+    "reasoning_answer": {
+      "raw": "1, 9",
+      "normalized": "1,9",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "9",
+      "normalized": "9",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "In the complex plane, the graph of $|z - 3| = 2|z + 3|$ intersects the graph of $|z| = k$ in exactly one point.  Find all possible values of $k.$\n\nEnter all possible values, separated by commas.",
+    "reasoning": "To find the values of \\( k \\) where the circle \\( |z| = k \\) intersects the graph of \\( |z - 3| = 2|z + 3| \\) at exactly one point, we start by analyzing the given equations.\n\n1. The equation \\( |z| = k \\) represents a circle centered at the origin with radius \\( k \\).\n\n2. The equation \\( |z - 3| = 2|z + 3| \\) is an Apollonius circle. To convert this into a standard form, we substitute \\( z = x + yi \\):\n   \\[\n   \\sqrt{(x - 3)^2 + y^2} = 2 \\sqrt{(x + 3)^2 + y^2}\n   \\]\n   Squaring both sides and simplifying, we get:\n   \\[\n   (x - 3)^2 + y^2 = 4[(x + 3)^2 + y^2]\n   \\]\n   Expanding and simplifying:\n   \\[\n   x^2 - 6x + 9 + y^2 = 4x^2 + 24x + 36 + 4y^2\n   \\]\n   \\[\n   -3x^2 - 30x - 27 - 3y^2 = 0\n   \\]\n   Dividing by -3:\n   \\[\n   x^2 + 10x + 9 + y^2 = 0\n   \\]\n   Completing the square for \\( x \\):\n   \\[\n   (x + 5)^2 + y^2 = 16\n   \\]\n   This represents a circle centered at \\((-5, 0)\\) with radius 4.\n\n3. The distance between the centers of the circles \\( |z| = k \\) (center at \\((0, 0)\\)) and the Apollonius circle (center at \\((-5, 0)\\)) is 5. For the circles to be tangent, this distance must equal the sum or difference of their radii.\n\n4. For external tangency:\n   \\[\n   k + 4 = 5 \\implies k = 1\n   \\]\n\n5. For internal tangency:\n   \\[\n   |k - 4| = 5 \\implies k - 4 = 5 \\implies k = 9 \\quad (\\text{since } k \\text{ cannot be negative})\n   \\]\n\nThus, the possible values of \\( k \\) are \\(\\boxed{1}\\) and \\(\\boxed{9}\\).",
+    "reference_solution": "Let $z = x + yi,$ where $x$ and $y$ are real numbers.  Then the equation $|z - 3| = 2|z + 3|$ becomes\n\\[|x + yi - 3| = 2 |x + yi + 3|,\\]so\n\\[(x - 3)^2 + y^2 = 4[(x + 3)^2 + y^2].\\]This simplifies to $x^2 + 10x + y^2 + 9 = 0.$  Completing the square, we get\n\\[(x + 5)^2 + y^2 = 4^2.\\]This is the circle centered at $-5$ with radius 4.\n\n[asy]\nunitsize(0.4 cm);\n\ndraw(Circle((0,0),1),red);\ndraw(Circle((0,0),9),red);\n\ndraw(Circle((-5,0),4));\ndraw((-10.5,0)--(10.5,0));\ndraw((0,-10.5)--(0,10.5));\n\nlabel(\"$4$\", (-3,0), N);\nlabel(\"$4$\", (-7,0), N);\n\ndot(\"$-5$\", (-5,0), S);\n[/asy]\n\nThe graph of $|z| = k$ is a circle centered at the origin with radius $k.$  We see that the circles with radius $\\boxed{1}$ and $\\boxed{9}$ intersect the circle $(x + 5)^2 + y^2 = 4^2$ in exactly one point."
+  },
+  {
+    "row": 4128,
+    "id": "math:train_precalculus_1040",
+    "gold": "18",
+    "reasoning_answer": {
+      "raw": "12, 18",
+      "normalized": "12,18",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "18",
+      "normalized": "18",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "There are infinitely many positive integers $k$ which satisfy the equation\n\\[\\cos^2 (k^2 + 6^2)^\\circ = 1.\\]Enter the two smallest solutions, separated by commas.",
+    "reasoning": "To solve the equation \\(\\cos^2 (k^2 + 6^2)^\\circ = 1\\), we need \\(\\cos (k^2 + 36)^\\circ\\) to be either \\(1\\) or \\(-1\\). This implies that the angle \\((k^2 + 36)^\\circ\\) must be a multiple of \\(180^\\circ\\). Therefore, we need:\n\n\\[\nk^2 + 36 = 180n\n\\]\n\nfor some positive integer \\(n\\). Rearranging this equation, we get:\n\n\\[\nk^2 = 180n - 36\n\\]\n\nFactoring out 36, we have:\n\n\\[\nk^2 = 36(5n - 1)\n\\]\n\nTaking the square root of both sides, we find:\n\n\\[\nk = 6\\sqrt{5n - 1}\n\\]\n\nFor \\(k\\) to be an integer, \\(\\sqrt{5n - 1}\\) must also be an integer. Let \\(m = \\sqrt{5n - 1}\\), then:\n\n\\[\nm^2 = 5n - 1 \\implies 5n = m^2 + 1 \\implies n = \\frac{m^2 + 1}{5}\n\\]\n\nFor \\(n\\) to be an integer, \\(m^2 + 1\\) must be divisible by 5. This means \\(m^2 \\equiv -1 \\pmod{5}\\), which simplifies to \\(m^2 \\equiv 4 \\pmod{5}\\). The integers \\(m\\) that satisfy this are those congruent to 2 or 3 modulo 5. The smallest positive integers \\(m\\) are 2 and 3.\n\nSubstituting these values back, we get:\n\n- For \\(m = 2\\), \\(n = \\frac{2^2 + 1}{5} = 1\\) and \\(k = 6 \\times 2 = 12\\)\n- For \\(m = 3\\), \\(n = \\frac{3^2 + 1}{5} = 2\\) and \\(k = 6 \\times 3 = 18\\)\n\nVerifying these solutions:\n- For \\(k = 12\\), the angle is \\(12^2 + 36 = 180^\\circ\\), and \\(\\cos^2 180^\\circ = 1\\)\n- For \\(k = 18\\), the angle is \\(18^2 + 36 = 360^\\circ\\), and \\(\\cos^2 360^\\circ = 1\\)\n\nThus, the two smallest positive integer solutions are \\(\\boxed{12}\\) and \\(\\boxed{18}\\).",
+    "reference_solution": "Note that $\\cos^2 \\theta = 1$ if and only if $\\theta$ is a multiple of $180^\\circ.$  Thus, we seek $k$ so that\n\\[k^2 + 36 = 180n\\]for some nonnegative integer $n.$  Then\n\\[k^2 = 180n - 36 = 36 (5n - 1).\\]Hence, $k$ must be a multiple of 6.  We see that $k = 6$ does not work, but $k = \\boxed{12}$ and $k = \\boxed{18}$ work, so these are the two smallest solutions."
+  },
+  {
+    "row": 4152,
+    "id": "math:train_precalculus_1089",
+    "gold": "-3",
+    "reasoning_answer": {
+      "raw": "5, -3",
+      "normalized": "5,-3",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "-3",
+      "normalized": "-3",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all real numbers $k$ for which there exists a nonzero, 2-dimensional vector $\\mathbf{v}$ such that\n\\[\\begin{pmatrix} 1 & 8 \\\\ 2 & 1 \\end{pmatrix} \\mathbf{v} = k \\mathbf{v}.\\]Enter all the solutions, separated by commas.",
+    "reasoning": "To find all real numbers \\( k \\) for which there exists a nonzero, 2-dimensional vector \\( \\mathbf{v} \\) such that\n\\[\n\\begin{pmatrix} 1 & 8 \\\\ 2 & 1 \\end{pmatrix} \\mathbf{v} = k \\mathbf{v},\n\\]\nwe need to determine the eigenvalues of the given matrix. Eigenvalues \\( k \\) satisfy the characteristic equation \\(\\det(A - kI) = 0\\), where \\( A \\) is the matrix and \\( I \\) is the identity matrix.\n\nFirst, we compute the matrix \\( A - kI \\):\n\\[\nA - kI = \\begin{pmatrix} 1 - k & 8 \\\\ 2 & 1 - k \\end{pmatrix}.\n\\]\n\nNext, we find the determinant of this matrix:\n\\[\n\\det(A - kI) = (1 - k)(1 - k) - 8 \\cdot 2 = (1 - k)^2 - 16.\n\\]\n\nSetting the determinant equal to zero gives the characteristic equation:\n\\[\n(1 - k)^2 - 16 = 0.\n\\]\n\nExpanding and simplifying this equation:\n\\[\n(1 - k)^2 = 16 \\implies 1 - 2k + k^2 = 16 \\implies k^2 - 2k - 15 = 0.\n\\]\n\nSolving the quadratic equation \\( k^2 - 2k - 15 = 0 \\) using the quadratic formula \\( k = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\), where \\( a = 1 \\), \\( b = -2 \\), and \\( c = -15 \\):\n\\[\nk = \\frac{2 \\pm \\sqrt{4 + 60}}{2} = \\frac{2 \\pm 8}{2}.\n\\]\n\nThis gives the solutions:\n\\[\nk = \\frac{2 + 8}{2} = 5 \\quad \\text{and} \\quad k = \\frac{2 - 8}{2} = -3.\n\\]\n\nThus, the real numbers \\( k \\) for which there exists a nonzero vector \\( \\mathbf{v} \\) are \\(\\boxed{5}\\) and \\(\\boxed{-3}\\).",
+    "reference_solution": "Let $\\mathbf{v} = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$.  Then\n\\[\\begin{pmatrix} 1 & 8 \\\\ 2 & 1 \\end{pmatrix} \\mathbf{v} = \\begin{pmatrix} 1 & 8 \\\\ 2 & 1 \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} x + 8y \\\\ 2x + y \\end{pmatrix},\\]and\n\\[k \\mathbf{v} = k \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} kx \\\\ ky \\end{pmatrix}.\\]Thus, we want $k$, $x$, and $y$ to satisfy\n\\begin{align*}\nx + 8y &= kx, \\\\\n2x + y &= ky.\n\\end{align*}From the first equation, $(k - 1) x = 8y$.  If $x = 0$, then this equation implies $y = 0$.  But the vector $\\mathbf{v}$ is nonzero, so $x$ is nonzero.  From the second equation, $2x = (k - 1) y$.  Similarly, if $y = 0$, then this equation implies $x = 0$, so $y$ is nonzero.  We also see that $k \\neq 1$, because if $k = 1$, then $y = 0$, which again implies $x = 0$.\n\nHence, we can write\n\\[\\frac{x}{y} = \\frac{8}{k - 1} = \\frac{k - 1}{2}.\\]Cross-multiplying, we get $(k - 1)^2 = 16$.   Then $k - 1 = \\pm 4.$  Therefore, $k = \\boxed{5}$ or $k = \\boxed{-3}$.\n\nTo make sure that these values of $k$ work, we should check if the corresponding vector $\\mathbf{v}$ exists.  For $k = 5$, we can take $\\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$, and for $k = -3$, we can take $\\mathbf{v} = \\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}$, so both values of $k$ are possible."
+  },
+  {
+    "row": 4171,
+    "id": "math:train_precalculus_1149",
+    "gold": "150^\\circ",
+    "reasoning_answer": {
+      "raw": "30, 150",
+      "normalized": "30150",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "150",
+      "normalized": "150",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "The vectors $\\mathbf{a},$ $\\mathbf{b},$ and $\\mathbf{c}$ satisfy $\\|\\mathbf{a}\\| = \\|\\mathbf{b}\\| = 1,$ $\\|\\mathbf{c}\\| = 2,$ and\n\\[\\mathbf{a} \\times (\\mathbf{a} \\times \\mathbf{c}) + \\mathbf{b} = \\mathbf{0}.\\]If $\\theta$ is the angle between $\\mathbf{a}$ and $\\mathbf{c},$ then find all possible values of $\\theta,$ in degrees.",
+    "reasoning": "Given the vectors \\(\\mathbf{a}\\), \\(\\mathbf{b}\\), and \\(\\mathbf{c}\\) with \\(\\|\\mathbf{a}\\| = \\|\\mathbf{b}\\| = 1\\), \\(\\|\\mathbf{c}\\| = 2\\), and the equation \\(\\mathbf{a} \\times (\\mathbf{a} \\times \\mathbf{c}) + \\mathbf{b} = \\mathbf{0}\\), we need to find the possible values of the angle \\(\\theta\\) between \\(\\mathbf{a}\\) and \\(\\mathbf{c}\\).\n\nFirst, we use the vector triple product identity:\n\\[\n\\mathbf{a} \\times (\\mathbf{a} \\times \\mathbf{c}) = \\mathbf{a} (\\mathbf{a} \\cdot \\mathbf{c}) - \\mathbf{c} (\\mathbf{a} \\cdot \\mathbf{a})\n\\]\nSince \\(\\|\\mathbf{a}\\| = 1\\), we have \\(\\mathbf{a} \\cdot \\mathbf{a} = 1\\). Let \\(\\mathbf{a} \\cdot \\mathbf{c} = 2 \\cos \\theta\\) (because \\(\\|\\mathbf{a}\\| = 1\\) and \\(\\|\\mathbf{c}\\| = 2\\)). Substituting this into the equation, we get:\n\\[\n\\mathbf{a} \\times (\\mathbf{a} \\times \\mathbf{c}) = 2 \\cos \\theta \\mathbf{a} - \\mathbf{c}\n\\]\nThe given equation then becomes:\n\\[\n2 \\cos \\theta \\mathbf{a} - \\mathbf{c} + \\mathbf{b} = \\mathbf{0}\n\\]\nRearranging, we find:\n\\[\n2 \\cos \\theta \\mathbf{a} = \\mathbf{c} - \\mathbf{b}\n\\]\nTaking the magnitude of both sides, we have:\n\\[\n|2 \\cos \\theta| = \\|\\mathbf{c} - \\mathbf{b}\\|\n\\]\nCalculating the right-hand side, we use the formula for the magnitude of a vector difference:\n\\[\n\\|\\mathbf{c} - \\mathbf{b}\\|^2 = \\|\\mathbf{c}\\|^2 + \\|\\mathbf{b}\\|^2 - 2 \\mathbf{c} \\cdot \\mathbf{b}\n\\]\nSince \\(\\|\\mathbf{c}\\| = 2\\) and \\(\\|\\mathbf{b}\\| = 1\\), this becomes:\n\\[\n\\|\\mathbf{c} - \\mathbf{b}\\|^2 = 4 + 1 - 2 \\mathbf{c} \\cdot \\mathbf{b} = 5 - 2 \\mathbf{c} \\cdot \\mathbf{b}\n\\]\nWe also know from taking the dot product of both sides of \\(2 \\cos \\theta \\mathbf{a} = \\mathbf{c} - \\mathbf{b}\\) with \\(\\mathbf{a}\\) that \\(\\mathbf{a} \\cdot \\mathbf{b} = 0\\). Thus, \\(\\mathbf{a}\\) and \\(\\mathbf{b}\\) are orthogonal. Substituting \\(\\mathbf{c} = 2 \\cos \\theta \\mathbf{a} + \\mathbf{b}\\) into the magnitude formula:\n\\[\n\\|\\mathbf{c}\\|^2 = (2 \\cos \\theta)^2 + 1\n\\]\nSince \\(\\|\\mathbf{c}\\| = 2\\), we get:\n\\[\n4 = 4 \\cos^2 \\theta + 1 \\implies 4 \\cos^2 \\theta = 3 \\implies \\cos^2 \\theta = \\frac{3}{4} \\implies \\cos \\theta = \\pm \\frac{\\sqrt{3}}{2}\n\\]\nThus, the possible angles \\(\\theta\\) are \\(30^\\circ\\) and \\(150^\\circ\\).\n\nThe final answers are \\(\\boxed{30}\\) and \\(\\boxed{150}\\) degrees.",
+    "reference_solution": "Solution 1. By the vector triple product, $\\mathbf{u} \\times (\\mathbf{v} \\times \\mathbf{w}) = (\\mathbf{u} \\cdot \\mathbf{w}) \\mathbf{v} - (\\mathbf{u} \\cdot \\mathbf{v}) \\mathbf{w},$ so\n\\[(\\mathbf{a} \\cdot \\mathbf{c}) \\mathbf{a} - (\\mathbf{a} \\cdot \\mathbf{a}) \\mathbf{c} + \\mathbf{b} = \\mathbf{0}.\\]Since $\\mathbf{a} \\cdot \\mathbf{a} = \\|\\mathbf{a}\\|^2 = 1,$ this tells us\n\\[\\mathbf{c} = (\\mathbf{a} \\cdot \\mathbf{c}) \\mathbf{a} + \\mathbf{b}.\\]Let $k = \\mathbf{a} \\cdot \\mathbf{c},$ so $\\mathbf{c} = k \\mathbf{a} + \\mathbf{b}.$  Then\n\\[\\|\\mathbf{c}\\|^2 = \\|k \\mathbf{a} + \\mathbf{b}\\|^2.\\]Since $\\mathbf{b} = -\\mathbf{a} \\times (\\mathbf{a} \\times \\mathbf{c}),$ the vectors $\\mathbf{a}$ and $\\mathbf{b}$ are orthogonal.  Hence,\n\\[4 = k^2 + 1,\\]so $k = \\pm \\sqrt{3}.$  Then\n\\[\\cos \\theta = \\frac{\\mathbf{a} \\cdot \\mathbf{c}}{\\|\\mathbf{a}\\| \\|\\mathbf{c}\\|} = \\pm \\frac{\\sqrt{3}}{2},\\]so $\\theta$ can be $\\boxed{30^\\circ}$ or $\\boxed{150^\\circ}.$\n\nSolution 2. Without loss of generality, we can assume that $\\mathbf{a} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}.$  Let $\\mathbf{c} = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}.$  Then\n\\[\\mathbf{a} \\times (\\mathbf{a} \\times \\mathbf{c}) = \\mathbf{a} \\times \\begin{pmatrix} -y \\\\ x \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} -x \\\\ -y \\\\ 0 \\end{pmatrix},\\]so $\\mathbf{b} = \\begin{pmatrix} x \\\\ y \\\\ 0 \\end{pmatrix}.$\n\nSince $\\|\\mathbf{b}\\| = 1$ and $\\|\\mathbf{c}\\| = 2,$ $x^2 + y^2 = 1$ and $x^2 + y^2 + z^2 = 4.$  Hence, $z^2 = 3,$ so\n\\[\\cos \\theta = \\frac{\\mathbf{a} \\cdot \\mathbf{c}}{\\|\\mathbf{a}\\| \\|\\mathbf{c}\\|} = \\frac{z}{2} = \\pm \\frac{\\sqrt{3}}{2}.\\]This means the possible values of $\\theta$ are $\\boxed{30^\\circ}$ or $\\boxed{150^\\circ}.$"
+  },
+  {
+    "row": 4554,
+    "id": "numina_olympiads_ref:194651",
+    "gold": "\\alpha = 8 \\text{ not achievable and } \\beta = 9 \\text{ achievable}",
+    "reasoning_answer": {
+      "raw": "8, 9",
+      "normalized": "8,9",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "9",
+      "normalized": "9",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Let $M=\\left\\{(a, b, c) \\in \\mathbb{R}^{3}: 0<a, b, c<\\frac{1}{2}\\right.$ with $\\left.a+b+c=1\\right\\}$ and $f: M \\rightarrow \\mathbb{R}$ given as\n\n$$\nf(a, b, c)=4\\left(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}\\right)-\\frac{1}{a b c}\n$$\n\nFind the best (real) bounds $\\alpha$ and $\\beta$ such that\n\n$$\nf(M)=\\{f(a, b, c):(a, b, c) \\in M\\} \\subseteq[\\alpha, \\beta]\n$$\n\nand determine whether any of them is achievable.",
+    "reasoning": "To find the best real bounds \\(\\alpha\\) and \\(\\beta\\) for the function \\(f(a, b, c) = 4\\left(\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right) - \\frac{1}{abc}\\) over the set \\(M = \\{(a, b, c) \\in \\mathbb{R}^3 : 0 < a, b, c < \\frac{1}{2} \\text{ with } a + b + c = 1\\}\\), we analyze the behavior of \\(f\\) at critical points and boundaries.\n\n1. **Critical Points Analysis**:\n   - Using Lagrange multipliers, we find that the only critical point in the interior of \\(M\\) is at \\((1/3, 1/3, 1/3)\\).\n   - Evaluating \\(f\\) at this point: \n     \\[\n     f\\left(\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}\\right) = 4 \\left(3 + 3 + 3\\right) - \\frac{1}{\\left(\\frac{1}{3}\\right)^3} = 4 \\cdot 9 - 27 = 36 - 27 = 9.\n     \\]\n   - This point is a local maximum.\n\n2. **Boundary Analysis**:\n   - As two variables approach \\(\\frac{1}{2}\\) and the third approaches \\(0\\), the function \\(f\\) approaches \\(8\\). For example, if \\(a, b \\to \\frac{1}{2}\\) and \\(c \\to 0\\), the terms \\(4\\left(\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)\\) and \\(-\\frac{1}{abc}\\) cancel out the divergent terms, leading to the limit \\(8\\).\n\n3. **Verification**:\n   - Numerical evaluations near the boundaries confirm that \\(f\\) approaches \\(8\\) but never actually reaches it since the boundary points are not included in \\(M\\).\n   - The maximum value \\(9\\) is achieved at the critical point \\((1/3, 1/3, 1/3)\\).\n\nThus, the best bounds are \\(\\alpha = 8\\) (not achievable) and \\(\\beta = 9\\) (achievable).\n\n\\[\n\\boxed{8} \\quad \\text{and} \\quad \\boxed{9}\n\\]",
+    "reference_solution": "Let $\\forall(a, b, c) \\in M, \\alpha \\leq f(a, b, c) \\leq \\beta$ and suppose that there are no better bounds, i.e. $\\alpha$ is the largest possible and $\\beta$ is the smallest possible. Now,\n\n$$\n\\begin{aligned}\n\\alpha \\leq f(a, b, c) \\leq \\beta & \\Leftrightarrow \\alpha a b c \\leq 4(a b+b c+c a)-1 \\leq \\beta a b c \\\\\n& \\Leftrightarrow (\\alpha-8) a b c \\leq 4(a b+b c+c a)-8 a b c-1 \\leq (\\beta-8) a b c \\\\\n& \\Leftrightarrow (\\alpha-8) a b c \\leq 1-2(a+b+c)+4(a b+b c+c a)-8 a b c \\leq (\\beta-8) a b c \\\\\n& \\Leftrightarrow (\\alpha-8) a b c \\leq (1-2 a)(1-2 b)(1-2 c) \\leq (\\beta-8) a b c\n\\end{aligned}\n$$\n\nFor $\\alpha(\\alpha-8) a b c$.\n\nSo $\\alpha \\geq 8$. But if we take $\\varepsilon > 0$ small and $a = b = \\frac{1}{4} + \\varepsilon, c = \\frac{1}{2} - 2 \\varepsilon$, we'll have:\n\n$$\n(\\alpha-8)\\left(\\frac{1}{4}+\\varepsilon\\right)\\left(\\frac{1}{4}+\\varepsilon\\right)\\left(\\frac{1}{2}-2 \\varepsilon\\right) \\leq \\left(\\frac{1}{2}-2 \\varepsilon\\right)\\left(\\frac{1}{2}-2 \\varepsilon\\right) 4 \\varepsilon\n$$\n\nTaking $\\varepsilon \\rightarrow 0^{+}$, we get $\\alpha-8 \\leq 0$. So $\\alpha = 8$ and it can never be achieved. For the right side, note that there is a triangle whose side-lengths are $a, b, c$. For this triangle, denote $p = \\frac{1}{2}$ the half-perimeter, $S$ the area and $r, R$ respectively the radius of incircle, outcircle. Using the relations $R = \\frac{a b c}{4 S}$ and $S = p r$, we will have:\n\n$$\n\\begin{aligned}\n(1-2 a)(1-2 b)(1-2 c) \\leq (\\beta-8) a b c & \\Leftrightarrow (p-a)(p-b)(p-c) \\leq \\frac{(\\beta-8) a b c}{8} \\\\\n& \\Leftrightarrow \\frac{S^{2}}{p} \\leq \\frac{(\\beta-8) a b c}{8} \\\\\n& \\Leftrightarrow 2 \\frac{S}{p} \\leq \\frac{(\\beta-8) a b c}{4 S} \\\\\n& \\Leftrightarrow \\frac{R}{r} \\geq 2(\\beta-8)^{-1}\n\\end{aligned}\n$$\n\nSince the least value of $\\frac{R}{r}$ is 2 (this is a well-known classic inequality), and it is achievable at $a = b = c = \\frac{1}{3}$, we must have $\\beta = 9$.\nAnswer: $\\alpha = 8$ not achievable and $\\beta = 9$ achievable."
+  },
+  {
+    "row": 4577,
+    "id": "numina_olympiads_ref:194887",
+    "gold": "a=0 \\text{ or } a=1",
+    "reasoning_answer": {
+      "raw": "0, 1",
+      "normalized": "0,1",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "1",
+      "normalized": "1",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all real numbers a for which there exists a non-constant function \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) satisfying the following two equations for all \\( x \\in \\mathbb{R} \\):\ni) \\( \\quad f(a x)=a^{2} f(x) \\) and\n\nii) \\( f(f(x))=a f(x) \\).",
+    "reasoning": "To find all real numbers \\( a \\) for which there exists a non-constant function \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) satisfying the conditions \\( f(ax) = a^2 f(x) \\) and \\( f(f(x)) = a f(x) \\) for all \\( x \\in \\mathbb{R} \\), we analyze the implications of each condition and their interactions.\n\n1. **Condition i) Analysis**:\n   - The equation \\( f(ax) = a^2 f(x) \\) suggests that \\( f \\) is a homogeneous function of degree 2 with respect to scaling by \\( a \\).\n\n2. **Condition ii) Analysis**:\n   - The equation \\( f(f(x)) = a f(x) \\) implies that applying \\( f \\) twice scales the output by \\( a \\). This is reminiscent of eigenvalue properties, where \\( f \\) acts linearly on its image.\n\n3. **Considering Linear Functions**:\n   - For linear functions \\( f(x) = mx \\), we find that \\( a \\) must be 1, leading to \\( f(x) = x \\). This function satisfies both conditions.\n\n4. **Considering Quadratic Functions**:\n   - Quadratic functions \\( f(x) = kx^2 \\) lead to contradictions unless \\( k = 0 \\), which results in a constant function, hence invalid.\n\n5. **Non-linear Functions**:\n   - Functions like \\( f(x) = |x| \\) work for \\( a = 1 \\) as they satisfy both conditions. For \\( a = 0 \\), non-constant functions can be constructed where \\( f(f(x)) = 0 \\) for all \\( x \\).\n\n6. **Case Analysis for \\( a \\)**:\n   - **\\( a = 0 \\)**: Non-constant functions exist, such as piecewise functions where \\( f(x) = 0 \\) except at specific points, ensuring \\( f(f(x)) = 0 \\).\n   - **\\( a = 1 \\)**: Functions like \\( f(x) = x \\) or \\( f(x) = |x| \\) satisfy both conditions.\n   - **\\( a = -1 \\)**: No non-constant function exists as shown by contradictions.\n   - **Other \\( a \\neq 0, 1 \\)**: Recursive relations and functional equations lead to contradictions unless \\( f \\) is constant.\n\nThus, the real numbers \\( a \\) for which there exists a non-constant function \\( f \\) are \\( \\boxed{0} \\) and \\( \\boxed{1} \\).",
+    "reference_solution": "The conditions of the problem give two representations for $f(f(f(x)))$:\n\n$$\nf(f(f(x)))=a f(f(x))=a^{2} f(x)\n$$\n\nand\n\n$$\nf(f(f(x)))=f(a f(x))=a^{2} f(f(x))=a^{3} f(x).\n$$\n\nSo $a^{2} f(x)=a^{3} f(x)$ for all $x$, and if there is an $x$ such that $f(x) \\neq 0$, then $a=0$ or $a=1$. Otherwise $f$ is the constant function $f(x)=0$ for all $x$. If $a=1$, the function $f(x)=x$ satisfies the conditions. For $a=0$, one possible solution is the function $f$,\n\n$$\nf(x)=\\left\\{\\begin{array}{ll}\n1 & \\text { for } x<0 \\\\\n0 & \\text { for } x \\geq 0\n\\end{array} .\\right.\n$$"
+  },
+  {
+    "row": 4594,
+    "id": "numina_olympiads_ref:195005",
+    "gold": "x=-\\frac{1}{1992}",
+    "reasoning_answer": {
+      "raw": "0, -\\dfrac{1}{1992}",
+      "normalized": "0,-\\frac{1}{1992}",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "-\\dfrac{1}{1992}",
+      "normalized": "-\\frac{1}{1992}",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Let $[x]$ be the integer part of a number $x$, and $\\{x\\}=x-[x]$. Solve the equation\n\n$$\n[x] \\cdot \\{x\\} = 1991 x .\n$$",
+    "reasoning": "Given the equation \\([x] \\cdot \\{x\\} = 1991x\\), where \\([x]\\) is the integer part of \\(x\\) and \\(\\{x\\} = x - [x]\\) is the fractional part, we start by expressing \\(x\\) as \\(n + f\\) where \\(n = [x]\\) is an integer and \\(0 \\leq f < 1\\).\n\nSubstituting \\(x = n + f\\) into the equation, we get:\n\\[\nn \\cdot f = 1991(n + f)\n\\]\nRearranging and factoring terms, we have:\n\\[\nn f - 1991n - 1991f = 0 \\implies n(f - 1991) = 1991f\n\\]\nSolving for \\(f\\), we get:\n\\[\nf = \\frac{1991n}{n - 1991}\n\\]\nWe need \\(0 \\leq f < 1\\). Analyzing the cases for \\(n\\):\n\n1. **Case \\(n = 0\\)**:\n   - Here, \\(x = f\\) and the equation simplifies to \\(0 \\cdot f = 1991f\\), which implies \\(f = 0\\). Thus, \\(x = 0\\).\n\n2. **Case \\(n \\neq 0\\)**:\n   - **Subcase \\(n > 0\\)**:\n     - For \\(n > 1991\\), the denominator \\(n - 1991\\) is positive, leading to contradictions when checking \\(f < 1\\).\n     - For \\(1 \\leq n \\leq 1991\\), the denominator \\(n - 1991\\) is negative, making \\(f\\) negative, which is invalid.\n   - **Subcase \\(n < 0\\)**:\n     - Let \\(n = -k\\) where \\(k\\) is a positive integer. Then:\n       \\[\n       f = \\frac{1991(-k)}{-k - 1991} = \\frac{1991k}{k + 1991}\n       \\]\n     - Requiring \\(f < 1\\) gives \\(k < \\frac{1991}{1990} \\approx 1.0005\\), so \\(k = 1\\). Thus, \\(n = -1\\) and \\(f = \\frac{1991}{1992}\\), leading to \\(x = -1 + \\frac{1991}{1992} = -\\frac{1}{1992}\\).\n\nThus, the solutions are:\n\\[\n\\boxed{0} \\quad \\text{and} \\quad \\boxed{-\\dfrac{1}{1992}}\n\\]",
+    "reference_solution": "Let $f(x)=[x] \\cdot\\{x\\}$. Then we have to solve the equation $f(x)=1991 x$. Obviously, $x=0$ is a solution. For any $x>0$ we have $0 \\leq[x] \\leq x$ and $0 \\leq\\{x\\}<1$, and $0 \\leq\\{x\\}[x]<x-1$ and $0 \\leq\\{x\\}[x]<1991 x$. Finally, if $-1<x<0$, then $[x]=-1,\\{x\\}=x-[x]=x+1$ and $f(x)=-x-1$. The only solution of the equation $-x-1=1991 x$ is $x=-\\frac{1}{1992}$."
+  },
+  {
+    "row": 4617,
+    "id": "numina_olympiads_ref:195137",
+    "gold": "f(x)=x \\text{ or } f(x)=-x",
+    "reasoning_answer": {
+      "raw": "f(x) = x, f(x) = -x",
+      "normalized": "f(x)=x,f(x)=-x",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(x) = -x",
+      "normalized": "f(x)=-x",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Determine all functions $f$ defined on the set of rationals that take rational values for which\n\n$$\nf(2 f(x)+f(y))=2 x+y\n$$\n\nfor each $x$ and $y$.",
+    "reasoning": "To determine all functions \\( f \\) defined on the set of rational numbers that take rational values for which\n\n\\[\nf(2 f(x) + f(y)) = 2 x + y\n\\]\n\nfor each \\( x \\) and \\( y \\), we proceed as follows:\n\n1. **Substitution \\( x = 0 \\)**:\n   \\[\n   f(2 f(0) + f(y)) = y\n   \\]\n   Let \\( c = f(0) \\). This implies \\( f(2c + f(y)) = y \\), indicating \\( f \\) is bijective.\n\n2. **Substitution \\( y = 0 \\)**:\n   \\[\n   f(2 f(x) + c) = 2 x\n   \\]\n\n3. **Injectivity and Surjectivity**:\n   - \\( f \\) is injective because if \\( f(a) = f(b) \\), then substituting \\( x = a \\) and \\( x = b \\) into the original equation shows \\( a = b \\).\n   - \\( f \\) is surjective because for any \\( y \\), there exists \\( z = 2c + f(y) \\) such that \\( f(z) = y \\).\n\n4. **Inverse Function**:\n   - From \\( f(2c + f(y)) = y \\), we get \\( f^{-1}(y) = 2c + f(y) \\).\n\n5. **Linear Function Hypothesis**:\n   - Assume \\( f(x) = ax + b \\). Substituting into the original equation, we find:\n     \\[\n     f(2(ax + b) + (ay + b)) = 2x + y\n     \\]\n     Simplifying, we get \\( 2a^2 x + a^2 y + 3ab + b = 2x + y \\). This leads to \\( a^2 = 1 \\) and \\( b(3a + 1) = 0 \\).\n\n6. **Solving for \\( a \\) and \\( b \\)**:\n   - \\( a = 1 \\) or \\( a = -1 \\).\n   - If \\( a = 1 \\), then \\( b = 0 \\).\n   - If \\( a = -1 \\), then \\( b = 0 \\).\n\n7. **Verification**:\n   - For \\( f(x) = x \\), the original equation holds as both sides equal \\( 2x + y \\).\n   - For \\( f(x) = -x \\), substituting into the equation shows it also holds.\n\n8. **Non-linear Solutions**:\n   - Considering the functional equation \\( f(u + v) = f(u) + f(v) - c \\) and redefining \\( g(u) = f(u) - c \\), we find \\( g \\) must be additive, hence linear over rationals. This confirms no non-linear solutions exist.\n\nThus, the functions satisfying the equation are:\n\n\\[\n\\boxed{f(x) = x} \\quad \\text{and} \\quad \\boxed{f(x) = -x}\n\\]",
+    "reference_solution": "The only solutions are $f(x)=x$ for all rational $x$ and $f(x)=-x$ for all rational $x$. Both of these readily check out.\n\nSetting $y=x$ yields $f(3 f(x))=3 x$ for all rational $x$. Now replacing $x$ by $3 f(x)$, we find that\n\n$$\nf(9 x)=f(3 f(3 f(x))=3[3 f(x)]=9 f(x),\n$$\n\nfor all rational $x$. Setting $x=0$ yields $f(0)=9 f(0)$, whence $f(0)=0$.\n\nSetting $x=0$ in the given functional equation yields $f(f(y))=y$ for all rational $y$. Thus $f$ is one-one onto. Applying $f$ to the functional equation yields that\n\n$$\n2 f(x)+f(y)=f(2 x+y)\n$$\n\nfor every rational pair $(x, y)$.\n\nSetting $y=0$ in the functional equation yields $f(2 f(x))=2 x$, whence $2 f(x)=f(2 x)$. Therefore $f(2 x)+f(y)=f(2 x+y)$ for each rational pair $(x, y)$, so that\n\n$$\nf(u+v)=f(u)+f(v)\n$$\n\nfor each rational pair $(u, v)$.\n\nSince $0=f(0)=f(-1)+f(1), f(-1)=-f(1)$. By induction, it can be established that for each integer $n$ and rational $x, f(n x)=n f(x)$. If $k=f(1)$, we can establish from this that $f(n)=n k, f(1 / n)=k / n$ and $f(m / n)=m k / n$ for each integer pair $(m, n)$. Thus $f(x)=k x$ for all rational $x$. Since $f(f(x))=x$, we must have $k^2=1$. Hence $f(x)=x$ or $f(x)=-x$. These check out."
+  },
+  {
+    "row": 4628,
+    "id": "numina_olympiads_ref:195249",
+    "gold": "f(x)=0 \\text{ or } f(x)=x",
+    "reasoning_answer": {
+      "raw": "0, x",
+      "normalized": "0,x",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "x",
+      "normalized": "x",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all functions $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ for which\n\n$$\nx f(x + x y) = x f(x) + f\\left(x^2\\right) f(y)\n$$\n\nfor all $x, y \\in \\mathbb{R}$.",
+    "reasoning": "To find all functions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) that satisfy the equation\n\n\\[\nx f(x + xy) = x f(x) + f(x^2) f(y)\n\\]\n\nfor all \\( x, y \\in \\mathbb{R} \\), we start by considering possible solutions and manipulating the equation.\n\n1. **Checking the zero function**:\n   - If \\( f(x) = 0 \\) for all \\( x \\), both sides of the equation reduce to 0. This works, so \\( f(x) = 0 \\) is a solution.\n\n2. **Checking the identity function**:\n   - If \\( f(x) = x \\), substituting into the equation confirms it holds true. Thus, \\( f(x) = x \\) is another solution.\n\n3. **Considering constant functions**:\n   - If \\( f(x) = c \\) (a constant), the equation simplifies to \\( xc = xc + c^2 \\), leading to \\( c = 0 \\). Hence, the only constant solution is \\( f(x) = 0 \\).\n\n4. **Exploring linear functions**:\n   - Assuming \\( f(x) = kx \\), substituting into the equation shows \\( k = 0 \\) or \\( k = 1 \\), corresponding to the zero and identity functions.\n\n5. **Non-linear solutions**:\n   - Setting \\( x = 0 \\) shows \\( f(0) = 0 \\) if \\( f \\) is not identically zero.\n   - Setting \\( x = 1 \\) leads to a recurrence relation \\( f(1 + y) = f(1)(1 + f(y)) \\). Solving this suggests exponential solutions, which either reduce to the identity function or are invalid due to complex results.\n\n6. **General analysis**:\n   - Substituting specific values and manipulating the equation shows that any non-linear solutions would lead to contradictions or complex functions, which are not valid for real numbers.\n\nAfter thorough analysis, the only solutions that satisfy the functional equation for all real \\( x \\) and \\( y \\) are the zero function and the identity function.\n\n### Final Answer\nThe solutions are the zero function and the identity function. Thus, the functions are \\boxed{0} and \\boxed{x}.",
+    "reference_solution": "Substituting $x=0$ and $y=0$ gives $0=f(0)^{2}$, so $f(0)=0$. Substituting $x=1$ and $y=-1$ gives $f(0)=f(1)+f(1) f(-1)$, so $0=f(1)(1+f(-1))$, hence $f(1)=0$ or $f(-1)=-1$. Substituting $x=-1$ gives\n\n$$\n-f(-1-y)=-f(-1)+f(1) f(y) \\quad \\text { for all } y \\in \\mathbb{R}\n$$\n\nAssume that $f(1)=0$, then it follows that $-f(-1-y)=-f(-1)$ and since $-1-y$ can take all values in $\\mathbb{R}$, this means that $f$ is constant. Since $f(0)=0$, it must be that $f(x)=0$ for all $x$. It is clear that this function satisfies the original equation. Thus, we have found the first solution: $f(x)=0$ for all $x \\in \\mathbb{R}$.\nNow assume further that $f(1) \\neq 0$, so $f(-1)=-1$. Substituting $y=-1$ into (4), we get $-f(0)=-f(-1)+f(1) f(-1)$, so $0=1-f(1)$, hence $f(1)=1$. Substituting $x=1$ into the original equation gives\n\n$$\nf(1+y)=1+f(y) \\quad \\text { for all } y \\in \\mathbb{R}\n$$\n\nFurthermore, substituting $y=-1$ into the original equation gives $x f(0)=x f(x)-f\\left(x^{2}\\right)$, so\n\n$$\nx f(x)=f\\left(x^{2}\\right) \\quad \\text { for all } x \\in \\mathbb{R}\n$$\n\nThe original equation can now be written as\n\n$$\nx f(x+x y)=x f(x)+x f(x) f(y)=x f(x)(1+f(y))\n$$\n\nIf $x \\neq 0$, we can divide both sides by $x$ and applying (5) gives\n\n$$\nf(x+x y)=f(x) f(1+y) \\quad \\text { for } x \\neq 0\n$$\n\nNote that this is also true for $x=0$. Now let $z=1+y$. Since this can take all values in $\\mathbb{R}$, we get\n\n$$\nf(x z)=f(x) f(z) \\quad \\text { for all } x, z \\in \\mathbb{R}\n$$\n\nApplying this to (6), we find\n\n$$\nx f(x)=f\\left(x^{2}\\right)=f(x) f(x),\n$$\n\nso for all $x$ we have $f(x)=0$ or $f(x)=x$. Suppose there is an $x \\neq 0$ with $f(x)=0$, then\n\n$$\n1=f(1)=f\\left(x \\cdot \\frac{1}{x}\\right)=f(x) f\\left(\\frac{1}{x}\\right)=0,\n$$\n\na contradiction. Therefore, for all $x \\neq 0$ we have $f(x)=x$. This is also true for $x=0$. Substituting into the original equation shows that this is a solution. The two functions that satisfy are thus $f(x)=0$ for all $x \\in \\mathbb{R}$ and $f(x)=x$ for all $x \\in \\mathbb{R}$."
+  },
+  {
+    "row": 4647,
+    "id": "numina_olympiads_ref:195313",
+    "gold": "f(n)=n+1 \\text{ and } f(n)=2n",
+    "reasoning_answer": {
+      "raw": "f(n) = n + 1, f(n) = 2n",
+      "normalized": "f(n)=n+1,f(n)=2n",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(n) = 2n",
+      "normalized": "f(n)=2n",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all functions $f: \\mathbb{Z}_{>0} \\rightarrow \\mathbb{Z}_{>0}$ such that $f(1)=2$ and for all $m, n \\in \\mathbb{Z}_{>0}$, $\\min (2 m+2 n, f(m+n)+1)$ is divisible by $\\max (f(m)+f(n), m+n)$.",
+    "reasoning": "Given the problem of finding all functions \\( f: \\mathbb{Z}_{>0} \\rightarrow \\mathbb{Z}_{>0} \\) such that \\( f(1) = 2 \\) and for all \\( m, n \\in \\mathbb{Z}_{>0} \\), \\(\\min (2m + 2n, f(m+n) + 1)\\) is divisible by \\(\\max (f(m) + f(n), m + n)\\), we proceed as follows:\n\n1. **Initial Conditions and Analysis**:\n   - For \\( m = n = 1 \\), we find \\( f(2) \\geq 3 \\).\n   - For \\( m = 1 \\) and \\( n = 2 \\), we analyze possible values for \\( f(3) \\) and \\( f(2) \\).\n   - For \\( m = n = 2 \\), we analyze possible values for \\( f(4) \\).\n\n2. **Testing Linear Functions**:\n   - **Function \\( f(n) = n + 1 \\)**:\n     - For \\( m + n \\geq 3 \\), \\(\\min(2(m + n), f(m+n) + 1) = m + n + 2\\) and \\(\\max(f(m) + f(n), m + n) = m + n + 2\\), which is always divisible.\n     - For \\( m + n \\leq 2 \\), the condition is verified directly.\n   - **Function \\( f(n) = 2n \\)**:\n     - \\(\\min(2(m + n), f(m+n) + 1) = 2(m + n)\\) and \\(\\max(f(m) + f(n), m + n) = 2(m + n)\\), which is always divisible.\n\n3. **Verification of Other Possibilities**:\n   - Testing mixed functions (e.g., combining different linear functions for different \\( n \\)) leads to contradictions.\n   - Non-linear functions (e.g., quadratic, exponential) also lead to contradictions.\n\n4. **Conclusion**:\n   - After thorough analysis and verification, the only functions that satisfy all conditions are \\( f(n) = n + 1 \\) and \\( f(n) = 2n \\).\n\n### Final Answer\nThe functions satisfying the conditions are \\(\\boxed{f(n) = n + 1}\\) and \\(\\boxed{f(n) = 2n}\\).",
+    "reference_solution": "Substituting $m=n$ gives that $\\min (4 n, f(2 n)+1)$ is divisible by $\\max (2 f(n), 2 n)$. A number at most equal to $4 n$ is thus divisible by a number at least equal to $2 f(n)$. It follows that $4 n \\geq 2 f(n)$, so $f(n) \\leq 2 n$ for all $n$.\nSubstituting $m=n=1$ gives that $\\min (4, f(2)+1)$ is divisible by $\\max (2 f(1), 2)=$ $\\max (4,2)=4$. Therefore, $\\min (4, f(2)+1)$ cannot be less than 4, so $f(2)+1 \\geq 4$. But we have also seen that $f(2) \\leq 2 \\cdot 2=4$, so $f(2)=3$ or $f(2)=4$.\nFirst, assume that $f(2)=3$. We prove by induction on $n$ that $f(n)=n+1$ for all $n$. Suppose this is true for $n=r-1$ for some $r \\geq 3$ and substitute $m=1$ and $n=r-1$. Then we get that $\\min (2 r, f(r)+1)$ is divisible by $\\max (f(1)+f(r-1), r)=$ $\\max (r+2, r)=r+2$. Since $\\min (2 r, f(r)+1) \\leq 2 r+2$, it follows that $f(r)+1=r+2$ or $f(r)=r+1$. This completes the induction. We thus obtain the candidate function $f(n)=n+1$. We immediately check whether this function satisfies the condition. For all $m, n \\in \\mathbb{N}$, we have $\\min (2 m+2 n, f(m+n)+1)=\\min (2 m+2 n, m+n+2)=m+n+2$ because $m, n \\geq 1$, and $\\max (f(m)+f(n), m+n)=\\max (m+n+2, m+n)=m+n+2$. The first is divisible by the second (since they are equal), so this function satisfies the condition.\nNow assume that $f(2)=4$. We prove by induction on $n$ that $f(n)=2 n$ for all $n$. Suppose this is true for $n=r-1$ for some $r \\geq 3$. We prove that $f(r)=2 r$. First, substitute $m=1$ and $n=r-1$. Then we find that $\\min (2 r, f(r)+1)$ is divisible by $\\max (f(1)+f(r-1), 1+r-1)=\\max (2 r, r)=2 r$. Therefore, $\\min (2 r, f(r)+1)$ cannot be less than $2 r$, so $f(r) \\geq 2 r-1$. But we also knew that $f(r) \\leq 2 r$, so $f(r) \\in\\{2 r-1,2 r\\}$. Suppose that $f(r)=2 r-1$. Then substitute $m=1$ and $n=r$. We find that $\\min (2(r+1), f(r+1)+1)$ is divisible by $\\max (f(1)+f(r), 1+r)=\\max (2+2 r-1, r+1)=2 r+1$. Since $2 r+1 \\nmid 2(r+1)$, $2(r+1)$ cannot be the minimum, so $f(r+1)+1<2 r+2$ and it must also be divisible by $2 r+1$, so $f(r+1)=2 r$. Also substitute $m=2$ and $n=r-1$. Then we find that $\\min (2(r+1), f(r+1)+1)=\\min (2 r+2,2 r+1)=2 r+1$ is divisible by $\\max (f(2)+f(r-1), 1+r)=\\max (4+2 r-2, r+1)=2 r+2$, a contradiction. We conclude that $f(r)=2 r$, completing the induction. We thus obtain the candidate function $f(n)=2 n$ for all $n$. We check whether this function satisfies the condition. For all $m, n$, we have $\\min (2 m+2 n, f(m+n)+1)=\\min (2 m+2 n, 2 m+2 n+1)=2 m+2 n$ and $\\max (f(m)+f(n), m+n)=\\max (2 m+2 n, m+n)=2 m+2 n$. The first is divisible by the second (since they are equal), so this function satisfies the condition.\nWe conclude that there are exactly two solutions: the function $f(n)=n+1$ for all $n$ and the function $f(n)=2 n$ for all $n$."
+  },
+  {
+    "row": 4650,
+    "id": "numina_olympiads_ref:195322",
+    "gold": "f(x)=x \\text{ or } f(x)=-x^2",
+    "reasoning_answer": {
+      "raw": "f(x) = x, f(x) = -x^2",
+      "normalized": "f(x)=x,f(x)=-x^2",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(x) = -x^2",
+      "normalized": "f(x)=-x^2",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all functions $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ that satisfy\n\n$$\nf(x y-1)+f(x) f(y)=2 x y-1\n$$\n\nfor all $x, y \\in \\mathbb{R}$.",
+    "reasoning": "To find all functions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) that satisfy the equation\n\n\\[\nf(xy - 1) + f(x)f(y) = 2xy - 1\n\\]\n\nfor all \\( x, y \\in \\mathbb{R} \\), we proceed as follows:\n\n1. **Substitute \\( x = 0 \\)**:\n   \\[\n   f(-1) + f(0)f(y) = -1\n   \\]\n   Since the right-hand side is a constant, \\( f(0) \\) must be 0. This gives \\( f(-1) = -1 \\).\n\n2. **Substitute \\( y = 0 \\)**:\n   \\[\n   f(-1) + f(x)f(0) = -1\n   \\]\n   This is satisfied since \\( f(0) = 0 \\) and \\( f(-1) = -1 \\).\n\n3. **Substitute \\( x = 1 \\)**:\n   \\[\n   f(y - 1) + f(1)f(y) = 2y - 1\n   \\]\n   Letting \\( y = 1 \\), we get:\n   \\[\n   f(0) + [f(1)]^2 = 1 \\implies [f(1)]^2 = 1 \\implies f(1) = 1 \\text{ or } -1\n   \\]\n\n4. **Case 1: \\( f(1) = 1 \\)**:\n   - Substitute \\( y = 1 \\) into the original equation:\n     \\[\n     f(x - 1) + f(x) = 2x - 1\n     \\]\n   - Let \\( z = x - 1 \\), then:\n     \\[\n     f(z) + f(z + 1) = 2(z + 1) - 1 \\implies f(z + 1) = 2z + 1 - f(z)\n     \\]\n   - Solving this recurrence relation, we find \\( f(z) = z \\).\n\n5. **Case 2: \\( f(1) = -1 \\)**:\n   - Substitute \\( y = 1 \\) into the original equation:\n     \\[\n     f(x - 1) - f(x) = 2x - 1\n     \\]\n   - Let \\( z = x - 1 \\), then:\n     \\[\n     f(z) = f(z + 1) + 2z + 1\n     \\]\n   - Solving this recurrence relation, we find \\( f(z) = -z^2 \\).\n\n6. **Verification**:\n   - For \\( f(x) = x \\):\n     \\[\n     f(xy - 1) + f(x)f(y) = (xy - 1) + xy = 2xy - 1\n     \\]\n   - For \\( f(x) = -x^2 \\):\n     \\[\n     f(xy - 1) + f(x)f(y) = - (xy - 1)^2 + x^2 y^2 = 2xy - 1\n     \\]\n\nBoth functions satisfy the given functional equation. Therefore, the solutions are:\n\n\\[\n\\boxed{f(x) = x} \\quad \\text{and} \\quad \\boxed{f(x) = -x^2}\n\\]",
+    "reference_solution": "If $f$ is constant, the left side is always the same, while the right side can vary, a contradiction. Therefore, $f$ is not constant. Now, substitute $x=0$: $f(-1)+f(0) f(y)=-1$, so $f(0) f(y)$ takes the same value for all $y \\in \\mathbb{R}$. Since $f$ is not constant, this gives $f(0)=0$. We can then immediately conclude that $f(-1)=-1$. Now, substitute $x=y=1$: $f(0)+f(1)^{2}=1$, so $f(1)=1$ or $f(1)=-1$.\nSubstituting $y=1+\\frac{1}{x}$ with $x \\neq 0$ gives $f(x+1-1)+f(x) f\\left(1+\\frac{1}{x}\\right)=2 x+2-1$, so\n\n$$\nf(x) f\\left(1+\\frac{1}{x}\\right)=2 x+1-f(x) \\quad \\text { for all } x \\neq 0\n$$\n\nSubstituting $y=\\frac{1}{x}$ with $x \\neq 0$ gives $f(1-1)+f(x) f\\left(\\frac{1}{x}\\right)=2-1$, so\n\n$$\nf(x) f\\left(\\frac{1}{x}\\right)=1 \\quad \\text { for all } x \\neq 0\n$$\n\nSubstituting $y=1, x=z+1$ gives $f(z+1-1)+f(z+1) f(1)=2 z+2-1$, so\n\n$$\nf(z)+f(z+1) f(1)=2 z+1 \\quad \\text { for all } z\n$$\n\nWe now choose $z=\\frac{1}{x}$ with $x \\neq 0$ in this equation and multiply the whole by $f(x)$:\n\n$$\nf(x) f\\left(\\frac{1}{x}\\right)+f\\left(\\frac{1}{x}+1\\right) f(1) f(x)=\\frac{2}{x} f(x)+f(x) \\quad \\text { for all } x \\neq 0\n$$\n\nWe rewrite the first and second terms using (2) and (1) respectively, so we get:\n\n$$\n1+2 x f(1)+f(1)-f(x) f(1)=\\frac{2}{x} f(x)+f(x) \\quad \\text { for all } x \\neq 0\n$$\n\nThis can be rewritten as\n\n$$\nf(x) \\cdot\\left(\\frac{2}{x}+1+f(1)\\right)=1+2 x f(1)+f(1) \\quad \\text { for all } x \\neq 0\n$$\n\nIf the second factor on the left is not 0, we can divide by it, so:\n\n$$\nf(x)=\\frac{1+2 x f(1)+f(1)}{\\frac{2}{x}+1+f(1)} \\quad \\text { if } x \\neq 0 \\text { and } \\frac{2}{x}+1+f(1) \\neq 0 \\text {. }\n$$\n\nWe had two possible values for $f(1)$. First, let $f(1)=1$. Then we have\n\n$$\nf(x)=\\frac{2+2 x}{\\frac{2}{x}+2}=x \\quad \\text { if } x \\neq 0 \\text { and } \\frac{2}{x}+2 \\neq 0\n$$\n\n$\\frac{2}{x}+2=0$ only if $x=-1$, but we already knew that $f(-1)=-1$. Also, we already had $f(0)=0$. We see that $f(x)=x$ for all $x$. We check this function: in the original functional equation, we get $x y-1+x y=2 x y-1$ on the left, so it works.\nOn the other hand, let $f(1)=-1$. Then we have\n\n$$\nf(x)=\\frac{-2 x}{\\frac{2}{x}}=-x^{2} \\quad \\text { if } x \\neq 0 \\text { and } \\frac{2}{x} \\neq 0\n$$\n\nSince $\\frac{2}{x}=0$ cannot occur, we conclude that $f(x)=-x^{2}$ for all $x \\neq 0$. Also, $f(0)=0$ satisfies this formula. We check the function $f(x)=-x^{2}$ for all $x$: in the original functional equation, we get $-x^{2} y^{2}-1+2 x y+x^{2} y^{2}=2 x y-1$ on the left, so it works.\nWe conclude that there are two solutions, namely $f(x)=x$ for all $x$ and $f(x)=-x^{2}$ for all $x$."
+  },
+  {
+    "row": 4656,
+    "id": "numina_olympiads_ref:195362",
+    "gold": "f(x)=x \\text{ or } f(x)=-x",
+    "reasoning_answer": {
+      "raw": "f(x) = x, f(x) = -x",
+      "normalized": "f(x)=x,f(x)=-x",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(x) = -x",
+      "normalized": "f(x)=-x",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all functions $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ for which\n\n$$\nf\\left(x^{2}\\right)-f\\left(y^{2}\\right) \\leq(f(x)+y)(x-f(y))\n$$\n\nfor all $x, y \\in \\mathbb{R}$.",
+    "reasoning": "To find all functions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) that satisfy the inequality \\( f(x^{2}) - f(y^{2}) \\leq (f(x) + y)(x - f(y)) \\) for all \\( x, y \\in \\mathbb{R} \\), we start by analyzing specific cases and simplifying the inequality.\n\n1. **Setting \\( x = y \\)**:\n   \\[\n   0 \\leq x^2 - (f(x))^2 \\implies (f(x))^2 \\leq x^2 \\implies |f(x)| \\leq |x|\n   \\]\n   This implies \\( f(0) = 0 \\).\n\n2. **Setting \\( y = 0 \\)**:\n   \\[\n   f(x^2) \\leq x f(x)\n   \\]\n\n3. **Setting \\( x = 0 \\)**:\n   \\[\n   -f(y^2) \\leq -y f(y) \\implies f(y^2) \\geq y f(y)\n   \\]\n   Combining with the previous result, we get \\( f(x^2) = x f(x) \\) for all \\( x \\).\n\n4. **Substituting \\( f(x^2) = x f(x) \\) into the original inequality**:\n   \\[\n   x f(x) - y f(y) \\leq (f(x) + y)(x - f(y))\n   \\]\n   Expanding and simplifying the right-hand side, we find:\n   \\[\n   0 \\leq -f(x) f(y) + xy \\implies f(x) f(y) \\leq xy\n   \\]\n\n5. **Analyzing the conditions**:\n   - From \\( f(x^2) = x f(x) \\), we consider linear functions \\( f(x) = kx \\).\n   - The condition \\( f(x) f(y) \\leq xy \\) implies \\( k^2 xy \\leq xy \\) for all \\( x, y \\), leading to \\( k^2 = 1 \\).\n\n6. **Verifying solutions**:\n   - The functions \\( f(x) = x \\) and \\( f(x) = -x \\) satisfy both conditions:\n     - For \\( f(x) = x \\), the inequality becomes equality.\n     - For \\( f(x) = -x \\), the inequality also becomes equality.\n\nAfter thorough analysis, the only functions that satisfy the given inequality are the identity function and the negative identity function.\n\n### Final Answer\nThe solutions are \\(\\boxed{f(x) = x}\\) and \\(\\boxed{f(x) = -x}\\).",
+    "reference_solution": "Substituting $x=y=0$ gives $0 \\leq f(0) \\cdot -f(0)$. But squares are nonnegative, so it follows that $f(0)^{2}=0$ and thus $f(0)=0$. Now, substituting $x=0$ and $y=t$ gives $-f\\left(t^{2}\\right) \\leq t \\cdot -f(t)$, while substituting $x=t$ and $y=0$ gives $f\\left(t^{2}\\right) \\leq f(t) \\cdot t$. We find $t f(t) \\leq f\\left(t^{2}\\right) \\leq t f(t)$, so $f\\left(t^{2}\\right)=t f(t)$ for all $t \\in \\mathbb{R}$. We can now replace $f\\left(x^{2}\\right)-f\\left(y^{2}\\right)$ on the left side of the functional inequality with $x f(x)-y f(y)$. Expanding the right side, we get $x f(x)-y f(y)+x y-f(x) f(y)$, so we have\n\n$$\nf(x) f(y) \\leq x y\n$$\n\nFrom $f\\left(t^{2}\\right)=t f(t)$, it follows that $f(1)=-f(-1)$. By first taking $y=1$ and then $y=-1$, we get for all $x \\in \\mathbb{R}$:\n\n$$\nx \\geq f(x) f(1)=-f(x) f(-1) \\geq -x \\cdot -1=x\n$$\n\nThus, equality must always hold, which means that $f(x) f(1)=x$. This particularly implies $f(1)^{2}=1$, so $f(1)=1$ or $f(1)=-1$. In the first case, we get $f(x)=x$ for all $x$, and in the second case, $f(x)=-x$ for all $x$.\nIf we check $f(x)=x$ in the original functional inequality, we get $x^{2}-y^{2}$ on the left and $(x+y)(x-y)=x^{2}-y^{2}$ on the right, so this function satisfies the inequality. If we check $f(x)=-x$, we get $-x^{2}+y^{2}$ on the left and $(-x+y)(x+y)=-x^{2}+y^{2}$ on the right, so this function also satisfies the inequality. We conclude that the solutions are: $f(x)=x$ for all $x \\in \\mathbb{R}$ and $f(x)=-x$ for all $x \\in \\mathbb{R}$."
+  },
+  {
+    "row": 4686,
+    "id": "numina_olympiads_ref:195620",
+    "gold": "f(x)=x \\text{ or } f(x)=-x",
+    "reasoning_answer": {
+      "raw": "f(x) = x, f(x) = -x",
+      "normalized": "f(x)=x,f(x)=-x",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(x) = -x",
+      "normalized": "f(x)=-x",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all functions $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ such that\n\n$$\nf\\left(a^{2}\\right)-f\\left(b^{2}\\right) \\leqslant(f(a)+b)(a-f(b)), \\quad \\text { for all } a, b \\in \\mathbb{R}\n$$",
+    "reasoning": "To find all functions \\( f: \\mathbb{R} \\rightarrow \\mathbb{R} \\) such that\n\n\\[\nf\\left(a^{2}\\right) - f\\left(b^{2}\\right) \\leqslant (f(a) + b)(a - f(b)) \\quad \\text{for all } a, b \\in \\mathbb{R},\n\\]\n\nwe start by analyzing specific cases and substitutions:\n\n1. **Setting \\( a = 0 \\)**:\n   \\[\n   f(0) - f(b^2) \\leq -(f(0) + b)f(b).\n   \\]\n   This simplifies to:\n   \\[\n   f(0) - f(b^2) + (f(0) + b)f(b) \\leq 0.\n   \\]\n\n2. **Setting \\( b = 0 \\)**:\n   \\[\n   f(a^2) - f(0) \\leq f(a)(a - f(0)).\n   \\]\n   Letting \\( c = f(0) \\), this becomes:\n   \\[\n   f(a^2) \\leq f(a)(a - c) + c.\n   \\]\n\n3. **Assuming \\( f \\) is linear**:\n   - For \\( f(x) = kx + d \\), expanding the inequality shows that \\( k = \\pm 1 \\) and \\( d = 0 \\). Thus, \\( f(x) = x \\) or \\( f(x) = -x \\).\n\n4. **Checking constant functions**:\n   - Constant functions fail as they do not satisfy the inequality for all \\( a \\) and \\( b \\).\n\n5. **Testing quadratic functions**:\n   - Functions like \\( f(x) = x^2 \\) fail specific value tests.\n\n6. **Necessary condition from \\( a = b \\)**:\n   - Setting \\( a = b \\) gives \\( 0 \\leq a^2 - (f(a))^2 \\), implying \\( |f(a)| \\leq |a| \\).\n\n7. **Verifying mixed functions**:\n   - Functions that mix \\( f(a) = a \\) and \\( f(a) = -a \\) for different \\( a \\) lead to contradictions.\n\n8. **Conclusion**:\n   - The only functions satisfying all conditions are \\( f(x) = x \\) and \\( f(x) = -x \\), as they meet the inequality with equality for all \\( a \\) and \\( b \\).\n\nThus, the solutions are:\n\n\\[\n\\boxed{f(x) = x} \\quad \\text{and} \\quad \\boxed{f(x) = -x}\n\\]",
+    "reference_solution": "By taking $(a, b)=(0,0)$, we obtain $f(0)^{2} \\leqslant 0$ hence $f(0)=0$. By taking $(a, b)=(x, 0)$ and then $(a, b)=(0, x)$, we find that $f\\left(x^{2}\\right)=x f(x)$. By substituting into the initial equation, we deduce that $a f(a)-b f(b) \\leqslant(f(a)+b)(a-f(b)$, thus $f(a) f(b) \\leqslant a b$ for all $a, b$. On the other hand, $f\\left(x^{2}\\right)=x f(x)$ implies that $x f(x)=-x f(-x)$, so $f$ is odd. By replacing $b$ with $-b$ in $f(a) f(b) \\leqslant a b$, we deduce that $f(a) f(b)=a b$ for all $a$ and $b$. In particular, $f(1)^{2}=1$ so $f(1)=1$ or $f(1)=-1$. Since $f(a) f(1)=a$ for all $a$, we conclude that $f(x)=x$ or $f(x)=-x$ for all $x$.\nConversely, it is easily verified that the functions $f(x)=x$ and $f(x)=-x$ are solutions to the functional equation."
+  },
+  {
+    "row": 4688,
+    "id": "numina_olympiads_ref:195628",
+    "gold": "a=2 \\text{ and } a=3",
+    "reasoning_answer": {
+      "raw": "2, 3",
+      "normalized": "2,3",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "3",
+      "normalized": "3",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Determine all integers $a>0$ for which there exist strictly positive integers $n, s, m_{1}, \\cdots, m_{n}, k_{1}, \\cdots, k_{s}$ such that\n\n$$\n\\left(a^{m_{1}}-1\\right) \\cdots\\left(a^{m_{n}}-1\\right)=\\left(a^{k_{1}}+1\\right) \\cdots\\left(a^{k_{s}}+1\\right)\n$$",
+    "reasoning": "To determine all integers \\( a > 0 \\) for which there exist strictly positive integers \\( n, s, m_1, \\ldots, m_n, k_1, \\ldots, k_s \\) such that\n\n\\[\n(a^{m_1} - 1) \\cdots (a^{m_n} - 1) = (a^{k_1} + 1) \\cdots (a^{k_s} + 1),\n\\]\n\nwe start by analyzing small values of \\( a \\):\n\n1. **Case \\( a = 1 \\)**:\n   - The left side becomes \\( 0 \\) (since \\( 1^m - 1 = 0 \\)), while the right side is a product of terms \\( 2 \\) or more. Hence, \\( a = 1 \\) is invalid.\n\n2. **Case \\( a = 2 \\)**:\n   - For \\( n = 1 \\) and \\( s = 1 \\), we find \\( 2^2 - 1 = 3 \\) and \\( 2^1 + 1 = 3 \\), which works.\n   - For \\( n = 1 \\) and \\( s = 2 \\), we find \\( 2^4 - 1 = 15 \\) and \\( (2^1 + 1)(2^2 + 1) = 3 \\cdot 5 = 15 \\), which also works.\n   - Thus, \\( a = 2 \\) is a solution.\n\n3. **Case \\( a = 3 \\)**:\n   - For \\( n = 2 \\) and \\( s = 1 \\), we find \\( (3^1 - 1)(3^1 - 1) = 2 \\cdot 2 = 4 \\) and \\( 3^1 + 1 = 4 \\), which works.\n   - Thus, \\( a = 3 \\) is a solution.\n\n4. **Case \\( a = 4 \\)** and higher values:\n   - Using modular arithmetic, we find that for \\( a \\geq 4 \\), the left side is divisible by \\( a - 1 \\), while the right side must be congruent to \\( 2^s \\) modulo \\( a - 1 \\). This implies \\( a - 1 \\) must be a power of 2. However, even for \\( a = 4 \\) (which is \\( 2^2 + 1 \\)), no valid combinations of exponents \\( m_i \\) and \\( k_j \\) satisfy the equation. Similar checks for higher values (e.g., \\( a = 5, 6, 9 \\)) also fail.\n\n5. **General Argument**:\n   - For the equation to hold, \\( a - 1 \\) must be a power of 2. This is a necessary condition but not sufficient. Testing values shows only \\( a = 2 \\) and \\( a = 3 \\) work, as higher values fail to satisfy the equation despite meeting the modular condition.\n\nThus, the integers \\( a \\) that satisfy the given condition are:\n\n\\[\n\\boxed{2} \\text{ and } \\boxed{3}\n\\]",
+    "reference_solution": "We will prove that the integers $a$ sought are $a=2$ and $a=3$.\nFirst, we observe that $2^{2}-1=2+1$ and that $(3-1)(3-1)=3+1$, which ensures that $a=2$ and $a=3$ are indeed solutions to the problem.\nConversely, let $a, n, s, m_{1}, \\cdots, m_{n}, k_{1}, \\cdots, k_{s}$ be strictly positive integers such that\n\n$$\n\\left(a^{m_{1}}-1\\right) \\cdots\\left(a^{m_{n}}-1\\right)=\\left(a^{k_{1}}+1\\right) \\cdots\\left(a^{k_{s}}+1\\right)\n$$\n\nClearly, we have $a \\neq 1$, since if $a=1$ the right-hand side is 0 but not the left-hand side.\nBy contradiction: suppose that $a>3$.\nWe set $A=\\left(a^{m_{1}}-1\\right) \\cdots\\left(a^{m_{n}}-1\\right)=\\left(a^{k_{1}}+1\\right) \\cdots\\left(a^{k_{s}}+1\\right)$.\nLemma 1. Each of the numbers $m_{1}, \\cdots, m_{n}$ and $a-1$ is a power of 2.\nProof of Lemma 1. Let $i \\in\\{1, \\cdots, n\\}$ and $\\gamma$ be an odd divisor of $m_{i}$ (possibly $\\gamma=1$), say $m_{i}=\\gamma \\times b$. Let $p$ be a prime divisor of $a^{\\gamma}-1$.\nSince $a^{\\gamma} \\equiv 1(\\bmod p)$, we have $a^{m_{i}} \\equiv\\left(a^{\\gamma}\\right)^{b} \\equiv 1(\\bmod p)$.\nThus $A$ is divisible by $p$, which ensures that there exists $j$ such that $a^{k_{j}}+1$ is divisible by $p$. As above, we then have $\\left(a^{\\gamma}\\right)^{k_{j}}-1 \\equiv 0(\\bmod p)$ and, since $\\gamma$ is odd, we also have $\\left(a^{k_{j}}\\right)^{\\gamma} \\equiv-1$ $(\\bmod p)$.\nHence $p$ divides $\\left(\\left(a^{k_{j}}\\right)^{\\gamma}+1\\right)-\\left(\\left(a^{\\gamma}\\right)^{k_{j}}-1\\right)=2$, so $p=2$.\nThus, the only prime divisor of $a^{\\gamma}-1$ is $p=2$, which proves that $a^{\\gamma}-1$ is a power of 2. There exists an integer $c$ such that\n\n$$\n2^{c}=a^{\\gamma}-1=(a-1)\\left(a^{\\gamma-1}+\\cdots+a+1\\right) .\n$$\n\nIn particular, $a-1$ is therefore a power of 2 and $a$ is odd. But, since $\\gamma$ is odd, $a^{\\gamma-1}+\\cdots+a+1$ is odd and must also be a power of 2. This implies that $\\gamma=1$ and thus that the only odd divisor of $m_{i}$ is 1, which concludes the proof of Lemma 1.\nFrom the lemma, we have $a-1=2^{c}$ and $a-1>2$, so $a-1$ is divisible by 4. For any integer $k \\geq 0$, we then have $a^{k}+1 \\equiv 2(\\bmod 4)$.\nFor all $i$, we set $a_{i}=\\frac{1}{2}\\left(a^{2^{i}}+1\\right)$. We know that $a_{i}$ is an odd integer.\nWe easily verify by induction that, for any integer $d \\geq 0$ :\n\n$$\na^{2^{d}}-1=(a-1)(a+1)\\left(a^{2}+1\\right) \\cdots\\left(a^{2^{d-1}}+1\\right)=2^{c} \\cdot 2^{d} \\cdot a_{0} a_{1} \\cdots a_{d-1}\n$$\n\nLemma 2. The numbers $a_{0}, a_{1}, a_{2}, \\cdots$ are pairwise coprime.\nProof of Lemma 2. Let $0 \\leq iN_{0}+\\cdots N_{q}$. Since each $a^{k_{j}}+1$ is congruent to 2 modulo 4, we must therefore have $s=N$. For all $j$, if we set $k_{j}=2^{r} t$ with $t$ odd, then $a^{k_{j}}+1=\\left(a^{2^{r}}\\right)^{t}+1 \\equiv(-1)^{t}+1 \\equiv 0$ $(\\bmod 2)^{r}+1$. Thus $a^{k_{j}}+1$ is divisible by $a_{r}$.\nThus, each of the numbers $a^{k_{j}}+1$ is divisible by one of the $a_{i}$. Since $s>N_{0}+\\cdots N_{q}$, there exists $i$ for which $a_{i}$ divides more than $N_{i}$ of the $a^{k_{j}}+1$. Hence, $A$ is divisible by $\\left(a_{i}\\right)^{N_{i}+1}$, which is impossible according to (2), since $a_{i}$ is odd and coprime with each of the other $a_{j}$ according to Lemma 2."
+  },
+  {
+    "row": 4704,
+    "id": "numina_olympiads_ref:195746",
+    "gold": "n=1 \\text{ and } n=3",
+    "reasoning_answer": {
+      "raw": "1, 3",
+      "normalized": "1,3",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "3",
+      "normalized": "3",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all integers $n \\geqslant 1$ having the following property: there exists a permutation $d_{1}, d_{2}, \\ldots, d_{k}$ of the positive divisors of $n$ such that, for all $i \\leqslant k$, the sum $d_{1}+d_{2}+\\ldots+d_{i}$ is a perfect square.",
+    "reasoning": "To find all integers \\( n \\geq 1 \\) such that there exists a permutation of the positive divisors of \\( n \\) where each partial sum is a perfect square, we start by examining small values of \\( n \\):\n\n1. **For \\( n = 1 \\)**:\n   - The only divisor is 1. The permutation is [1], and the sum is \\( 1 \\), which is \\( 1^2 \\). Thus, \\( n = 1 \\) works.\n\n2. **For \\( n = 2 \\)**:\n   - Divisors are 1 and 2. Neither permutation [1, 2] nor [2, 1] results in all partial sums being perfect squares. Thus, \\( n = 2 \\) does not work.\n\n3. **For \\( n = 3 \\)**:\n   - Divisors are 1 and 3. The permutation [1, 3] results in partial sums 1 (\\( 1^2 \\)) and 4 (\\( 2^2 \\)). Thus, \\( n = 3 \\) works.\n\n4. **For primes \\( p \\)**:\n   - A prime \\( p \\) has divisors 1 and \\( p \\). For \\( p = 3 \\), the permutation [1, 3] works as shown. For other primes, neither permutation results in all partial sums being perfect squares. Thus, the only prime that works is \\( p = 3 \\).\n\n5. **For composite numbers**:\n   - Composite numbers must have their sum of divisors (\\(\\sigma(n)\\)) be a perfect square. However, even if \\(\\sigma(n)\\) is a perfect square, arranging the divisors to ensure all partial sums are perfect squares is restrictive. For example, \\( n = 22 \\) has \\(\\sigma(22) = 36\\) (a perfect square), but no permutation of its divisors works. Similar checks for other composite numbers (e.g., 66, 343, 400) show they do not work.\n\nAfter thorough checking and considering the necessary conditions (sum of divisors must be a perfect square and the ability to permute divisors for partial sums), we find that only \\( n = 1 \\) and \\( n = 3 \\) satisfy the conditions.\n\n### Final Answer\nThe integers are \\(\\boxed{1}\\) and \\(\\boxed{3}\\).",
+    "reference_solution": "Let $n$ be one of the sought integers, and $d_{1}, d_{2}, \\ldots, d_{k}$ an appropriate permutation of the positive divisors of $n$. For any integer $i \\leqslant k$, we set $s_{i}=\\sqrt{d_{1}+d_{2}+\\ldots+d_{i}}$. We say that an integer $\\ell$ is good if $s_{i}=i$ and $d_{i}=2 i-1$ for all $i \\leqslant \\ell$. Below, we will prove that every integer $\\ell \\leqslant k$ is good.\nFirst, for any integer $i \\geqslant 2$, we already note that\n\n$$\nd_{i}=s_{i}^{2}-s_{i-1}^{2}=\\left(s_{i}-s_{i-1}\\right)\\left(s_{i}+s_{i-1}\\right) \\geqslant s_{i}+s_{i-1} \\geqslant 2 .\n$$\n\nConsequently, $d_{1}=s_{1}=1$.\nNow consider a good integer $\\ell \\leqslant k-1$. We will prove that $\\ell+1$ is also good. Indeed, if $s_{\\ell+1}+s_{\\ell}$ divides $\\left(s_{\\ell+1}-s_{\\ell}\\right)\\left(s_{\\ell+1}+s_{\\ell}\\right)=d_{\\ell+1}$, then it divides $n$. Therefore, there exists an integer $m$ such that\n\n$$\nd_{m}=s_{\\ell+1}+s_{\\ell} \\geqslant 2 s_{\\ell}+1 \\geqslant 2 \\ell+1\n$$\n\nSince $d_{m}>d_{i}$ for all $i \\leqslant \\ell$, we deduce that $m \\geqslant \\ell+1$. But then\n\n$$\ns_{\\ell+1}+s_{\\ell}=d_{m}=\\left(s_{m}-s_{m-1}\\right)\\left(s_{m}+s_{m-1}\\right) \\geqslant\\left(s_{m}-s_{m-1}\\right)\\left(s_{\\ell+1}+s_{\\ell}\\right) \\geqslant s_{\\ell+1}+s_{\\ell}\n$$\n\nThe inequalities are therefore equalities, which means that $s_{m}+s_{m-1}=s_{\\ell+1}+s_{\\ell}$, and that $m=\\ell+1$, and that $s_{m}-s_{m-1}=1$, i.e., $s_{\\ell+1}=s_{\\ell}+1=\\ell+1$. We conclude that\n\n$$\nd_{\\ell+1}=\\left(s_{\\ell+1}-s_{\\ell}\\right)\\left(s_{\\ell+1}+s_{\\ell}\\right)=2 \\ell+1\n$$\n\nwhich means as expected that $\\ell+1$ is good.\nIn conclusion, the divisors of $n$ are the integers $1,3, \\ldots, 2 k-1$. Conversely, if the divisors of $n$ are the integers $1,3, \\ldots, 2 k-1$, the integer $n$ certainly fits.\nIn particular, if $k \\geqslant 2$, the integer $d_{k-1}$ is an odd divisor of $n-d_{k-1}=2$, so $d_{k-1}=1$ and $k=2$. Thus, either $k=1$, in which case $n=1$, or $k=2$, in which case $n=3$. In both cases, these values of $n$ fit. The sought integers are therefore $n=1$ and $n=3$.\n\nComment from the graders: This problem was rather difficult and was solved in its entirety by very few students: only about ten students obtained full marks.\nHowever, many students were able to earn points by trying to determine what the first divisors of the permutation should be. Many students, for example, obtain $d_{1}=1, d_{2}=3, d_{3}=5$, but \"dare not $^{2}$ continue by attempting induction to show that $d_{i}=2 i-1$. Some want to conclude directly, which is not possible here, and many papers end abruptly and without any justification with: \"we deduce that 1 and 3 are the only solutions\". It is important to be aware that this kind of bluff is rarely rewarding."
+  },
+  {
+    "row": 4729,
+    "id": "numina_olympiads_ref:196382",
+    "gold": "f(n)=0 \\text{ and } f(n)=2n+K \\text{ for any constant } K \\in \\mathbb{Z}",
+    "reasoning_answer": {
+      "raw": "f(x) = 0, f(x) = 2x + c",
+      "normalized": "f(x)=0,f(x)=2x+c",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(x) = 2x + c",
+      "normalized": "f(x)=2x+c",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Let $\\mathbb{Z}$ be the set of integers. Determine all functions $f: \\mathbb{Z} \\rightarrow \\mathbb{Z}$ such that, for all integers $a$ and $b$,  \n$$ f(2 a)+2 f(b)=f(f(a+b)) $$  \n(South Africa)",
+    "reasoning": "To determine all functions \\( f: \\mathbb{Z} \\rightarrow \\mathbb{Z} \\) such that for all integers \\( a \\) and \\( b \\), the equation \\( f(2a) + 2f(b) = f(f(a + b)) \\) holds, we start by analyzing specific cases and simplifying the equation.\n\n1. **Setting \\( a = 0 \\)**:\n   \\[\n   f(0) + 2f(b) = f(f(b))\n   \\]\n   This implies \\( f(f(b)) = f(0) + 2f(b) \\).\n\n2. **Setting \\( b = 0 \\)**:\n   \\[\n   f(2a) + 2f(0) = f(f(a))\n   \\]\n   Using the result from \\( a = 0 \\), we substitute \\( f(f(a)) = f(0) + 2f(a) \\) into the equation:\n   \\[\n   f(2a) + 2f(0) = f(0) + 2f(a)\n   \\]\n   Rearranging gives:\n   \\[\n   f(2a) = 2f(a) - f(0)\n   \\]\n\n3. **Assuming \\( f \\) is a linear function**:\n   Let \\( f(x) = mx + c \\). Substituting into the equation \\( f(2a) = 2f(a) - f(0) \\):\n   \\[\n   2ma + c = 2(ma + c) - c\n   \\]\n   Simplifying confirms \\( m = 0 \\) or \\( m = 2 \\).\n\n4. **Case \\( m = 0 \\)**:\n   - Substituting \\( f(x) = c \\) into the original equation, we find \\( c = 0 \\). Thus, \\( f(x) = 0 \\).\n\n5. **Case \\( m = 2 \\)**:\n   - Substituting \\( f(x) = 2x + c \\) into the original equation, we verify it holds for any integer \\( c \\).\n\n6. **Verifying non-linear solutions**:\n   - Considering the equation \\( f(a) + f(b) - f(a + b) = f(0) \\), we use Cauchy's equation properties to conclude \\( f \\) must be linear.\n\nThus, the solutions are the zero function and linear functions of the form \\( 2x + c \\). The final answers are:\n\n\\[\n\\boxed{f(x) = 0} \\quad \\text{and} \\quad \\boxed{f(x) = 2x + c} \\quad \\text{for some integer } c\n\\]",
+    "reference_solution": "Substituting $a=0, b=n+1$ gives $f(f(n+1))=f(0)+2 f(n+1)$. Substituting $a=1, b=n$ gives $f(f(n+1))=f(2)+2 f(n)$.  In particular, $f(0)+2 f(n+1)=f(2)+2 f(n)$, and so $f(n+1)-f(n)=\\frac{1}{2}(f(2)-f(0))$. Thus $f(n+1)-f(n)$ must be constant. Since $f$ is defined only on $\\mathbb{Z}$, this tells us that $f$ must be a linear function; write $f(n)=M n+K$ for arbitrary constants $M$ and $K$, and we need only determine which choices of $M$ and $K$ work.  Now, (1) becomes  $$ 2 M a+K+2(M b+K)=M(M(a+b)+K)+K $$  which we may rearrange to form  $$ (M-2)(M(a+b)+K)=0 $$  Thus, either $M=2$, or $M(a+b)+K=0$ for all values of $a+b$. In particular, the only possible solutions are $f(n)=0$ and $f(n)=2 n+K$ for any constant $K \\in \\mathbb{Z}$, and these are easily seen to work."
+  },
+  {
+    "row": 4852,
+    "id": "numina_olympiads_ref:197600",
+    "gold": "(2008,4016,-4016)",
+    "reasoning_answer": {
+      "raw": "(2008,4016,-4016),(2008,-4016,4016),(4016,2008,-4016),(4016,-4016,2008),(-4016,2008,4016),(-4016,4016,2008)",
+      "normalized": "(2008,4016,-4016),(2008,-4016,4016),(4016,2008,-4016),(4016,-4016,2008),(-4016,2008,4016),(-4016,4016,2008)",
+      "parse_success": true,
+      "method": "last_boxed+permutations"
+    },
+    "target_answer": {
+      "raw": "(2008, 4016, -4016)",
+      "normalized": "(2008,4016,-4016)",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all triples $(x, y, z)$ of real numbers that satisfy the system\n\n$$\n\\left\\{\\begin{array}{l}\nx+y+z=2008 \\\\\nx^{2}+y^{2}+z^{2}=6024^{2} \\\\\n\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}=\\frac{1}{2008}\n\\end{array}\\right.\n$$",
+    "reasoning": "Given the system of equations:\n\n$$\n\\left\\{\\begin{array}{l}\nx + y + z = 2008 \\\\\nx^2 + y^2 + z^2 = 6024^2 \\\\\n\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z} = \\frac{1}{2008}\n\\end{array}\\right.\n$$\n\nWe start by using the identity for the square of the sum of the variables:\n\n$$\n(x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx)\n$$\n\nSubstituting the given values from the first two equations:\n\n$$\n2008^2 = 6024^2 + 2(xy + yz + zx)\n$$\n\nSolving for \\(xy + yz + zx\\):\n\n$$\nxy + yz + zx = \\frac{2008^2 - 6024^2}{2} = \\frac{2008^2 - (3 \\cdot 2008)^2}{2} = \\frac{2008^2 - 9 \\cdot 2008^2}{2} = -4 \\cdot 2008^2\n$$\n\nNext, using the third equation, we express the sum of reciprocals in terms of the products:\n\n$$\n\\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z} = \\frac{xy + yz + zx}{xyz} = \\frac{1}{2008}\n$$\n\nSubstituting \\(xy + yz + zx = -4 \\cdot 2008^2\\):\n\n$$\n\\frac{-4 \\cdot 2008^2}{xyz} = \\frac{1}{2008}\n$$\n\nSolving for \\(xyz\\):\n\n$$\nxyz = -4 \\cdot 2008^3\n$$\n\nWe recognize that the elementary symmetric sums \\(x + y + z\\), \\(xy + yz + zx\\), and \\(xyz\\) correspond to the roots of the cubic polynomial:\n\n$$\nt^3 - 2008t^2 - 4 \\cdot 2008^2 t + 4 \\cdot 2008^3 = 0\n$$\n\nFactoring this polynomial:\n\n$$\n(t - 2008)(t^2 - (2 \\cdot 2008)^2) = 0\n$$\n\nThis factors further into:\n\n$$\n(t - 2008)(t - 4016)(t + 4016) = 0\n$$\n\nThe roots are \\(t = 2008\\), \\(t = 4016\\), and \\(t = -4016\\). Therefore, the solutions for \\((x, y, z)\\) are all permutations of these roots. \n\nThe solutions are all permutations of the triple \\((2008, 4016, -4016)\\). Thus, the final answer is:\n\n$$\n\\boxed{(2008, 4016, -4016)}\n$$\n\nand all its permutations.",
+    "reference_solution": "The last equation implies $x y z=2008(x y+y z+z x)$, therefore $x y z-2008(x y+y z+z x)+$ $2008^{2}(x+y+z)-2008^{3}=0$.\n\n$(x-2008)(y-2008)(z-2008)=0$.\n\nThus one of the variables equals 2008. Let this be $x$. Then the first equation implies $y=-z$. From the second one it now follows that $2 y^{2}=6024^{2}-2008^{2}=2008^{2}(9-1)=$ $2 \\cdot 4016^{2}$. Thus $(x, y, z)$ is the triple $(2008,4016,-4016)$ or any of its rearrangements."
+  },
+  {
+    "row": 4862,
+    "id": "numina_olympiads_ref:197635",
+    "gold": "a=5 \\text{ or } a=-5",
+    "reasoning_answer": {
+      "raw": "5, -5",
+      "normalized": "5,-5",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "-5",
+      "normalized": "-5",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all values of the real parameter $a$, for which the system\n\n$$\n\\left\\{\\begin{array}{c}\n(|x|+|y|-2)^{2}=1 \\\\\ny=a x+5\n\\end{array}\\right.\n$$\n\nhas exactly three solutions.",
+    "reasoning": "To find all values of the real parameter \\(a\\) for which the system\n\n$$\n\\left\\{\n\\begin{array}{c}\n(|x| + |y| - 2)^2 = 1 \\\\\ny = a x + 5\n\\end{array}\n\\right.\n$$\n\nhas exactly three solutions, we analyze the equations step by step.\n\n1. The first equation \\((|x| + |y| - 2)^2 = 1\\) can be rewritten as two cases:\n   - \\(|x| + |y| = 3\\)\n   - \\(|x| + |y| = 1\\)\n\n2. These represent two diamonds centered at the origin. The larger diamond \\(|x| + |y| = 3\\) has vertices at \\((\\pm 3, 0)\\) and \\((0, \\pm 3)\\). The smaller diamond \\(|x| + |y| = 1\\) has vertices at \\((\\pm 1, 0)\\) and \\((0, \\pm 1)\\).\n\n3. The second equation \\(y = ax + 5\\) is a line with slope \\(a\\) and y-intercept 5. We need to determine the values of \\(a\\) such that this line intersects the union of the two diamonds exactly three times.\n\n4. **Intersection with the smaller diamond \\(|x| + |y| = 1\\)**:\n   - The line \\(y = ax + 5\\) intersects the smaller diamond at two points when \\(|a| > 5\\), one point when \\(|a| = 5\\), and no points when \\(|a| < 5\\).\n\n5. **Intersection with the larger diamond \\(|x| + |y| = 3\\)**:\n   - The line \\(y = ax + 5\\) intersects the larger diamond at two points when \\(|a| > \\frac{5}{3}\\), one point when \\(|a| = \\frac{5}{3}\\), and no points when \\(|a| < \\frac{5}{3}\\).\n\n6. **Combining the intersections**:\n   - For the system to have exactly three solutions, the line must intersect one diamond twice and the other once.\n   - When \\(|a| = 5\\), the line intersects the smaller diamond once (at a vertex) and the larger diamond twice, resulting in exactly three solutions.\n   - When \\(|a| = \\frac{5}{3}\\), the line intersects the larger diamond once and does not intersect the smaller diamond, resulting in only one solution.\n\nThus, the values of \\(a\\) that result in exactly three solutions are:\n\n\\[\n\\boxed{5} \\text{ and } \\boxed{-5}\n\\]",
+    "reference_solution": "The first equation is equivalent to\n\n$$\n|x|+|y|=1\n$$\n\nor\n\n$$\n|x|+|y|=3\n$$\n\nThe graph of the first equation is symmetric with respect to both axes. In the first quadrant it is reduced to $x+y=1$, whose graph is a segment connecting points $(1,0)$ and $(0,1)$. Thus, the graph of\n\n$$\n|x|+|y|=1\n$$\n\nis a square with vertices $(1,0),(0,1),(-1,0)$ and $(0,-1)$. Similarly, the graph of\n\n$$\n|x|+|y|=3\n$$\n\nis a square with vertices $(3,0),(0,3),(-3,0)$ and $(0,-3)$. The graph of the second equation of the system is a straight line with slope $a$ passing through (0,5). This line intersects the graph of the first equation in three points exactly, when passing through one of the points $(1,0)$ or $(-1,0)$. This happens if and only if $a=5$ or $a=-5$."
+  },
+  {
+    "row": 4887,
+    "id": "numina_olympiads_ref:197736",
+    "gold": "n=1 \\text{ or } n=8",
+    "reasoning_answer": {
+      "raw": "1, 8",
+      "normalized": "1,8",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "8",
+      "normalized": "8",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Consider the sequence $a_{1}, a_{2}, a_{3}, \\ldots$ defined by $a_{1}=9$ and\n\n$$\na_{n+1}=\\frac{(n+5) a_{n}+22}{n+3}\n$$\n\nfor $n \\geqslant 1$.\n\nFind all natural numbers $n$ for which $a_{n}$ is a perfect square of an integer.",
+    "reasoning": "Given the sequence \\(a_1, a_2, a_3, \\ldots\\) defined by \\(a_1 = 9\\) and \n\n\\[\na_{n+1} = \\frac{(n + 5)a_n + 22}{n + 3}\n\\]\n\nfor \\(n \\geq 1\\), we need to find all natural numbers \\(n\\) for which \\(a_n\\) is a perfect square.\n\nFirst, we compute the initial terms of the sequence:\n- \\(a_1 = 9\\) (which is \\(3^2\\))\n- \\(a_2 = 19\\)\n- \\(a_3 = 31\\)\n- \\(a_4 = 45\\)\n- \\(a_5 = 61\\)\n- \\(a_6 = 79\\)\n- \\(a_7 = 99\\)\n- \\(a_8 = 121\\) (which is \\(11^2\\))\n- Subsequent terms up to \\(a_{20}\\) are computed and found not to be perfect squares.\n\nTo find a general formula, we solve the recurrence relation. The closed-form solution is derived as:\n\n\\[\na_n = n^2 + 7n + 1\n\\]\n\nWe need to find natural numbers \\(n\\) such that \\(n^2 + 7n + 1\\) is a perfect square. This leads to solving the Diophantine equation:\n\n\\[\nm^2 = n^2 + 7n + 1\n\\]\n\nRewriting this as a difference of squares, we get:\n\n\\[\n(2n + 7 - 2m)(2n + 7 + 2m) = 45\n\\]\n\nConsidering factor pairs of 45, we find the valid solutions for \\(n\\):\n- Pair (1, 45) gives \\(n = 8\\)\n- Pair (3, 15) gives \\(n = 1\\)\n- Pair (5, 9) is invalid as it results in \\(n = 0\\) (not a natural number).\n\nThus, the natural numbers \\(n\\) for which \\(a_n\\) is a perfect square are \\(\\boxed{1}\\) and \\(\\boxed{8}\\).",
+    "reference_solution": "Define $b_{n}=a_{n}+11$. Then\n\n$$\n22=(n+3) a_{n+1}-(n+5) a_{n}=(n+3) b_{n+1}-11 n-33-(n+5) b_{n}+11 n+55\n$$\n\ngiving $(n+3) b_{n+1}=(n+5) b_{n}$. Then\n\n$b_{n+1}=\\frac{n+5}{n+3} b_{n}=\\frac{(n+5)(n+4)}{(n+3)(n+2)} b_{n-1}=\\frac{(n+5)(n+4)}{(n+2)(n+1)} b_{n-2}=\\cdots=\\frac{(n+5)(n+4)}{5 \\cdot 4} b_{1}=(n+5)(n+4)$.\n\nTherefore $b_{n}=(n+4)(n+3)=n^{2}+7 n+12$ and $a_{n}=n^{2}+7 n+1$.\n\nSince $(n+1)^{2}=n^{2}+2 n+1<a_{n}<n^{2}+8 n+16=(n+4)^{2}$, if $a_{n}$ is a perfect square, then $a_{n}=(n+2)^{2}$ or $a_{n}=(n+3)^{2}$.\n\nIf $a_{n}=(n+2)^{2}$, then $n^{2}+4 n+4=n^{2}+7 n+1$ giving $n=1$. If $a_{n}=(n+3)^{2}$, then $n^{2}+6 n+9=$ $n^{2}+7 n+1$ giving $n=8$.\n\nComment. We provide some other methods to find $a_{n}$.\n\nMethod 1: Define $b_{n}=\\frac{a_{n}+11}{n+3}$. Then $b_{1}=5$ and $a_{n}=(n+3) b_{n}-11$. So\n\n$$\na_{n+1}=(n+4) b_{n+1}-11=\\frac{(n+5) a_{n}+22}{n+3}=a_{n}+\\frac{2\\left(a_{n}+11\\right)}{n+3}=(n+3) b_{n}-11+2 b_{n}\n$$\n\ngiving $(n+4) b_{n+1}=(n+5) b_{n}$. Then\n\n$$\nb_{n+1}=\\frac{n+5}{n+4} b_{n}=\\frac{n+5}{n+3} b_{n-1}=\\cdots=\\frac{n+5}{5} b_{1}=n+5\n$$\n\nThen $b_{n}=n+4$, so $a_{n}=(n+3)(n+4)-11=n^{2}+7 n+1$.\n\nMethod 2: We have\n\n$$\n(n+3) a_{n+1}-(n+5) a_{n}=22\n$$\n\nand therefore\n\n$$\n\\frac{a_{n+1}}{(n+5)(n+4)}-\\frac{a_{n}}{(n+4)(n+3)}=\\frac{22}{(n+3)(n+4)(n+5)}=11\\left[\\frac{1}{n+3}-\\frac{2}{n+4}+\\frac{1}{n+5}\\right]\n$$\n\nNow define $b_{n}=\\frac{a_{n}}{(n+4)(n+3)}$ to get\n\n$$\nb_{n+1}=b_{n}+11\\left[\\frac{1}{n+3}-\\frac{2}{n+4}+\\frac{1}{n+5}\\right]\n$$\n\nwhich telescopically gives\n\n$$\n\\begin{aligned}\nb_{n+1} & =b_{1}+11\\left[\\left(\\frac{1}{4}-\\frac{2}{5}+\\frac{1}{6}\\right)+\\left(\\frac{1}{5}-\\frac{2}{6}+\\frac{1}{7}\\right)+\\cdots+\\left(\\frac{1}{n+3}-\\frac{2}{n+4}+\\frac{1}{n+5}\\right)\\right] \\\\\n& =b_{1}+11\\left(\\frac{1}{4}-\\frac{1}{5}-\\frac{1}{n+4}+\\frac{1}{n+5}\\right)=\\frac{9}{20}+\\frac{11}{20}-\\frac{11}{(n+4)(n+5)}\n\\end{aligned}\n$$\n\nWe get $b_{n+1}=(n+4)(n+5)-11$ from which it follows that $b_{n}=(n+3)(n+4)-11=n^{2}+7 n+1$."
+  },
+  {
+    "row": 4911,
+    "id": "numina_olympiads_ref:197906",
+    "gold": "f(x) \\equiv 0 \\text{ and } f(x) \\equiv x^2",
+    "reasoning_answer": {
+      "raw": "f(x) = 0, f(x) = x^2",
+      "normalized": "f(x)=0,f(x)=x^2",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "f(x) = x^2",
+      "normalized": "f(x)=x^2",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": true,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all $f: \\mathbb{Z} \\rightarrow \\mathbb{Z}$ such that  \n$$ x f(2 f(y)-x)+y^{2} f(2 x-f(y))=\\frac{f(x)^{2}}{x}+f(y f(y)) $$  \nfor all $x, y \\in \\mathbb{Z}$ such that $x \\neq 0$.",
+    "reasoning": "To solve the functional equation \\( x f(2 f(y) - x) + y^{2} f(2 x - f(y)) = \\frac{f(x)^{2}}{x} + f(y f(y)) \\) for all \\( x, y \\in \\mathbb{Z} \\) with \\( x \\neq 0 \\), we start by analyzing specific substitutions and possible forms of \\( f \\).\n\n1. **Substitution \\( y = 0 \\)**:\n   \\[\n   x f(2 f(0) - x) = \\frac{f(x)^2}{x} + f(0)\n   \\]\n   Let \\( f(0) = c \\). This simplifies to:\n   \\[\n   x f(2c - x) = \\frac{f(x)^2}{x} + c\n   \\]\n   Setting \\( x = 1 \\) gives \\( f(2c - 1) = f(1)^2 + c \\).\n\n2. **Testing linear functions**:\n   Assuming \\( f(y) = ay + b \\) leads to contradictions unless \\( b = 0 \\). For \\( f(y) = ay \\), the equation simplifies but only holds if \\( a = 0 \\), leading to \\( f(y) = 0 \\).\n\n3. **Testing constant functions**:\n   Assuming \\( f(y) = c \\) leads to contradictions unless \\( c = 0 \\), confirming \\( f(y) = 0 \\) is a solution.\n\n4. **Non-linear solutions**:\n   Testing \\( f(y) = y^2 \\):\n   - Left-hand side (LHS): \\( x(2y^2 - x)^2 + y^2(2x - y^2)^2 \\)\n   - Right-hand side (RHS): \\( x^3 + y^6 \\)\n   Simplifying both sides shows they are equal, confirming \\( f(y) = y^2 \\) is a solution.\n\n5. **General form analysis**:\n   Using the relation \\( x^2 f(-x) = f(x)^2 \\), we find \\( f(-x) = \\frac{f(x)^2}{x^2} \\). For \\( f(x) \\) to be an integer, \\( f(x) \\) must be proportional to \\( x \\). Testing \\( f(x) = kx^2 \\) shows only \\( k = 0 \\) or \\( k = 1 \\) work, leading to \\( f(x) = 0 \\) or \\( f(x) = x^2 \\).\n\n6. **Verification**:\n   Checking mixed forms or deviations from \\( 0 \\) or \\( x^2 \\) leads to contradictions, confirming these are the only solutions.\n\nThus, the solutions are \\(\\boxed{f(x) = 0}\\) and \\(\\boxed{f(x) = x^2}\\).",
+    "reference_solution": "The answer is \\( f(x) \\equiv 0 \\) and \\( f(x) \\equiv x^2 \\). Check that these work. \n\\[ x f(2 f(0) - x) = \\frac{f(x)^2}{x} + f(0). \\]\nThe nicest part of the problem is the following step:\n\\[ \\text{Claim - We have } f(0) = 0. \\]\n\\[ f(0) = 0. \\]\nClaim - We have \\( f(x) \\in \\{0, x^2\\} \\) for each individual \\( x \\).\n\\[ x^2 f(-x) = f(x)^2 \\]\nholds for all nonzero \\( x \\), but also for \\( x = 0 \\). Let us now check that \\( f \\) is an even function. In the above, we may also derive \\( f(-x)^2 = x^2 f(x) \\). If \\( f(x) \\neq f(-x) \\) (and hence \\( x \\neq 0 \\)), then subtracting the above and factoring implies that \\( f(x) + f(-x) = -x^2 \\); we can then obtain by substituting the relation\n\\[ \\left[f(x) + \\frac{1}{2} x^2\\right]^2 = -\\frac{3}{4} x^4 < 0 \\]\nwhich is impossible. This means \\( f(x)^2 = x^2 f(x) \\), thus\n\\[ f(x) \\in \\{0, x^2\\} \\quad \\forall x. \\]\nNow suppose there exists a nonzero integer \\( t \\) with \\( f(t) = 0 \\). We will prove that \\( f(x) \\equiv 0 \\). Put \\( y = t \\) in the given to obtain that\n\\[ t^2 f(2x) = 0 \\]\nfor any integer \\( x \\neq 0 \\), and hence conclude that \\( f(2\\mathbb{Z}) \\equiv 0 \\). Then selecting \\( x = 2k \\neq 0 \\) in the given implies that\n\\[ y^2 f(4k - f(y)) = f(y f(y)). \\]\nAssume for contradiction that \\( f(m) = m^2 \\) now for some odd \\( m \\neq 0 \\). Evidently\n\\[ m^2 f(4k - m^2) = f(m^3). \\]\nIf \\( f(m^3) \\neq 0 \\) this forces \\( f(4k - m^2) \\neq 0 \\), and hence \\( m^2 (4k - m^2)^2 = m^6 \\) for arbitrary \\( k \\neq 0 \\), which is clearly absurd. That means\n\\[ f(4k - m^2) = f(m^2 - 4k) = f(m^3) = 0 \\]\nfor each \\( k \\neq 0 \\). Since \\( m \\) is odd, \\( m^2 \\equiv 1 \\pmod{4} \\), and so \\( f(n) = 0 \\) for all \\( n \\) other than \\( \\pm m^2 \\) (since we cannot select \\( k = 0 \\)). \nNow \\( f(m) = m^2 \\) means that \\( m = \\pm 1 \\). Hence either \\( f(x) \\equiv 0 \\) or\n\\[ f(x) = \\begin{cases} \n1 & x = \\pm 1 \\\\ \n0 & \\text{otherwise} \n\\end{cases} \\]\nTo show that the latter fails, we simply take \\( x = 5 \\) and \\( y = 1 \\) in the given."
+  },
+  {
+    "row": 6563,
+    "id": "omni_math:2329",
+    "gold": "3",
+    "reasoning_answer": {
+      "raw": "\\(a=2\\) is the **only** element of \\(\\{1,2,3\\}\\) for which \\(3\\mid f(a)\\)",
+      "normalized": "a=2\\)isthe**only**elementof\\({1,2,3}\\)forwhich\\(3\\midf(a)",
+      "parse_success": true,
+      "method": "therefore+conclusion_value"
+    },
+    "target_answer": {
+      "raw": "\\(a=2\\) is the **only** element of \\(\\{1,2,3\\}\\) for which \\(3\\mid f(a)\\).  Hence \\(p=3\\) satisfies the condition.",
+      "normalized": "a=2\\)isthe**only**elementof\\({1,2,3}\\)forwhich\\(3\\midf(a)\\).Hence\\(p=3\\)satisfiesthecondition",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": true,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": false,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find all prime numbers $p$ for which there exists a unique $a \\in\\{1,2, \\ldots, p\\}$ such that $a^{3}-3 a+1$ is divisible by $p$.",
+    "reasoning": "## Solution  \n\nLet \\(f(x)=x^{3}-3x+1\\).\n\nFor a prime \\(p\\) the set \\(\\{1,2,\\dots ,p\\}\\) is a complete residue system modulo \\(p\\). Hence the number of \\(a\\) in this set with \\(p\\mid f(a)\\) equals the number of residues \\(x\\bmod p\\) satisfying \\(f(x)\\equiv0\\pmod p\\). The problem asks for those primes \\(p\\) for which there is **exactly one** such \\(a\\), i.e. exactly one root of \\(f\\) in the field \\(\\mathbb{F}_p\\).\n\n---\n\n### 1.  Necessity: if a prime \\(p\\) satisfies the condition then \\(p=3\\)\n\nAssume that a prime \\(p\\) possesses a unique element \\(a\\in\\{1,\\dots ,p\\}\\) with \\(p\\mid f(a)\\).  \n\nConsider the integer \\(a^{2}-2\\) and let \\(b\\) be the unique element of \\(\\{1,\\dots ,p\\}\\) that is congruent to \\(a^{2}-2\\) modulo \\(p\\) (such a \\(b\\) exists because the set is a complete residue system).  \n\nWe first show that also \\(p\\mid f(b)\\).  Observe the polynomial identity  \n\n\\[\n\\begin{aligned}\nf(x^{2}-2) &= (x^{2}-2)^{3}-3(x^{2}-2)+1 \\\\\n&= x^{6}-6x^{4}+9x^{2}-1 \\\\\n&= (x^{3}-3x+1)(x^{3}-3x-1)=f(x)\\,(x^{3}-3x-1).\n\\end{aligned}\n\\]\n\nTherefore  \n\n\\[\nf(a^{2}-2)=f(a)\\,(a^{3}-3a-1).\n\\]\n\nBecause \\(p\\mid f(a)\\), we obtain \\(p\\mid f(a^{2}-2)\\).  Since \\(b\\equiv a^{2}-2\\pmod p\\) and \\(f\\) has integer coefficients,  \n\n\\[\nf(b)\\equiv f(a^{2}-2)\\equiv0\\pmod p,\n\\]\n\nso \\(p\\mid f(b)\\).  Thus both \\(a\\) and \\(b\\) belong to \\(\\{1,\\dots ,p\\}\\) and make \\(f\\) divisible by \\(p\\).\n\nBy the uniqueness hypothesis we must have \\(b=a\\). Consequently  \n\n\\[\na\\equiv a^{2}-2\\pmod p\\;\\Longrightarrow\\; a^{2}-a-2\\equiv0\\pmod p,\n\\]\n\ni.e. \\((a-2)(a+1)\\equiv0\\pmod p\\).  Since \\(p\\) is prime, it divides either \\(a-2\\) or \\(a+1\\); hence  \n\n\\[\na\\equiv2\\pmod p\\quad\\text{or}\\quad a\\equiv-1\\pmod p.\n\\]\n\nBecause \\(a\\in\\{1,\\dots ,p\\}\\), the possibilities are \\(a=2\\) or \\(a=p-1\\).  Evaluating \\(f\\) at these candidates gives  \n\n\\[\nf(2)=8-6+1=3,\\qquad\nf(p-1)\\equiv f(-1)=(-1)^{3}-3(-1)+1=3\\pmod p.\n\\]\n\nIn both cases the condition \\(p\\mid f(a)\\) forces \\(p\\mid3\\).  Therefore \\(p=3\\).\n\nSo any prime that fulfills the required property must be \\(3\\).\n\n---\n\n### 2.  Sufficiency: \\(p=3\\) indeed works  \n\nFor \\(p=3\\) we check the numbers \\(1,2,3\\):\n\n\\[\n\\begin{aligned}\nf(1)&=1-3+1=-1\\equiv2\\pmod3,\\\\[2pt]\nf(2)&=8-6+1=3\\equiv0\\pmod3,\\\\[2pt]\nf(3)&=27-9+1=19\\equiv1\\pmod3.\n\\end{aligned}\n\\]\n\nThus \\(a=2\\) is the **only** element of \\(\\{1,2,3\\}\\) for which \\(3\\mid f(a)\\).  Hence \\(p=3\\) satisfies the condition.\n\n---\n\n### 3.  Conclusion  \n\nThe only prime number with the stated property is \\(p=3\\).",
+    "reference_solution": "We show that $p=3$ is the only prime that satisfies the condition. Let $f(x)=x^{3}-3 x+1$. As preparation, let's compute the roots of $f(x)$. By Cardano's formula, it can be seen that the roots are $2 \\operatorname{Re} \\sqrt[3]{\\frac{-1}{2}+\\sqrt{\\left(\\frac{-1}{2}\\right)^{2}-\\left(\\frac{-3}{3}\\right)^{3}}}=2 \\operatorname{Re} \\sqrt[3]{\\cos \\frac{2 \\pi}{3}+i \\sin \\frac{2 \\pi}{3}}=\\left\\{2 \\cos \\frac{2 \\pi}{9}, 2 \\cos \\frac{4 \\pi}{9}, 2 \\cos \\frac{8 \\pi}{9}\\right\\}$ where all three values of the complex cubic root were taken. Notice that, by the trigonometric identity $2 \\cos 2 t=(2 \\cos t)^{2}-2$, the map $\\varphi(x)=x^{2}-2$ cyclically permutes the three roots. We will use this map to find another root of $f$, when it is considered over $\\mathbb{F}_{p}$. Suppose that $f(a)=0$ for some $a \\in \\mathbb{F}_{p}$ and consider $g(x)=\\frac{f(x)}{x-a}=\\frac{f(x)-f(a)}{x-a}=x^{2}+a x+\\left(a^{2}-3\\right)$. We claim that $b=a^{2}-2$ is a root of $g(x)$. Indeed, $g(b)=\\left(a^{2}-2\\right)^{2}+a\\left(a^{2}-2\\right)+\\left(a^{2}-3\\right)=(a+1) \\cdot f(a)=0$. By Vieta's formulas, the other root of $g(x)$ is $c=-a-b=-a^{2}-a+2$. If $f$ has a single root then the three roots must coincide, so $a=a^{2}-2=-a^{2}-a+2$. Here the quadratic equation $a=a^{2}-2$, or equivalently $(a+1)(a-2)=0$, has two solutions, $a=-1$ and $a=2$. By $f(-1)=f(2)=3$, in both cases we have $0=f(a)=3$, so the only choice is $p=3$. Finally, for $p=3$ we have $f(1)=-1, f(2)=3$ and $f(3)=19$, from these values only $f(2)$ is divisible by 3, so $p=3$ satisfies the condition."
+  },
+  {
+    "row": 8812,
+    "id": "math_easy_reference:prealgebra:189",
+    "gold": "840\\text{ square inches}",
+    "reasoning_answer": {
+      "raw": "840",
+      "normalized": "840",
+      "parse_success": true,
+      "method": "last_boxed"
+    },
+    "target_answer": {
+      "raw": "840",
+      "normalized": "840",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": false,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": true,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "In a particular right triangle, the two legs have lengths of 40 inches and 42 inches. What is the area of the triangle?",
+    "reasoning": "To find the area of a right triangle with legs of lengths 40 inches and 42 inches, we use the formula for the area of a right triangle, which is \\(\\frac{1}{2} \\times \\text{base} \\times \\text{height}\\). Here, the legs serve as the base and height.\n\nFirst, we multiply the lengths of the two legs:\n\\[\n40 \\times 42 = 1680\n\\]\n\nNext, we divide by 2 to find the area:\n\\[\n\\frac{1680}{2} = 840\n\\]\n\nThus, the area of the triangle is \\(\\boxed{840}\\) square inches.",
+    "reference_solution": "The area of a right triangle is half the product of the lengths of its legs. Thus, the area of the triangle is $$(1/2)(40)(42) = \\boxed{840\\text{ square inches}}.$$"
+  },
+  {
+    "row": 8814,
+    "id": "math_easy_reference:precalculus:567",
+    "gold": "75^\\circ, 75^\\circ",
+    "reasoning_answer": {
+      "raw": "30, 75, 75",
+      "normalized": "30,75,75",
+      "parse_success": true,
+      "method": "multi_boxed"
+    },
+    "target_answer": {
+      "raw": "30, 75, 75",
+      "normalized": "30,75,75",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": false,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": true,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "The side of a triangle are 2, 2, and $\\sqrt{6} - \\sqrt{2}.$  Enter the angles of the triangle in degrees, separated by commas.",
+    "reasoning": "Given a triangle with sides 2, 2, and \\(\\sqrt{6} - \\sqrt{2}\\), we need to find its angles. Since two sides are equal, this is an isosceles triangle. The unique side is \\(\\sqrt{6} - \\sqrt{2}\\), so the angle opposite this side will be unique. We use the Law of Cosines to find this angle.\n\nFirst, we calculate \\((\\sqrt{6} - \\sqrt{2})^2\\):\n\\[\n(\\sqrt{6} - \\sqrt{2})^2 = (\\sqrt{6})^2 - 2 \\cdot \\sqrt{6} \\cdot \\sqrt{2} + (\\sqrt{2})^2 = 6 - 2 \\cdot \\sqrt{12} + 2 = 8 - 4\\sqrt{3}\n\\]\n\nUsing the Law of Cosines to find the angle \\(C\\) opposite the side \\(\\sqrt{6} - \\sqrt{2}\\):\n\\[\n\\cos(C) = \\frac{2^2 + 2^2 - (\\sqrt{6} - \\sqrt{2})^2}{2 \\cdot 2 \\cdot 2} = \\frac{4 + 4 - (8 - 4\\sqrt{3})}{8} = \\frac{4\\sqrt{3}}{8} = \\frac{\\sqrt{3}}{2}\n\\]\nSince \\(\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}\\), we find \\(C = 30^\\circ\\).\n\nThe remaining two angles are equal. Let these angles be \\(A\\) and \\(B\\). The sum of the angles in a triangle is \\(180^\\circ\\):\n\\[\nA + B + C = 180^\\circ \\implies 2A + 30^\\circ = 180^\\circ \\implies 2A = 150^\\circ \\implies A = 75^\\circ\n\\]\n\nTo verify, we use the Law of Sines:\n\\[\n\\frac{2}{\\sin(75^\\circ)} = \\frac{\\sqrt{6} - \\sqrt{2}}{\\sin(30^\\circ)}\n\\]\nSince \\(\\sin(30^\\circ) = \\frac{1}{2}\\) and \\(\\sin(75^\\circ) = \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\), we confirm that the calculations are consistent.\n\nThus, the angles of the triangle are \\(\\boxed{30}\\), \\(\\boxed{75}\\), and \\(\\boxed{75}\\) degrees.",
+    "reference_solution": "By the Law of Cosines, the cosine of one of the angles is\n\\[\\frac{2^2 + 2^2 - (\\sqrt{6} - \\sqrt{2})^2}{2 \\cdot 2 \\cdot 2} = \\frac{4 \\sqrt{3}}{8} = \\frac{\\sqrt{3}}{2},\\]so this angle is $\\boxed{30^\\circ}.$  The other two angles must be equal, so they are $\\boxed{75^\\circ, 75^\\circ}.$"
+  },
+  {
+    "row": 8917,
+    "id": "math_easy_reference:precalculus:739",
+    "gold": "-\\frac{\\pi}{3}",
+    "reasoning_answer": {
+      "raw": "\\dfrac{\\pi}{3}",
+      "normalized": "\\frac{\\pi}{3}",
+      "parse_success": true,
+      "method": "last_boxed"
+    },
+    "target_answer": {
+      "raw": "\\dfrac{\\pi}{3}",
+      "normalized": "\\frac{\\pi}{3}",
+      "parse_success": true,
+      "method": "post_think+last_boxed"
+    },
+    "checks": {
+      "target_matches_gold": false,
+      "reasoning_matches_gold": false,
+      "reasoning_matches_target": true,
+      "format_valid": true,
+      "messages_match": true,
+      "reasoning_nonempty": true,
+      "gold_nonempty": true,
+      "reference_solution_present": true
+    },
+    "problem": "Find the phase shift of the graph of $y = \\sin (3x - \\pi).$",
+    "reasoning": "To find the phase shift of the graph of \\( y = \\sin(3x - \\pi) \\), we start by comparing it to the general form of a sine function \\( y = A \\sin(Bx - C) + D \\). Here, \\( A = 1 \\), \\( B = 3 \\), \\( C = \\pi \\), and \\( D = 0 \\).\n\nThe phase shift of a sine function given in the form \\( y = \\sin(Bx - C) \\) is calculated as \\( \\frac{C}{B} \\). In this case, \\( C = \\pi \\) and \\( B = 3 \\), so the phase shift is:\n\n\\[\n\\text{Phase shift} = \\frac{\\pi}{3}\n\\]\n\nTo verify, we can factor out the coefficient of \\( x \\) from the argument of the sine function:\n\n\\[\ny = \\sin(3x - \\pi) = \\sin\\left(3\\left(x - \\frac{\\pi}{3}\\right)\\right)\n\\]\n\nThis shows that the graph is shifted \\( \\frac{\\pi}{3} \\) units to the right. Therefore, the phase shift of the graph is:\n\n\\[\n\\boxed{\\dfrac{\\pi}{3}}\n\\]",
+    "reference_solution": "Since the graph of $y = \\sin (3x - \\pi)$ is the same as the graph of $y = \\sin 3x$ shifted $\\frac{\\pi}{3}$ units to the right, the phase shift is $\\boxed{\\frac{\\pi}{3}}.$\n\n[asy]import TrigMacros;\n\nsize(400);\n\nreal g(real x)\n{\n\treturn sin(3*x - pi);\n}\n\nreal f(real x)\n{\n\treturn sin(3*x);\n}\n\ndraw(graph(g,-2*pi,2*pi,n=700,join=operator ..),red);\ndraw(graph(f,-2*pi,2*pi,n=700,join=operator ..));\ntrig_axes(-2*pi,2*pi,-2,2,pi/2,1);\nlayer();\nrm_trig_labels(-4,4, 2);\n[/asy]\n\nNote that we can also shift the graph of $y = \\sin 3x$ $\\frac{\\pi}{3}$ units to the left, so an answer of $\\boxed{-\\frac{\\pi}{3}}$ is also acceptable."
+  }
+]

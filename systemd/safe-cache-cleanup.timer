@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly disposable package cache cleanup
+
+[Timer]
+OnCalendar=Sun *-*-* 03:00:00 UTC
+Persistent=true
+Unit=safe-cache-cleanup.service
+
+[Install]
+WantedBy=timers.target

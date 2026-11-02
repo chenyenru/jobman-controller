@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-4081",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792672126.9649756,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 53,
+  "total_tokens": 407,
+  "completion_tokens": 354
+ },
+ "id": "chatcmpl-86f382de-f22f-9b2a-b349-44a700fd9543",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "34"
+ },
+ "content": " An icosidodecahedron has:\n\n- 20 triangular faces  \n- 12 pentagonal faces  \n\n**Step 1: Count the total number of faces.**\n\n\\[\nF = 20 + 12 = 32\n\\]\n\n**Step 2: Count the edges using the faces.**\n\nEach triangle has 3 edges and each pentagon has 5 edges. Counting face-edge incidences:\n\n\\[\n20 \\times 3 + 12 \\times 5 = 60 + 60 = 120\n\\]\n\nSince every edge is shared by exactly 2 faces:\n\n\\[\nE = \\frac{120}{2} = 60\n\\]\n\n**Step 3: Use Euler’s formula for convex polyhedra.**\n\n\\[\nV - E + F = 2\n\\]\n\nSubstitute \\(E = 60\\) and \\(F = 32\\):\n\n\\[\nV - 60 + 32 = 2\n\\]\n\n\\[\nV = 2 + 60 - 32 = 30\n\\]\n\n\\[\n\\boxed{30}\n\\]",
+ "reasoning": " We need answer math question. Need use Euler formula perhaps. We have convex polyhedron with 20 triangular faces and 12 pentagonal faces. Need vertices. Edges can be counted from faces: each triangular has 3 edges, each pentagonal has 5, total face-edge incidences = 3*20+5*12=60+60=120. Each edge shared by 2 faces => edges E=60. Euler's formula V-E+F=2. F=32. So V=2+E-F=2+60-32=30. Need step-by-step and final boxed. Ensure no overcomplicate.",
+ "n_stream_chunks": 354,
+ "started_at": 1792672106.666626,
+ "latency_s": 20.3,
+ "time_to_first_token_s": 0.4
+}

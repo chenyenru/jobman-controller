@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly Cloud SDK log cleanup at :30 UTC
+
+[Timer]
+OnCalendar=*-*-* *:30:00 UTC
+Persistent=true
+Unit=cloud-log-cleanup.service
+
+[Install]
+WantedBy=timers.target

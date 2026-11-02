@@ -1,0 +1,45 @@
+{
+ "uid": "code-deepcoder-primeintellect-4-0-196",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "deepcoder",
+ "attempt": 1,
+ "completed_at": 1792750951.3105016,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.001309,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 521,
+  "completion_tokens": 2051,
+  "total_tokens": 2572,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1868
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 521
+ },
+ "id": "2f185017-5083-4659-9e04-fa7ffaa49bb3",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data:\n        return\n\n    n = data[0]\n    a = data[1:1 + n]\n\n    odd = []\n    even = []\n\n    for x in a:\n        if x & 1:\n            odd.append(x)\n        else:\n            even.append(x)\n\n    if len(odd) > len(even):\n        odd.sort()\n        left = len(odd) - len(even) - 1\n        print(sum(odd[:left]))\n    elif len(even) > len(odd):\n        even.sort()\n        left = len(even) - len(odd) - 1\n        print(sum(even[:left]))\n    else:\n        print(0)\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer with code solution. Need reason. Need solve classic CF 1176A? Actually problem \"Polycarp and ...\"? Codeforces 1165? It's \"Yet Another Array Partitioning Task\"? Let's identify: n<=2000, parity alternating deletions, minimize remaining sum. Known Codeforces 1157A? Actually problem \"A. ?\" Maybe 1175? But solution: Count odd/even, sort values of more frequent parity, delete alternating as many as possible. Need compute min remaining sum.\n\nLet's derive carefully. Given multiset of ints. Sequence of deleted elements must alternate parity. Can start either parity. Goal maximize sum of deleted elements? Since total sum fixed, minimizing remaining equals total sum - maximizing sum deleted. But sequence length limited by counts. Need choose elements of each parity to delete. Since all values nonnegative. We can delete as many as possible? Maybe not always optimal to delete max count? Since deleting more nonnegative always reduces remaining (sum deleted increases) but parity alternation constraint and values? All nonnegative, so deleting extra elements of any positive sum cannot worsen. However if zero, indifferent. The maximum number deleted under alternation is: if counts O,E. Can start with majority parity. Max length = 2*min+1 if counts differ else 2*min. More generally can delete min(count majority, min+1?) Let's calculate. If O>E: Can start O, alternate O E O ... E O. Max deletions: E evens and E+1 odds = 2E+1 if O>=E+1; if O=E? can delete 2E. If O much larger, leave O-(E+1) odds undeleted. If E>O analog. If equal, delete all. To maximize deleted sum, we can choose which extra majority elements to leave: leave the smallest extra majority values, delete all minority and selected majority. Because can delete all of minority? Need yes. If O>E, sequence must delete E+1 odds and E evens if start odd and end odd. Could also choose length less, but nonnegative and more deletion not worse. If some zeros? extra deletion zero no change, but max count okay. So sum remaining minimal = sum of (O - (E+1)) smallest odd elements if O>E; if E>O analog; if equal zero. Need consider if majority difference maybe 0. If O>E, leftover count = O-E-1. Sum smallest those odds. If O<=E? Let's see if O<E, leftover evens count = E-O-1. If O=E, zero. General leftover = abs(O-E)-1 if difference >0 else 0? Equivalent if abs>0 leave diff-1 of majority. Choose smallest values among majority. This is known Codeforces 1167A? Let's test examples:\n1: n5 [1,5,7,8,2]. O=3 (1,5,7), E=2 (8,2). diff=1 -> leftover diff-1=0 => sum 0. OK.\n2: [5,1,2,4,6,3]: O=3 (5,1,3), E=3 -> 0. OK.\n3: two evens [1e6,1e6], O=0 E=2 diff2 leftover=1 smallest even=1e6. Output 1e6. OK.\nNeed code.\n\nBut let's be rigorous due n<=2000. Could also DP? Simple. Need output code only? User says \"Solve... return code.\" We can provide final code.\n\nNeed be careful input format. Python.\n\nImplementation:\nimport sys\ndata=list(map(int, sys.stdin.read().split()))\nif not data: return\nn=data[0]; a=data[1:1+n]\nodds=[]; evens=[]\nfor x in a:\n if x%2: odds.append(x)\n else: evens.append(x)\nif len(odds)>len(evens):\n leftover=len(odds)-len(evens)-1\n odds.sort()\n ans=sum(odds[:leftover])\nelif len(evens)>len(odds):\n leftover=len(evens)-len(odds)-1\n evens.sort()\n ans=sum(evens[:leftover])\nelse:\n ans=0\nprint(ans)\n\nNeed check nuance values can be 0, nonnegative. Fine.\n\nLet's consider if diff =? if len majority = len minority+1, leftover 0 all deleted. Sequence starts and ends majority, all deleted. If diff larger, leave diff-1 smallest of majority. Could one choose start minority to leave fewer majority? Starting minority yields max deletion? If O>E. If start with even (minority): sequence E O E ... maybe if O>E, after E evens and E odds, no more? Actually could start E, alternate E O... after E minority used, next should O? Let's simulate O=5 E=2. Start E: E O E O O? Wait sequence positions: 1 E,2 O,3 E,4 O. Now last O, next need E none -> stop. Deletes 2O 2E length4, leaves 3O. Starting O: O E O E O ... after 2E and 3O, last O, next E none stop. Deletes 3O2E length5, leaves 2O. Better. So choose start majority to delete one extra. Need leave diff-1. Correct.\n\nCould choose not delete all minority? Maybe if minority values high? Wait minimizing remaining sum = total - sum deleted. All values nonnegative. Deleting a high value beneficial. But could stopping earlier allow delete more high majority? Actually sequence constraints: if O>E+1, only E+1 odds can be deleted at most, regardless which. Need choose which E+1 odds to delete to maximize sum: delete largest E+1 odds, equivalently leave smallest O-(E+1). All evens can be deleted? Sequence O E O E ... O. Need E evens all. Yes, could include all evens. If evens have huge values, all deleted. If there are more odds, choose largest among odds. Good.\n\nIf values nonnegative but if negatives? not case. Even with negatives maybe deleting negatives could increase sum, but no.\n\nLet's see if there is any hidden issue with zero and equal count? If O>E and some zero odds, leave zero; fine.\n\nCould answer code with main.\n\nNeed final maybe just code block. Since user requests code. We can provide.\n\nBut before final, maybe check problem name and known solution. It is CF \"Alternating Subsequence\"? Actually problem 1167B? Known as Codeforces 1166A? I recall CF 1165C? The known problem \"A. Game 23\"? Wait there is problem 1176A \"Divide it!\" no. This is Codeforces 1144? \"Polycarp and ...\" Let's search memory: Problem \"B. Polycarp and Letters\" etc. This is likely Codeforces Round #? Problem \"B. Array Splitting\"? Actually name \"Polycarp and ...\" The known solution indeed: remove min from larger parity after balancing. The original CF maybe \"B. Odd Sum\" etc. Known code:\nn=int(input())\na=list(map(int,input().split()))\nodd=[]; even=[]\nfor x in a:\n    if x%2: odd.append(x)\n    else: even.append(x)\nodd.sort(); even.sort()\nans=0\nif len(odd)>len(even):\n    for i in range(len(odd)-len(even)-1):\n        ans+=odd[i]\nelif len(even)>len(odd):\n    for i in range(len(even)-len(odd)-1):\n        ans+=even[i]\nprint(ans)\nYes.\n\nNeed answer in Python. Maybe use sys.stdin.buffer.\n\nFinal code:\n\nimport sys\ndef solve():\n    data=list(map(int,sys.stdin.buffer.read().split()))\n    if not data: return\n    n=data[0]\n    a=data[1:1+n]\n    odd=[]\n    even=[]\n    for x in a:\n        if x&1: odd.append(x)\n        else: even.append(x)\n    if len(odd)>len(even):\n        odd.sort()\n        k=len(odd)-len(even)-1\n        print(sum(odd[:k]))\n    elif len(even)>len(odd):\n        even.sort()\n        k=len(even)-len(odd)-1\n        print(sum(even[:k]))\n    else:\n        print(0)\nif __name__==\"__main__\":\n    solve()\n\nDone. \nWait desired oververbose 5, but final code only. Should we include explanation? User says return code. We can just provide code. Good. ",
+ "latency_s": 11.4,
+ "time_to_first_token_s": 0.8
+}

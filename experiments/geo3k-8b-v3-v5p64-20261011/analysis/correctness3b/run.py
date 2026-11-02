@@ -1,0 +1,36 @@
+"""Run bench_correctness3b.py on all eight hosts after the c4p384 unit; stage dev-opt4 files with sha256 checks; fetch logs."""
+import json,shlex,subprocess,sys,time
+sys.path.insert(0,'/home/rebecca/geo3k-8b-v3-v5p64-20261011')
+from control import *
+D=ROOT/'analysis/correctness3b'
+def note(**kw):print(json.dumps(dict(at=time.strftime('%H:%M:%S',time.gmtime()),**kw)),flush=True)
+assert (ROOT/'PAUSE').exists(),'v3 must stay paused'
+pass
+note(event='integ-unit-finished')
+idle();note(event='tpu-idle')
+import hashlib
+SRC=[ROOT/'dev-opt4/source'/f for f in ('qwen3vl/model.py','qwen3vl/sampler.py','qwen3vl/vision.py','qwen3vl/grpo/runtime.py','qwen3vl/grpo/runner.py','qwen3vl/grpo/training.py','qwen3vl/grpo/tracking.py','qwen3vl/rollout/qwen3vl_vanilla_rollout.py')]
+for i in range(8):
+    ssh(i,f'mkdir -p {D}',30)
+    for f in ['bench_correctness3b.py','launch.sh']:scp_to(i,D/f,D/f).check_returncode()
+    for p in SRC:scp_to(i,p,p).check_returncode()
+for p in SRC:
+    want=hashlib.sha256(p.read_bytes()).hexdigest();got=[r.stdout.split()[0] for r in parallel(f'sha256sum {p}',30)]
+    assert all(g==want for g in got),(p,got)
+note(event='staged',files={p.name:hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in SRC})
+server=cloud()['networkEndpoints'][0]['ipAddress']
+note(event='launched',hosts=[r.stdout.strip() for r in parallel(lambda i:f'rm -f {ROOT}/logs/bench-correctness3b-{i}.log; nohup bash {D}/launch.sh {i} {server} >/dev/null 2>&1 </dev/null & echo started',45)])
+deadline=time.time()+120*60;outcome='timeout';STALL_S=15*60;last=None;changed=time.time()
+while time.time()<deadline:
+    time.sleep(45)
+    rows=parallel(lambda i:f'f={ROOT}/logs/bench-correctness3b-{i}.log; grep -a -c \'"event": "done"\' $f; pgrep -u rebecca -f "[b]ench_correctness3b.py" >/dev/null && echo alive || echo dead; grep -a -c \'^BENCH \' $f',45)
+    lines=[r.stdout.split('\n') for r in rows]
+    done=[x[0].strip()=='1' for x in lines];alive=[len(x)>1 and x[1].strip()=='alive' for x in lines];events=[x[2].strip() if len(x)>2 else '' for x in lines]
+    if all(done):outcome='done';break
+    if not any(alive):outcome='exited-without-done';break
+    if events!=last:last=events;changed=time.time();note(event='progress',events_per_host=events)
+    elif time.time()-changed>STALL_S:outcome='stalled';break
+parallel('pkill -KILL -u rebecca -f "[b]ench_correctness3b.py"; echo ok',45)
+for i in range(8):
+    scp_from(i,f'{ROOT}/logs/bench-correctness3b-{i}.log',D/f'bench-{i}.log',120)
+note(event='finished',outcome=outcome)

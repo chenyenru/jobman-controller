@@ -1,0 +1,29 @@
+version: 4
+name: olmo3-rlvr-extra-europe-v6e32-20260907
+capacity: 1
+resource_name_prefix: null
+resource_index_start: 1
+idle_timeout: 30m
+prepare_retries: 3
+tpu:
+  project: vision-mix
+  zone: europe-west4-a
+  accelerator: v6e-32
+  runtime_version: v2-alpha-tpuv6e
+  spot: true
+storage:
+  bucket: rebecca_europe_west4
+  mount: /home/rebecca/bucket
+remote:
+  user: rebecca
+  ssh_key: /home/rebecca/.ssh/google_compute_engine
+  files: []
+environment:
+  EXPECTED_TPU_ZONE: europe-west4-a
+  EXPECTED_TPU_PREFIX: rebecca-jobman-olmo3-rlvr-extra-europe-v6e32-20260907
+  EXPECTED_TPU_INDEX_START: 1
+  EXPECTED_TPU_INDEX_END: 1
+  EXPECTED_WORKER_COUNT: 8
+  EXPECTED_BUCKET_NAME: rebecca_europe_west4
+  EXPECTED_BUCKET_LOCATION: EUROPE-WEST4
+bootstrap: []

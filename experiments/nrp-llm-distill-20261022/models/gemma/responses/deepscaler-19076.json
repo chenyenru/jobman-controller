@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-19076",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677283.319878,
+ "manifest_sha256": "a6b3471c3e51a1456ff43b16b25f671328e52b774b23de92b7e34659a1b04d1c",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 100,
+  "total_tokens": 2618,
+  "completion_tokens": 2518
+ },
+ "id": "chatcmpl-da6eaab7-4be4-9eb8-b0ce-0c29f48129af",
+ "model": "google/gemma-4-31B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-5f8afb9e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "16"
+ },
+ "content": "To find the number of real solutions to the equation\n\\[ \\frac{1}{x - 1} + \\frac{2}{x - 2} + \\frac{3}{x - 3} + \\dots + \\frac{50}{x - 50} = 2x, \\]\nwe define the function\n\\[ f(x) = \\sum_{n=1}^{50} \\frac{n}{x - n} - 2x. \\]\nThe function $f(x)$ is defined and continuous for all $x \\in \\mathbb{R} \\setminus \\{1, 2, \\dots, 50\\}$. These 50 values divide the real line into 51 disjoint intervals:\n\\[ (-\\infty, 1), (1, 2), (2, 3), \\dots, (49, 50), (50, \\infty). \\]\nWe examine the behavior of $f(x)$ in each of these intervals:\n\n1.  **Derivative analysis:**\n    The derivative of $f(x)$ is\n    \\[ f'(x) = \\sum_{n=1}^{50} \\left( -\\frac{n}{(x - n)^2} \\right) - 2. \\]\n    Since $\\frac{n}{(x - n)^2} > 0$ for all $x$ in the domain, $f'(x) < 0$ for all $x$. This means $f(x)$ is strictly decreasing on each of the 51 intervals.\n\n2.  **Evaluating limits on intervals:**\n    *   On $(-\\infty, 1)$: As $x \\to -\\infty$, $f(x) \\approx -2x \\to \\infty$. As $x \\to 1^-$, the term $\\frac{1}{x-1} \\to -\\infty$, so $f(x) \\to -\\infty$. By the Intermediate Value Theorem, there is exactly one root in $(-\\infty, 1)$.\n    *   On $(k, k+1)$ for $k=1, 2, \\dots, 49$: As $x \\to k^+$, the term $\\frac{k}{x-k} \\to \\infty$, so $f(x) \\to \\infty$. As $x \\to (k+1)^-$, the term $\\frac{k+1}{x-(k+1)} \\to -\\infty$, so $f(x) \\to -\\infty$. Since $f(x)$ is strictly decreasing and continuous on this interval, there is exactly one root in each of these 49 intervals.\n    *   On $(50, \\infty)$: As $x \\to 50^+$, the term $\\frac{50}{x-50} \\to \\infty$, so $f(x) \\to \\infty$. As $x \\to \\infty$, $f(x) \\approx \\frac{\\sum n}{x} - 2x \\approx \\frac{1275}{x} - 2x \\to -\\infty$. Thus, there is exactly one root in $(50, \\infty)$.\n\n3.  **Counting the total roots:**\n    The total number of real solutions is the sum of the roots found in each interval:\n    \\[ 1 \\text{ (from } (-\\infty, 1)\\text{)} + 49 \\text{ (from } (1, 2), \\dots, (49, 50)\\text{)} + 1 \\text{ (from } (50, \\infty)\\text{)} = 51. \\]\n\nConclusion: The equation has 51 real solutions.\n\n\\boxed{51}",
+ "reasoning": "Let the given equation be\n\\[ f(x) = \\frac{1}{x-1} + \\frac{2}{x-2} + \\dots + \\frac{50}{x-50} - 2x = 0 \\]\nThe function $f(x)$ is defined for all real $x$ except $x = 1, 2, 3, \\dots, 50$.\nThese 50 values divide the real line into 51 intervals:\n$(-\\infty, 1), (1, 2), (2, 3), \\dots, (49, 50), (50, \\infty)$.\n\nLet's analyze the behavior of $f(x)$ in each interval.\nThe derivative of $f(x)$ is\n\\[ f'(x) = -\\frac{1}{(x-1)^2} - \\frac{2}{(x-2)^2} - \\dots - \\frac{50}{(x-50)^2} - 2 \\]\nNote that $f'(x) < 0$ for all $x$ in the domain.\nThis means that $f(x)$ is strictly decreasing in each of the 51 intervals.\n\nNow let's look at the limits of $f(x)$ as $x$ approaches the boundaries of the intervals.\n1. Interval $(-\\infty, 1)$:\n   As $x \\to -\\infty$, $f(x) \\to 0 - 2(-\\infty) = \\infty$.\n   As $x \\to 1^-$, $\\frac{1}{x-1} \\to -\\infty$ and other terms stay bounded. So $f(x) \\to -\\infty$.\n   Since $f(x)$ is continuous and strictly decreasing from $\\infty$ to $-\\infty$ on $(-\\infty, 1)$, there is exactly one solution in $(-\\infty, 1)$.\n\n2. Intervals $(k, k+1)$ for $k = 1, 2, \\dots, 49$:\n   As $x \\to k^+$, $\\frac{k}{x-k} \\to \\infty$ and other terms stay bounded. So $f(x) \\to \\infty$.\n   As $x \\to (k+1)^-$, $\\frac{k+1}{x-(k+1)} \\to -\\infty$ and other terms stay bounded. So $f(x) \\to -\\infty$.\n   Since $f(x)$ is continuous and strictly decreasing from $\\infty$ to $-\\infty$ on each interval $(k, k+1)$, there is exactly one solution in each of these 49 intervals.\n\n3. Interval $(50, \\infty)$:\n   As $x \\to 50^+$, $\\frac{50}{x-50} \\to \\infty$ and other terms stay bounded. So $f(x) \\to \\infty$.\n   As $x \\to \\infty$, $f(x) \\approx \\frac{1+2+\\dots+50}{x} - 2x$.\n   The sum $1+2+\\dots+50 = \\frac{50 \\times 51}{2} = 1275$.\n   So $f(x) \\approx \\frac{1275}{x} - 2x$, which goes to $-\\infty$ as $x \\to \\infty$.\n   Since $f(x)$ is continuous and strictly decreasing from $\\infty$ to $-\\infty$ on $(50, \\infty)$, there is exactly one solution in $(50, \\infty)$.\n\nSo we have:\n- 1 solution in $(-\\infty, 1)$\n- 49 solutions in $(1, 2), (2, 3), \\dots, (49, 50)$\n- 1 solution in $(50, \\infty)$\n\nTotal number of solutions = $1 + 49 + 1 = 51$.\n\nLet me double check the logic.\nThe function is $f(x) = \\sum_{n=1}^{50} \\frac{n}{x-n} - 2x$.\nThe vertical asymptotes are $x=1, 2, \\dots, 50$.\nThe intervals are $I_0 = (-\\infty, 1)$, $I_k = (k, k+1)$ for $k=1, \\dots, 49$, and $I_{50} = (50, \\infty)$.\nFor $x \\in I_k$ ($1 \\le k \\le 49$):\n$\\lim_{x \\to k^+} f(x) = \\infty$\n$\\lim_{x \\to (k+1)^-} f(x) = -\\infty$\n$f'(x) = \\sum_{n=1}^{50} \\frac{-n}{(x-n)^2} - 2 < 0$\nSo $f$ is strictly decreasing and continuous on $(k, k+1)$, hence it has exactly one root.\nThis gives 49 roots.\nFor $x \\in I_0 = (-\\infty, 1)$:\n$\\lim_{x \\to -\\infty} f(x) = \\lim_{x \\to -\\infty} (\\frac{1275}{x} - 2x) = \\infty$\n$\\lim_{x \\to 1^-} f(x) = -\\infty$\n$f'(x) < 0$, so exactly one root.\nFor $x \\in I_{50} = (50, \\infty)$:\n$\\lim_{x \\to 50^+} f(x) = \\infty$\n$\\lim_{x \\to \\infty} f(x) = \\lim_{x \\to \\infty} (\\frac{1275}{x} - 2x) = -\\infty$\n$f'(x) < 0$, so exactly one root.\nTotal roots = $1 + 49 + 1 = 51$.\n\nIs there anything I missed?\nThe equation is $\\sum_{n=1}^{50} \\frac{n}{x-n} = 2x$.\nWait, is $2x$ always increasing? Yes.\nThe sum $S(x) = \\sum_{n=1}^{50} \\frac{n}{x-n}$ is a sum of decreasing functions (where defined).\n$S'(x) = \\sum_{n=1}^{50} \\frac{-n}{(x-n)^2} < 0$.\nSo $f(x) = S(x) - 2x$ is always decreasing.\nThis confirms that in each interval where $f$ is continuous, there can be at most one root.\nThe limits are:\n- $x \\to -\\infty, f(x) \\to \\infty$\n- $x \\to 1^-, f(x) \\to -\\infty$\n- $x \\to 1^+, f(x) \\to \\infty$\n- $x \\to 2^-, f(x) \\to -\\infty$\n- $x \\to 2^+, f(x) \\to \\infty$\n- ...\n- $x \\to 49^+, f(x) \\to \\infty$\n- $x \\to 50^-, f(x) \\to -\\infty$\n- $x \\to 50^+, f(x) \\to \\infty$\n- $x \\to \\infty, f(x) \\to -\\infty$\n\nThere are 51 intervals.\nIn each interval, $f$ goes from $\\infty$ to $-\\infty$ and is strictly decreasing.\nThus, there's exactly one root in each.\nTotal number of solutions is 51.",
+ "n_stream_chunks": 2362,
+ "started_at": 1792677224.022969,
+ "latency_s": 59.3,
+ "time_to_first_token_s": 0.47
+}

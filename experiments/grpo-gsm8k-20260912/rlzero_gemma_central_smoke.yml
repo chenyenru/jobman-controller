@@ -1,0 +1,149 @@
+base_config: rl.yml
+model_name: gemma4-26b
+tokenizer_type: huggingface
+tokenizer_path: /home/rebecca/gemma4-26b-gsm8k-20260911/model-assets
+use_multimodal: false
+scan_layers: false
+chat_template_path: ''
+data_template_path: /home/rebecca/grpo-gsm8k-20260912/rlzero_data_template.json
+dataset_type: hf
+dataset_name: openai/gsm8k
+eval_dataset_name: openai/gsm8k
+hf_subset: main
+train_split: train
+eval_split: test
+data_shuffle_seed: 42
+batch_size: 32
+num_batches: 1
+train_micro_batch_size: 2
+rollout_micro_batch_size: 16
+num_test_batches: 0
+eval_batch_size: 32
+eval_interval: 0
+rl:
+  loss_algo: grpo
+  loss_agg_mode: sequence-mean-token-mean
+  num_generations: 8
+  num_iterations: 1
+  grpo_beta: 0.05
+  grpo_epsilon: 0.2
+  use_agentic_rollout: false
+  reshard_chunk_size: 420
+reasoning_start_token: <reasoning>
+reasoning_end_token: </reasoning>
+reasoning_start_token_in_prompt: false
+solution_start_token: <answer>
+solution_end_token: </answer>
+reward_exact_answer: 1.0
+reward_white_space_format_match: 0.0
+reward_exact_format_match: 0.0
+reward_partial_format_match: 0.0
+penalty_incorrect_format: 0.0
+penalty_incorrect_answer: 0.0
+learning_rate: 5.0e-07
+adam_b1: 0.9
+adam_b2: 0.99
+adam_weight_decay: 0.0
+gradient_clipping_threshold: 1.0
+lr_schedule_type: cosine
+learning_rate_final_fraction: 0.1
+warmup_steps_fraction: 0.03
+max_prefill_predict_length: 512
+max_target_length: 2560
+kv_cache_buffer: 256
+decode_sampling_temperature: 0.9
+decode_sampling_top_k: 50
+decode_sampling_nucleus_p: 0.95
+eval_sampling_strategy: greedy
+num_eval_passes: 1
+eval_mode: pass_at_1
+chips_per_vm: 4
+trainer_devices_fraction: 1.0
+sampler_devices_fraction: 1.0
+use_pathways: false
+skip_jax_distributed_system: false
+enable_single_controller: false
+enable_multi_tier_checkpointing: false
+enable_emergency_checkpoint: false
+inference_benchmark_test: false
+compile_topology: ''
+compile_topology_num_slices: -1
+hardware: tpu
+jax_distributed_initialization_timeout: 300
+ici_fsdp_parallelism: 16
+ici_tensor_parallelism: 2
+ici_expert_parallelism: 1
+rollout_data_parallelism: 1
+rollout_tensor_parallelism: 2
+rollout_expert_parallelism: 16
+attention: flash
+remat_policy: full
+decoder_layer_input: offload
+weight_dtype: bfloat16
+dtype: bfloat16
+mu_dtype: bfloat16
+grad_dtype: bfloat16
+megablox: true
+sparse_matmul: true
+use_custom_sort_vjp: true
+use_iota_embed: true
+allow_split_physical_axes: true
+enable_dp_attention: true
+async_scheduling: false
+hbm_utilization_vllm: 0.5
+max_num_seqs: 8
+max_num_batched_tokens: 4096
+vllm_hf_overrides:
+  architectures:
+  - MaxTextForCausalLM
+use_weight_converter: true
+vllm_additional_config:
+  maxtext_config:
+    model_name: gemma4-26b
+    model_call_mode: inference
+    enable_dp_attention: true
+    allow_split_physical_axes: true
+    log_config: false
+    weight_dtype: bfloat16
+    prefuse_moe_weights: true
+local_sa_block_q: 512
+local_sa_block_kv: 512
+local_sa_block_kv_compute: 512
+local_sa_block_q_dkv: 512
+local_sa_block_kv_dkv: 512
+local_sa_block_kv_dkv_compute: 512
+local_sa_block_q_dq: 512
+local_sa_block_kv_dq: 512
+local_sa_use_fused_bwd_kernel: false
+local_sa_q_layout: HEAD_DIM_MINOR
+local_sa_k_layout: HEAD_DIM_MINOR
+local_sa_v_layout: HEAD_DIM_MINOR
+local_use_splash_scheduler: false
+local_sa_fuse_reciprocal: true
+local_sa_use_base2_exp: true
+enable_dropout: false
+dropout_rate: 0.0
+enable_tunix_perf_metrics: false
+log_period: 1
+enable_wandb: true
+wandb_project_name: gsm8k-grpo-maxtext-tunix
+enable_checkpointing: true
+async_checkpointing: false
+checkpoint_period: 100
+max_num_checkpoints_to_keep: 1
+checkpoint_storage_use_ocdbt: false
+checkpoint_storage_use_zarr3: false
+dataset_processor_path: /home/rebecca/grpo-gsm8k-20260912/rlzero_correctness.py
+reward_functions_path: /home/rebecca/grpo-gsm8k-20260912/rlzero_correctness.py
+reward_functions: correctness_reward
+run_name: gemma4-rlzero-central-grpo-smoke-r1
+wandb_run_name: gemma4-rlzero-central-grpo-smoke-r1
+use_chat_template: false
+load_parameters_path: gs://rebecca_central1/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-central-v1/0/items
+base_output_directory: gs://rebecca_central1/afterpretraining/grpo-gsm8k/rlzero/gemma4-rlzero-central-grpo-smoke-r1
+hf_train_files: /home/rebecca/grpo-gsm8k-20260912/protocol/gemma4-base-rlzero-west4-v1/train.parquet
+train_fraction: 1.0
+num_epoch: 1
+learning_rate_schedule_steps: 225
+enable_expert_parallel: true
+stop_strings: null

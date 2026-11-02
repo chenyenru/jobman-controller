@@ -1,0 +1,17 @@
+{
+  "at": 1789697336.1470811,
+  "state": "PERIODIC_HOOK_LOCAL_TESTS_PASSED",
+  "tests_passed": 12,
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python -m unittest test_production_checkpoints test_periodic_hook",
+  "implementation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/production_checkpoints.py",
+  "guards": [
+    "single host and process zero",
+    "completed optimizer index agreement",
+    "duplicate/skipped callback rejection",
+    "synchronous full-state save before publication",
+    "publication failures propagate"
+  ],
+  "production_entrypoint_enabled": false,
+  "tpu_smoke_passed": false,
+  "next_action": "Integrate explicit hook installation into validated production entrypoint after initial and restore TPU smokes; keep current smoke-only launch gate."
+}

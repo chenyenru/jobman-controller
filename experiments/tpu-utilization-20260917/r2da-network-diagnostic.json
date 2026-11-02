@@ -1,0 +1,2663 @@
+{
+  "at": 1789717967.932636,
+  "firewalls": {
+    "items": [
+      {
+        "name": "default-allow-icmp",
+        "direction": "INGRESS",
+        "priority": 65534,
+        "sourceRanges": [
+          "0.0.0.0/0"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "icmp"
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "default-allow-internal",
+        "direction": "INGRESS",
+        "priority": 65534,
+        "sourceRanges": [
+          "10.128.0.0/9"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "0-65535"
+            ]
+          },
+          {
+            "IPProtocol": "udp",
+            "ports": [
+              "0-65535"
+            ]
+          },
+          {
+            "IPProtocol": "icmp"
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "default-allow-rdp",
+        "direction": "INGRESS",
+        "priority": 65534,
+        "sourceRanges": [
+          "0.0.0.0/0"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "3389"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "default-allow-ssh",
+        "direction": "INGRESS",
+        "priority": 65534,
+        "sourceRanges": [
+          "0.0.0.0/0"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "22"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "strategist-vllm-ingress",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "128.112.0.0/16"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "8001-8012"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "taiming-v3-network-allow-ssh",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "0.0.0.0/0"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "22"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/taiming-v3-network"
+      },
+      {
+        "name": "tpu-289186856710-1018171354717021743-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-fe0b70e8-w-1018171354717021743"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1088403168837268216-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-bd46f060-w-1088403168837268216"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1090274062789893645-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-5f94e0d8-w-1090274062789893645"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1110557398780676810-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-123f50f3-w-1110557398780676810"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1122822653560734693-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-808ced7c-w-1122822653560734693"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1328722029811481268-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-5a5b8ed5-w-1328722029811481268"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1455414622511090248-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-ba16395b-w-1455414622511090248"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1498497482049411761-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-df2f0f3a-w-1498497482049411761"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1512523307609607317-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-e9b2b105-w-1512523307609607317"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1546439625582212061-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-d0610e41-w-1546439625582212061"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1568337220682596433-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-8d400aad-w-1568337220682596433"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1579240197769401830-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-c5f74382-w-1579240197769401830"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1586761578981590711-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-39eba09a-w-1586761578981590711"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1591556134984338727-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-948a869f-w-1591556134984338727"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-164574604724792461-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-ce9204a5-w-164574604724792461"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1675079768091333086-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-37d7ee1e-w-1675079768091333086"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1692375666045863282-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-6099779d-w-1692375666045863282"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1784626662378436190-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-af83ab1b-w-1784626662378436190"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1786402563651680528-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-9fc8dbc8-w-1786402563651680528"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1790104903438356085-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-5582afa4-w-1790104903438356085"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-179865436698048940-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-a8cfd47a-w-179865436698048940"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1887833828071820751-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-88322958-w-1887833828071820751"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1968389295565772394-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-d99f439c-w-1968389295565772394"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-1972066999155619761-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-dd9134e1-w-1972066999155619761"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2026138099553774058-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-e261bc14-w-2026138099553774058"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2043862730509160700-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-362d9100-w-2043862730509160700"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2044126050820506792-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-d8080043-w-2044126050820506792"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2052065741317645383-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-270f37da-w-2052065741317645383"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2099873166241161376-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-708e2e80-w-2099873166241161376"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2126567743120807658-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f0c72312-w-2126567743120807658"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2137748979494706341-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-d3aa9407-w-2137748979494706341"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2194071978025529971-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f49f0c25-w-2194071978025529971"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2227887900392264012-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-34c1dbb4-w-2227887900392264012"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2269879036806731047-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-4d41d168-w-2269879036806731047"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2313472927896125106-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-c68f52b8-w-2313472927896125106"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2410994537721946046-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-02c833d0-w-2410994537721946046"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2612378881371815605-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-1d0a36e4-w-2612378881371815605"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2630699964470689177-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-9f6afd66-w-2630699964470689177"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2646874698286848985-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-56a29101-w-2646874698286848985"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2695491716094299681-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-e0dd504e-w-2695491716094299681"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2728340314200645212-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-4c52155d-w-2728340314200645212"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2757397495448169101-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-6bafdd96-w-2757397495448169101"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2833924847290154259-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-4bf8e0cd-w-2833924847290154259"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-2882755181762319230-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-058e5b8f-w-2882755181762319230"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-310048088838800379-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-ec4eabb2-w-310048088838800379"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3114143331473195014-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-c8aa72c5-w-3114143331473195014"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3128126263841572344-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f8e9b7a9-w-3128126263841572344"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3172279507785887170-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-2ca32ddb-w-3172279507785887170"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3213081913706881719-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-8e1ce355-w-3213081913706881719"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3244262602847385061-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f4a0c189-w-3244262602847385061"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3274183755491977672-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-703ae815-w-3274183755491977672"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3327066845222603166-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-ac45de38-w-3327066845222603166"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3339526752565428852-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-491b5227-w-3339526752565428852"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3354307728694283610-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-addd4d77-w-3354307728694283610"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3374364361023855515-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-858299bd-w-3374364361023855515"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3393096149498504561-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-d6198db7-w-3393096149498504561"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3403623522635218524-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-dae53ef7-w-3403623522635218524"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3410826954099155897-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-dbc5066b-w-3410826954099155897"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3435425190922937371-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-483810b1-w-3435425190922937371"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3460205664356213669-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-3c6be0bd-w-3460205664356213669"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3520227904204212065-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-748150ed-w-3520227904204212065"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3614271644545668203-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-5794509e-w-3614271644545668203"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3642922879025096208-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-e7c23968-w-3642922879025096208"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3721431760886098760-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-993fb716-w-3721431760886098760"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-374107333796836065-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-61365c78-w-374107333796836065"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3758106718908324150-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-bcc46b14-w-3758106718908324150"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3818088245554297676-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-695ca97b-w-3818088245554297676"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3885567581789062776-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-3f0a4a26-w-3885567581789062776"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3887455986496097689-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-8f8920aa-w-3887455986496097689"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-3895609668741988591-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-699218b1-w-3895609668741988591"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4020394901402637655-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-bf99f118-w-4020394901402637655"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4087297370455554072-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-1a347a87-w-4087297370455554072"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4154327008027948305-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-85fdcd8d-w-4154327008027948305"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4339715117581181574-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-3de400ec-w-4339715117581181574"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4364811792621774766-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-3f0dff5b-w-4364811792621774766"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4539404136440112077-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-6d3d9e9d-w-4539404136440112077"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4559918717807804411-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-5234a1d9-w-4559918717807804411"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4612253268926482407-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-0ad801e4-w-4612253268926482407"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4660270358707232531-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-ab90b599-w-4660270358707232531"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4664576075958995763-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-86bb11e6-w-4664576075958995763"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4666752258417436191-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f6d773d0-w-4666752258417436191"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-468199633337022752-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f126bb7e-w-468199633337022752"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4750988553337536608-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-a42ddb7c-w-4750988553337536608"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4752823623032231058-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-9014e20a-w-4752823623032231058"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4776357896837650069-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-2d24d277-w-4776357896837650069"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4784070946749251611-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-a5b8b9a3-w-4784070946749251611"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4824080826881576405-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-f99788b0-w-4824080826881576405"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4880257925753453313-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-eeec7eb9-w-4880257925753453313"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-4959255192497412183-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-037e2933-w-4959255192497412183"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-50134238285410829-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-9a03f216-w-50134238285410829"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-5044772247174176597-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-d2970a3b-w-5044772247174176597"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-5098024222138689889-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-fab63634-w-5098024222138689889"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-5170702589163017915-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-0444746c-w-5170702589163017915"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      },
+      {
+        "name": "tpu-289186856710-5189505335456435430-healthcheck-fw",
+        "direction": "INGRESS",
+        "priority": 1000,
+        "sourceRanges": [
+          "35.235.164.0/22",
+          "130.211.0.0/22",
+          "35.235.160.0/23",
+          "35.191.0.0/16",
+          "108.170.220.0/24",
+          "34.124.104.0/22",
+          "34.124.90.0/23"
+        ],
+        "targetTags": [
+          "tpu-t1v-n-aa7f7319-w-5189505335456435430"
+        ],
+        "allowed": [
+          {
+            "IPProtocol": "tcp",
+            "ports": [
+              "9230"
+            ]
+          }
+        ],
+        "disabled": false,
+        "network": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/networks/default"
+      }
+    ],
+    "more": true
+  },
+  "worker_vm": {
+    "error": "Cloud TPU identity lookup HTTP 400: request failed"
+  }
+}

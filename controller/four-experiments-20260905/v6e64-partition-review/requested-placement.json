@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "state": "ENABLED_PENDING_CAPACITY_AND_HARDWARE_VALIDATION",
+  "accelerator": "v6e-64",
+  "mode": "simultaneous-disjoint-32-chip-groups",
+  "experiments": [
+    {
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "chips": 32,
+      "recipe": "fresh-think-sft"
+    },
+    {
+      "experiment_id": "posttraining88k-rlvr-grpo-20260905",
+      "chips": 32,
+      "recipe": "rlzero-math-reference"
+    }
+  ],
+  "max_active_placements_per_experiment": 1,
+  "allow_duplicate_replicas": false,
+  "regions": [
+    "us-east5",
+    "asia-northeast1"
+  ],
+  "require_full_state_handoff_for_running_experiments": true,
+  "require_region_local_checkpoints": true,
+  "enabled": true
+}

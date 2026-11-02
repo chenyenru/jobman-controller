@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-40101",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677628.0366766,
+ "manifest_sha256": "d284e3ab9f0d7a003eb9b51d2541cf9ea3d78b07b29fe9409b24c20e3b95bd79",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 88,
+  "total_tokens": 397,
+  "completion_tokens": 309,
+  "completion_tokens_details": {
+   "reasoning_tokens": 105
+  }
+ },
+ "id": "chatcmpl-0b4b8c9a-2861-9f67-b21a-d25a64dc14c4",
+ "model": "Qwen/Qwen3.8-27B",
+ "system_fingerprint": "vllm-0.30.0-94b4d640",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "36"
+ },
+ "content": "\n\nLet \\(\\theta = \\arcsin \\frac{2}{3}\\). Then\n\n\\[\n\\sin \\theta = \\frac{2}{3}\n\\]\n\nSince \\(\\theta\\) is in the principal range of arcsine, \\(-\\frac{\\pi}{2} \\le \\theta \\le \\frac{\\pi}{2}\\), we have \\(\\cos \\theta \\ge 0\\). Using\n\n\\[\n\\cos^2\\theta = 1 - \\sin^2\\theta,\n\\]\n\nwe get\n\n\\[\n\\cos \\theta = \\sqrt{1 - \\left(\\frac{2}{3}\\right)^2}\n= \\sqrt{1 - \\frac{4}{9}}\n= \\sqrt{\\frac{5}{9}}\n= \\frac{\\sqrt{5}}{3}.\n\\]\n\nTherefore,\n\n\\[\n\\boxed{\\frac{\\sqrt{5}}{3}}\n\\]",
+ "reasoning": "We need answer user's math problem. Need compute cos(arcsin 2/3). Let's reason. Let theta = arcsin(2/3), sin theta = 2/3, theta in [-pi/2, pi/2], specifically positive acute. cos theta = sqrt(1 - sin^2) = sqrt(1 - 4/9)=sqrt(5/9)=sqrt5/3 since cos nonnegative. Final boxed. Need step by step. Ensure final concise.\n",
+ "n_stream_chunks": 163,
+ "started_at": 1792677624.7048924,
+ "latency_s": 3.33,
+ "time_to_first_token_s": 0.42
+}

@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_cop-vcu_50515",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_cop",
+ "attempt": 1,
+ "completed_at": 1792749704.3582406,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000241,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 713,
+  "completion_tokens": 224,
+  "total_tokens": 937,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 217
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 713
+ },
+ "id": "13b09f6a-ad34-40e6-babd-49caadac27a1",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "{\"output\":\"intm\"}",
+ "reasoning": "We need answer. Need compute stuff(\"vagz\") applying ROT13 char-wise with cache irrelevant. ROT13 v->i? Let's compute. ROT13: a n, b o, c p, d q, e r, f s, g t, h u, i v, j w, k x, l y, m z, n a, o b, p c, q d, r e, s f, t g, u h, v i, w j, x k, y l, z m.\n\n\"vagz\": v->i; a->n; g->t; z->m. Result \"intm\"? Wait sequence: v i, a n, g t, z m = \"intm\". Check input \"vagz\": characters v a g z. ROT13 of \"vagz\" equals \"intm\". Let's ensure maybe \"vagz\" actually rot13 for \"intm\"? yes.\n\nNeed output JSON only with field output. Could include final. Ensure valid json.",
+ "latency_s": 2.7,
+ "time_to_first_token_s": 1.5
+}

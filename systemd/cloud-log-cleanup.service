@@ -1,0 +1,10 @@
+[Unit]
+Description=Clean Cloud SDK logs older than 6 hours
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/rebecca/.local/bin/safe-local-log-cleanup.py
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+NoNewPrivileges=true

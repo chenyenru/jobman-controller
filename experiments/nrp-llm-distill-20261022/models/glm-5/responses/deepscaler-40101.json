@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-40101",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792692804.7061255,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 48,
+  "total_tokens": 545,
+  "completion_tokens": 497,
+  "completion_tokens_details": {
+   "reasoning_tokens": 116
+  }
+ },
+ "id": "chatcmpl-4728e38d-6fbf-9991-809e-5a92ed7cf794",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp8-b559b409",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "15"
+ },
+ "content": "## Setting Up the Problem\n\nLet $\\theta = \\arcsin \\frac{2}{3}$. This means:\n$$\\sin \\theta = \\frac{2}{3}$$\n\n**Key observation:** The range of $\\arcsin$ is $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, so $\\theta$ lies in this interval. Since $\\sin \\theta = \\frac{2}{3} > 0$, we know $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right)$, which means $\\cos \\theta > 0$.\n\n## Applying the Pythagorean Identity\n\nUsing $\\sin^2 \\theta + \\cos^2 \\theta = 1$:\n$$\\cos^2 \\theta = 1 - \\sin^2 \\theta = 1 - \\left(\\frac{2}{3}\\right)^2 = 1 - \\frac{4}{9} = \\frac{5}{9}$$\n\n## Solving for the Cosine\n\nTaking the square root (and choosing the positive root since $\\theta$ is in the first quadrant):\n$$\\cos \\theta = \\sqrt{\\frac{5}{9}} = \\frac{\\sqrt{5}}{3}$$\n\n**Verification:** If $\\cos \\theta = \\frac{\\sqrt{5}}{3}$ and $\\sin \\theta = \\frac{2}{3}$, then $\\sin^2 \\theta + \\cos^2 \\theta = \\frac{4}{9} + \\frac{5}{9} = 1$ ✓\n\nTherefore:\n$$\\cos \\left( \\arcsin \\frac{2}{3} \\right) = \\boxed{\\dfrac{\\sqrt{5}}{3}}$$",
+ "reasoning": "We need to compute cos(arcsin(2/3)).\n\nLet θ = arcsin(2/3), so sin θ = 2/3, with θ ∈ [-π/2, π/2]. Since sin θ = 2/3 > 0, θ ∈ (0, π/2), so cos θ > 0.\n\ncos θ = √(1 - sin²θ) = √(1 - 4/9) = √(5/9) = √5/3.\n\nSo the answer is √5/3.",
+ "n_stream_chunks": 487,
+ "started_at": 1792692585.704821,
+ "latency_s": 219.0,
+ "time_to_first_token_s": 209.02
+}

@@ -1,0 +1,356 @@
+{
+  "resource_id": "europe-west4-v6e8-extra-20260914:0",
+  "identity": {
+    "tpu_name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+    "generation": 23,
+    "queue_name": "europe-west4-v6e8-extra-20260914",
+    "config_hash": "bfb1418092880b9c2f8ec265adb9a40fba0515b4f670c37f119353410e540e5d",
+    "project": "vision-mix",
+    "zone": "europe-west4-a",
+    "accelerator": "v6e-8"
+  },
+  "cloud_node_id": "6421483276120766235",
+  "checked_at": 1789702373.5396254,
+  "workers": [
+    {
+      "boot_id": "6fddd751-c4b2-41c6-a81c-b64e1f29099b",
+      "device_idle": false,
+      "device_pids": [],
+      "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+      "error_code": "PROCESS_UNCLASSIFIED",
+      "index": 0,
+      "observed_at": 1789702375.7838387,
+      "processes": [
+        {
+          "executable": "/usr/sbin/multipathd",
+          "pid": 1488,
+          "systemd_units": [
+            "multipathd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/udevadm",
+          "pid": 1499,
+          "systemd_units": [
+            "systemd-udevd.service"
+          ]
+        },
+        {
+          "executable": "/usr/lib/snapd/snapd",
+          "pid": 2406,
+          "systemd_units": [
+            "snapd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd",
+          "pid": 2409,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/python3.10",
+          "pid": 2576,
+          "systemd_units": [
+            "unattended-upgrades.service"
+          ]
+        },
+        {
+          "executable": "/usr/sbin/chronyd",
+          "pid": 3456,
+          "systemd_units": [
+            "chrony.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/sbin/chronyd",
+              "systemd_units": [
+                "chrony.service"
+              ]
+            }
+          ],
+          "executable": "/usr/sbin/chronyd",
+          "pid": 3459,
+          "systemd_units": [
+            "chrony.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/python3.10",
+          "pid": 4092,
+          "systemd_units": [
+            "networkd-dispatcher.service"
+          ]
+        },
+        {
+          "executable": "/usr/sbin/dhclient",
+          "pid": 4617,
+          "systemd_units": [
+            "tpu-worker-configuration.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/dockerd",
+          "pid": 4913,
+          "systemd_units": [
+            "docker.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 5534,
+          "systemd_units": [
+            "tpu-runtime.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/dash",
+              "systemd_units": [
+                "cloud-ssa-agents.service"
+              ]
+            }
+          ],
+          "executable": "/usr/bin/docker",
+          "pid": 5627,
+          "systemd_units": [
+            "cloud-ssa-agents.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 5659,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 5660,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/fake_tensorflow/main",
+          "pid": 5700
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/agents/bin/service_agent",
+          "pid": 5701
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 5855,
+          "systemd_units": [
+            "vbarcontrolagent.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 5916,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/vbar_control_agent_files/bin/vbar_control_agent",
+          "pid": 5936
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 6064,
+          "systemd_units": [
+            "google-fluentd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 6264,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 6483,
+          "systemd_units": [
+            "google-collectd.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 6526,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/bin/bash"
+            },
+            {
+              "executable": "/bin/dash"
+            },
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/opt/collectd/sbin/collectd",
+          "pid": 6605
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 6637,
+          "systemd_units": [
+            "healthagent.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 6696,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/tpu_agents/bin/healthAgent",
+          "pid": 6716
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 6804,
+          "systemd_units": [
+            "monitoringagent.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 6851,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/monitoring_agent/bin/monitoringAgent",
+          "pid": 6870
+        },
+        {
+          "executable": "/usr/bin/docker",
+          "pid": 6931,
+          "systemd_units": [
+            "google-runtime-monitor.service"
+          ]
+        },
+        {
+          "executable": "/usr/bin/containerd-shim-runc-v2",
+          "pid": 6974,
+          "systemd_units": [
+            "containerd.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/runtime_monitor_files/bin/runtime_monitor",
+          "pid": 6993
+        },
+        {
+          "executable": "/usr/bin/python3.10",
+          "pid": 8576
+        },
+        {
+          "executable": "/usr/bin/dash",
+          "pid": 5347,
+          "systemd_units": [
+            "cloud-ssa-agents.service"
+          ]
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/bin/dash",
+          "pid": 6545
+        },
+        {
+          "ancestors": [
+            {
+              "executable": "/bin/dash"
+            },
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/bin/bash",
+          "pid": 6592
+        }
+      ]
+    }
+  ],
+  "verified_idle": false,
+  "physical_identity_rechecked": true,
+  "completed_at": 1789702376.0874305
+}

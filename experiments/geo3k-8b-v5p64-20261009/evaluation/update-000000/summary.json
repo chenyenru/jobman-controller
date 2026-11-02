@@ -1,0 +1,53 @@
+{
+  "experiment_id": "qwen3vl-8b-geo3k-v5p64-20261009",
+  "manifest_sha256": "e2909cfc560eee011c7e2d2404a84a6437e0da2347884d927d546124bc3293e0",
+  "checkpoint": {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "size": "8b"
+  },
+  "shots": 0,
+  "max_new_tokens": 2048,
+  "decoding": "greedy",
+  "correct": 322.0,
+  "total": 601,
+  "accuracy": 0.5357737104825291,
+  "format_accuracy": 0.0,
+  "truncated": 207,
+  "truncation_rate": 0.34442595673876875,
+  "extraction_failures": 200,
+  "truncated_looping": 58,
+  "truncated_not_looping": 149,
+  "correct_among_finished": 319.0,
+  "finished": 394,
+  "finished_tokens": {
+    "mean": 618.8020304568528,
+    "p50": 490,
+    "p90": 1263,
+    "p99": 1952,
+    "max": 1999
+  },
+  "finished_over_1536_tokens": 17,
+  "generation_seconds_per_rank": [
+    361.06423115730286,
+    362.4988965988159,
+    386.80807161331177,
+    385.8931157588959,
+    373.1533453464508,
+    399.482492685318,
+    376.63132882118225,
+    368.42744493484497
+  ],
+  "uploads": [
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-0.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-1.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-2.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-3.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-4.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-5.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-6.jsonl",
+    "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/update-000000/rank-7.jsonl"
+  ],
+  "loop_rule": "truncated and (a >=25-char line/sentence repeated >=4 times, or zlib ratio of last 4000 chars < 0.2)",
+  "observed_at": 1791526745.5732157
+}

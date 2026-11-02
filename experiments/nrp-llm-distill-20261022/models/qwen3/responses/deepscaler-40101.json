@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-40101",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792681659.907811,
+ "manifest_sha256": "08e1b7b835cd4ff4a57682a34cf02e531f9cd9728c81a3a064c54cf27b8ad529",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 88,
+  "total_tokens": 387,
+  "completion_tokens": 299,
+  "completion_tokens_details": {
+   "reasoning_tokens": 91
+  }
+ },
+ "id": "chatcmpl-28708a63-d5f0-9bca-b2d9-810c60fe35b5",
+ "model": "Qwen/Qwen3.8-Flash-Next-FP8",
+ "system_fingerprint": "vllm-0.30.0-tp4-ep-193e1c38",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199994",
+  "x-ratelimit-reset": "26"
+ },
+ "content": "\n\nLet \\(\\theta = \\arcsin \\frac{2}{3}\\). Then \\(\\sin \\theta = \\frac{2}{3}\\), and since \\(\\arcsin\\) returns values in \\([-\\frac{\\pi}{2}, \\frac{\\pi}{2}]\\), \\(\\cos \\theta \\ge 0\\).\n\nUsing \\(\\sin^2 \\theta + \\cos^2 \\theta = 1\\):\n\n\\[\n\\cos^2 \\theta = 1 - \\sin^2 \\theta\n= 1 - \\left(\\frac{2}{3}\\right)^2\n= 1 - \\frac{4}{9}\n= \\frac{5}{9}.\n\\]\n\nThus,\n\n\\[\n\\cos \\theta = \\sqrt{\\frac{5}{9}} = \\frac{\\sqrt{5}}{3}.\n\\]\n\n\\[\n\\boxed{\\frac{\\sqrt{5}}{3}}\n\\]",
+ "reasoning": "We need answer simple math. Need think step by step. Need final boxed. Compute cos(arcsin(2/3)). Let theta=arcsin 2/3, theta in [-pi/2, pi/2], cos nonnegative. cos = sqrt(1-sin^2)=sqrt(1-4/9)=sqrt(5/9)=sqrt5/3. Need maybe mention principal range. Final boxed.\n",
+ "n_stream_chunks": 298,
+ "started_at": 1792681654.3575182,
+ "latency_s": 5.55,
+ "time_to_first_token_s": 0.38
+}

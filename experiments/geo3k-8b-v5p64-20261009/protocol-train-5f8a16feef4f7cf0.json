@@ -1,0 +1,169 @@
+{
+  "comparison": "TPU-only; reuses the Geo3K parity protocol at 8B; not paired with a VERL run",
+  "config_sha256": "9830932ea056c7338dd1f77ad7887c5cebfc3f7422948f77f0981c39e9625736",
+  "dataset": {
+    "fingerprints": {
+      "test": "6e672b2b167f8eae",
+      "train": "232d6a8d191cf5bd"
+    },
+    "id": "hiyouga/geometry3k",
+    "revision": "fd21e533e1e50d0662a2bf7b223e60511bd5f8b7",
+    "test_rows": 601,
+    "train_rows": 2101
+  },
+  "decision_record": {
+    "at": "2026-10-09",
+    "budget": 4096,
+    "by": "user",
+    "checkpoint_storage": {
+      "nfs": "not viable: worker-0 boot disk has 25 GB free vs ~79 GB per checkpoint; multi-host TPU disk attachments are read-only",
+      "proposed": "Orbax directly to gs://rebecca_central1 (same region), max_to_keep=2, ~$0.10/day storage; needs code change + save/restore test",
+      "status": "pending user decision"
+    },
+    "evidence": {
+      "baseline_2048": "/home/rebecca/geo3k-8b-v5p64-20261009/evaluation/update-000000/summary.json",
+      "diagnostic_4096": "/home/rebecca/geo3k-8b-v5p64-20261009/evaluation/diag4096/summary.json"
+    },
+    "huggingface": {
+      "at": "2026-10-09",
+      "by": "user",
+      "note": "User opted out of HF publication (overrides AGENTS default); ~79 GB full state would cost ~$9.50 egress per upload",
+      "publish": false
+    },
+    "overlong": "DAPO soft penalty",
+    "rollout_batch_size": {
+      "at": "2026-10-09",
+      "by": "user",
+      "note": "throughput setting; per-row image ownership checked on CPU",
+      "value": 16
+    }
+  },
+  "decoding": {
+    "max_new_tokens": 4096,
+    "max_prompt_tokens": 1024,
+    "stop_token_ids": [
+      151643,
+      151645
+    ],
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+  },
+  "evaluation": {
+    "batches": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "evaluator_sha256": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "max_new_tokens": 4096,
+    "metric": "boxed-answer accuracy with mathruler; format reported separately",
+    "note": "step-0 eval is re-run at 4096 inside training; shapes held fixed for every eval so greedy scores are comparable",
+    "seed": 0,
+    "selection": "all 601 rows in original order",
+    "shots": 0,
+    "split": "test",
+    "temperature": 0.0,
+    "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "evaluator_sha256": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+  "experiment_id": "qwen3vl-8b-geo3k-v5p64-20261009",
+  "file_sha256": {
+    "checkpoint_archive.py": "7c00095ab4b27a81b2399003a393ec470d12dd799c59ada26ad24c365e4bfdd6",
+    "control.py": "a2801bd18fb9b3c7e03c93f57f2a11c0be8ac3cb613e6506ce2b414d73f35fae",
+    "eval_entry.py": "d58c60c99a66ac5cc3d0c004db3309eb77c717b6c691d2b12146376ca7551bdd",
+    "launch_worker.sh": "239e510508d25318f8edd9431206d1815b3da05bfab4705716498f09eaf59e90",
+    "prepare.sh": "dca9a069e6b4f82545b8884cbdac8c92e2a4eb99c216cf1ac589f3857317cf63",
+    "source/qwen3vl/grpo/data.py": "6fa8e6f79012206597addac9d1b97ca676bd2027ff57636e9566d7bbdb21377e",
+    "source/qwen3vl/grpo/parity_eval.py": "be40731bd50e23be2b25efb7aff1e12ebfe8f9843a00428b7fda59b4c06f8844",
+    "source/qwen3vl/grpo/runner.py": "93f041641199e739ae00280e17a6c01673859c57781e3f94e20937d8e030c95e",
+    "source/qwen3vl/model.py": "b0feb7ba3a170a986c8cc98f8418e31e73be110dbdebcc8b3136c6605036ac16",
+    "source/qwen3vl/reward_fn/geo3k.py": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "worker.py": "d312b23ca2cb958eec07a9b789fade670fae1fe81e1491eec56500cc6a560bf5"
+  },
+  "image": {
+    "max_pixels": 262144,
+    "preserve_aspect_ratio": true
+  },
+  "instruction": "Reason through the geometry problem inside <think>...</think> tags, then put the final answer inside \\boxed{}.",
+  "model": {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "size": "8b"
+  },
+  "parent_manifest_sha256": "e2909cfc560eee011c7e2d2404a84a6437e0da2347884d927d546124bc3293e0",
+  "phase": "GRPO training protocol (prepared; not launched)",
+  "precision": "bfloat16",
+  "purpose": "Qwen3-VL-8B Geo3K GRPO with a 4096-token budget and DAPO soft overlong penalty",
+  "recovery": {
+    "bucket": "rebecca_central1",
+    "hf_repository": null,
+    "note": "Eval-only phase writes per-rank JSONL create-once to the same-region bucket; checkpoint cadence set when training is authorized",
+    "prefix": "qwen3vl-8b-geo3k-v5p64-20261009",
+    "public": false,
+    "region": "us-central1",
+    "tier": "pending: Orbax to gs://rebecca_central1 proposed"
+  },
+  "reward": {
+    "answer_weight": 0.9,
+    "dapo_overlong": {
+      "buffer_length": 1024,
+      "formula": "min(-(L-(4096-1024))/1024*1.0, 0); -1.0 at the 4096 limit",
+      "max_response_length": 4096,
+      "penalty": 1.0
+    },
+    "format_weight": 0.1
+  },
+  "schema": 1,
+  "seed": 0,
+  "source_snapshot": "copy of /home/rebecca/geo3k-parity-20260919/source (parity working tree, incl. uncommitted Geo3K files)",
+  "system_prompt": "You are a helpful assistant.",
+  "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+  "topology": "v5p-64: 8 hosts x 4 chips (zhuangl-v5p-64, us-central1-a, lent capacity re-granted 2026-10-09)",
+  "tpu_git_commit": "c38e8cb69e60c7eed7b8496e5c5a6c5422f45a08",
+  "train_order_sha256": "509d9d61ca3aca69703054391692f7e3e0722396c05787dd12010b2752006c3c",
+  "training": {
+    "completion_micro_batch_size": 1,
+    "generations_per_prompt": 5,
+    "global_prompts": 512,
+    "max_sequence_length": 5120,
+    "mesh_shape": [
+      8,
+      4
+    ],
+    "optimizer_updates": 80,
+    "prompts_per_update": 128,
+    "rollout_batch_size": 16,
+    "rollout_batches": 20,
+    "sequence_buckets": [
+      3072,
+      5120
+    ],
+    "training": {
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_epsilon": 1e-08,
+      "advantage_epsilon": 1e-06,
+      "advantage_std_ddof": 1,
+      "clip_ratio": 0.2,
+      "dual_clip": 3.0,
+      "epochs_per_rollout": 1,
+      "grad_clip": 1.0,
+      "kl_coefficient": 0.01,
+      "kl_estimator": "exp(ref-current)-(ref-current)-1",
+      "loss_reduction": "sequence-mean-token-mean",
+      "lr": 1e-06,
+      "weight_decay": 0.01
+    }
+  },
+  "wandb": {
+    "entity": "yec01764",
+    "logged_from": "controller VM after aggregation (workers run without W&B credentials)",
+    "project": "qwen3vl-8b-geo3k",
+    "run_id": "qwen3vl-8b-geo3k-v5p64-20261009-train-seed0"
+  }
+}

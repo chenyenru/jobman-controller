@@ -1,0 +1,45 @@
+{
+ "uid": "code-deepcoder-primeintellect-2-2-493",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "deepcoder",
+ "attempt": 1,
+ "completed_at": 1792749706.4610739,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000879,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 380,
+  "completion_tokens": 1370,
+  "total_tokens": 1750,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1216
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 380
+ },
+ "id": "bf27de8e-a732-4c9d-8534-6e0b8d9b4562",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data:\n        return\n\n    n = data[0]\n    total_cards = 2 * n\n\n    pending = {}\n    pairs = []\n\n    for i in range(1, total_cards + 1):\n        value = data[i]\n\n        if value in pending:\n            pairs.append((pending.pop(value), i))\n        else:\n            pending[value] = i\n\n    if pending:\n        sys.stdout.write(\"-1\")\n    else:\n        sys.stdout.write(\"\\n\".join(f\"{a} {b}\" for a, b in pairs))\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "reasoning": "We need answer code/explanation? User says solve by providing code. Need produce final likely code only or with brief. Need reason. Need implement.\n\nProblem simple: Given 2n indices with values. Need pair equal values. If any value count odd impossible. Since pair same number. Values bounded 5000. Need output n pairs of indices. n up to 3e5, 2n 6e5. Python.\n\nNeed parse stdin, count frequencies maybe. If any odd -> -1. Else group indices by value, pair consecutive. We can stream? Need check odd. Since input full list. Could use dict of list positions. Values max 5000, can use list of lists. Simpler: read all ints. n first. arr rest length 2n. Use dict mapping value to list positions. Then for each list if odd -1. Else append pairs.\n\nPotential issue output n lines, up to 300k lines. Use sys.stdout.write('\\n'.join(...)). Building all strings okay. Or io.StringIO.\n\nLet's craft final code.\n\nBut careful: Input first line n, second line sequence. Could include arbitrary whitespace. Use sys.stdin.buffer.read().split(). tokens. First token n. Then a_i. Indices 1-based. Could count and pair on the fly using last occurrence per value: For each i,value, if previous unmatched same value, form pair previous and i, clear; else store. At end if any unmatched -> impossible. This avoids lists and counts, but need if odd: unmatched dict. Since reading all tokens anyway. We can process tokens. Store pending value -> index. For each card index i:\n if value in pending: pair append (pending.pop(value), i)\n else pending[value]=i.\nAt end if pending nonempty => -1 (actually if all paired, no pending; any odd count leaves one). Since all values paired if possible. Output pairs in arbitrary order. This works. However if there are counts e.g. 3, first two pair, one pending -> impossible. Fine. If count 4: pairs two.\n\nNeed output if impossible before pairs? We can gather pairs but if pending nonempty print -1. Fine. Number of pairs if possible = n.\n\nCould optimize memory. pairs list of tuples or strings. n up to 3e5. Good.\n\nImplementation:\nimport sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nif not data: return? top-level.\nn = data[0]\narr = data[1:1+2*n]\npending={}\npairs=[]\nfor idx,val in enumerate(arr, start=1):\n    prev = pending.get(val)\nPotential ambiguity if previous index could be? Index >=1, so None sentinel. dict.get returns None. if prev is None: pending[val]=idx\nelse: pairs.append((prev, idx)); del pending[val]\nAt end if pending: print(-1)\nelse:\n    out = [f\"{a} {b}\" for a,b in pairs]\n    sys.stdout.write(\"\\n\".join(out))\nNeed ensure exactly n pairs. Yes.\n\nCould also sort pairs by? not needed. The pairs output arbitrary order. Within pair arbitrary. Since our pairing consecutive occurrences. Good.\n\nPotential issue if n=0? no.\n\nCould use print. For 300k lines, join fine. If impossible print(-1).\n\nNeed final answer. The final maybe code block only.\n\nNeed decide if include explanation? They asked \"provide code\". Final answer can be code only. Desired oververbosity 5 but for coding maybe concise.\n\nLet's ensure code robust. Reading all tokens includes n plus maybe more. If input line? fine. If malformed? no.\n\nLet's consider large output string length: 300k lines each ~ up to \"600000 600000\\n\" length ~14, total ~4.2 MB. Fine. list of formatted strings memory maybe ~30 MB. Fine.\n\nCould make code no main? Use main.\n\nLet's produce:\n\nimport sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data: return\n    n = data[0]\n    m = 2*n\n    pending = {}\n    pairs = []\n    for i in range(1, m+1):\n        x = data[i]\n        if x in pending:\n            pairs.append((pending.pop(x), i))\n        else:\n            pending[x] = i\n    if pending:\n        sys.stdout.write(\"-1\")\n    else:\n        sys.stdout.write(\"\\n\".join(f\"{a} {b}\" for a,b in pairs))\n\nif __name__==\"__main__\": main()\n\nIndex i in loop starts 1 and uses data[i]. Because data[0]=n, data[1] is first card. For i from 1 to m inclusive, card index equals i? Let's check: i=1 corresponds data[1] first card, card index should 1. yes. i=2 second. Good.\n\nPotential issue m=2n; len(data) at least 1+m. range(1,m+1). Good.\n\nOne subtlety: using `if x in pending` then pop. fine. Alternatively `prev = pending.pop(x, None)`. But index could none. Fine.\n\nOutput no trailing newline acceptable. If pairs list nonempty. n>=1, if possible pairs n>=1. If n maybe? n>=1. Good. If impossible writes -1 no newline. accepted.\n\nCould there be a case pending empty but pairs count less than n because some values repeated? No, every card processed and every occurrence either paired or pending. pending empty means all processed occurrences were paired, number of occurrences even and pairs = total/2 = n. yes.\n\nLet's final code only.",
+ "latency_s": 8.5,
+ "time_to_first_token_s": 1.3
+}

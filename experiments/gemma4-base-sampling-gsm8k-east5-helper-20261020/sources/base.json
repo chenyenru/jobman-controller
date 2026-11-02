@@ -1,0 +1,33 @@
+{
+ "label": "Base google/gemma-4-26B-A4B (step 0)",
+ "load_parameters_path": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/items",
+ "provenance": {
+  "model": "google/gemma-4-26B-A4B",
+  "revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
+  "checkpoint_step": 0,
+  "used_by": [
+   "gemma-eval-rescore-v2-20260916",
+   "grpo-gsm8k base-start runs (regional_plan.py BASES us-east5)"
+  ]
+ },
+ "metadata_object": {
+  "name": "items/_METADATA",
+  "generation": 1789173536509555,
+  "md5": "rtbEzAdXxp4nlXhR0nYI6w=="
+ },
+ "checkpoint_metadata_generation": 1789173537506961,
+ "format": {
+  "use_ocdbt": true,
+  "use_zarr3": true,
+  "tree": "linen params/params (+ step, opt_state skipped)",
+  "note": "items/_METADATA ends with use_ocdbt=true, use_zarr3=true and items/manifest.ocdbt exists. The worker's STEP==0 override (ocdbt=false, zarr3=false) in the older evals was for the europe-west4 eager copy and is NOT applied to this copy."
+ },
+ "checkpoint_tree_prefix": null,
+ "restore_overrides": [],
+ "restore_evidence": "loaded as init by the us-east5 base-start GRPO runs; never yet loaded by this OfflineEngine eval runtime",
+ "checkpoint_label": "base",
+ "region": "us-east5",
+ "bucket": "rebecca_east5",
+ "bucket_location_verified": "US-EAST5 (gcloud storage buckets describe, 2026-10-09)",
+ "added": "2026-10-20, user: 'let them help with base T=1 sampling' (us-east5 helper; same base weights as the europe-west4 copy)"
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Gemma-4-26B-A4B pretrained MATH-500 minerva_math 4-shot (gemma4-26b-a4b-base-math500-minerva4-20261027; us-east5 next free slice)
+
+[Service]
+WorkingDirectory=/home/rebecca/gemma4-26b-a4b-base-math500-minerva4-20261027
+ExecStart=/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/venv/bin/python -u /home/rebecca/gemma4-26b-a4b-base-math500-minerva4-20261027/code/supervisor.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-26b-a4b-base-math500-minerva4-20261027/supervisor.log
+StandardError=append:/home/rebecca/gemma4-26b-a4b-base-math500-minerva4-20261027/supervisor.log
+
+[Install]
+WantedBy=default.target

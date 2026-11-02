@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-5259",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671949.6650364,
+ "manifest_sha256": "d284e3ab9f0d7a003eb9b51d2541cf9ea3d78b07b29fe9409b24c20e3b95bd79",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 87,
+  "total_tokens": 253,
+  "completion_tokens": 166,
+  "completion_tokens_details": {
+   "reasoning_tokens": 65
+  }
+ },
+ "id": "chatcmpl-92292648-e921-9687-ae93-f03701f3f32a",
+ "model": "Qwen/Qwen3.8-27B",
+ "system_fingerprint": "vllm-0.30.0-94b4d640",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "13"
+ },
+ "content": "\n\nWe have:\n\n\\[\n3n = 9 + 9 + 9\n\\]\n\nFirst, compute the sum:\n\n\\[\n9 + 9 + 9 = 27\n\\]\n\nSo:\n\n\\[\n3n = 27\n\\]\n\nDivide both sides by 3:\n\n\\[\nn = \\frac{27}{3} = 9\n\\]\n\n\\[\n\\boxed{9}\n\\]",
+ "reasoning": "We need answer user: If 3n=9+9+9, what is value n? Think step by step and output final answer boxed. Simple. Need final concise maybe show steps. 9+9+9=27, 3n=27, n=9. Boxed.\n",
+ "n_stream_chunks": 86,
+ "started_at": 1792671947.7514632,
+ "latency_s": 1.91,
+ "time_to_first_token_s": 0.38
+}

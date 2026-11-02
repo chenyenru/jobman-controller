@@ -1,0 +1,167 @@
+{
+ "at": 1793072199.348448,
+ "experiment": "gemma4-26b-a4b-base-aime26-completion-20261026",
+ "phase": "COMPLETED",
+ "lifecycle": "COMPLETED",
+ "manifest_sha256": "5067a10c042f8c709f99307cb5ac9ad3dfd6f844a259a9149fd1886310b589cb",
+ "controller": {
+  "code_sha": "c380047afb6e625a",
+  "pid": 3272800
+ },
+ "progress": {
+  "jobs_done": 30,
+  "jobs_total": 30,
+  "problems_done": 30,
+  "problems_total": 30,
+  "samples": 480,
+  "unit": "scored AIME samples",
+  "avg_accuracy": 0.0020833333333333333,
+  "truncation_rate": 0.3104166666666667,
+  "tokens_per_sample": 10923.641666666666,
+  "agg": {
+   "problems": 30,
+   "samples": 480,
+   "tokens": 5243348,
+   "correct": 1,
+   "correct_anywhere": 1,
+   "truncated": 149,
+   "parse_failures": 275,
+   "think_closed": 0,
+   "think_opened": 0
+  }
+ },
+ "paused_for_this_run": null,
+ "upload_pending": 0,
+ "last_collect_age_s": 433.3747019767761,
+ "inspection": {
+  "inspect-completion": {
+   "passed": true,
+   "at": 1793070927.647353,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "think_closed_75": false,
+    "parsed_50": true,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  }
+ },
+ "pool": "placed on 2 pool slot(s); not asking for more: no pending jobs",
+ "verdicts": {},
+ "wandb": "https://wandb.ai/yec01764/gemma4-aime26-repro/runs/2c5605a8",
+ "node_failures": {
+  "392579702145928904": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-rc3bc33a42fd9d04f60f5",
+   "last": {
+    "at": 1793056839.4286404,
+    "session": "d3a52f6654e5",
+    "reason": "slice gone or replaced (PREEMPTED, id 392579702145928904)"
+   }
+  },
+  "2753427730831735368": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-rfd2b89d72f7ec515e613",
+   "last": {
+    "at": 1793058245.4386432,
+    "session": "449d3c50152d",
+    "reason": "slice gone or replaced (PREEMPTED, id 2753427730831735368)"
+   }
+  },
+  "6800170520997095039": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r0fc727efc744e6a077c0",
+   "last": {
+    "at": 1793060842.6050744,
+    "session": "5e25cc8f4775",
+    "reason": "slice gone or replaced (PREEMPTED, id 6800170520997095039)"
+   }
+  },
+  "5387469094165565968": {
+   "count": 1,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026101-r21b8731eb8474661769f",
+   "last": {
+    "at": 1793062805.3940082,
+    "session": "dda7439c185f",
+    "reason": "slice gone or replaced (PREEMPTED, id 5387469094165565968)"
+   }
+  },
+  "6660369576087099831": {
+   "count": 0,
+   "tpu": "rebecca-jobman-euw4a-v6e8-seven-2026102-r5da30c35a7c3f6bcf309",
+   "last": {
+    "at": 1793066851.3235054,
+    "session": "c838ac650cff",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "2477537879095651563": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026101-r78616f43058c67e9f541",
+   "last": {
+    "at": 1793066079.898648,
+    "session": "1b99ab6158f8",
+    "reason": "slice gone or replaced (PREEMPTED, id 2477537879095651563)"
+   }
+  },
+  "8982384971446188997": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026102-r6a185c0f5c7c3d90fe4f",
+   "last": {
+    "at": 1793067891.9529245,
+    "session": "a67e39c6da0c",
+    "reason": "slice gone or replaced (PREEMPTED, id 8982384971446188997)"
+   }
+  },
+  "9217730313263565584": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r7e26a33dc8e524141c91",
+   "last": {
+    "at": 1793066966.4703572,
+    "session": "997a068bddf2",
+    "reason": "slice gone or replaced (PREEMPTED, id 9217730313263565584)"
+   }
+  },
+  "7839705902859028373": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r5f0c38f5f8b54d6833c8",
+   "last": {
+    "at": 1793067110.7695248,
+    "session": "31ba9fefacb0",
+    "reason": "slice gone or replaced (PREEMPTED, id 7839705902859028373)"
+   }
+  },
+  "2839015751351867470": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r03d44884160131f44d02",
+   "last": null
+  },
+  "2083579319276219940": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r8179013bec98e1a3345e",
+   "last": null
+  }
+ },
+ "placements": [],
+ "final": {
+  "manifest_sha256": "5067a10c042f8c709f99307cb5ac9ad3dfd6f844a259a9149fd1886310b589cb",
+  "manifest": "/home/rebecca/gemma4-26b-a4b-base-aime26-completion-20261026/code/manifest.json",
+  "jobs": 30,
+  "index": "/home/rebecca/gemma4-26b-a4b-base-aime26-completion-20261026/results/index.json",
+  "baseline": "gemma4-e4b pre-trained, same prompt: avg@16 0.002 (1/480); e4b-it zero-shot chat+thinking 0.485",
+  "upload_pending": 0,
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-26b-a4b-base-aime26-completion-20261026/5067a10c042f/jobs/",
+  "wandb": "https://wandb.ai/yec01764/gemma4-aime26-repro/runs/2c5605a8",
+  "completed_at": 1793071771.3718143
+ }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Gemma-4-26B-A4B pretrained AIME 2026 completion prompt (gemma4-26b-a4b-base-aime26-completion-20261026; us-east5 next free slice)
+
+[Service]
+WorkingDirectory=/home/rebecca/gemma4-26b-a4b-base-aime26-completion-20261026
+ExecStart=/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/venv/bin/python -u /home/rebecca/gemma4-26b-a4b-base-aime26-completion-20261026/code/supervisor.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-26b-a4b-base-aime26-completion-20261026/supervisor.log
+StandardError=append:/home/rebecca/gemma4-26b-a4b-base-aime26-completion-20261026/supervisor.log
+
+[Install]
+WantedBy=default.target

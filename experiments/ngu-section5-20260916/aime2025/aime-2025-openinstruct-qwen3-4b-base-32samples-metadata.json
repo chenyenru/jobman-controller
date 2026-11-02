@@ -1,0 +1,144 @@
+{
+  "_id": "69f77b72362eca022b2bb23f",
+  "id": "mnoukhov/aime-2025-openinstruct-qwen3-4b-base-32samples",
+  "author": "mnoukhov",
+  "sha": "e3ea56c6ad386c4d858789f5d17dbce34493b1c6",
+  "lastModified": "2026-05-03T16:44:37.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:n<1K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:tabular",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "downloads": 4,
+  "likes": 0,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "messages",
+          "list": [
+            {
+              "name": "content",
+              "dtype": "string"
+            },
+            {
+              "name": "role",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "ground_truth",
+          "dtype": "string"
+        },
+        {
+          "name": "dataset",
+          "dtype": "string"
+        },
+        {
+          "name": "source_dataset",
+          "dtype": "string"
+        },
+        {
+          "name": "problem_idx",
+          "dtype": "int64"
+        },
+        {
+          "name": "problem",
+          "dtype": "string"
+        },
+        {
+          "name": "answer",
+          "dtype": "string"
+        },
+        {
+          "name": "problem_type",
+          "list": "string"
+        },
+        {
+          "name": "completions",
+          "list": "string"
+        },
+        {
+          "name": "pass_count",
+          "dtype": "int64"
+        },
+        {
+          "name": "pass_rate",
+          "dtype": "string"
+        },
+        {
+          "name": "num_samples",
+          "dtype": "int64"
+        },
+        {
+          "name": "generator_model",
+          "dtype": "string"
+        },
+        {
+          "name": "generator_chat_template",
+          "dtype": "string"
+        },
+        {
+          "name": "generator_temperature",
+          "dtype": "float64"
+        },
+        {
+          "name": "generator_top_p",
+          "dtype": "float64"
+        },
+        {
+          "name": "generator_max_tokens",
+          "dtype": "int64"
+        },
+        {
+          "name": "source_split",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 3759353,
+          "num_examples": 30
+        }
+      ],
+      "download_size": 1553038,
+      "dataset_size": 3759353
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "data/train-00000-of-00001.parquet"
+    }
+  ],
+  "createdAt": "2026-05-03T16:44:34.000Z",
+  "usedStorage": 0
+}

@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-26537",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792681903.8776171,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 94,
+  "total_tokens": 826,
+  "completion_tokens": 732,
+  "completion_tokens_details": {
+   "reasoning_tokens": 364
+  }
+ },
+ "id": "chatcmpl-714d1d58-bad5-9e5e-b9c5-1ffc17239165",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "49"
+ },
+ "content": "# Setting Up the Problem\n\n**Given information:**\n- P(A) = 0.70 (bulb comes from Factory A)\n- P(B) = 0.30 (bulb comes from Factory B)\n- P(Pass | A) = 0.95 (Factory A's pass rate)\n- P(Pass | B) = 0.80 (Factory B's pass rate)\n\n**Goal:** Find P(A | Pass) — the probability that a *qualified* bulb comes from Factory A.\n\n# Step 1: Find the Total Probability of Purchasing a Qualified Bulb\n\nUsing the Law of Total Probability:\n$$P(\\text{Pass}) = P(\\text{Pass}|A) \\cdot P(A) + P(\\text{Pass}|B) \\cdot P(B)$$\n\n$$P(\\text{Pass}) = (0.95)(0.70) + (0.80)(0.30) = 0.665 + 0.24 = 0.905$$\n\n# Step 2: Apply Bayes' Theorem\n\n$$P(A \\mid \\text{Pass}) = \\frac{P(\\text{Pass} \\mid A) \\cdot P(A)}{P(\\text{Pass})} = \\frac{0.665}{0.905}$$\n\n# Step 3: Simplify\n\n$$P(A \\mid \\text{Pass}) = \\frac{665}{905} = \\frac{133}{181} \\approx 0.735$$\n\n# Conclusion\n\nThe probability of purchasing a qualified light bulb that was manufactured by Factory A is:\n\n$$\\boxed{\\dfrac{133}{181} \\approx 0.735}$$",
+ "reasoning": "This is a Bayes' theorem problem.\n\nGiven:\n- P(A) = 0.70 (product from Factory A)\n- P(B) = 0.30 (product from Factory B)\n- P(pass | A) = 0.95\n- P(pass | B) = 0.80\n\nWe need to find P(A | pass), the probability that a qualified (passed) light bulb was manufactured by Factory A.\n\nUsing Bayes' theorem:\nP(A | pass) = P(pass | A) × P(A) / P(pass)\n\nP(pass) = P(pass | A) × P(A) + P(pass | B) × P(B)\n= 0.95 × 0.70 + 0.80 × 0.30\n= 0.665 + 0.24\n= 0.905\n\nP(A | pass) = 0.665 / 0.905\n= 665/905\n= 133/181\n\nLet me compute: 665/905. GCD of 665 and 905: 665 = 5 × 133, 905 = 5 × 181. So 665/905 = 133/181.\n\n133/181 ≈ 0.7348...\n\nLet me compute more precisely: 133/181 = 0.73480662...\n\nSo the probability is 133/181 ≈ 0.735 or about 73.5%.\n\nLet me verify: 181 × 0.735 = 133.035. So 133/181 ≈ 0.7348.\n\nSo the answer is 133/181 ≈ 0.735.",
+ "n_stream_chunks": 681,
+ "started_at": 1792681811.3957455,
+ "latency_s": 92.48,
+ "time_to_first_token_s": 0.7
+}

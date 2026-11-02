@@ -1,0 +1,479 @@
+{
+ "schema": 1,
+ "enabled": true,
+ "interval_seconds": 45,
+ "capacity_scope": "Discover every existing v6e-32 with rebecca in its name across all project locations; launch only in permitted zones after all-worker idle verification; reconcile missing Jobman bookkeeping; never provision or preempt",
+ "policy": {
+  "provision": false,
+  "preempt": false,
+  "training_priority": true,
+  "max_failures_without_progress": 5,
+  "training_zones": [
+   "us-east5-b",
+   "europe-west4-a",
+   "us-central1-b"
+  ],
+  "cross_region_transport": "Public Hugging Face pinned full-state checkpoint; source-region CPU local-disk relay when unpublished",
+  "systemd_lifecycle": {
+   "transient_collect": "inactive-or-failed",
+   "persistent_start": "systemctl start; targeted reset-failed before failed restart",
+   "active_attempts": "preserve; existing dispatch locks and attempt identity guards",
+   "diagnostics": "persistent logs and atomic status; do not infer training progress from service activity",
+   "implementation_manifest": "/home/rebecca/controller/central-recovery-20260920/systemd-hardening-files.json"
+  },
+  "gemma_grpo_topology_concurrency": {
+   "enabled": true,
+   "accelerators": [
+    "v6e-16",
+    "v6e-32",
+    "v5p-64"
+   ],
+   "max_active_placements_per_topology": 1,
+   "capacity": "existing READY healthy verified-idle rebecca TPUs; no preemption or provisioning",
+   "identity": "separate topology shard, W&B run, checkpoint namespace and recovery state",
+   "preserve_active_runs": true,
+   "preserve_scientific_configuration": true,
+   "instruction": "User explicitly authorizes concurrent Gemma GRPO runs on different topologies, including v6e-32 alongside v6e-16."
+  },
+  "workload_zones": [
+   "europe-west4-a",
+   "us-central1-b",
+   "us-east5-b"
+  ],
+  "cross_region_checkpoint_gate": "Require pinned public full-state HF manifest and region-local seeding; never silently restart or read foreign-region GCS payloads",
+  "failure_budget_scope": "immutable TPU instance ID; reset for new instance or measured progress"
+ },
+ "workloads": {
+  "qwen3vl": {
+   "experiment_id": "qwen3vl-2b-geo3k-verl-parity-20260919",
+   "root": "/home/rebecca/geo3k-parity-20260919",
+   "count_preemptions_as_failures": false,
+   "eligible_zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+   ]
+  },
+  "deepscaler": {
+   "experiment_id": "qwen3-4b-base-deepscaler-sync-grpo-20260917",
+   "root": "/home/rebecca/ngu-section5-20260916/east5-v6e32-20260919",
+   "eligible_accelerators": [
+    "v6e-32",
+    "v5p-32"
+   ],
+   "eligible_zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+   ]
+  },
+  "gemma_sft_evaluation": {
+   "experiment_id": "gemma4-eval-minishards-20260919",
+   "root": "/home/rebecca/gemma4-eval-minishards-20260919",
+   "checkpoint_steps": [
+    80,
+    160,
+    233
+   ],
+   "datasets": [
+    "gsm8k",
+    "math500"
+   ],
+   "preserve_existing_base_comparison": true,
+   "eligible_zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+   ]
+  },
+  "gemma_grpo": {
+   "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-base-start-20260912-r1",
+   "root": "/home/rebecca/grpo-gsm8k-20260912/v6e16-step2-resume-20260920",
+   "recovery_unit": "gemma-rlvr-v6e16-step2-resume-20260920.service",
+   "publication_unit": "gemma-rlvr-v6e16-step2-hf-20260920.service",
+   "total_optimizer_steps": 233,
+   "resume_step": 2,
+   "preserve_prior_paused_controllers": true,
+   "eligible_zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+   ]
+  },
+  "gemma_grpo_v5p64": {
+   "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-base-start-20260912-r1",
+   "root": "/home/rebecca/grpo-gsm8k-20260912/v5p64-east5-production-20260919",
+   "recovery_unit": "gemma-grpo-v5p64-recovery.service",
+   "publication_unit": "gemma-grpo-v5p64-publication.service",
+   "total_optimizer_steps": 233,
+   "resume_step": 2,
+   "eligible_zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+   ]
+  },
+  "gemma_grpo_v6e32": {
+   "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-base-start-20260912-r1",
+   "root": "/home/rebecca/grpo-gsm8k-20260912/v6e32-east5-recovery-20260919",
+   "recovery_unit": "gemma-grpo-v6e32-recovery.service",
+   "publication_unit": "gemma-grpo-v6e32-publication.service",
+   "total_optimizer_steps": 233,
+   "resume_step": 0,
+   "topology": "v6e-32",
+   "preserve_diagnosis_pause": true,
+   "publication_enabled": false,
+   "eligible_zones": [
+    "europe-west4-a",
+    "us-central1-b",
+    "us-east5-b"
+   ]
+  },
+  "gemma_grpo_stopturn4096": {
+   "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-stopturn4096-20260922",
+   "root": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-v5p64-20260922",
+   "recovery_unit": "gemma-grpo-stopturn4096.service",
+   "publication_unit": "gemma-grpo-stopturn4096-publication.service",
+   "publication_enabled": false,
+   "total_optimizer_steps": 233,
+   "resume_step": 0,
+   "eligible_zones": [
+    "us-east5-a",
+    "us-central1-b",
+    "europe-west4-a",
+    "us-east5-b"
+   ],
+   "layouts": [
+    "v5p-64",
+    "v6e-32"
+   ]
+  },
+  "gemma_grpo_stopturn4096_fp32": {
+   "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-stopturn4096-fp32-20261001",
+   "root": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-v5p64-20261001",
+   "recovery_unit": "gemma-grpo-stopturn4096-fp32.service",
+   "publication_unit": "gemma-grpo-stopturn4096-fp32-publication.service",
+   "publication_enabled": false,
+   "total_optimizer_steps": 233,
+   "resume_step": 0,
+   "eligible_zones": [
+    "us-east5-a",
+    "us-central1-a"
+   ],
+   "layouts": [
+    "v5p-64",
+    "v6e-32"
+   ],
+   "note": "2026-10-01 fresh restart: fp32 master weights/moments/grads, bf16 compute, v5p-64 only, checkpoint every 5 steps keep 2"
+  }
+ },
+ "checkpoint_relays": {
+  "us-east5": {
+   "instance": "rebecca-checkpoint-publisher-east5-20260920",
+   "zone": "us-east5-a",
+   "directory": "/mnt/checkpoint-relay",
+   "python": "/home/rebecca/checkpoint-publisher/venv/bin/python"
+  },
+  "europe-west4": {
+   "instance": "rebecca-gsm8k-viewer-builder-20260911",
+   "zone": "europe-west4-a",
+   "directory": "/mnt/checkpoint-relay",
+   "python": "/home/rebecca/gemma-regional-publisher/venv/bin/python"
+  },
+  "us-central1": {
+   "instance": "rebecca-checkpoint-publisher-central1-20260921",
+   "zone": "us-central1-b",
+   "directory": "/mnt/checkpoint-relay",
+   "python": "/home/rebecca/checkpoint-publisher/venv/bin/python"
+  }
+ },
+ "bootstrap_publish_steps": {
+  "qwen3vl": 16,
+  "deepscaler": 35
+ },
+ "dedicated_publisher_vm": {
+  "instance": "rebecca-checkpoint-publisher-east5-20260920",
+  "zone": "us-east5-a",
+  "machine_type": "e2-standard-4",
+  "disk": "rebecca-checkpoint-relay-ssd-20260920",
+  "ip": "34.186.233.150"
+ },
+ "name_based_capacity_discovery": {
+  "name_contains": "rebecca",
+  "accelerator": "v6e-32",
+  "zones": [
+   "us-east5-b",
+   "europe-west4-a",
+   "us-central1-b"
+  ],
+  "all_workers_required": true,
+  "discovery_locations": "launch-eligible zones only (us-east5-b, europe-west4-a, us-central1-b)"
+ },
+ "regional_publication_approval": {
+  "enabled": false,
+  "approved_at": 1789905404.0910573,
+  "scope": "User approved HF credential use on configured East5 and Europe non-TPU publishers for public full-state regional recovery checkpoints; user approved adding the us-central1 non-TPU publisher on 2026-09-21 for >10-step cross-region resumes",
+  "regions": [
+   "europe-west4",
+   "us-central1",
+   "us-east5"
+  ],
+  "us_central1_approved_at": 1790015936.2895827,
+  "disabled_at": 1790302993.6602132,
+  "disabled_reason": "User declined the ~$5.75 internet-egress cost to publish a 47 GiB DeepScaleR checkpoint (2026-09-25) and asked to prevent future automatic HF checkpoint relaying. This flag gates both regional_bridge_dispatch.tick() (training cross-region resume publishes) and eval_publication.dispatch() (eval checkpoint publishes) -- see AGENTS.md before re-enabling."
+ },
+ "capacity_reservations": [
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "east5-v5p64-extra-20260915:0",
+   "note": "User 2026-10-20: the us-east5-a v5p-64 runs the Gemma 4 PostTraining9.8k SFT -> RLVR continuations, run A (SFT update 309, 309 steps) then run B (update 103, 515 steps, queued; its supervisor moves this entry when A completes). Taken from the SFT eval once the RLVR was prepared, as that entry's note asked. Before: User 2026-10-20: 'yes, reassign the v5p-64 to the eval': the us-east5-a v5p-64 runs the PostTraining9.8k SFT eval (SFT and regen309 completed); stop the eval for the 9.8k RLVR continuation once it is prepared. Before: User 2026-10-20: 'stop RL-Zero r2 now and give the v5p-64 to the SFT': the us-east5-a v5p-64 holds the Gemma 4 26B-A4B PostTraining9.8k SFT; r2 paused (resume from committed step 40). Before: User 2026-10-19: 'run KL-off R1-Zero training on v5p-64 also' / 'Preempt DeepScaleR now': the us-east5-a v5p-64 now holds the KL-off RL-Zero replicate (r2). Before: User 2026-10-15: Qwen3.5 DeepScaleR GRPO resumes on the us-east5-a v5p-64 after the Qwen3.5 GSM8K GRPO run completed (that run had it 2026-10-12..16). Originally (2026-10-09): Qwen3.5 DeepScaleR GRPO."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft103-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-three-20261020:0",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'Back to the eval' after the eval's v6e-32 fix (manifest v7); returned from the base-sampling helper. Before: User 2026-10-21: 'both, give it to the helper for now': lent to the base-sampling helper while the eval's v6e-32 layout (OOM at engine init) is fixed; return to gemma4-26b-a4b-posttraining98k-sft-eval-20261020 afterwards. Before: User 2026-10-20: 'request three at my request and assign them for posttraining9.8k sft checkpoint evaluation': new us-east5-b spot v6e-32 queue us-east5-b-v6e32-three-20261020 for the PostTraining9.8k SFT checkpoint eval."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022",
+   "unit": "gemma4-pt98k-base-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-three-20261020:1",
+   "note": "User 2026-10-22: 'Yes, move it to C' (B's idle READY spare three:1 to RL-Zero run C so C starts now) Before: User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-20: 'request three at my request and assign them for posttraining9.8k sft checkpoint evaluation': new us-east5-b spot v6e-32 queue us-east5-b-v6e32-three-20261020 for the PostTraining9.8k SFT checkpoint eval."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft103-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-three-20261020:2",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-20: 'request three at my request and assign them for posttraining9.8k sft checkpoint evaluation': new us-east5-b spot v6e-32 queue us-east5-b-v6e32-three-20261020 for the PostTraining9.8k SFT checkpoint eval."
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "us-east5-v6e-8-machine:0",
+   "note": "User 2026-10-24: SFT traces 'Top (before SAMP)', 'use all of my v6e-32 available right now'; ChartQA eval is COMPLETED Before: User 2026-10-23: 'can you try running Qwen3.8-27B vllm on v6e-8 for chartqa' + 'Join the east5 pool too' + 'i want you to prioritize this as top 1'; EVAL is COMPLETED Before: User 2026-10-23: 'yes. i want you to put that evaluation finishing as the top priotity' (KL-off RL-Zero GSM8K eval); from the COMPLETED PostTraining9.8k eval Before: User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+   "unit": "gemma4-pt98k-eval-supervisor.service",
+   "resource_id": "olmo3-v6e8-retry4-east5b-20260826:3",
+   "note": "User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+   "unit": "gemma4-pt98k-eval-supervisor.service",
+   "resource_id": "refresh-extra-east5b-v6e8-x2-20260905-r1:0",
+   "note": "User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+   "unit": "gemma4-pt98k-eval-supervisor.service",
+   "resource_id": "refresh-extra-east5b-v6e8-x2-20260905-r1:1",
+   "note": "User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+   "unit": "gemma4-pt98k-eval-supervisor.service",
+   "resource_id": "suspended-refresh-east5b-v6e8-x3-20260905-r1:0",
+   "note": "User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+   "unit": "gemma4-pt98k-eval-supervisor.service",
+   "resource_id": "suspended-refresh-east5b-v6e8-x3-20260905-r1:1",
+   "note": "User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+   "unit": "gemma4-pt98k-eval-supervisor.service",
+   "resource_id": "suspended-refresh-east5b-v6e8-x3-20260905-r1:2",
+   "note": "User 2026-10-21: 'move this [PostTraining9.8k checkpoint eval] to the v6e-8s i have in us-east5' (machine-7: 'Stop helper, eval now'). Before: assigned to the finished gemma4-behavior-sampling-east5-20261009."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "us-east5-v6e32-five-20260914:0",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'yes to the eval for now': moved from the completed gemma4-26b-a4b-posttraining98k-sft-20261020 to the PostTraining9.8k checkpoint eval (SFT-618 held-out first)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "us-east5-v6e32-five-20260914:1",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'yes to the eval for now': moved from the completed gemma4-26b-a4b-posttraining98k-sft-20261020 to the PostTraining9.8k checkpoint eval (SFT-618 held-out first)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "us-east5-v6e32-five-20260914:2",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'yes to the eval for now': moved from the completed gemma4-26b-a4b-posttraining98k-sft-20261020 to the PostTraining9.8k checkpoint eval (SFT-618 held-out first)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "us-east5-v6e32-five-20260914:3",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'yes to the eval for now': moved from the completed gemma4-26b-a4b-posttraining98k-sft-20261020 to the PostTraining9.8k checkpoint eval (SFT-618 held-out first)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022",
+   "unit": "gemma4-pt98k-base-rlvr.service",
+   "resource_id": "us-east5-v6e32-five-20260914:4",
+   "note": "User 2026-10-22: run C (RL-Zero 9.8k) added; slots re-split three ways (coordinating session's split) Before: User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'yes to the eval for now': moved from the completed gemma4-26b-a4b-posttraining98k-sft-20261020 to the PostTraining9.8k checkpoint eval (SFT-618 held-out first)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022",
+   "unit": "gemma4-pt98k-base-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-extra-20260915:0",
+   "note": "User 2026-10-22: run C (RL-Zero 9.8k) added; slots re-split three ways (coordinating session's split) Before: User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'yes to the eval for now': moved from the completed gemma4-26b-a4b-posttraining98k-sft-20261020 to the PostTraining9.8k checkpoint eval (SFT-618 held-out first)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "east5-v5p32-extra-20260915:0",
+   "note": "user 2026-10-22 (relayed by the coordinating session): shared us-east5 pool for pt98k RLVR A/B/C, 'Add v5p-32 and v6e-64 (Recommended)'; the SFT eval is COMPLETED; nominal owner A, any pool run may claim (pool.json) Before: User 2026-10-21: 'give the slices to the Eval (base + SFT 103/309/618, held-out + AIME)': moved from the completed RL-Zero r1 (gemma4-26b-a4b-gsm8k-grpo-rlzero-beta0-fp32-20261016)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft103-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-two-20261016:0",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'give the slices to the Eval (base + SFT 103/309/618, held-out + AIME)': moved from the completed RL-Zero r1 (gemma4-26b-a4b-gsm8k-grpo-rlzero-beta0-fp32-20261016)."
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft103-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-two-20261016:1",
+   "note": "User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'give the slices to the Eval (base + SFT 103/309/618, held-out + AIME)': moved from the completed RL-Zero r1 (gemma4-26b-a4b-gsm8k-grpo-rlzero-beta0-fp32-20261016)."
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:0",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:1",
+   "note": "Return after the 26B-A4B AIME eval completed (2026-10-27 03:29); lent 01:42 per user 'yes use that' Before: User 2026-10-27: 'the eval could run on ...' -> 'yes do this', then 'yes use that' (Europe v6e-8 for the 26B-A4B AIME eval); hand back to qwen38-27b-vero-sft-traces-20261024 when the eval completes Before: User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:2",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:3",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:4",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:5",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-seven-20261021:6",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED Before: User 2026-10-21: 'delete the suspended v6e-8 in europe-west4-a and replace them with my requests. use them to run base model sampling' (7 new spot v6e-8; all used concurrently)"
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022",
+   "unit": "gemma4-pt98k-base-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-two-20261021:0",
+   "note": "User 2026-10-22: run C (RL-Zero 9.8k) added; slots re-split three ways (coordinating session's split) Before: User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'assign the two v6e-32 to the eval' (new us-east5-b queue us-east5-b-v6e32-two-20261021)"
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022",
+   "unit": "gemma4-pt98k-base-rlvr.service",
+   "resource_id": "us-east5-b-v6e32-two-20261021:1",
+   "note": "User 2026-10-22: run C (RL-Zero 9.8k) added; slots re-split three ways (coordinating session's split) Before: User 2026-10-22: 'can we do rl continuation run from sft checkpoints for PostTraining9.8k on them' -> 'Both runs, in parallel' (idle eval v6e-32s after the eval completed) Before: User 2026-10-21: 'assign the two v6e-32 to the eval' (new us-east5-b queue us-east5-b-v6e32-two-20261021)"
+  },
+  {
+   "experiment_id": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+   "unit": "gemma4-pt98k-sft309-rlvr.service",
+   "resource_id": "us-east5-b-v6e64-one-20261012:0",
+   "note": "user 2026-10-22 (relayed by the coordinating session): shared us-east5 pool for pt98k RLVR A/B/C, 'Add v5p-32 and v6e-64 (Recommended)'; r2 stays PAUSED and needs capacity when resumed; nominal owner A, any pool run may claim (pool.json)"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo3-v6e8-retry4-east5b-20260826:2",
+   "note": "User 2026-10-24: SFT traces 'Top (before SAMP)', 'use all of my v6e-32 available right now'; ChartQA eval is COMPLETED Before: User 2026-10-23: 'can you try running Qwen3.8-27B vllm on v6e-8 for chartqa' + 'Join the east5 pool too' + 'i want you to prioritize this as top 1'; EVAL is COMPLETED Before: User 2026-10-23: 'yes. i want you to put that evaluation finishing as the top priotity' (KL-off RL-Zero GSM8K eval); from the COMPLETED PostTraining9.8k eval"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-a-v6e8-extra2-20260913:1",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-v6e8-extra-20260914:0",
+   "note": "User 2026-10-25: 'is it possible to run on europe's v6e-8' (Europe fallback approved for the SFT-trace run); owner gemma4-base-sampling-gsm8k-euw4-20261016 is COMPLETED"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "europe-west4-v6e16-extra-20260915:0",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner qwen35-4b-base-gsm8k-cot6144-sft-euw4-20261012 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo3-v6e8-refresh6-west4a-20260826:0",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner olmo3-think-sft-aime-20260908 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo3-v6e8-refresh6-west4a-20260826:3",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner olmo3-think-sft-aime-20260908 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo3-v6e8-refresh6-west4a-20260826:1",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner olmo3-base-aime-k8-matched32k-20260909 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo3-v6e8-refresh6-west4a-20260826:4",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner gemma3-4b-acereason-longshort-heldout445-20260910 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo3-v6e8-refresh6-west4a-20260826:5",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner gemma3-1b-pt-posttraining98k-batch16-sft-20260907 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "refresh-failed-europe-v6e32-x1-20260905-r1:0",
+   "note": "User 2026-10-25: 'have the run holds all europe_west4 slices too since they're all v6e-8'; owner olmo3-base-posttraining98k-sft-20260906 is inactive"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:3",
+   "note": "User 2026-10-25: 'is v5p-16 used' (SFT-trace run adds v5p-16); owner COMPLETED"
+  },
+  {
+   "experiment_id": "qwen38-27b-vero-sft-traces-20261024",
+   "unit": "qwen38-27b-vero-sft-traces.service",
+   "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:1",
+   "note": "User 2026-10-25: 'is v5p-16 used'; owner ABANDONED"
+  }
+ ]
+}

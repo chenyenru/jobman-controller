@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-18851",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792674154.8218493,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 180,
+  "total_tokens": 465,
+  "completion_tokens": 285,
+  "completion_tokens_details": {
+   "reasoning_tokens": 274
+  }
+ },
+ "id": "chatcmpl-304937ca-dd31-95f1-8478-1fa88e90ac68",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "29"
+ },
+ "content": "\\[\n\\boxed{16}\n\\]",
+ "reasoning": "We need answer question. Need be careful. Need think step by step maybe include concise. Problem: 31 rooms numbered 1 to31. Participants assigned own room. All arrived except those assigned rooms 15,16,17. What is median room number of remaining 28 participants? We need interpret: \"remaining 28 participants\" are participants in rooms except 15,16,17? Actually participants assigned rooms 1-31, absent those in 15-17, remaining rooms are 1-14 and 18-31 = 28 rooms. Need median room number of remaining 28 participants. Median for even n = average of 14th and 15th values (ordered). Values are 1,2,...,14,18,19,...,31. Count 28. 14th value? Let's list: first 14 values 1-14; 15th value = 18. So median average of 14 and 18 = 16. Need output final in boxed. But question maybe \"except those assigned to rooms 15,16,17\" means participants in those rooms didn't arrive, rooms maybe vacant. Median room number of remaining 28 participants = median of occupied rooms = (14+18)/2 =16. Need maybe think step by step. Final answer \\boxed{16}.",
+ "n_stream_chunks": 255,
+ "started_at": 1792674151.535986,
+ "latency_s": 3.29,
+ "time_to_first_token_s": 0.35
+}

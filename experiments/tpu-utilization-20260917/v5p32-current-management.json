@@ -1,0 +1,41 @@
+{
+  "at": 1789700149.462228,
+  "state": "READY_DIAGNOSTIC_CAPACITY_INSPECTED_NOT_DISPATCHED",
+  "node_id": "9045637490737898852",
+  "identity": {
+    "tpu_name": "rebecca-jobman-east5-v5p32-extra-202609-r22e1ee3b18a979fc3421",
+    "generation": 11,
+    "queue_name": "east5-v5p32-extra-20260915",
+    "config_hash": "6e7d517fec6b3b754dc623d579e11ab638ccd8fdcf18a121e06ca044617ac091",
+    "project": "vision-mix",
+    "zone": "us-east5-a",
+    "accelerator": "v5p-32"
+  },
+  "workers_checked": 4,
+  "worker_evidence_at": 1789700007.8263671,
+  "verified_idle": false,
+  "device_holder_counts": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "actions": [
+    "Refreshed current Cloud inventory",
+    "Applied authenticated Cloud guest host-key trust to four new v5p32 workers under standing approval",
+    "Inspected all four workers and bounded process details",
+    "Ran corrected diagnostic read-only preflight; preserved failed prior dispatch and claim fencing"
+  ],
+  "blockers": [
+    "PROCESS_UNCLASSIFIED: platform ownership adapter still required; zero device holders alone is not idle proof",
+    "Corrected diagnostic manifest rejects changed board_activity_observer.py dependency; review/revalidate before resealing"
+  ],
+  "next_commands": [
+    "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/tpu-utilization-20260917/inspect_current_worker.py east5-v5p32-extra-20260915:0 --provenance",
+    "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/tpu-utilization-20260917/v5p32-generation9-runtime-review/corrected_launcher.py"
+  ],
+  "launch_path": "/home/rebecca/tpu-utilization-20260917/v5p32-generation9-runtime-review/corrected_launcher.py --launch",
+  "launch_condition": "Only after reviewed source dependency, exact ownership/idleness and all existing launch gates pass",
+  "automatic_launch": false,
+  "timer_role": "verification and management wakeup only"
+}

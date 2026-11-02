@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-4081",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671804.8633084,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 60,
+  "total_tokens": 719,
+  "completion_tokens": 659,
+  "completion_tokens_details": {
+   "reasoning_tokens": 330
+  }
+ },
+ "id": "chatcmpl-4d494421-8d2e-9f1c-b27b-181f96c1f6cf",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "54"
+ },
+ "content": "# Finding the Vertices of an Icosidodecahedron\n\n## Step 1: Count the Faces\n\nThe icosidodecahedron has:\n- 20 triangular faces\n- 12 pentagonal faces\n\n**Total faces:** $F = 20 + 12 = 32$\n\n## Step 2: Count the Edges\n\nEach edge is shared by exactly **2 faces**. Counting edge-face incidences:\n- Triangular faces contribute: $20 \\times 3 = 60$\n- Pentagonal faces contribute: $12 \\times 5 = 60$\n\n**Total incidences:** $60 + 60 = 120$\n\nSince each edge is counted twice:\n$$E = \\frac{120}{2} = 60$$\n\n## Step 3: Apply Euler's Formula\n\nFor any convex polyhedron:\n$$V - E + F = 2$$\n\nSolving for $V$:\n$$V = 2 + E - F = 2 + 60 - 32 = 30$$\n\n## Verification\n\nAt each vertex of an icosidodecahedron, the configuration is triangle-pentagon-triangle-pentagon (4 edges meet at each vertex):\n- Edge check: $\\frac{30 \\times 4}{2} = 60$ ✓\n- Triangle check: $\\frac{30 \\times 2}{3} = 20$ ✓  \n- Pentagon check: $\\frac{30 \\times 2}{5} = 12$ ✓\n\nEverything is consistent.\n\n$$\\boxed{30}$$",
+ "reasoning": "We need to find the number of vertices of an icosidodecahedron, which has 20 triangular faces and 12 pentagonal faces.\n\nWe can use Euler's formula: V - E + F = 2.\n\nFirst, count the faces: F = 20 + 12 = 32.\n\nNext, count the edges. Each edge is shared by exactly 2 faces. The triangular faces contribute 20 × 3 = 60 edge-face incidences, and the pentagonal faces contribute 12 × 5 = 60 edge-face incidences. Total incidences = 120, so E = 120/2 = 60.\n\nNow apply Euler's formula: V - E + F = 2, so V = 2 + E - F = 2 + 60 - 32 = 30.\n\nSo the icosidodecahedron has 30 vertices.\n\nLet me verify: The icosidodecahedron is an Archimedean solid with 20 triangles, 12 pentagons, 30 vertices, 60 edges. Yes, that's correct. It has 30 vertices and 60 edges, and it's vertex configuration is 3.5.3.5 (two triangles and two pentagons alternating at each vertex). Check: 30 vertices × 4 edges per vertex / 2 = 60 edges. ✓ And 30 vertices × 2 triangles per vertex / 3 = 20 triangles ✓, 30 × 2 pentagons / 5 = 12 pentagons ✓.\n\nSo the answer is 30.",
+ "n_stream_chunks": 605,
+ "started_at": 1792671786.7887735,
+ "latency_s": 18.07,
+ "time_to_first_token_s": 0.43
+}

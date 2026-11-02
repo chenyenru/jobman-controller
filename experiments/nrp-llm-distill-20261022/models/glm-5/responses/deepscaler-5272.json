@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-5272",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671941.2795994,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 100,
+  "total_tokens": 507,
+  "completion_tokens": 407,
+  "completion_tokens_details": {
+   "reasoning_tokens": 157
+  }
+ },
+ "id": "chatcmpl-60375870-60b6-93ed-ba1b-a0d4103d9df4",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "28"
+ },
+ "content": "# Solving Step by Step\n\n## Step 1: Find the percentage of students who brought oranges.\n\nSince every student brought exactly one fruit (apple, banana, or orange), the percentages must add up to 100%:\n\n$$\\text{\\% oranges} = 100\\% - 20\\% - 35\\% = 45\\%$$\n\n## Step 2: Set up an equation.\n\nLet $n$ be the total number of students. Since 45% of the students brought oranges, and 9 students brought oranges:\n\n$$0.45 \\times n = 9$$\n\n## Step 3: Solve for $n$.\n\n$$n = \\frac{9}{0.45} = 20$$\n\n## Step 4: Verify the answer.\n\nWith 20 students:\n- Apples: $20\\% \\times 20 = 4$ students\n- Bananas: $35\\% \\times 20 = 7$ students  \n- Oranges: $45\\% \\times 20 = 9$ students ✓\n\nTotal: $4 + 7 + 9 = 20$ ✓\n\nThe class had $\\boxed{20}$ students.",
+ "reasoning": "Let me solve this step by step.\n\nLet the total number of students be $n$.\n\n- 20% brought apples\n- 35% brought bananas\n- The rest brought oranges\n\nPercentage who brought oranges: $100\\% - 20\\% - 35\\% = 45\\%$\n\nSo $45\\%$ of $n = 9$\n\n$0.45n = 9$\n\n$n = 9 / 0.45 = 20$\n\nSo there were 20 students in the class.\n\nCheck: 20% of 20 = 4 apples, 35% of 20 = 7 bananas, 45% of 20 = 9 oranges. 4 + 7 + 9 = 20. ✓",
+ "n_stream_chunks": 380,
+ "started_at": 1792671932.3799071,
+ "latency_s": 8.9,
+ "time_to_first_token_s": 0.41
+}

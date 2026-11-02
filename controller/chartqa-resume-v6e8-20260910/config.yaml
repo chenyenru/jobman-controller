@@ -1,0 +1,82 @@
+# Small, production-path ChartQA GRPO run for validating full-state resume on
+# one v6e-8. Stage 1 overrides max_steps to 2; stage 2 restores step 2 and
+# continues to the configured update 4.
+model:
+  path: Qwen/Qwen3-VL-2B-Instruct
+  size: 2b
+  decoder_attention: xla
+
+data:
+  id: HuggingFaceM4/ChartQA
+  split: train
+  task: chartqa
+  train_epochs: 1
+  shuffle_seed: 0
+  replicate_prompts: false
+
+rollout:
+  engine: vanilla
+  prompts_per_process: 8
+  generations_per_prompt: 4
+  max_new_tokens: 128
+  prompt_length: 768
+  cache_size: 1536
+  batch_size: 8
+  fsdp: true
+  temperature: 1.0
+  top_p: 0.95
+  top_k: null
+
+training:
+  iterations: 1
+  max_sequence_length: 1536
+  sequence_buckets: [1536]
+  learning_rate: 1.0e-6
+  weight_decay: 1.0e-4
+  grad_clip: 0.0
+  lr_warmup_steps: 0
+  lr_schedule_updates_per_step: 1
+  clip_epsilon_low: 0.2
+  clip_epsilon_high: 0.2
+  clip_ratio_c: null
+  advantage_epsilon: 1.0e-4
+  kl_coefficient: 0.04
+  loss_aggregation: sequence-mean-token-mean
+  reward_alpha: 0.2
+  dapo_overlong_buffer_length: 0
+  dapo_overlong_buffer_penalty: 1.0
+  dapo_overlong_max_response_length: 128
+  prompt_micro_batch_size: 8
+  completion_micro_batch_size: 2
+  max_steps: 4
+
+vision:
+  max_image_size: 512
+  max_image_pixels: 262144
+  forced_length: null
+  forced_windows: null
+  forced_hw: null
+
+checkpoint:
+  directory: /home/rebecca/chartqa-resume-v6e8/checkpoints
+  every_n_steps: 1
+  disabled: false
+  max_to_keep: 4
+  resume_from: null
+  resume_step: null
+
+logging:
+  sample_dump_directory: /home/rebecca/chartqa-resume-v6e8/samples
+  wandb_enabled: true
+  wandb_entropy_every_n_rollouts: 1
+  wandb_resume: allow
+  wandb_project: qwen3vl-2b-chartqa-resume-test
+  wandb_entity: yec01764
+  wandb_mode: online
+  wandb_run_name: chartqa-v6e8-resume-4updates
+  wandb_run_id: chartqa-v6e8-resume-20260910
+
+runtime:
+  run_id: chartqa-v6e8-resume-20260910
+  mesh_shape: [1, 8]
+  overfit: false

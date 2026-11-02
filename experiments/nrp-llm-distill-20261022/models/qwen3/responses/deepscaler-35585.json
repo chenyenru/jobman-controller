@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-35585",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792680442.8037271,
+ "manifest_sha256": "08e1b7b835cd4ff4a57682a34cf02e531f9cd9728c81a3a064c54cf27b8ad529",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 137,
+  "total_tokens": 442,
+  "completion_tokens": 305,
+  "completion_tokens_details": {
+   "reasoning_tokens": 98
+  }
+ },
+ "id": "chatcmpl-cb046466-4eb4-9d85-81d4-02876fc52577",
+ "model": "Qwen/Qwen3.8-Flash-Next-FP8",
+ "system_fingerprint": "vllm-0.30.0-tp4-ep-193e1c38",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "43"
+ },
+ "content": "\n\nBoth triangles are right triangles because their side lengths are Pythagorean triples:\n\n- For triangle \\(ABC\\): \\(5^2 + 12^2 = 25 + 144 = 169 = 13^2\\), so its area is\n\\[\n\\frac{1}{2}(5)(12)=30.\n\\]\n\n- For triangle \\(DEF\\): \\(8^2 + 15^2 = 64 + 225 = 289 = 17^2\\), so its area is\n\\[\n\\frac{1}{2}(8)(15)=60.\n\\]\n\nThus, the ratio of the area of triangle \\(ABC\\) to the area of triangle \\(DEF\\) is\n\\[\n\\frac{30}{60}=\\frac{1}{2}.\n\\]\n\n\\[\n\\boxed{\\frac{1}{2}}\n\\]",
+ "reasoning": "We need solve problem: Triangle ABC sides 5,12,13 right triangle area = 1/2*5*12=30. Triangle DEF sides 8,15,17 right triangle area = 1/2*8*15=60. Ratio area ABC to DEF = 30/60=1/2. Need step by step and boxed final. Ensure final concise. Could mention Pythagorean triples.\n",
+ "n_stream_chunks": 304,
+ "started_at": 1792680436.7084649,
+ "latency_s": 6.1,
+ "time_to_first_token_s": 0.77
+}

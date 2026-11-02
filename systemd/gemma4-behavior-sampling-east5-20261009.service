@@ -1,0 +1,15 @@
+[Unit]
+Description=Gemma4 behavior-sampling eval (8 samples T=1, per-token entropy/stop-prob; us-east5 v5p + v6e)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-behavior-sampling-east5-20261009
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/gemma4-behavior-sampling-east5-20261009/controller.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-behavior-sampling-east5-20261009/controller.log
+StandardError=append:/home/rebecca/gemma4-behavior-sampling-east5-20261009/controller.log
+
+[Install]
+WantedBy=default.target

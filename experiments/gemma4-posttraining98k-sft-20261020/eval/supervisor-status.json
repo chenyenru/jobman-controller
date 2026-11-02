@@ -1,0 +1,618 @@
+{
+ "controller": {
+  "code_sha": "c551149124e687b9",
+  "pid": 3993488,
+  "started_at": 1792562195.0844555
+ },
+ "at": 1792662957.1747167,
+ "experiment": "gemma4-26b-a4b-posttraining98k-sft-eval-20261020",
+ "lifecycle": "COMPLETED",
+ "manifest": "/home/rebecca/repo/sft-rl-code-gemma4-pt98k-eval/experiments/gemma4-26b-a4b/posttraining98k-sft/eval/manifest-v8.json",
+ "manifest_sha256": "8fcdaccdb13f7a684820dd3ace04f3da0ff09c1d5acac550929fb25a785cece7",
+ "bundle_key": "56410a36f3ac11a9",
+ "phase": "COMPLETED",
+ "wanted": [],
+ "placements": [],
+ "capacity": {},
+ "labels": {
+  "base-step0": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "passed": true,
+    "at": 1792536355.241258,
+    "problems": [],
+    "approved": {
+     "reviewer": "Claude (eval session, local_8ac3ace4), on the user's instruction to inspect the first 16 held-out outputs before the full run",
+     "at": "2026-10-20T22:47:38Z",
+     "manifest_sha256": "5d68467163e99644a268191644929e9b6877916a0f49373b174158047d5caad9",
+     "job": "heldout445-000-015 on us-east5-a v5p-64, decode batch 16, 1,255 s, HBM peak 48.9 of 95.7 GB",
+     "checked": {
+      "rendering": "automatic check (prompt == manifest form, sha256 recorded) passed for 16/16; read q1, q2, q7, q8, q10 prompts: question verbatim inside <bos><|turn>user ... <turn|> <|turn>model",
+      "slicing": "11 completions stop at the first <turn|> (106), none at <eos>; 5 reach exactly 8,192 tokens without a stop (truncated); no stop token inside any sliced completion",
+      "coherence": "outputs are coherent base-model text (q1 full correct expansion, q7 \"$x = 11.25$\", q2 correct circle completion); no cached-decoding corruption; 4 of the 5 truncated outputs are repetitive (base-model looping)",
+      "scoring": "primary (answers.py) 6/16 and strict 6/16 as specified; disagreements are grader behaviour: q2 strict first_match parses \"C\" from the prose, q8 answers.py takes the whole last line \"The value of ... is $6$\", q3 credited via log_3(1/sqrt3) = -1/2"
+     },
+     "finding_turn_token": {
+      "what": "the base model often answers and then opens a new turn: \"\\n<|turn>user\\n\" + the question again, stopping only at the next <turn|>. <|turn> (id 105) is not a stop in the fixed protocol (stops [106, 1]), so the repeated question is part of the scored text.",
+      "effect_on_16": "8/16 contain <|turn>. Cutting each completion at its first <|turn> (post hoc; greedy decoding makes this identical to stopping there) changes strict 6 -> 9 and primary 6 -> 6 (q10 +1: its correct \"6\" was hidden by the repeated question; q0 -1: its \"98\" came after the fake turn).",
+      "consequence": "the protocol as fixed penalises the base, and the SFT model (trained to end with <turn|>) is not affected, so the SFT-vs-base gap is inflated under it.",
+      "action": "protocol unchanged (primary results stay as pre-registered). All tokens are recorded, so a disclosed cut-at-first-<|turn> sensitivity score can be computed for every checkpoint without regenerating; whether to report it is the user's decision."
+     },
+     "decision": "APPROVED: the pipeline behaves exactly as the manifest specifies; continue the full run (no information is lost under either reporting choice)."
+    }
+   },
+   "inspection_open": true,
+   "done_units": 36,
+   "total_units": 36,
+   "counts": {
+    "aime2024": {
+     "total": 30,
+     "correct_primary": 0,
+     "correct_secondary": 0,
+     "aime_int_correct": 0,
+     "truncated": 29,
+     "extraction_failure": 22,
+     "format_ok": 0,
+     "has_think_close": 0,
+     "repetition": 24,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 3,
+     "no_boxed": 27,
+     "turn_cut": {
+      "rows_with_turn": 5,
+      "correct_primary": 0,
+      "correct_secondary": 0,
+      "aime_int_correct": 0,
+      "truncated": 25,
+      "extraction_failure": 23
+     },
+     "length": {
+      "mean": 15843.4,
+      "median": 16384.0,
+      "p95": 16384.0,
+      "max": 16384
+     }
+    },
+    "aime2025": {
+     "total": 30,
+     "correct_primary": 0,
+     "correct_secondary": 0,
+     "aime_int_correct": 0,
+     "truncated": 17,
+     "extraction_failure": 10,
+     "format_ok": 0,
+     "has_think_close": 0,
+     "repetition": 13,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 2,
+     "no_boxed": 28,
+     "turn_cut": {
+      "rows_with_turn": 5,
+      "correct_primary": 0,
+      "correct_secondary": 0,
+      "aime_int_correct": 0,
+      "truncated": 17,
+      "extraction_failure": 9
+     },
+     "length": {
+      "mean": 9434.7,
+      "median": 16384.0,
+      "p95": 16384.0,
+      "max": 16384
+     }
+    },
+    "heldout445": {
+     "total": 445,
+     "correct_primary": 43,
+     "correct_secondary": 52,
+     "aime_int_correct": null,
+     "truncated": 233,
+     "extraction_failure": 128,
+     "format_ok": 0,
+     "has_think_close": 3,
+     "repetition": 201,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 51,
+     "no_boxed": 394,
+     "turn_cut": {
+      "rows_with_turn": 134,
+      "correct_primary": 46,
+      "correct_secondary": 63,
+      "aime_int_correct": null,
+      "truncated": 195,
+      "extraction_failure": 138
+     },
+     "length": {
+      "mean": 4396.3,
+      "median": 8192,
+      "p95": 8192.0,
+      "max": 8192
+     }
+    }
+   },
+   "final": {
+    "at": 1792642783.8432097,
+    "summary": "/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/results/base-step0/summary.json"
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-posttraining98k-sft/runs/gemma4-pt98k-eval-base-step0-5d684671"
+  },
+  "sft-update103": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "passed": true,
+    "at": 1792568367.3197665,
+    "problems": []
+   },
+   "inspection_open": true,
+   "done_units": 36,
+   "total_units": 36,
+   "counts": {
+    "aime2024": {
+     "total": 30,
+     "correct_primary": 1,
+     "correct_secondary": 1,
+     "aime_int_correct": 1,
+     "truncated": 4,
+     "extraction_failure": 1,
+     "format_ok": 26,
+     "has_think_close": 26,
+     "repetition": 4,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 4,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 1,
+      "correct_secondary": 1,
+      "aime_int_correct": 1,
+      "truncated": 4,
+      "extraction_failure": 1
+     },
+     "length": {
+      "mean": 2958.6,
+      "median": 774.0,
+      "p95": 16384.0,
+      "max": 16384
+     }
+    },
+    "aime2025": {
+     "total": 30,
+     "correct_primary": 0,
+     "correct_secondary": 0,
+     "aime_int_correct": 0,
+     "truncated": 1,
+     "extraction_failure": 0,
+     "format_ok": 29,
+     "has_think_close": 29,
+     "repetition": 1,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 1,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 0,
+      "correct_secondary": 0,
+      "aime_int_correct": 0,
+      "truncated": 1,
+      "extraction_failure": 0
+     },
+     "length": {
+      "mean": 1277.3,
+      "median": 764.5,
+      "p95": 1739.349999999998,
+      "max": 16384
+     }
+    },
+    "heldout445": {
+     "total": 445,
+     "correct_primary": 131,
+     "correct_secondary": 128,
+     "aime_int_correct": null,
+     "truncated": 22,
+     "extraction_failure": 3,
+     "format_ok": 423,
+     "has_think_close": 423,
+     "repetition": 22,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 22,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 131,
+      "correct_secondary": 128,
+      "aime_int_correct": null,
+      "truncated": 22,
+      "extraction_failure": 3
+     },
+     "length": {
+      "mean": 1011.5,
+      "median": 537,
+      "p95": 6726.399999999969,
+      "max": 8192
+     }
+    }
+   },
+   "final": {
+    "at": 1792656162.0810173,
+    "summary": "/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/results/sft-update103/summary.json"
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-posttraining98k-sft/runs/gemma4-pt98k-eval-sft-update103-8fcdaccd"
+  },
+  "sft-update309": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "passed": true,
+    "at": 1792646971.8421545,
+    "problems": []
+   },
+   "inspection_open": true,
+   "done_units": 36,
+   "total_units": 36,
+   "counts": {
+    "aime2024": {
+     "total": 30,
+     "correct_primary": 2,
+     "correct_secondary": 2,
+     "aime_int_correct": 2,
+     "truncated": 2,
+     "extraction_failure": 1,
+     "format_ok": 28,
+     "has_think_close": 28,
+     "repetition": 3,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 2,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 2,
+      "correct_secondary": 2,
+      "aime_int_correct": 2,
+      "truncated": 2,
+      "extraction_failure": 1
+     },
+     "length": {
+      "mean": 1762.4,
+      "median": 607.0,
+      "p95": 10133.94999999996,
+      "max": 16384
+     }
+    },
+    "aime2025": {
+     "total": 30,
+     "correct_primary": 0,
+     "correct_secondary": 0,
+     "aime_int_correct": 0,
+     "truncated": 1,
+     "extraction_failure": 0,
+     "format_ok": 29,
+     "has_think_close": 29,
+     "repetition": 3,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 1,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 0,
+      "correct_secondary": 0,
+      "aime_int_correct": 0,
+      "truncated": 1,
+      "extraction_failure": 0
+     },
+     "length": {
+      "mean": 1370.0,
+      "median": 716.5,
+      "p95": 2823.149999999994,
+      "max": 16384
+     }
+    },
+    "heldout445": {
+     "total": 445,
+     "correct_primary": 140,
+     "correct_secondary": 137,
+     "aime_int_correct": null,
+     "truncated": 24,
+     "extraction_failure": 6,
+     "format_ok": 419,
+     "has_think_close": 421,
+     "repetition": 25,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 24,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 140,
+      "correct_secondary": 137,
+      "aime_int_correct": null,
+      "truncated": 24,
+      "extraction_failure": 6
+     },
+     "length": {
+      "mean": 1025.1,
+      "median": 523,
+      "p95": 8192.0,
+      "max": 8192
+     }
+    }
+   },
+   "final": {
+    "at": 1792659329.9057114,
+    "summary": "/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/results/sft-update309/summary.json"
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-posttraining98k-sft/runs/gemma4-pt98k-eval-sft-update309-8fcdaccd"
+  },
+  "sft-update618": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "passed": true,
+    "at": 1792565019.871591,
+    "problems": []
+   },
+   "inspection_open": true,
+   "done_units": 36,
+   "total_units": 36,
+   "counts": {
+    "aime2024": {
+     "total": 30,
+     "correct_primary": 1,
+     "correct_secondary": 1,
+     "aime_int_correct": 1,
+     "truncated": 3,
+     "extraction_failure": 0,
+     "format_ok": 27,
+     "has_think_close": 27,
+     "repetition": 4,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 3,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 1,
+      "correct_secondary": 1,
+      "aime_int_correct": 1,
+      "truncated": 3,
+      "extraction_failure": 0
+     },
+     "length": {
+      "mean": 2225.7,
+      "median": 582.5,
+      "p95": 16384.0,
+      "max": 16384
+     }
+    },
+    "aime2025": {
+     "total": 30,
+     "correct_primary": 0,
+     "correct_secondary": 0,
+     "aime_int_correct": 0,
+     "truncated": 0,
+     "extraction_failure": 0,
+     "format_ok": 30,
+     "has_think_close": 30,
+     "repetition": 0,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 0,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 0,
+      "correct_secondary": 0,
+      "aime_int_correct": 0,
+      "truncated": 0,
+      "extraction_failure": 0
+     },
+     "length": {
+      "mean": 911.3,
+      "median": 663.5,
+      "p95": 1809.0499999999981,
+      "max": 5249
+     }
+    },
+    "heldout445": {
+     "total": 445,
+     "correct_primary": 140,
+     "correct_secondary": 136,
+     "aime_int_correct": null,
+     "truncated": 22,
+     "extraction_failure": 7,
+     "format_ok": 422,
+     "has_think_close": 423,
+     "repetition": 22,
+     "language_mixing": 0,
+     "scripts": {
+      "Thai": 0,
+      "CJK": 0,
+      "Cyrillic": 0,
+      "Arabic": 0,
+      "Devanagari": 0
+     },
+     "stray_braces": 0,
+     "no_boxed": 22,
+     "turn_cut": {
+      "rows_with_turn": 0,
+      "correct_primary": 140,
+      "correct_secondary": 136,
+      "aime_int_correct": null,
+      "truncated": 22,
+      "extraction_failure": 7
+     },
+     "length": {
+      "mean": 994.6,
+      "median": 527,
+      "p95": 3455.9999999999964,
+      "max": 8192
+     }
+    }
+   },
+   "final": {
+    "at": 1792662869.4374268,
+    "summary": "/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/results/sft-update618/summary.json"
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-posttraining98k-sft/runs/gemma4-pt98k-eval-sft-update618-8fcdaccd"
+  }
+ },
+ "disabled_layouts": {
+  "v5p-64/heldout": {
+   "at": 1792533894.8718686,
+   "session": "e09edb4dbd83",
+   "pdbs": 1.0,
+   "decode_batch": 32,
+   "reason": "RESOURCE_EXHAUSTED; not retried unchanged"
+  }
+ },
+ "layouts": {
+  "v5p-64": "validated",
+  "v5p-32": "validated",
+  "v5p-16": "validated",
+  "v6e-8": "validated",
+  "v6e-32": "validated"
+ },
+ "controls": {
+  "v6e-32": {
+   "at": 1792564130.8702023,
+   "for_signature": "3cad5d4277aa",
+   "passed": true,
+   "report": "/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/results/layout-probes/v6e-32-control-beb0eb7de1b9.json",
+   "decision": {
+    "questions": 16,
+    "prefix_equal": 14,
+    "identical": 7,
+    "ref_correct": 4,
+    "probe_correct": 4,
+    "probe_truncated": 6
+   },
+   "hardware_only": {
+    "questions": 16,
+    "prefix_equal": 12,
+    "identical": 7,
+    "ref_correct": 6,
+    "probe_correct": 4,
+    "probe_truncated": 6
+   }
+  }
+ },
+ "failures_without_progress": {
+  "81833495535640051": 1,
+  "8997673652597362545": 1,
+  "6479551916519785457": 1,
+  "2324841892253177095": 1,
+  "6928725127607190415": 1,
+  "119075789822261353": 1,
+  "7208471939258247175": 1,
+  "3556145475930280326": 1,
+  "2969787281203986336": 1,
+  "2961802552801862529": 1,
+  "6361631662302137239": 1,
+  "1603312233539536086": 1,
+  "1278163295581555887": 1,
+  "1178016425077207042": 1,
+  "398312176299969012": 1,
+  "795354442972342874": 1,
+  "1286983122506006072": 1,
+  "3736672381968196343": 1,
+  "3526866982247135653": 1,
+  "705217595431381579": 1,
+  "6445281898777924570": 1,
+  "536454085451586023": 1,
+  "8675153872688603519": 1,
+  "1566375501960442022": 1,
+  "7065435640527964676": 1,
+  "494260409939889508": 1,
+  "3921568846798338729": 1,
+  "6986734359542060863": 1,
+  "178929579395930558": 1,
+  "218493752633839382": 1,
+  "235808791838932954": 1,
+  "5673107424632355034": 1,
+  "5976899086811008338": 1,
+  "2134448450111963616": 1,
+  "4432653178275446656": 1,
+  "8905271001443674767": 1
+ },
+ "wandb_error": null,
+ "wandb_pending": 0
+}

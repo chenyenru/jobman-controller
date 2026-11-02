@@ -1,0 +1,45 @@
+{
+ "uid": "logic-s2_rg-138f06d9894f2c13",
+ "status": "ok",
+ "domain": "logic",
+ "dataset": "s2_rg",
+ "attempt": 1,
+ "completed_at": 1792751263.6820295,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.00014,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 348,
+  "completion_tokens": 146,
+  "total_tokens": 494,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 111
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 348
+ },
+ "id": "b7c6fa94-5086-4997-96f6-06ade8983a27",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Final Answer:\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0",
+ "reasoning": "We need answer only final grid. All examples identity on all-zero grids, various dimensions. Test input 4x4 zeros. Output same. Need format after \"Final Answer:\" and nothing else after. Include grid. Ensure no extra explanation. \nFinal Answer:\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0 \nNeed after Final Answer exactly. Done. \nWait maybe \"nothing else after it\" means only grid after colon. Good. ",
+ "latency_s": 2.0,
+ "time_to_first_token_s": 0.8
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "protocol_hashes": [
+    "2bff2992a3b30b3d0d12ba51d55c3f76578aeabf7120423a2de1af41ed04dd5b"
+  ],
+  "protocol_paths": [
+    "/home/rebecca/eval-autostart-20260916/attempts/qwen-sft-gsm8k-8708759938638804941/v32/0/protocol.json"
+  ],
+  "retained_protocol_hashes": [],
+  "topology": {
+    "accelerator": "v6e-8",
+    "workers": 1,
+    "devices": 8,
+    "independent_host_engines": false,
+    "devices_per_engine": 8,
+    "tensor_parallelism": 1,
+    "expert_parallelism": 8,
+    "fsdp": 1
+  },
+  "checkpoint": {
+    "uri": "/home/rebecca/eval-autostart-20260916/attempts/qwen-sft-gsm8k-8708759938638804941/memory/native_checkpoint",
+    "repo": "dureduck/qwen3.5-35b-a3b-gsm8k-sft-step934",
+    "revision": "549b74c9a5e67dd7d864bffd33d579278ffb19fe",
+    "region": "europe-west4",
+    "verified_manifest_sha256": "e0dafbb00354518bdba42678e1fc84afc9a053d32211c64b80d9dbe5448927f3",
+    "all_sha256_verified": true
+  },
+  "backend": "MaxText vLLM adapter",
+  "num_fewshot": 0,
+  "max_new_tokens": 1024,
+  "new_examples": 1319,
+  "comparability_note": "Fixed task protocol; EP8 recovery retains individually hashed earlier EP8/EP16 generations",
+  "manifest_sha256": "48ec03e8bba8c644ca56bd0376aae7bc6a38e064d503941c79910b3cd53cdbb7"
+}

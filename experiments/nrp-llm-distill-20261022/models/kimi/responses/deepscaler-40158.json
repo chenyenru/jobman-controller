@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-40158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792700301.5486784,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 172,
+  "total_tokens": 783,
+  "completion_tokens": 611
+ },
+ "id": "chatcmpl-a85bc33b-0fdd-93d4-8f61-eceafce3b235",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "14"
+ },
+ "content": " Since \\(P\\) lies on the extension of \\(\\overline{AB}\\) past \\(B\\),\n\n\\[\nAP:PB = 10:3\n\\]\n\nThis means \\(AP = \\frac{10}{7}AB\\), so\n\n\\[\n\\overrightarrow{P} = \\overrightarrow{A} + \\frac{10}{7}(\\overrightarrow{B}-\\overrightarrow{A})\n\\]\n\nSimplifying,\n\n\\[\n\\overrightarrow{P} = \\left(1-\\frac{10}{7}\\right)\\overrightarrow{A} + \\frac{10}{7}\\overrightarrow{B}\n= -\\frac{3}{7}\\overrightarrow{A} + \\frac{10}{7}\\overrightarrow{B}\n\\]\n\nThus,\n\n\\[\n\\boxed{\\left(-\\frac{3}{7},\\ \\frac{10}{7}\\right)}\n\\]",
+ "reasoning": " We need solve vector expression. Given AP:PB = 10:3. A, B, P collinear with B between A and P? Segment AB extended past B to P. So order A-B-P. AP:PB = 10:3. Let AB length = x, BP = y. AP = x+y. Ratio AP:PB = (x+y):y =10:3 => x+y = (10/3)y => x = (7/3)y => y = (3/7)x. P divides externally beyond B. Need express position vector P = t A + u B. In terms of section formula: If A-B-P with AP/PB = 10/3, then P = (3 A + 7 B)/10? Let's verify.\n\nWe can write vectors: P = A + (AP/AB)(B - A). Since AP = AB + BP. AB vector = B - A. AP vector = (10/7) AB because AP = x+y = x + 3/7 x = 10/7 x. Indeed AP:AB =10/7. So P = A + (10/7)(B-A) = (1 - 10/7) A + (10/7) B = (-3/7) A + (10/7) B. So t = -3/7, u=10/7. Check AP:PB? P beyond B. PB = P - B = (-3/7 A +10/7 B) - B = (-3/7)(A - B) = (3/7)(B-A). AP = P - A = (-3/7 A +10/7 B - A) = (-10/7 A +10/7 B)= (10/7)(B-A). Ratio AP/PB = (10/7)/(3/7)=10/3. Good.\n\nThus answer (-3/7, 10/7). Need output final boxed. The user asked step by step and output final within boxed. Provide concise derivation.",
+ "n_stream_chunks": 611,
+ "started_at": 1792700266.512141,
+ "latency_s": 35.04,
+ "time_to_first_token_s": 0.46
+}

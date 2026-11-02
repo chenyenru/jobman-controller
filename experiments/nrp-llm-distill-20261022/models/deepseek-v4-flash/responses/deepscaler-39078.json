@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-39078",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676713.181512,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 188,
+  "total_tokens": 326,
+  "completion_tokens": 138,
+  "completion_tokens_details": {
+   "reasoning_tokens": 89
+  }
+ },
+ "id": "chatcmpl-0af2f1f9-fe33-9c46-97d4-3d1d821f1d7b",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "49"
+ },
+ "content": "\\[\n\\operatorname{lcm}(12,8)=24,\\quad \\operatorname{lcm}(12,10)=60\n\\]\nAll other values are \\(12\\), so the largest is:\n\n\\[\n\\boxed{60}\n\\]",
+ "reasoning": "We need answer math. Need compute lcm(12,2)=12, (12,4)=12, (12,6)=12, (12,8)=24, (12,10)=60, (12,12)=12. Largest 60. Need final within boxed. They asked \"Let's think step by step\" but final answer only? Need maybe include concise reasoning and final \\boxed{60}.",
+ "n_stream_chunks": 135,
+ "started_at": 1792676711.007053,
+ "latency_s": 2.17,
+ "time_to_first_token_s": 0.49
+}

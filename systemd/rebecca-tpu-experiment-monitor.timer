@@ -1,0 +1,11 @@
+[Unit]
+Description=Monitor Rebecca TPU experiments every five minutes
+
+[Timer]
+OnActiveSec=5min
+OnUnitInactiveSec=5min
+AccuracySec=15s
+Unit=rebecca-tpu-experiment-monitor.service
+
+[Install]
+WantedBy=timers.target

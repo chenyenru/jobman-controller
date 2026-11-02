@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_code-prime_rl_code_6067",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_code",
+ "attempt": 1,
+ "completed_at": 1792749663.4074154,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000497,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 648,
+  "completion_tokens": 667,
+  "total_tokens": 1315,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 561
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 648
+ },
+ "id": "530131aa-f912-48eb-8113-bde4632b2fb2",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef main():\n    data = list(map(int, sys.stdin.read().split()))\n    n, c = data[0], data[1]\n    x = data[2:2 + n]\n\n    answer = 0\n    for i in range(n - 1):\n        profit = x[i] - x[i + 1] - c\n        if profit > answer:\n            answer = profit\n\n    print(answer)\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "reasoning": "We need answer final with code and maybe explanation? Need solve. Need be careful. Problem Codeforces likely \"Bear and Raspberry\" maybe 385A? Given n,c, prices x. Choose day d 1..n-1, lend barrel, sell on day d for x_d, next day buy for x_{d+1}, pay c. Profit = x_d - x_{d+1} - c? Wants max earn. At most once. If no profitable, max 0. Need note \"if runs out of raspberry\" etc. Since if sell then buy next day plus c, need proceeds from selling enough to buy plus c? But he initially no raspberry, borrowed barrel. On day d sells for x_d raspberries. Day d+1 must buy barrel for x_{d+1} and pay c. Need x_d >= x_{d+1}+c to execute without running out? The profit amount = x_d - x_{d+1} - c if nonnegative. Could be negative? They ask maximum number earn; can choose no plan, earn 0. Examples output 0. In standard Codeforces 385A, answer max over i of (a[i]-a[i+1]-c), and if negative output 0. Yes.\n\nConstraints small. Implement reading input. n,c, list. answer=max(0, max(x[i]-x[i+1]-c for i range n-1)). Print.\n\nNeed provide code in block. But need examine possible nuance: \"if at some point plan bear runs out of raspberry, then he won't execute such a plan.\" Means profit must nonnegative. At most once. So 0 baseline.\n\nPotential issue sample 1: prices 5 10 7 3 20, c1. Pair d=1:5-10-1=-6. d=2:10-7-1=2. d=3:7-3-1=3. d=4:3-20-1=-18 =>3. okay.\n\nNeed final code only maybe. Desired oververbosity 5 but task says code. We'll output code block. Ensure no extra if judge. Could include explanation? It says \"Write Python code... Present the code in ```python ...``` at the end.\" Final can just code. Use sys.stdin.\n\nLet's formulate:\n\nimport sys\ndata=list(map(int,sys.stdin.read().split()))\nif not data: exit\nn,c=data[0],data[1]\nx=data[2:2+n]\nans=0\nfor i in range(n-1):\n    ans=max(ans, x[i]-x[i+1]-c)\nprint(ans)\n\nDone.",
+ "latency_s": 4.3,
+ "time_to_first_token_s": 1.0
+}

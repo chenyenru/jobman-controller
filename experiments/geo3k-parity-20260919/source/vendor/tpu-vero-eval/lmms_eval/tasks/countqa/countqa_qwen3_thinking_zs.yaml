@@ -1,0 +1,21 @@
+include: countqa.yaml
+task: "countqa_qwen3vl_thinking_zs"
+generation_kwargs:
+  max_new_tokens: 16384
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 1.5
+  do_sample: True
+filter_list:
+  - name: "final-number"
+    filter:
+      - function: !function utils.FinalAnswerNumberFilter
+        regex_pattern: "(?s)</think>.*?(-?\\d+)\\s*$|(-?\\d+)\\s*$"
+        group_select: 0
+        fallback: "[invalid]"
+process_results: !function utils.countqa_cot_process_results
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: " Please answer with only a number."

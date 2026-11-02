@@ -1,0 +1,15 @@
+{
+  "purpose": "Continued-decoding backend correctness diagnostic plus full checkpoint restore verification; not an evaluation score or production rollout",
+  "model_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "checkpoint": "base step 0",
+  "max_new_tokens": 64,
+  "cases": "groups 0,3,6,7 of saved batch, n=16 vs 16 separate n=1 requests",
+  "base_protocol": "2303bf51617a1789e388f3574b409786baa61659ecf33bff96e17614a23d2647",
+  "files": {
+    "prefill_probe.py": "031e0a43089efdea53a36fb978ff8ebc961529c81bf69f321a5df96bb8eea463",
+    "sampling_probe.py": "3a4cec326d4888982efbb67a2085c22232f762e64ff03cdf3f5aa915a25a881a",
+    "verify_checkpoint.py": "f3d5beb913cfb2872ac3233b723c3bb254d9adb9f37fd2ddf7f7597b98bf9dd0",
+    "diagnostics_driver.py": "7bf614fcba0a8fd77a04c5b0baee47ce60e4c1a0d9a30cfa0ea0af077a91255d",
+    "diagnostic_wrapper.py": "87d74791673f91ea0e6202205487a50b0b39c72ba84936a3bad5499c00346c40"
+  }
+}

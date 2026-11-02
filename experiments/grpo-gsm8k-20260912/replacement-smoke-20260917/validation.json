@@ -1,0 +1,52 @@
+{
+  "status": "local-preflight-passed-not-TPU-smoke-passed",
+  "tests": "3 serial residency tests + 32 staged/cache/parity/layout tests passed",
+  "regressions": [
+    "train_step callable introspection",
+    "mapped KV 2-to-8 guard",
+    "MoE EP gate/up padding and ordering",
+    "actor alias preservation",
+    "repeated weight sync and stale runner leaves",
+    "32 microbatch accumulation",
+    "saved batch integrity and checkpoint/config/code match",
+    "short probe raw-logprob parity",
+    "BF16 small updates: known limitation, unchanged recipe",
+    "Do not query JAX process_count during hook installation before distributed initialization",
+    "Physical mesh inequality does not establish disjoint devices",
+    "vLLM weight/KV residency during backward; suppress incidental syncs while suspended",
+    "Preparation producer must finish before releasing inference buffers"
+  ],
+  "source_sha256": {
+    "maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28.tar.gz": "e7809e7d78b8d5b76cf688bb7503f4fd8725ec71ec53c6d0c9331272e47e95de",
+    "tpu_inference-0.0.0.post2.tar.gz": "20bda8fa2ce7876d75fbea100fca92d6294428fe182934feb72c282b57cda20a",
+    "external_entry.sh": "5616fca39d67e18a9c50ae9533d06db844a79ff30a489c508a1a72bce4ca4c84",
+    "run_nonpathways.sh": "c0fa2500204b8e53c593db4241ead5bfdaecf579ae85a4e0714941acdd1f0b8d",
+    "runtime_patch.py": "68ff466b3ea5caa8178ac6fa8bfc0076fe06162919d64d54ff804c8eda8c5164",
+    "tracked_entry.py": "5fcc56ff86e7b9bacd109b2b301723865af3390e6e361a91fc3e7a2ccea3f1df",
+    "memory_diagnostic.py": "7b0e552c835b09aa5f3e53688673fe52e3669538fdfe4edab7591ab9d6d5e0dd",
+    "host_offload.py": "e1cfcaaea65b9520d26bbc4adca44ad4fdd0af10a4fff6dc5f674b45ca967da4",
+    "gemma_v6e8_train_entry.py": "adc88d26b1f31de41e8af801e1eeeeebadce816ad44303ab0097a294d4968d77",
+    "gemma_v6e32_train_entry.py": "9ba48a716419db339a665f6240791a697c67f2229ef7171c880502af7ca7f66d",
+    "gemma_kernel_contract.py": "7935a50380173d728b5481e8a8b41b68422ff7b5d4e1329be8bbf93239865556",
+    "gemma_direct_sync_guard.py": "ed66674faa93955225f8b75ae81fdd1c3c30fa89b4e880c6ffc7a631765217c6",
+    "gemma_safe_transfer.py": "bd8cdef37ab62cf76b6d7dc07a79f16b541ce5c0adca56ce8b35f09d25ec877d",
+    "gemma_update_capture.py": "708b579ff99119d9bbcd73147e48d8994dcef20b7b2406f7ae620a17c34ab16b",
+    "gemma_staged_smoke.py": "90d187978dd805a4b08fe306b0ec63c0746b9696ddb64d8c7d52670bf40b8782",
+    "memory_kind_transfer.py": "431823d8f98377d4b0c1e4ec59067ff70daabd9b7cc06d3f8969510c06643372",
+    "gemma_rollout_ownership.py": "667344c808be4d0d691e363b7325de6b4d1aa18de76f8a9d27bd8477551cb940",
+    "gemma_smoke_parity.py": "d264225d01d0a5e46f7b2f48175b15ba6fd515af61a07101f8e9645ff9964ae5",
+    "launch_europe_staged_smoke.py": "cc97752d5de729d5024c365265f3c8ecebf24f579bca868cde6afa6698d6394a",
+    "launch_europe_v6e8_guarded.py": "3a41913e54b710edc4291ef916f60035b1ac5f915a207a4543dba5e98e9ac546",
+    "gemma-staged-protocol.json": "2c26491fa6fc70a68a74ec948ec0a6f02cd653aac084063850622a27887d07b5",
+    "gemma_serial_residency.py": "4495d4b8a3c7182f6e6cf840cd34fc4f7ac80147e69db66356137035d8299828",
+    "launch_europe_replacement_smoke.py": "ba776a12a391b51f464c915d0f324d4c89aa72b6381ac4bd937a1ead82f23a0a"
+  },
+  "replacement": {
+    "job": "gemma4-base-grpo-v6e8-staged-west4-20260917-r5",
+    "tpu": "rebecca-europe-west4-a-v6e8-machine-2-r-r68e8d69e0f0ffb029857",
+    "change": "Exact replacement TPU added to shell identity guard; trainer/config unchanged",
+    "validation": "bash -n and Python compile passed; previous 35 targeted tests remain applicable",
+    "cache": "Exact prior 16-microbatch path absent on replacement",
+    "checkpoint_commit_generation": "1789448811672687"
+  }
+}

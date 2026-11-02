@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-9158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677601.0927799,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 93,
+  "total_tokens": 720,
+  "completion_tokens": 627
+ },
+ "id": "chatcmpl-69e74aec-f572-9759-bdcd-fc07339cd9b2",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "34"
+ },
+ "content": " Let \\(C\\) be the right-angle vertex of \\(\\triangle ABC\\), and let \\(CH\\) be the altitude from \\(C\\) to the hypotenuse \\(AB\\). We are given\n\n\\[\nCH = 9.6.\n\\]\n\nSince \\(CM\\) is perpendicular to the plane of \\(\\triangle ABC\\), it is perpendicular to every line in that plane, including \\(AB\\). Also, \\(CH\\) is perpendicular to \\(AB\\). Therefore \\(AB\\) is perpendicular to the plane \\(MCH\\), and in particular\n\n\\[\nAB \\perp MH.\n\\]\n\nThus the distance from \\(M\\) to the hypotenuse \\(AB\\) is \\(MH\\).\n\nIn right triangle \\(MCH\\),\n\n\\[\nMH = \\sqrt{CH^2 + CM^2}\n     = \\sqrt{9.6^2 + 28^2}.\n\\]\n\nCompute:\n\n\\[\n9.6^2 = 92.16, \\qquad 28^2 = 784,\n\\]\n\n\\[\nMH = \\sqrt{92.16 + 784}\n    = \\sqrt{876.16}\n    = 29.6.\n\\]\n\n\\[\n\\boxed{29.6}\n\\]",
+ "reasoning": " We need solve geometry problem. Need produce step-by-step reasoning, final answer boxed. Let's parse problem.\n\nRight triangle ABC with right angle at C. Height from C to hypotenuse AB is 9.6. In plane of triangle, altitude length h = 9.6. Let foot be H (on AB). So CH = 9.6. From C, perpendicular CM to plane of triangle, CM = 28. Need distance from point M to hypotenuse AB (in 3D), i.e., length of perpendicular from M to line AB.\n\nSince CM perpendicular to plane, MH is perpendicular to AB? Let's verify. CH is perpendicular to AB in plane. CM is perpendicular to plane, so CM ⟂ AB. AB perpendicular to both CH and CM, so AB perpendicular to plane MCH, hence AB ⟂ MH. Therefore distance from M to line AB = MH. MH = sqrt(CH^2 + CM^2) = sqrt(9.6^2 + 28^2). Compute: 9.6^2 = 92.16. 28^2 = 784. Sum = 876.16. Square root? Let's compute. 29.6^2 = 876.16? 29.6^2 = (30-0.4)^2 = 900 -24 +0.16 =876.16. Yes sqrt = 29.6. So answer 29.6.\n\nWe should present steps. Also possibly mention foot of perpendicular from C to AB, say D. Then distance = MD.\n\nPotential nuance: The height dropped to hypotenuse is 9.6 means length of altitude is 9.6. Good.\n\nFinal answer boxed 29.6.\n\nNeed output final within \\boxed{}. Include reasoning. Ensure concise.",
+ "n_stream_chunks": 627,
+ "started_at": 1792677566.711652,
+ "latency_s": 34.38,
+ "time_to_first_token_s": 0.28
+}

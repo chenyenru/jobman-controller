@@ -1,0 +1,1356 @@
+{
+  "entries": [
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {
+            "time": "2026-09-16T20:08:12.530905Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.firewalls.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/global/firewalls/tpu-289186856710-3216095373476086574-healthcheck-fw",
+            "permission": "compute.firewalls.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/global/firewalls/tpu-289186856710-3216095373476086574-healthcheck-fw",
+              "type": "compute.firewalls"
+            },
+            "permissionType": "ADMIN_WRITE"
+          },
+          {
+            "resource": "projects/vision-mix/global/networks/default",
+            "permission": "compute.networks.updatePolicy",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/global/networks/default",
+              "type": "compute.networks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/289186856710/global/firewalls/tpu-289186856710-3216095373476086574-healthcheck-fw",
+        "request": {
+          "@type": "type.googleapis.com/compute.firewalls.delete"
+        },
+        "response": {
+          "name": "operation-1789589292216-65b9f3a0e725a-d9218b78-ad2ef478",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/operations/operation-1789589292216-65b9f3a0e725a-d9218b78-ad2ef478",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/firewalls/tpu-289186856710-3216095373476086574-healthcheck-fw",
+          "@type": "type.googleapis.com/operation",
+          "targetId": "7270392883591992543",
+          "insertTime": "2026-09-16T13:08:12.356-07:00",
+          "operationType": "delete",
+          "id": "1092545387115792835",
+          "progress": "0",
+          "startTime": "2026-09-16T13:08:12.364-07:00",
+          "status": "RUNNING"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "global"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "5belpjf19r9de",
+      "resource": {
+        "type": "gce_firewall_rule",
+        "labels": {
+          "firewall_rule_id": "7270392883591992543",
+          "project_id": "vision-mix"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:12.168686Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "1f643ac3-a232-4aeb-9d38-bcc6392c692c"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589292216-65b9f3a0e725a-d9218b78-ad2ef478",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:13.305262022Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.firewalls.delete",
+        "resourceName": "projects/289186856710/global/firewalls/tpu-289186856710-3216095373476086574-healthcheck-fw",
+        "request": {
+          "@type": "type.googleapis.com/compute.firewalls.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-bcuf4jdedly",
+      "resource": {
+        "type": "gce_firewall_rule",
+        "labels": {
+          "firewall_rule_id": "7270392883591992543",
+          "project_id": "vision-mix"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:20.093955Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "1f643ac3-a232-4aeb-9d38-bcc6392c692c"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589292216-65b9f3a0e725a-d9218b78-ad2ef478",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:21.121937177Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {
+            "time": "2026-09-16T20:08:31.850719Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-maintenance-event",
+            "permission": "compute.regionHealthChecks.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-maintenance-event",
+              "type": "compute.regionHealthChecks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-maintenance-event",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "response": {
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "status": "RUNNING",
+          "name": "operation-1789589311688-65b9f3b378fcc-fd2ae3bb-107348ec",
+          "id": "1431300482932361680",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589311688-65b9f3b378fcc-fd2ae3bb-107348ec",
+          "progress": "0",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-maintenance-event",
+          "@type": "type.googleapis.com/operation",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5",
+          "targetId": "1869648594668573919",
+          "startTime": "2026-09-16T13:08:31.815-07:00",
+          "insertTime": "2026-09-16T13:08:31.798-07:00",
+          "operationType": "delete"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-ropwyked8yfm",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "method": "compute.regionHealthChecks.delete",
+          "location": "us-east5",
+          "version": "v1",
+          "project_id": "vision-mix",
+          "service": "compute.googleapis.com"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:31.659209Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "b40ca31d-d6ad-4efc-a00e-1cee5e9c3eb5"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589311688-65b9f3b378fcc-fd2ae3bb-107348ec",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:31.979181373Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {
+            "time": "2026-09-16T20:08:32.133875Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-upcoming-maintenance",
+            "permission": "compute.regionHealthChecks.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-upcoming-maintenance",
+              "type": "compute.regionHealthChecks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-upcoming-maintenance",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "response": {
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-upcoming-maintenance",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "progress": "0",
+          "name": "operation-1789589312018-65b9f3b3c9706-a22a20bf-a09fa64b",
+          "targetId": "2400403125346718943",
+          "@type": "type.googleapis.com/operation",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589312018-65b9f3b3c9706-a22a20bf-a09fa64b",
+          "insertTime": "2026-09-16T13:08:32.096-07:00",
+          "status": "RUNNING",
+          "operationType": "delete",
+          "id": "6973153293845875119",
+          "startTime": "2026-09-16T13:08:32.102-07:00",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "gezb61ei3e6u",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "method": "compute.regionHealthChecks.delete",
+          "location": "us-east5",
+          "project_id": "vision-mix",
+          "version": "v1",
+          "service": "compute.googleapis.com"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:31.991995Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "ff863172-b026-48ef-9432-93858cdd13a6"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589312018-65b9f3b3c9706-a22a20bf-a09fa64b",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:32.309790771Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {
+            "time": "2026-09-16T20:08:32.152284Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-preemption-event",
+            "permission": "compute.regionHealthChecks.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-preemption-event",
+              "type": "compute.regionHealthChecks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-preemption-event",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "response": {
+          "status": "RUNNING",
+          "operationType": "delete",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5",
+          "name": "operation-1789589312036-65b9f3b3cdff1-360c36d0-1999c12f",
+          "id": "5763895222908438959",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589312036-65b9f3b3cdff1-360c36d0-1999c12f",
+          "progress": "0",
+          "targetId": "7876074695001855199",
+          "startTime": "2026-09-16T13:08:32.120-07:00",
+          "insertTime": "2026-09-16T13:08:32.113-07:00",
+          "@type": "type.googleapis.com/operation",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-preemption-event",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-djkuu1edzhw4",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "service": "compute.googleapis.com",
+          "method": "compute.regionHealthChecks.delete",
+          "project_id": "vision-mix",
+          "location": "us-east5",
+          "version": "v1"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:32.013872Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "5c10513b-2c83-4826-93eb-1bf62f211b47"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589312036-65b9f3b3cdff1-360c36d0-1999c12f",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:32.694306696Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {
+            "time": "2026-09-16T20:08:32.559089Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-cloud-tpu-symptom",
+            "permission": "compute.regionHealthChecks.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-cloud-tpu-symptom",
+              "type": "compute.regionHealthChecks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-cloud-tpu-symptom",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "response": {
+          "operationType": "delete",
+          "name": "operation-1789589312454-65b9f3b433fdb-df9f2911-fcf92e96",
+          "@type": "type.googleapis.com/operation",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "startTime": "2026-09-16T13:08:32.529-07:00",
+          "progress": "0",
+          "targetId": "4673290670109578463",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589312454-65b9f3b433fdb-df9f2911-fcf92e96",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5",
+          "id": "8945620688140978607",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-cloud-tpu-symptom",
+          "insertTime": "2026-09-16T13:08:32.520-07:00",
+          "status": "RUNNING"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-qv1nruee2jqw",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "method": "compute.regionHealthChecks.delete",
+          "version": "v1",
+          "service": "compute.googleapis.com",
+          "location": "us-east5",
+          "project_id": "vision-mix"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:32.435088Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "738cdbc5-0dc6-4173-95ae-41486a05508d"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589312454-65b9f3b433fdb-df9f2911-fcf92e96",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:32.840631751Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {
+            "time": "2026-09-16T20:08:33.138621Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-tensorflow-service",
+            "permission": "compute.regionHealthChecks.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-tensorflow-service",
+              "type": "compute.regionHealthChecks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-tensorflow-service",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "response": {
+          "insertTime": "2026-09-16T13:08:33.093-07:00",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5",
+          "targetId": "3863451277661263071",
+          "name": "operation-1789589313016-65b9f3b4bd2c2-df8e5b58-a8eb43d2",
+          "@type": "type.googleapis.com/operation",
+          "status": "RUNNING",
+          "startTime": "2026-09-16T13:08:33.102-07:00",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589313016-65b9f3b4bd2c2-df8e5b58-a8eb43d2",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-tensorflow-service",
+          "progress": "0",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "operationType": "delete",
+          "id": "5460462883026979246"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-ez2nkjedx88w",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "location": "us-east5",
+          "service": "compute.googleapis.com",
+          "version": "v1",
+          "project_id": "vision-mix",
+          "method": "compute.regionHealthChecks.delete"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:32.997573Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "0b5964b6-8e42-4816-9647-11e35f006e9e"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589313016-65b9f3b4bd2c2-df8e5b58-a8eb43d2",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:33.363485636Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-maintenance-event",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-temdxd6bow",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "method": "compute.regionHealthChecks.delete",
+          "version": "v1",
+          "service": "compute.googleapis.com",
+          "project_id": "vision-mix",
+          "location": "us-east5"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:34.258768Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "b40ca31d-d6ad-4efc-a00e-1cee5e9c3eb5"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589311688-65b9f3b378fcc-fd2ae3bb-107348ec",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:34.664235874Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-upcoming-maintenance",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "kaf13ad44ps",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "version": "v1",
+          "method": "compute.regionHealthChecks.delete",
+          "service": "compute.googleapis.com",
+          "project_id": "vision-mix",
+          "location": "us-east5"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:34.435184Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "ff863172-b026-48ef-9432-93858cdd13a6"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589312018-65b9f3b3c9706-a22a20bf-a09fa64b",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:34.743157544Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-preemption-event",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-x8w0r6d3lea",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "version": "v1",
+          "location": "us-east5",
+          "project_id": "vision-mix",
+          "service": "compute.googleapis.com",
+          "method": "compute.regionHealthChecks.delete"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:34.520715Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "5c10513b-2c83-4826-93eb-1bf62f211b47"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589312036-65b9f3b3cdff1-360c36d0-1999c12f",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:35.199182174Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-cloud-tpu-symptom",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-vaszrid3nuw",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "method": "compute.regionHealthChecks.delete",
+          "version": "v1",
+          "service": "compute.googleapis.com",
+          "project_id": "vision-mix",
+          "location": "us-east5"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:34.959315Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "738cdbc5-0dc6-4173-95ae-41486a05508d"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589312454-65b9f3b433fdb-df9f2911-fcf92e96",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:35.515983547Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "principalSubject": "serviceAccount:service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100483694484365445681"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "callerSuppliedUserAgent": "Terraform/0.13.7 (+https://www.terraform.io) Terraform-Plugin-SDK/2.40.1 terraform-provider-google/internal Cloud SSA,gzip(gfe)",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.regionHealthChecks.delete",
+        "resourceName": "projects/vision-mix/regions/us-east5/healthChecks/tpu-289186856710-3216095373476086574-tensorflow-service",
+        "request": {
+          "@type": "type.googleapis.com/compute.regionHealthChecks.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-x8w0r6d3leg",
+      "resource": {
+        "type": "api",
+        "labels": {
+          "version": "v1",
+          "location": "us-east5",
+          "method": "compute.regionHealthChecks.delete",
+          "project_id": "vision-mix",
+          "service": "compute.googleapis.com"
+        }
+      },
+      "timestamp": "2026-09-16T20:08:35.520867Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "0b5964b6-8e42-4816-9647-11e35f006e9e"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589313016-65b9f3b4bd2c2-df8e5b58-a8eb43d2",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:08:36.201490686Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "requestAttributes": {
+            "time": "2026-09-16T20:10:28.328422Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.addresses.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/addresses/tpu-3216095373476086574-1",
+            "permission": "compute.addresses.deleteInternal",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/addresses/tpu-3216095373476086574-1",
+              "type": "compute.addresses"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/289186856710/regions/us-east5/addresses/tpu-3216095373476086574-1",
+        "request": {
+          "@type": "type.googleapis.com/compute.addresses.delete",
+          "requestId": "b3126397-2c0a-50a4-8b18-96883a21aa7b"
+        },
+        "response": {
+          "id": "5010572012323031387",
+          "status": "RUNNING",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/addresses/tpu-3216095373476086574-1",
+          "operationType": "delete",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com",
+          "name": "operation-1789589428221-65b9f4229b82d-662e5799-a7395318",
+          "startTime": "2026-09-16T13:10:28.304-07:00",
+          "targetId": "4875397803696149740",
+          "insertTime": "2026-09-16T13:10:28.296-07:00",
+          "clientOperationId": "b3126397-2c0a-50a4-8b18-96883a21aa7b",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589428221-65b9f4229b82d-662e5799-a7395318",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5",
+          "progress": "0",
+          "@type": "type.googleapis.com/operation"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "you9mndu7ji",
+      "resource": {
+        "type": "gce_reserved_address",
+        "labels": {
+          "location": "us-east5",
+          "project_id": "vision-mix",
+          "reserved_address_id": "4875397803696149740"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:28.229281Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "7a214b12-d6c8-4f89-b166-c82b36d00acb"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589428221-65b9f4229b82d-662e5799-a7395318",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:29.188385612Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "requestAttributes": {
+            "time": "2026-09-16T20:10:28.339447Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.addresses.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/regions/us-east5/addresses/tpu-3216095373476086574-0",
+            "permission": "compute.addresses.deleteInternal",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/regions/us-east5/addresses/tpu-3216095373476086574-0",
+              "type": "compute.addresses"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/289186856710/regions/us-east5/addresses/tpu-3216095373476086574-0",
+        "request": {
+          "@type": "type.googleapis.com/compute.addresses.delete",
+          "requestId": "addfa441-a19a-5eac-957c-b2cdb005a37c"
+        },
+        "response": {
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/operations/operation-1789589428222-65b9f4229b9b3-dee02d30-e178d092",
+          "startTime": "2026-09-16T13:10:28.310-07:00",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5/addresses/tpu-3216095373476086574-0",
+          "clientOperationId": "addfa441-a19a-5eac-957c-b2cdb005a37c",
+          "id": "767225361317972315",
+          "status": "RUNNING",
+          "@type": "type.googleapis.com/operation",
+          "operationType": "delete",
+          "insertTime": "2026-09-16T13:10:28.304-07:00",
+          "progress": "0",
+          "name": "operation-1789589428222-65b9f4229b9b3-dee02d30-e178d092",
+          "region": "https://www.googleapis.com/compute/v1/projects/vision-mix/regions/us-east5",
+          "targetId": "8128587715098137836",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-toi9ubdj33g",
+      "resource": {
+        "type": "gce_reserved_address",
+        "labels": {
+          "reserved_address_id": "8128587715098137836",
+          "project_id": "vision-mix",
+          "location": "us-east5"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:28.230821Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "1af5d807-5fb6-4394-854e-53f69e7dd5aa"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589428222-65b9f4229b9b3-dee02d30-e178d092",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:29.339711584Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.addresses.delete",
+        "resourceName": "projects/289186856710/regions/us-east5/addresses/tpu-3216095373476086574-1",
+        "request": {
+          "@type": "type.googleapis.com/compute.addresses.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "vdyf92d7ctu",
+      "resource": {
+        "type": "gce_reserved_address",
+        "labels": {
+          "location": "us-east5",
+          "reserved_address_id": "4875397803696149740",
+          "project_id": "vision-mix"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:28.743202Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "7a214b12-d6c8-4f89-b166-c82b36d00acb"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589428221-65b9f4229b82d-662e5799-a7395318",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:29.236106613Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.addresses.delete",
+        "resourceName": "projects/289186856710/regions/us-east5/addresses/tpu-3216095373476086574-0",
+        "request": {
+          "@type": "type.googleapis.com/compute.addresses.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "-63e1rjd49gk",
+      "resource": {
+        "type": "gce_reserved_address",
+        "labels": {
+          "reserved_address_id": "8128587715098137836",
+          "project_id": "vision-mix",
+          "location": "us-east5"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:28.859753Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "1af5d807-5fb6-4394-854e-53f69e7dd5aa"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589428222-65b9f4229b9b3-dee02d30-e178d092",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:29.177539727Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "requestAttributes": {
+            "time": "2026-09-16T20:10:29.778781Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.firewalls.delete",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/global/firewalls/tpu-pod-rebecca-us-east5-a-v5p16-machi-3216095373476086574",
+            "permission": "compute.firewalls.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/global/firewalls/tpu-pod-rebecca-us-east5-a-v5p16-machi-3216095373476086574",
+              "type": "compute.firewalls"
+            },
+            "permissionType": "ADMIN_WRITE"
+          },
+          {
+            "resource": "projects/vision-mix/global/networks/default",
+            "permission": "compute.networks.updatePolicy",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "compute",
+              "name": "projects/vision-mix/global/networks/default",
+              "type": "compute.networks"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/289186856710/global/firewalls/tpu-pod-rebecca-us-east5-a-v5p16-machi-3216095373476086574",
+        "request": {
+          "@type": "type.googleapis.com/compute.firewalls.delete",
+          "requestId": "0ddaaddc-5759-5f5a-a6f6-ac7ba7ee0c35"
+        },
+        "response": {
+          "status": "RUNNING",
+          "selfLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/operations/operation-1789589429500-65b9f423d3998-5370a5e8-af95dfec",
+          "targetLink": "https://www.googleapis.com/compute/v1/projects/vision-mix/global/firewalls/tpu-pod-rebecca-us-east5-a-v5p16-machi-3216095373476086574",
+          "@type": "type.googleapis.com/operation",
+          "insertTime": "2026-09-16T13:10:29.613-07:00",
+          "operationType": "delete",
+          "clientOperationId": "0ddaaddc-5759-5f5a-a6f6-ac7ba7ee0c35",
+          "targetId": "344317566816572652",
+          "progress": "0",
+          "startTime": "2026-09-16T13:10:29.620-07:00",
+          "name": "operation-1789589429500-65b9f423d3998-5370a5e8-af95dfec",
+          "id": "8859399786609461594",
+          "user": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "global"
+          ]
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "o74uckeo80t2",
+      "resource": {
+        "type": "gce_firewall_rule",
+        "labels": {
+          "project_id": "vision-mix",
+          "firewall_rule_id": "344317566816572652"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:29.484054Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "41d9bd1c-3ff4-49a2-8fb1-0044eedac04c"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589429500-65b9f423d3998-5370a5e8-af95dfec",
+        "producer": "compute.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:30.192286124Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "service-289186856710@gcp-sa-tpu.iam.gserviceaccount.com"
+        },
+        "requestMetadata": {
+          "callerIp": "private",
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "compute.googleapis.com",
+        "methodName": "v1.compute.firewalls.delete",
+        "resourceName": "projects/289186856710/global/firewalls/tpu-pod-rebecca-us-east5-a-v5p16-machi-3216095373476086574",
+        "request": {
+          "@type": "type.googleapis.com/compute.firewalls.delete"
+        },
+        "apiVersionIdentifier": "v1"
+      },
+      "insertId": "sw2iqidbsfm",
+      "resource": {
+        "type": "gce_firewall_rule",
+        "labels": {
+          "firewall_rule_id": "344317566816572652",
+          "project_id": "vision-mix"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:34.167046Z",
+      "severity": "NOTICE",
+      "labels": {
+        "compute.googleapis.com/root_trigger_id": "41d9bd1c-3ff4-49a2-8fb1-0044eedac04c"
+      },
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "operation-1789589429500-65b9f423d3998-5370a5e8-af95dfec",
+        "producer": "compute.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:34.375034646Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {},
+        "requestMetadata": {
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "tpu-pa.googleapis.com",
+        "methodName": "google.internal.cloud.tpu.v1internal.TpuInternal.DeleteNode",
+        "resourceName": "projects/289186856710/locations/us-east5-a/nodes/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+        "response": {
+          "@type": "type.googleapis.com/google.protobuf.Empty"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5-a"
+          ]
+        }
+      },
+      "insertId": "1j7x8znd8f5f",
+      "resource": {
+        "type": "audited_resource",
+        "labels": {
+          "project_id": "vision-mix",
+          "service": "tpu-pa.googleapis.com",
+          "method": "google.internal.cloud.tpu.v1internal.TpuInternal.DeleteNode"
+        }
+      },
+      "timestamp": "2026-09-16T20:10:35.556724944Z",
+      "severity": "NOTICE",
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "projects/289186856710/locations/us-east5-a/operations/operation-1789589284762-65b9f399cb348-e1fcdd15-c6aa5811",
+        "producer": "tpu-pa.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:10:35.815123715Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "289186856710-compute@developer.gserviceaccount.com",
+          "serviceAccountDelegationInfo": [
+            {
+              "firstPartyPrincipal": {
+                "principalEmail": "service-289186856710@compute-system.iam.gserviceaccount.com"
+              }
+            }
+          ],
+          "principalSubject": "serviceAccount:289186856710-compute@developer.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100297053762398104662"
+          }
+        },
+        "requestMetadata": {
+          "callerIp": "34.162.15.212",
+          "callerSuppliedUserAgent": "python-requests/2.34.2,gzip(gfe),gzip(gfe)",
+          "callerNetwork": "//compute.googleapis.com/projects/vision-mix/global/networks/__unknown__",
+          "requestAttributes": {
+            "time": "2026-09-16T20:14:23.250948504Z",
+            "auth": {}
+          },
+          "destinationAttributes": {}
+        },
+        "serviceName": "tpu.googleapis.com",
+        "methodName": "google.cloud.tpu.v2.Tpu.DeleteQueuedResource",
+        "authorizationInfo": [
+          {
+            "resource": "projects/vision-mix/locations/us-east5-a/queuedResources/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+            "permission": "tpu.nodes.delete",
+            "granted": true,
+            "resourceAttributes": {
+              "service": "tpu.googleapis.com",
+              "name": "projects/vision-mix/locations/us-east5-a/queuedResources/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54"
+            },
+            "permissionType": "ADMIN_WRITE"
+          }
+        ],
+        "resourceName": "projects/vision-mix/locations/us-east5-a/queuedResources/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+        "request": {
+          "@type": "type.googleapis.com/google.cloud.tpu.v2.DeleteQueuedResourceRequest",
+          "force": false,
+          "name": "projects/vision-mix/locations/us-east5-a/queuedResources/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+          "request_id": "386a1bcd-9dc6-5416-a6f4-ac830f5c8539"
+        },
+        "response": {
+          "@type": "type.googleapis.com/google.longrunning.Operation"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5-a"
+          ]
+        }
+      },
+      "insertId": "1t8qj3td8fyi",
+      "resource": {
+        "type": "audited_resource",
+        "labels": {
+          "project_id": "vision-mix",
+          "service": "tpu.googleapis.com",
+          "method": "google.cloud.tpu.v2.Tpu.DeleteQueuedResource"
+        }
+      },
+      "timestamp": "2026-09-16T20:14:23.293260075Z",
+      "severity": "NOTICE",
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "projects/vision-mix/locations/us-east5-a/operations/operation-1789589663258-65b9f502c1943-9ece4fb9-728079a4",
+        "producer": "tpu.googleapis.com",
+        "first": true
+      },
+      "receiveTimestamp": "2026-09-16T20:14:23.398750708Z"
+    },
+    {
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "status": {},
+        "authenticationInfo": {
+          "principalEmail": "289186856710-compute@developer.gserviceaccount.com",
+          "serviceAccountDelegationInfo": [
+            {
+              "firstPartyPrincipal": {
+                "principalEmail": "service-289186856710@compute-system.iam.gserviceaccount.com"
+              }
+            }
+          ],
+          "principalSubject": "serviceAccount:289186856710-compute@developer.gserviceaccount.com",
+          "oauthInfo": {
+            "oauthClientId": "100297053762398104662"
+          }
+        },
+        "requestMetadata": {
+          "requestAttributes": {},
+          "destinationAttributes": {}
+        },
+        "serviceName": "tpu.googleapis.com",
+        "methodName": "google.cloud.tpu.v2.Tpu.DeleteQueuedResource",
+        "resourceName": "projects/vision-mix/locations/us-east5-a/queuedResources/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+        "response": {
+          "@type": "type.googleapis.com/google.protobuf.Empty"
+        },
+        "resourceLocation": {
+          "currentLocations": [
+            "us-east5-a"
+          ]
+        }
+      },
+      "insertId": "1t8qj3td8fyj",
+      "resource": {
+        "type": "audited_resource",
+        "labels": {
+          "service": "tpu.googleapis.com",
+          "method": "google.cloud.tpu.v2.Tpu.DeleteQueuedResource",
+          "project_id": "vision-mix"
+        }
+      },
+      "timestamp": "2026-09-16T20:14:23.428302196Z",
+      "severity": "NOTICE",
+      "logName": "projects/vision-mix/logs/cloudaudit.googleapis.com%2Factivity",
+      "operation": {
+        "id": "projects/vision-mix/locations/us-east5-a/operations/operation-1789589663258-65b9f502c1943-9ece4fb9-728079a4",
+        "producer": "tpu.googleapis.com",
+        "last": true
+      },
+      "receiveTimestamp": "2026-09-16T20:14:24.403413782Z"
+    }
+  ]
+}

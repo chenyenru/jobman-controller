@@ -1,0 +1,11 @@
+[Unit]
+Description=Observe Rebecca TPU experiments and queue management in the existing Codex task
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/rebecca/tpu-utilization-20260917/monitor
+Environment=PATH=/home/rebecca/.local/bin:/home/rebecca/.venvs/jobman-v4/bin:/usr/local/bin:/usr/bin:/bin:/snap/bin
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/tpu-utilization-20260917/monitor/watch.py
+TimeoutStartSec=120
+UMask=0077

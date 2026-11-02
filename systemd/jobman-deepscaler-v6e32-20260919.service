@@ -1,0 +1,15 @@
+[Unit]
+Description=Jobman DeepScaleR worker progress and targeted recovery
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/ngu-section5-20260916/east5-v6e32-20260919
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/ngu-section5-20260916/east5-v6e32-20260919/monitor.py
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=30
+UMask=0077
+
+[Install]
+WantedBy=default.target

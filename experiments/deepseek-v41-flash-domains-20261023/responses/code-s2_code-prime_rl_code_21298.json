@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_code-prime_rl_code_21298",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_code",
+ "attempt": 1,
+ "completed_at": 1792751345.353887,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.001107,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 249,
+  "completion_tokens": 1782,
+  "total_tokens": 2031,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1628
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 249
+ },
+ "id": "73fff684-c1b9-44b8-8883-205ce2886156",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\nimport math\n\ndef main():\n    data = sys.stdin.read().split()\n    idx = 0\n    results = []\n\n    while idx < len(data):\n        n = int(data[idx])\n        idx += 1\n\n        if n == 0:\n            break\n\n        scores = list(map(float, data[idx:idx + n]))\n        idx += n\n\n        mean = sum(scores) / n\n        variance = sum((x - mean) ** 2 for x in scores) / n\n        std_dev = math.sqrt(variance)\n\n        results.append(f\"{std_dev:.8f}\")\n\n    sys.stdout.write(\"\\n\".join(results))\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "reasoning": "We need answer with solution explanation? User asks write Python code, present code block at end. Need final likely code only or with brief explanation. Need ensure correct. We can provide code. Need think about format. This is classic AOJ 0024? Actually problem is \"Standard Deviation\" maybe AOJ 0008? Input multiple datasets n then n scores. n <=1000, scores int. Print with enough precision. Need parse until 0. Need be careful if blank lines. Use sys.stdin.read().split(). Iterate. For each n, if n==0 break; then read next n numbers. Compute mean, variance = sum((s-mean)^2)/n, std=sqrt. Output format maybe 10 decimal places? Example output has 8 digits? Actually 27.85677655 (10 significant? 8 decimal after decimal? Count: 27.85677655 decimal digits 8? after decimal \"85677655\" = 8. Second 0.00000000. Problem AOJ 0011? Let's identify: \"You have final scores of an examination for n students. Calculate standard deviation...\" It is AOJ 0008? Wait AOJ 0008 is sum of 4? AOJ 0011 maybe \"Drawing Lots\". AOJ 0033? There's AOJ 0016? The problem with n and scores, \"Standard Deviation\" is AOJ 0008? Let's recall Aizu Online Judge Volume 0: 0000 QQ, 0001 List of Top 3 Hills, 0002 Digit Number, 0003 Is it a Right Triangle?, 0004 Simultaneous Equation, 0005 GCD and LCM, 0006 Reverse Sequence, 0007 Debt Hell, 0008 Sum of 4 Integers? Hmm 0008 maybe \"Sum of 4 Integers\" not this. 0009 Prime Number. 0010 Circumference of a Circle? Actually 0010 is \"Circumference of a Circle\"? Wait.\nThis problem likely AOJ 0016? Let's search memory: AOJ 0024? \"Physical Experiments\"? Hmm. There is AOJ 0025? \"Hit and Blow\". \nThe Japanese phrase \"You have final scores of an examination for n students. Calculate standard deviation of the scores s1, s2 ... sn.\" This is AOJ 0011? Let me recall AOJ 0011 is \"Drawing Lots\"?\nActually AOJ 0006 Reverse Sequence.\nAOJ 0008 is \"Sum of 4 Integers\" maybe? \nAOJ 0009 Prime Number.\nAOJ 0010 \"Circumference of a Circle\".\nAOJ 0011 \"Drawing Lots\".\nAOJ 0012 \"A Point in a Triangle\".\nAOJ 0013 \"Switching Railroad Cars\".\nAOJ 0014 \"Integral\".\nAOJ 0015 \"National Budget\".\nAOJ 0016 \"Pegs\".\nAOJ 0017 \"Caesar's Cipher\".\nAOJ 0018 \"Triangle?\" maybe.\nAOJ 0019 \"Factorial\".\nAOJ 0020 \"Capitalize\".\nAOJ 0021 \"Parallelism\".\nAOJ 0022 \"Maximum Sum Sequence\".\nAOJ 0023 \"Circles Intersection\".\nAOJ 0024 \"Physical Experiments\".\nAOJ 0025 \"Hit and Blow\".\nMaybe this problem is AOJ 0026? \"Dropping Ink\" no.\nActually there is AOJ 0030? \"Count the Differences\". \nAnother known problem \"Standard Deviation\" from Aizu 0000? Could be AOJ 0008? Let's not care.\n\nNeed produce code. Need consider precision. Using float is fine n<=1000, scores <=100. Compute sum, sum of squares maybe more stable. mean = sum/n; variance = sum((x - mean)**2)/n. Or variance = sum(x*x)/n - mean*mean, but if using float fine. Print with maybe `print(f\"{std:.8f}\")`? The sample has 8 decimal. Problem says absolute error <=1e-4. Any format with 10 decimals. In AOJ original maybe requires 10 digits after decimal? Let's recall output for \"Standard Deviation\" Aizu problem maybe demands absolute error no more than 10^-4, and typical accepted code prints `\"{:.8f}\".format(sd)`? Could be original output example with 8 decimal. We can print 10 decimal places. Need not match exactly, accepted. Use `print(f\"{math.sqrt(var):.8f}\")` or `.10f`. To be safe, `.10f` gives enough precision. Example doesn't require same formatting. Usually AOJ accepts any precision if within 1e-4, so `.10f` fine. Some online judges compare strings? AOJ is special judge? Problem says error, so special judge. Use `.10f` maybe. Some old AOJ problems expect exactly 8 decimal? It is special judge? Aizu accepts error tolerance, likely yes. But could some require exact formatting? Example output has 8 decimal. To be safe, use `:.8f` exactly as sample. Error tolerance: 8 decimal after decimal is enough. But if they use standard judge (not special) with exact sample? No, problem statement explicitly says no absolute error > 1e-4, indicating special judge. `.8f` is okay. But some online judges may require 10 digits? Let's recall original problem \"Standard Deviation\" on Aizu (0011? Actually \"0013\"?). I remember a classic problem \"Standard Deviation\" from Aizu 0000? Actually code examples often print `printf(\"%.8f\\n\", sqrt(variance));`. Yes sample has 8 decimals. So use `.8f`.\n\nPotential issue input may include n then n scores. Use iterator. If n=0 break. If insufficient tokens? Not needed.\n\nNeed final with code block. Maybe include only code.\n\nNeed think if there are multiple datasets; parsing all tokens. The input format: n on line then n scores on next line. But could span multiple lines. `sys.stdin.read().split()` handles all. Use index.\n\nPseudo:\nimport sys, math\ndata = sys.stdin.read().split()\ni=0\nout=[]\nwhile i < len(data):\n    n = int(data[i]); i+=1\n    if n == 0: break\n    arr = list(map(float, data[i:i+n]))? Data strings. Use int then float.\n    i += n\n    # compute\n    total = sum(arr)\n    mean = total / n\n    var = sum((x - mean) ** 2 for x in arr) / n\n    std = math.sqrt(var)\n    out.append(f\"{std:.8f}\")\nsys.stdout.write(\"\\n\".join(out))\nNeed if using `int` scores. Use list(map(int, ...)). But `data` strings, can convert one by one. Simpler: \nvals = list(map(float, data[i:i+n])) but scores integers; no matter.\nPotential precision: n up to 1000, score <=100. Double fine.\n\nCould also compute using sum of squares:\nsum_s = sum(arr)\nsum_sq = sum(x*x for x in arr)\nmean = sum_s / n\nvar = sum_sq/n - mean*mean\nBut direct more stable and fine. Use direct.\n\nLet's final.\n\nWait user says \"Present the code in ```python Your code ``` at the end.\" In final should include code block. No additional text perhaps. Good.\n\nDouble-check constraints n <=1000, could n=0 end. n positive otherwise. \nNeed handle blank lines.\n\nWe can include import sys math. \n\nNow final.",
+ "latency_s": 10.2,
+ "time_to_first_token_s": 0.8
+}

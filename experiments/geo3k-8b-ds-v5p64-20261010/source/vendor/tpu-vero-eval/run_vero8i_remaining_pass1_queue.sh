@@ -1,0 +1,110 @@
+#!/bin/bash
+set -u
+
+REPO_ROOT="${REPO_ROOT:-/home/rebecca/repo/tpu-vero-eval}"
+TPU_NAME="${TPU_NAME:-linrong-v5p-32-2}"
+ZONE="${ZONE:-us-central1-a}"
+TPU_SSH_USER="${TPU_SSH_USER:-rebecca}"
+TPU_SSH_TARGET="${TPU_SSH_USER}@${TPU_NAME}"
+NUM_HOSTS="${NUM_HOSTS:-4}"
+WORKER_LIST="$(seq -s, 0 $((NUM_HOSTS - 1)))"
+
+VENV="${VENV:-/home/rebecca/.venvs/qwen3vl-grpo-vllm}"
+VENV_PYTHON="${VENV_PYTHON:-$VENV/bin/python}"
+HF_HOME="${HF_HOME:-/home/rebecca/.cache/huggingface}"
+HF_HUB_CACHE="${HF_HUB_CACHE:-/home/rebecca/.cache/huggingface/hub}"
+HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-/home/rebecca/.cache/huggingface/datasets}"
+LMMS_EVAL_HF_TOKENIZER="${LMMS_EVAL_HF_TOKENIZER:-/home/rebecca/bucket/models/Qwen3-8B}"
+MODEL_PATH="${MODEL_PATH:-/home/rebecca/bucket/models/Vero-Qwen3I-8B}"
+
+COMMON_ENV=(
+  "SHARDED=1"
+  "VENV=$VENV"
+  "VENV_PYTHON=$VENV_PYTHON"
+  "HF_HOME=$HF_HOME"
+  "HF_HUB_CACHE=$HF_HUB_CACHE"
+  "HF_DATASETS_CACHE=$HF_DATASETS_CACHE"
+  "LMMS_EVAL_HF_TOKENIZER=$LMMS_EVAL_HF_TOKENIZER"
+  "NUM_HOSTS=$NUM_HOSTS"
+  "TP=${TP:-4}"
+  "MAX_NUM_SEQS=${MAX_NUM_SEQS:-2}"
+  "CHIPS_PER_PROCESS_BOUNDS=${CHIPS_PER_PROCESS_BOUNDS:-2,2,1}"
+)
+
+TASK_SLUGS=(
+  "mmmu_pro_vision"
+  "vstar_bench"
+  "realworldqa"
+)
+
+TASK_CONFIGS=(
+  "mmmu_pro_vision_reasoning"
+  "vstar_bench_reasoning"
+  "realworldqa_reasoning"
+)
+
+active_tpu_lmms_processes() {
+  gcloud alpha compute tpus tpu-vm ssh "$TPU_SSH_TARGET" \
+    --zone="$ZONE" \
+    --worker="$WORKER_LIST" \
+    --batch-size="$NUM_HOSTS" \
+    --command='pgrep -af "python -m lmms_eval" || true' 2>/dev/null \
+    | grep "/bin/python -m lmms_eval" \
+    | grep -v " grep " \
+    || true
+}
+
+wait_for_tpu_idle() {
+  local active
+  active="$(active_tpu_lmms_processes)"
+  while [[ -n "$active" ]]; do
+    echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] waiting for active TPU lmms_eval processes"
+    echo "$active" | sed 's/^/[active] /'
+    sleep 60
+    active="$(active_tpu_lmms_processes)"
+  done
+}
+
+run_one() {
+  local index="$1"
+  local task_slug="${TASK_SLUGS[$index]}"
+  local task="${TASK_CONFIGS[$index]}"
+  local ts
+  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+
+  wait_for_tpu_idle
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] starting vero_8i ${task_slug} pass@1 task=${task}"
+  env -u IMG_SIZE "${COMMON_ENV[@]}" \
+    "TASKS=${task}" \
+    "RUN_NAME=vero_8i_${task_slug}_pass1_${ts}" \
+    "MODEL_PATH=${MODEL_PATH}" \
+    bash "$REPO_ROOT/examples/eval_qwen3vl_tpu.sh"
+  local status=$?
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] vero_8i ${task_slug} pass@1 exit=${status}"
+  return "$status"
+}
+
+main() {
+  cd "$REPO_ROOT" || exit 1
+
+  local overall_status=0
+  local index
+  local status
+
+  for index in "${!TASK_CONFIGS[@]}"; do
+    run_one "$index"
+    status=$?
+    if [[ "$status" -ne 0 ]]; then
+      overall_status=1
+    fi
+  done
+
+  if [[ "$overall_status" -ne 0 ]]; then
+    echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] one or more Vero-8I remaining pass@1 runs failed"
+  else
+    echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] all Vero-8I remaining pass@1 runs completed successfully"
+  fi
+  return "$overall_status"
+}
+
+main "$@"

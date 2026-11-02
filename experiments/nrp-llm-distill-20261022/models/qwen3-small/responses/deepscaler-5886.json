@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-5886",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671955.9025798,
+ "manifest_sha256": "d284e3ab9f0d7a003eb9b51d2541cf9ea3d78b07b29fe9409b24c20e3b95bd79",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 126,
+  "total_tokens": 401,
+  "completion_tokens": 275,
+  "completion_tokens_details": {
+   "reasoning_tokens": 180
+  }
+ },
+ "id": "chatcmpl-894734b5-da34-92e3-87bc-64f8e2997b78",
+ "model": "Qwen/Qwen3.8-27B",
+ "system_fingerprint": "vllm-0.30.0-94b4d640",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199995",
+  "x-ratelimit-reset": "7"
+ },
+ "content": "\n\n\\[\n\\frac{60}{12}=5,\\quad \\frac{60}{8}=7.5,\\quad \\frac{60}{5}=12,\\quad \\frac{60}{4}=15,\\quad \\frac{60}{3}=20\n\\]\n\nThe only one that is not a whole number is:\n\n\\[\n\\boxed{\\frac{60}{8}}\n\\]",
+ "reasoning": "We need answer user: \"Which of the following divisions is not equal to a whole number: 60/12, 60/8, 60/5, 60/4, 60/3? Let's think step by step and output the final answer within \\boxed{}.\"\n\nNeed solve step by step. Compute:\n60/12=5 whole\n60/8=7.5 not whole (or 7 1/2)\n60/5=12 whole\n60/4=15 whole\n60/3=20 whole\nThus answer \\boxed{\\frac{60}{8}} perhaps. Need be careful wording: division not equal to a whole number. Yes 60/8.\n\nFinal with boxed. Ensure final concise but step-by-step.\n",
+ "n_stream_chunks": 146,
+ "started_at": 1792671952.994839,
+ "latency_s": 2.91,
+ "time_to_first_token_s": 0.39
+}

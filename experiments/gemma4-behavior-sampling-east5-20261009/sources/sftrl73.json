@@ -1,0 +1,42 @@
+{
+ "label": "SFT160 -> RLVR (beta 0) step 73",
+ "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/checkpoints/actor/73/model_params",
+ "provenance": {
+  "checkpoint_dir": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/checkpoints/actor/",
+  "checkpoint_step": 73,
+  "region": "us-east5",
+  "branch": "sft160-rlvr-beta0-v5p32-20261003",
+  "label": "gemma4 GRPO (RLVR, KL beta 0) from CoT6144 SFT checkpoint 160 on SFT-unseen GSM8K train rows, fp32 master weights (final step 73)",
+  "experiment_id": "gemma4-26b-a4b-gsm8k-sft160-rlvr-beta0-20261003",
+  "training_job_id": "gemma4-sft160-rlvr-beta0-v5p32-20261003-r1",
+  "checkpoint_tree_prefix": "base",
+  "checkpointables": [
+   "model_params"
+  ],
+  "metadata_sha256": "7c13ec3f8dfc19b08b59654fe72314a5a1144ed9c44d0e02acffa0d9b8fefe6b",
+  "precision_note": "fp32 master-weight checkpoint, evaluated in bf16 (weight_dtype=bfloat16), same as every prior eval",
+  "verified": {
+   "_CHECKPOINT_METADATA": "completion.json of the training run (TRAINING_COMPLETE, optimizer_step 73)",
+   "tree_prefix": "model_params/_METADATA top-level key 'base' (checked 2026-10-06)",
+   "read": "region-local (us-east5 TPUs read rebecca_east5)"
+  }
+ },
+ "metadata_object": {
+  "name": "model_params/_METADATA",
+  "generation": 1791041355699192,
+  "md5": "Cfwr0MkMvfkKq0aEnTbnig=="
+ },
+ "format": {
+  "use_ocdbt": true,
+  "use_zarr3": true,
+  "tree": "nnx, nested under 'base'"
+ },
+ "checkpoint_tree_prefix": "base",
+ "restore_overrides": [],
+ "restore_evidence": "evaluated greedily by gemma4-sft80-rlvr-step153-eval-20261004 (step 73, RL prompt; same loader, same layout as rl153)",
+ "checkpoint_label": "sftrl73",
+ "region": "us-east5",
+ "bucket": "rebecca_east5",
+ "bucket_location_verified": "US-EAST5 (gcloud storage buckets describe, 2026-10-09); exact metadata read of model_params/_METADATA 2026-10-15",
+ "added": "2026-10-15, user: add SFT160->RL s73 to the sampling run (all four prompt/dataset keys, RL prompt first)"
+}

@@ -1,0 +1,43 @@
+{
+  "phase": "SMOKE_APPROVED",
+  "at": 1790056806.1337671,
+  "checked_at": 1790054651.4206662,
+  "target": {
+    "tpu": "rebecca-europe-west4-a-v6e8-machine-2-r-rf3b325c5ebb8c9612231",
+    "resource_id": "europe-west4-a-v6e8-extra2-20260913:1",
+    "node_id": "6867449568576104140",
+    "zone": "europe-west4-a",
+    "ip": "34.12.203.126"
+  },
+  "staging_failures": 0,
+  "lost_targets": [
+    {
+      "at": 1790051214.9203646,
+      "cloud": "NOT_FOUND",
+      "target": {
+        "tpu": "rebecca-jobman-europe-west4-v6e8-extra--r93ed9c7e28e115f488f8",
+        "resource_id": "europe-west4-v6e8-extra-20260914:0",
+        "node_id": "2388018633083979327",
+        "zone": "europe-west4-a",
+        "ip": "34.6.192.164"
+      },
+      "phase": "STAGING_FAILED"
+    }
+  ],
+  "note": "Previous host lost (NOT_FOUND); claim released",
+  "last_claim_error": "Traceback (most recent call last):\n  File \"/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/claim.py\", line 21, in <module>\n    assert not any(x['id']==EXP for x in b['experiments'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "protocol_hash": "6c70dad5812a2cbdb1b9ab64658f6259adaf90c1f2ddbb2c339cf1d14346d43e",
+  "eval_failures": [
+    {
+      "at": 1790056411.4592605,
+      "cause": "Too many open files at vLLM engine init: launch lacked LimitNOFILE",
+      "run_id": "f2ab27db"
+    }
+  ],
+  "smoke": {
+    "completions": 64,
+    "stopped": 61,
+    "correct": 49,
+    "median_tokens": 979
+  }
+}

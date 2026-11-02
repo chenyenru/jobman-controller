@@ -1,0 +1,45 @@
+{
+ "uid": "math-openr1_math-row002822",
+ "status": "ok",
+ "domain": "math",
+ "dataset": "openr1_math",
+ "attempt": 1,
+ "completed_at": 1792749662.8549783,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000798,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 78,
+  "completion_tokens": 1311,
+  "total_tokens": 1389,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1085
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 78
+ },
+ "id": "b977a81f-6957-40f9-ba6b-da0c2840d75f",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Let \\(n\\) be a natural number. We need\n\\[\nn+10 \\mid n^3+100.\n\\]\n\nObserve that\n\\[\nn^3+100=(n+10)(n^2-10n+100)-900.\n\\]\nThus\n\\[\nn+10\\mid n^3+100\n\\]\nif and only if\n\\[\nn+10\\mid 900.\n\\]\n\nSo \\(n+10\\) must be a positive divisor of \\(900\\). To maximize \\(n\\), we maximize \\(n+10\\), whose largest possible value is \\(900\\). Hence\n\\[\nn+10=900 \\quad\\Rightarrow\\quad n=890.\n\\]\n\nCheck:\n\\[\n890+10=900\\mid 890^3+100,\n\\]\nwhich holds because \\(890\\equiv -10\\pmod{900}\\), so\n\\[\n890^3+100\\equiv (-10)^3+100=-1000+100=-900\\equiv0\\pmod{900}.\n\\]\n\nTherefore, the largest natural number is\n\\[\n\\boxed{890}.\n\\]",
+ "reasoning": "We need solve. Need reason step by step. Need be careful natural number convention? Usually positive, maybe includes 0? Need largest unaffected? Need determine largest n natural such that n+10 | n^3+100. Need solve divisibility.\n\nLet d = n+10. Then n ≡ -10 mod d. n^3 +100 ≡ (-10)^3 +100 = -1000+100=-900 mod d. So condition iff n+10 divides 900. Since n natural (positive maybe nonnegative), n+10 positive. Need maximize n subject to n+10 |900 and n≥? Natural. Since divisor d of 900, n=d-10, need n natural. Largest n corresponds largest divisor d of 900 with n natural, but also condition d divides 900. Largest positive divisor is 900, giving n=890. Is there any issue? Check n+10=900 divides n^3+100? n=890, n ≡ -10 mod 900, cube+100 ≡ -900 ≡0 yes. Seems trivial? Maybe there may be negative? Natural positive. Largest finite because d | 900. n=890.\n\nBut wait: Could d be negative? no. Could d=... n+10 might be 0? n=-10 not natural. No.\n\nNeed perhaps use polynomial division. Let's verify direct: 890^3 +100 /900 integer? Since congruence. 890^3 +100 = 704969000? 890^2=792100, *890 = 704,969,000? Compute 792,100*890=792,100*(900-10)=712,890,000-7,921,000=704,969,000; +100=704,969,100. Divide 900 = 783,299? 783,299*900=704,969,100 yes. integer.\n\nBut perhaps task A-2.4 from some contest maybe expects something nontrivial? Let's parse: Determine largest natural n such that n+10 divides n^3+100. Since congruent indeed gives n+10 divides 900. Largest divisor 900. Too easy? Maybe because n+10 | n^3 + 100, and n+10 | (n+10)(n^2-10n+100) = n^3+1000? Let's compute (n+10)(n^2-10n+100)=n^3+1000. Condition n+10 divides n^3+100. Subtract: n+10 divides (n^3+1000)-(n^3+100)=900. Then largest n if n+10≤900, n≤890. Equality possible. Yes.\n\nMaybe natural number could include 0 and \"largest\" still 890. Fine.\n\nNeed provide step-by-step final within \\boxed{}. Desired oververbosity 5. We can present modular, verify. Also perhaps mention positivity. Final answer within boxed maybe \\boxed{890}. Let's ensure no hidden nuance: n+10 divides n^3+100; n+10 positive. Since n+10 divides 900. Every divisor positive. Max n is max divisor -10 = 900-10=890. Need verify n=890 works. Yes.\n\nCould there be n such that n+10=1? n=-9 not natural. n+10 divisor 900 but n≥0 requires d≥10. Largest unaffected.\n\nLet's produce concise step-by-step.\n\nNeed perhaps account \"natural number n\" and if includes 0. Condition n+10 >0. Let q=n+10. Then q | n^3+100. Mod q, n ≡ -10, so n^3+100 ≡ -1000+100=-900. Hence q | -900 iff q | 900. Thus n+10 is a positive divisor of 900. Therefore n ≤ 900-10=890, since any positive divisor q≤900. Equality q=900 yields n=890, and indeed works because q|900. So largest is 890.\n\nCheck \"iff q divides 900\": q|n^3+100 and q=n+10 => q| n^3+100; substituting gives q divides? More rigor: q divides n^3+100 iff q divides (n^3+100) - (n+10)? No direct. We can use congruence: q divides n^3+100 iff n^3+100≡0 mod q. Since n≡-10 mod q, iff (-10)^3+100=-900≡0 mod q, i.e. q|900. Correct. Or polynomial division: n^3+100 = (n+10)(n^2-10n+100)-900. Let's check expansion: (n+10)(n^2-10n+100) = n^3 -10n^2+100n+10n^2-100n+1000 = n^3+1000. subtract 900 = n^3+100. Yes. Thus n+10 divides n^3+100 iff n+10 divides 900. Great.\n\nFinal answer with verification. ",
+ "latency_s": 7.8,
+ "time_to_first_token_s": 1.0
+}

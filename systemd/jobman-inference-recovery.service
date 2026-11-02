@@ -1,0 +1,10 @@
+[Unit]
+Description=Recover adopted OLMo inference runs without TPU lifecycle or GCS operations
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/controller/four-experiments-20260905/inference_recovery.py
+TimeoutStartSec=600
+UMask=0077
+

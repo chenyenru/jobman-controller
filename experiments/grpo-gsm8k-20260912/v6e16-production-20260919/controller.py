@@ -1,0 +1,162 @@
+"""Idle-only four-host production launcher; resume the same checkpoint root after preemption."""
+import json,sys,time,subprocess,shlex,fcntl,hashlib,tarfile,io,netrc,concurrent.futures,yaml,traceback
+from pathlib import Path
+from jobman.database import Database
+from jobman.external import ExternalRuns
+from jobman.board import BoardRegistry,default_registry_path
+from jobman.board_assignments import request_lock
+from jobman.board_probe import _known_host_aliases
+P=Path(__file__).parent;G=P.parent;PLAN=json.loads((P/'plan.json').read_text());E=PLAN['experiment_id'];DB=Database();STORE=ExternalRuns(DB);STATE={}
+ACTIVE={'RUNNING','UNKNOWN','LAUNCHING'}
+SHARD='gsm8k-grpo'
+def placement_conflict(row,rid):
+ if row['state'] not in ACTIVE:return False
+ if row['resource_id']==rid:return True
+ if row['experiment_id']!=E:return False
+ identity=DB.resource_observation_identity(row['resource_id'])
+ return not identity or identity.get('accelerator')=='v6e-16'
+def set_lifecycle(state,note):
+ others=[r for r in STORE.rows(E) if r['state'] in ACTIVE and r['shard_id']!=SHARD]
+ DB.set_experiment_lifecycle(E,'ACTIVE' if others else state,note=note)
+def atomic(p,v):
+ t=p.with_suffix('.tmp');t.write_text(json.dumps(v,indent=2));t.replace(p)
+def save():atomic(P/'controller-state.json',STATE)
+def status(phase,**kw):
+ STATE.update(phase=phase,observed_at=time.time(),**kw);save();print(json.dumps(dict(phase=phase,**kw),default=str)[:2000],flush=True)
+def cloud():
+ p=subprocess.run(['gcloud','compute','tpus','tpu-vm','list','--project=vision-mix','--zone=europe-west4-a','--format=json'],capture_output=True,text=True,timeout=45);assert p.returncode==0,p.stderr[-900:];return json.loads(p.stdout)
+def trust(n):
+ try:return _known_host_aliases(n,4,Path('/home/rebecca/.ssh/google_compute_known_hosts'))
+ except ValueError as e:
+  if 'missing' not in str(e):raise
+  subprocess.run(['gcloud','compute','tpus','tpu-vm','ssh',n['name'].split('/')[-1],'--project=vision-mix','--zone=europe-west4-a','--worker=all','--ssh-key-file=/home/rebecca/.ssh/google_compute_engine','--quiet','--command=true'],capture_output=True,text=True,check=True,timeout=120)
+  return _known_host_aliases(n,4,Path('/home/rebecca/.ssh/google_compute_known_hosts'))
+def ssh(n,w):
+ a=_known_host_aliases(n,4,Path('/home/rebecca/.ssh/google_compute_known_hosts'))[w];e=n['networkEndpoints'][w];ip=e.get('accessConfig',{}).get('externalIp') or e['ipAddress']
+ return ['ssh','-i','/home/rebecca/.ssh/google_compute_engine','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=/home/rebecca/.ssh/google_compute_known_hosts','-o','HostKeyAlias='+a,'-o','ConnectTimeout=15','rebecca@'+ip]
+def remote(n,w,code,data=None,timeout=45):
+ p=subprocess.run(ssh(n,w)+['python3 -c '+shlex.quote(code)],input=json.dumps(data) if data is not None else None,text=True,capture_output=True,timeout=timeout)
+ if p.returncode:raise RuntimeError(f'worker{w}: '+p.stderr[-1400:]+p.stdout[-1400:])
+ return json.loads(p.stdout)
+def parallel(fn):
+ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:return list(ex.map(fn,range(4)))
+def idle(n):
+ code="import glob,subprocess,json;d=glob.glob('/dev/vfio/[0-9]*');p=subprocess.run(['sudo','-n','fuser',*d],capture_output=True);print(json.dumps(dict(devices=len(d),idle=len(d)==4 and p.returncode==1 and not p.stdout and not p.stderr)))"
+ return parallel(lambda w:remote(n,w,code))
+def bundle():
+ dest=P/'deployment.tar'
+ with tarfile.open(dest,'w') as t:
+  names=['source.tar.gz','recipe-files.json','plan.json','prepare_and_run.sh','exec_plan.py','materialize.py','gemma_production_entry_20260919.py','gemma_production_safe_transfer.py','gemma_production_kernel_contract.py','gemma_serial_residency.py','gemma_split_train_step.py','gemma_intermediate_cache.py','gemma_bounded_init.py','gemma_direct_sync_guard.py','gemma_rollout_ownership.py','memory_kind_transfer.py','memory_diagnostic.py','tracked_entry.py']
+  for name in names:t.add(P/name,arcname=str((P/name).relative_to('/home/rebecca')))
+  t.add(G/'tpu_inference-0.0.0.post2.tar.gz',arcname=str((P/'tpu_inference-0.0.0.post2.tar.gz').relative_to('/home/rebecca')))
+  for name in ['runtime_patch.py','memory_diagnostic.py','host_offload.py']:t.add(G/name,arcname=str((G/name).relative_to('/home/rebecca')))
+  assets=Path('/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets')
+  for name in ['config.json','generation_config.json','model.safetensors.index.json','processor_config.json','tokenizer.json','tokenizer_config.json']:t.add(assets/name,arcname=str((assets/name).relative_to('/home/rebecca')))
+ return dest
+def stage(n):
+ tar=bundle();auth=netrc.netrc('/home/rebecca/.netrc').authenticators('api.wandb.ai');assert auth
+ def worker(w):
+  with tar.open('rb') as f:
+   p=subprocess.run(ssh(n,w)+['tar -C /home/rebecca -xf -'],stdin=f,capture_output=True,timeout=180);assert p.returncode==0,p.stderr[-1000:]
+  code="import pathlib,netrc,json,sys,os;q=json.load(sys.stdin);p=pathlib.Path('/home/rebecca/.netrc');a=netrc.netrc(str(p)).authenticators('api.wandb.ai') if p.exists() else None;assert not a or a[2]==q['password'];\nif not p.exists():\n fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n with os.fdopen(fd,'w') as f:f.write('machine api.wandb.ai\\n login '+q['login']+'\\n password '+q['password']+'\\n')\nprint('{}')"
+  remote(n,w,code,dict(login=auth[0],password=auth[2]));return dict(worker=w,staged=True)
+ return parallel(worker)
+def launch(n,rid):
+ trust(n);evidence=idle(n)
+ if not all(x['idle'] for x in evidence):return
+ for r in STORE.rows():
+  if r['resource_id']==rid and r['state'] in ACTIVE:STORE.observe(r['claim_token'],'ABSENT',detail='Exact all-four-worker idle evidence before user-requested Gemma RLVR placement')
+ if any(placement_conflict(r,rid) for r in STORE.rows()):return
+ status('STAGING_DEPLOYMENT',target=n['name'],resource_id=rid)
+ stage(n)
+ if not all(x['idle'] for x in idle(n)):status('PENDING_CAPACITY',reason='Target became busy while staging');return
+ with request_lock(DB.root):
+  registry=default_registry_path(DB);data=yaml.safe_load(registry.read_text());
+  for other in data['experiments']:
+   if other['id']!=E and rid in other.get('assigned_resource_ids',[]):other['assigned_resource_ids'].remove(rid)
+  e=next(v for v in data['experiments'] if v['id']==E);e['assigned_resource_ids']=list(dict.fromkeys(e.get('assigned_resource_ids',[])+[rid]));e['portable_task']=str(P/'controller.py');BoardRegistry.model_validate(data);tmp=registry.with_suffix('.tmp');tmp.write_text(yaml.safe_dump(data,sort_keys=False));tmp.replace(registry)
+  DB.set_experiment_lifecycle(E,'ACTIVE',note='Authorized v6e-16 production; distributed optimizer, local-shard offload, same batch32/BF16/base recipe; '+str(P/'plan.json'))
+  c=STORE.claim(E,'gsm8k-grpo',rid,expected_tpu_name=n['name'].split('/')[-1])
+ STATE['attempt']=dict(node=n,resource_id=rid,claim=c,started_at=time.time());STATE['additional_attempt_authorized']=False;save()
+ code="""import json,sys,pathlib,subprocess,glob,hashlib
+q=json.load(sys.stdin);p=q['plan'];r=pathlib.Path(q['root']);w=q['worker'];d=glob.glob('/dev/vfio/[0-9]*');x=subprocess.run(['sudo','-n','fuser',*d],capture_output=True);assert len(d)==4 and x.returncode==1 and not x.stdout and not x.stderr
+assert hashlib.sha256((r/'gemma_production_entry_20260919.py').read_bytes()).hexdigest()==p['entry_sha256']
+env=dict(p['env'],TPU_NAME=q['name'],GRPO_WORKER=str(w),GRPO_RUN_ID=q['run'],WANDB_RESUME='allow');unit='gemma-rlvr16-'+q['run'][:12]+'-w'+str(w)
+cmd=['sudo','-n','systemd-run','--collect','--uid=rebecca','--unit='+unit,'--property=WorkingDirectory='+str(r),'--property=LimitMEMLOCK=infinity','--property=LimitNOFILE=1048576']+['--setenv='+k+'='+v for k,v in env.items()]
+_unit=next(x.split('=',1)[1] for x in cmd if x.startswith('--unit='))
+subprocess.run((['sudo','-n'] if 'sudo' in cmd else [])+['systemctl']+(['--user'] if '--user' in cmd else [])+['reset-failed',_unit],capture_output=True,text=True)
+cmd+=['python3',str(r/'tracked_entry.py'),'--log',str(r/(p['job_id']+'.worker-'+str(w)+'.log')),'--status',str(r/(p['job_id']+'.worker-'+str(w)+'.status.json')),'--run-id',q['run'],'--job-id',p['job_id'],'--worker',str(w),'--total-steps','233','--wandb-project','gsm8k-grpo-maxtext-tunix','--wandb-run-name',p['job_id'],'--','bash',str(r/'prepare_and_run.sh')]
+x=subprocess.run(cmd,capture_output=True,text=True,timeout=30);assert x.returncode==0,x.stderr;print(json.dumps(dict(worker=w,unit=unit)))
+"""
+ receipts=parallel(lambda w:remote(n,w,code,dict(plan=PLAN,root=str(P),worker=w,name=n['name'].split('/')[-1],run=c['run_id'])))
+ STATE['attempt']['workers']=receipts;save();STORE.observe(c['claim_token'],'RUNNING',detail=json.dumps(dict(phase='STAGING_RUNTIME',tracking=dict(schema_version=1,root=str(P),job_id=PLAN['job_id'],total_steps=233,wandb_project='gsm8k-grpo-maxtext-tunix',wandb_run_name=PLAN['job_id']))));status('STAGING_RUNTIME',workers=receipts)
+def observe(a):
+ code="""import pathlib,json,sys,subprocess
+q=json.load(sys.stdin);r=pathlib.Path(q['root']);w=q['worker'];j=q['job'];paths={'status':r/(j+'.worker-'+str(w)+'.status.json'),'progress':r/(j+'.worker-'+str(w)+'.audit/production-progress.json'),'ready':r/(j+'.worker-'+str(w)+'.ready.json')};out={k:json.loads(p.read_text()) if p.exists() else None for k,p in paths.items()};p=r/(j+'.worker-'+str(w)+'.log');text=p.read_text() if p.exists() else '';out['tail']=text[-2500:];current=text.rsplit('TRACKED_RUN_START run_id='+q['run'],1);out['fatal_error']='W&B provenance ConfigError' if len(current)==2 and 'wandb.sdk.lib.config_util.ConfigError:' in current[1] else None;out['active']=subprocess.run(['systemctl','is-active','--quiet','gemma-rlvr16-'+q['run'][:12]+'-w'+str(w)]).returncode==0;print(json.dumps(out))
+"""
+ return parallel(lambda w:remote(a['node'],w,code,dict(root=str(P),worker=w,job=PLAN['job_id'],run=a['claim']['run_id'])))
+def observe_absence(attempt,detail):
+ # The independent observer can finalize LOST before this controller sees it.
+ # Reuse that terminal observation instead of submitting an invalid heartbeat.
+ row=next((r for r in STORE.rows() if r['run_id']==attempt['claim']['run_id']),None)
+ if row is not None and row['state']=='LOST':return row
+ return STORE.observe(attempt['claim']['claim_token'],'ABSENT',detail=detail)
+def main():
+ global STATE
+ lock=(P/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ STATE=json.loads((P/'controller-state.json').read_text()) if (P/'controller-state.json').exists() else dict(failures_without_progress=3,additional_attempt_authorized=True,last_optimizer_step=0)
+ while True:
+  try:
+   nodes=cloud();a=STATE.get('attempt')
+   if a:
+    matching=next((n for n in nodes if n['name']==a['node']['name'] and str(n['id'])==str(a['node']['id'])),None)
+    if not matching:
+     check=subprocess.run(['gcloud','compute','tpus','tpu-vm','describe',a['node']['name'].split('/')[-1],'--project=vision-mix','--zone=europe-west4-a','--format=json'],capture_output=True,text=True,timeout=40)
+     if check.returncode and 'NOT_FOUND' in check.stderr:
+      row=observe_absence(a,'Exact Cloud TPU NOT_FOUND; preserve same full-state checkpoint root for recovery')
+      if row['state']=='LOST':
+       STATE['failures_without_progress']+=1;STATE.setdefault('history',[]).append(a);STATE.pop('attempt');status('PENDING_RECOVERY',lost_after_step=STATE['last_optimizer_step'])
+     else:status('OBSERVATION_UNAVAILABLE',reason='Cloud node not currently visible; no replacement launched')
+    else:
+     workers=observe(a);atomic(P/'workers-latest.json',dict(at=time.time(),workers=workers));steps=[int((w.get('progress') or {}).get('optimizer_step',0)) for w in workers];step=min(steps)
+     if not a.get('production_released') and all(w['active'] and (w.get('ready') or {}).get('run_id')==a['claim']['run_id'] for w in workers):
+      code="import pathlib,json,sys;q=json.load(sys.stdin);p=pathlib.Path(q['path']);t=p.with_suffix('.tmp');t.write_text(json.dumps({'run_id':q['run_id']}));t.replace(p);print('{}')"
+      parallel(lambda w:remote(a['node'],w,code,dict(path=str(P/('start-'+a['claim']['run_id']+'.json')),run_id=a['claim']['run_id'])))
+      a['production_released']=True;save()
+     if step>STATE['last_optimizer_step']:STATE['last_optimizer_step']=step;STATE['failures_without_progress']=0
+     if any(not w['active'] or w.get('fatal_error') for w in workers):
+      if step>=233 and all((w.get('status') or {}).get('exit_code')==0 for w in workers):
+       status('TRAINING_FINISHED_VERIFYING_CHECKPOINT',optimizer_step=step)
+       code="import pathlib,json,hashlib,urllib.request;from google.cloud import storage;r=pathlib.Path("+repr(str(P))+ ");config=json.loads((r/("+repr(PLAN['job_id'])+"+'.worker-0.audit/resolved-trainer.json')).read_text());uri=config['checkpoint_dir'].rstrip('/')+'/actor/233';assert uri.startswith('gs://rebecca_europe_west4/');b=storage.Client().bucket('rebecca_europe_west4');b.reload();assert b.location.upper()=='EUROPE-WEST4';name=uri.split('/',3)[3]+'/_CHECKPOINT_METADATA';blob=b.blob(name);raw=blob.download_as_bytes();m=json.loads(raw);assert m.get('commit_timestamp_nsecs') and {'model_params','optimizer_state'}<=set(m.get('item_handlers',{}));print(json.dumps(dict(uri=uri,metadata_sha256=hashlib.sha256(raw).hexdigest(),generation=blob.generation,optimizer_step=233,restore_verified=False)))"
+       # The verified Europe worker performs the direct metadata read.
+       cmd='JAX_PLATFORMS=cpu /home/rebecca/grpo-gsm8k-runtime/venv/bin/python -c '+shlex.quote(code)
+       v=subprocess.run(ssh(a['node'],0)+[cmd],capture_output=True,text=True,timeout=60);assert v.returncode==0,v.stderr[-1200:];receipt=json.loads(v.stdout);atomic(P/'completion.json',receipt)
+       STORE.observe(a['claim']['claim_token'],'SUCCEEDED',detail=json.dumps(dict(phase='TRAINING_COMPLETE',**receipt)),output_uri=receipt['uri'],output_checksum=receipt['metadata_sha256']);set_lifecycle('COMPLETED',note='All four workers reached233 and committed full-state final checkpoint verified; '+receipt['uri']);status('TRAINING_COMPLETE',checkpoint=receipt);return
+      # Do not blindly rerun a deterministic failure or leave peers stuck in collectives.
+      def stop(w):
+       unit='gemma-rlvr16-'+a['claim']['run_id'][:12]+'-w'+str(w)
+       return subprocess.run(ssh(a['node'],w)+['sudo -n systemctl stop '+unit],capture_output=True,text=True,timeout=45).returncode
+      parallel(stop);STATE['failures_without_progress']+=1
+      observe_absence(a,json.dumps(dict(phase='PENDING_DIAGNOSIS',workers=workers)));status('PENDING_DIAGNOSIS',optimizer_step=step,reason='Production worker exited; peers stopped, complete failure evidence retained');set_lifecycle('PAUSED',note='Targeted diagnosis required; '+str(P/'workers-latest.json'));return
+     STORE.observe(a['claim']['claim_token'],'RUNNING',detail=json.dumps(dict(phase='TRAINING' if step else 'INITIALIZING',optimizer_step=step,observed_at=time.time(),tracking=dict(root=str(P),job_id=PLAN['job_id'],total_steps=233),workers=workers)))
+     status('TRAINING' if step else 'INITIALIZING',optimizer_step=step)
+   else:
+    if STATE['failures_without_progress']>=3 and not STATE.get('additional_attempt_authorized'):
+     set_lifecycle('PAUSED',note='Recovery bound reached; '+str(P/'controller-state.json'));status('PENDING_RECOVERY_PAUSED');return
+    candidates=[n for n in nodes if n.get('acceleratorType')=='v6e-16' and n.get('state')=='READY' and n.get('health')=='HEALTHY' and len(n.get('networkEndpoints',[]))==4]
+    if PLAN.get('selected_tpu_name'):candidates=[n for n in candidates if n['name'].split('/')[-1]==PLAN['selected_tpu_name']]
+    with DB.transaction() as con:observations=[r['id'] for r in con.execute('SELECT id FROM resources')]
+    ids={}
+    for rid in observations:
+     identity=DB.resource_observation_identity(rid)
+     if identity and identity.get('accelerator')=='v6e-16' and identity.get('zone')=='europe-west4-a':ids[identity['tpu_name']]=rid
+    candidates.sort(key=lambda n:ids.get(n['name'].split('/')[-1])!=PLAN['resource_id'])
+    status('PENDING_CAPACITY',requested_resource=PLAN['resource_id'],compatible_ready=len(candidates),provisioning='Existing requests remain managed by Jobman; this controller never provisions')
+    for n in candidates:
+     rid=ids.get(n['name'].split('/')[-1])
+     if rid:launch(n,rid)
+     if STATE.get('attempt'):break
+  except Exception as exc:
+   status('CONTROLLER_ERROR',error=str(exc)[:1800]);atomic(P/'controller-error.json',dict(at=time.time(),traceback=traceback.format_exc()))
+  time.sleep(45)
+if __name__=='__main__':main()

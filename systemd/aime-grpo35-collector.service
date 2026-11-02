@@ -1,0 +1,14 @@
+[Unit]
+Description=DeepScaleR GRPO step-35 AIME 2025 eval collector
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35
+ExecStart=/home/rebecca/math-transfer-20260915/tools-venv/bin/python -u /home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/controller.py
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/collector.log
+StandardError=append:/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/collector.log

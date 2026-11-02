@@ -1,0 +1,11 @@
+# Update/sync preflight
+
+54 tests passed: main suite 53 in 131.91 seconds; explicit MoE round trip 1 in 31.78 seconds. Warnings were upstream deprecations. No production code changes were required by these checks; changes extend local test coverage. No remote deployment, training restart, or evaluation launch occurred.
+
+- Two consecutive syncs through extracted pinned reload, sharing-map and sampler-update methods: natural/reversed inference device ordering; old destination buffers deleted, current actor aliases protected, runner state leaves refreshed, cache RPC sequence recorded.
+- Real toy Optax Adam update between syncs: changed weights reached the destination. Deterministic projection output matched the actor after fourfold K/V repetition. This is a toy projection, not Gemma attention or vLLM inference.
+- MoE gate/up fusion and padding: exact recovery of original gate/up/down values, zero padded regions, expert function equivalence, two parameter versions on eight CPU devices with expert4/model2 and reversed physical order. Existing consumer-layout negative controls also passed.
+- Saved-batch replay: 32 pickle-free saved/restored toy microbatches ran through the actual pinned PeftTrainer.train loop and host-offloaded numerical core. No parameter changes before microbatch 32; exactly one optimizer update, one checkpoint-save callback, and accumulator reset. Telemetry/checkpoint IO are stubs; replay uses a toy MSE objective. GRPO objective checks were separately completed in train-step-audit-20260916.
+- Completion hooks: successful path at scoring microbatch sizes 8/16; failure paths for no generation, zero optimizer updates, missing sync, stale sync, failed sync, and failed post-update parity. No success artifact was written on failure; engine cleanup still ran. Raw diagnostic log probabilities were cleared and sampler settings restored.
+
+Limitations: CPU mesh simulations with pinned extracted methods, mocked serving/cache RPCs and jax.device_put transport. These tests do not establish TPU kernel behavior, full Gemma HBM fit, generated-text/reward correctness, or useful learning with BF16 parameters at 5e-7. They do not remove the need for the exact-topology full smoke.

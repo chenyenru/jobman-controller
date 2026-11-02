@@ -1,0 +1,165 @@
+{
+  "baseline_status": "prepared; GPU execution not yet scheduled",
+  "claim": "early-learning parity; no convergence claim",
+  "data_order": "Python Random(0) epoch permutations; fixed 10240-index artifact; sequential 128-prompt optimizer minibatches",
+  "dataset": {
+    "fingerprints": {
+      "test": "6e672b2b167f8eae",
+      "train": "232d6a8d191cf5bd"
+    },
+    "id": "hiyouga/geometry3k",
+    "revision": "fd21e533e1e50d0662a2bf7b223e60511bd5f8b7",
+    "test_rows": 601,
+    "train_rows": 2101
+  },
+  "decoding": {
+    "max_new_tokens": 2048,
+    "max_prompt_tokens": 1024,
+    "stop_token_ids": [
+      151643,
+      151645
+    ],
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+  },
+  "deployment_fixes": [
+    "First attempt failed before inference: JAX primary is physical worker 2. W&B auth now scoped to worker 2; archive publication stays on local NFS server worker 0."
+  ],
+  "evaluation": {
+    "batches": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "evaluator_sha256": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "max_new_tokens": 2048,
+    "metric": "boxed-answer accuracy with mathruler; format reported separately",
+    "seed": 0,
+    "selection": "all 601 rows in original order",
+    "shots": 0,
+    "split": "test",
+    "temperature": 0.0,
+    "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "experiment_id": "qwen3vl-2b-geo3k-verl-parity-20260919",
+  "extension": "No automatic extension beyond 20 batches; compare baseline before choosing more work",
+  "file_sha256": {
+    "config.yaml": "dec1ecab9ad08db55fb70a330b0e2e180890742b493e5771eb8691a324b9721c",
+    "entry.py": "c8116a022938dad01c1c17110a3a1bab9a29ea4e7a4a15a3cc78f12dbab127f1",
+    "launch_worker.sh": "1d41379c4274e89defa23ef442892d42e0777d4ecb92381a841c854b176d082d",
+    "prepare_verl_data.py": "062c169646614986de33bc5b6c11d3f718818e5261dacd3672f533d9dedd42ab",
+    "run_verl.sh": "96428b95b28bd41f66ec1b50d8ca3b40201a8eb0f335a04ef1a6e0185d1775d2",
+    "source/qwen3vl/grpo/data.py": "6fa8e6f79012206597addac9d1b97ca676bd2027ff57636e9566d7bbdb21377e",
+    "source/qwen3vl/grpo/parity_eval.py": "be40731bd50e23be2b25efb7aff1e12ebfe8f9843a00428b7fda59b4c06f8844",
+    "source/qwen3vl/grpo/runner.py": "93f041641199e739ae00280e17a6c01673859c57781e3f94e20937d8e030c95e",
+    "source/qwen3vl/grpo/tracking.py": "7e19bab6ca029941069920870388e1cc8f08219f1c065c69b3e71cc35af5170d",
+    "source/qwen3vl/grpo/training.py": "a17eae0c0e800e206db43c069dae051a574a312fe762e2bff6be6d1b8f38c127",
+    "source/qwen3vl/reward_fn/geo3k.py": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "verl_reward.py": "398de22058732b3bd4d2ab7e951f2ed6f173675dea5c01dc7c2edc1933f675ec",
+    "worker.py": "6d638f38ef4be4613282bffb962dc34aa5c401b2d1799d334a7dcdbeab605615",
+    "hf_bridge.py": "d902b315ffb46c8ba6e851a3f6020ae308c9cc89f51f9af4465c231f2c81bb17"
+  },
+  "generations_per_prompt": 5,
+  "global_prompts": 512,
+  "image": {
+    "max_pixels": 262144,
+    "preserve_aspect_ratio": true
+  },
+  "input_audit": {
+    "dataset_fingerprints": {
+      "test": "6e672b2b167f8eae",
+      "train": "232d6a8d191cf5bd"
+    },
+    "evaluator_sha256": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+    "versions": {
+      "flax": "0.12.4",
+      "grain": "0.2.18",
+      "jax": "0.9.2",
+      "mathruler": "0.1.0",
+      "transformers": "4.57.1"
+    }
+  },
+  "instruction": "Reason through the geometry problem inside <think>...</think> tags, then put the final answer inside \\boxed{}.",
+  "known_cross_framework_differences": [
+    "JAX versus PyTorch/vLLM numerical kernels and PRNG; compare learning statistically, not identical sampled text",
+    "Evaluation decoding/scoring/prompt protocol matched; full GPU execution and prompt-token parity audit pending GPU runtime",
+    "TPU uses image-only Qwen2VLProcessor wrapper for Qwen3-VL; GPU AutoProcessor image tensors/token expansion require runtime comparison. VERL clamps extreme low-variance KL values; the TPU Tunix estimator has its own implementation."
+  ],
+  "model": {
+    "id": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203"
+  },
+  "optimizer_updates": 80,
+  "placement": {
+    "checkpoint_archive_physical_worker": 0,
+    "physical_to_jax_rank": [
+      1,
+      3,
+      0,
+      2,
+      7,
+      4,
+      6,
+      5
+    ],
+    "wandb_physical_worker": 2
+  },
+  "precision": "bfloat16",
+  "prompts_per_update": 128,
+  "recovery": {
+    "adapter_scope": "Same-placement transient failures only; relocation after TPU deletion remains a reported adapter gap",
+    "bucket": "rebecca_central1",
+    "cadence_status": "must measure first rollout+upload; target not yet verified",
+    "hf_publication_enabled": false,
+    "hf_repository": "dureduck/qwen3vl-2b-geo3k-verl-parity-20260919",
+    "hf_upload_every_optimizer_updates": null,
+    "max_failures_without_progress": 3,
+    "prefix": "qwen3vl-2b-geo3k-verl-parity-20260919",
+    "public": false,
+    "save_every_optimizer_updates": 4,
+    "target_max_lost_minutes": 15,
+    "tier": "same-region GCS archive after each rollout; local NFS is staging only",
+    "regional_buckets": {
+      "us-east5": "rebecca_east5",
+      "europe-west4": "rebecca_europe_west4"
+    },
+    "cross_region_transport": "public HF, pinned revision and checksum"
+  },
+  "recovery_patch": {
+    "previous_manifest_sha256": "b718227d40589cd1e6f21b85b8e0941e44fcc7dca46cbdb15038f4976e38f45f",
+    "reason": "Preserve checkpoint array dtypes on restore, including float32 Adam moments and bf16 model weights",
+    "resume_optimizer_step": 16,
+    "validation": "CPU round-trip test preserves exact float32 moments and bf16 model dtype"
+  },
+  "replication": "seed 0 initial; seeds 1 and 2 pending initial comparison",
+  "rollout_batches": 20,
+  "schema": 1,
+  "seed": 0,
+  "system_prompt": "You are a helpful assistant.",
+  "topology": "v6e-32: 8 hosts x 4 chips",
+  "tpu_git_commit": "c38e8cb69e60c7eed7b8496e5c5a6c5422f45a08",
+  "train_order_sha256": "509d9d61ca3aca69703054391692f7e3e0722396c05787dd12010b2752006c3c",
+  "training": {
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "advantage_epsilon": 1e-06,
+    "advantage_std_ddof": 1,
+    "clip_ratio": 0.2,
+    "dual_clip": 3.0,
+    "epochs_per_rollout": 1,
+    "grad_clip": 1.0,
+    "kl_coefficient": 0.01,
+    "kl_estimator": "exp(ref-current)-(ref-current)-1",
+    "loss_reduction": "sequence-mean-token-mean",
+    "lr": 1e-06,
+    "weight_decay": 0.01
+  },
+  "verl_commit": "3efe38c759c14622fd1b2c9e3679f2d02f86bdac"
+}

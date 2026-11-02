@@ -1,0 +1,45 @@
+{
+ "uid": "logic-kalomaze_unscramble-unscramble_100050",
+ "status": "ok",
+ "domain": "logic",
+ "dataset": "kalomaze_unscramble",
+ "attempt": 1,
+ "completed_at": 1792749695.8497915,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000352,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 207,
+  "completion_tokens": 535,
+  "total_tokens": 742,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 395
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 207
+ },
+ "id": "e328e917-aa51-4ac6-82f3-77face5f098a",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "<unscrambled_text>\n*1*: Open the Stamp Layer by choosing \"Add New Layer\" -> \"Instrument\" -> \"HRSC.\"\n*2*: Alternatively, open it by selecting \"Add New Layer\" -> \"Imagery\" -> \"HRSC.\"\n*6*: Click the down arrow next to a category name to reveal its search parameters.\n*3*: Enter values for the desired search parameters (more specific searches are faster).\n*5*: Click OK to perform the search and display the results.\n*4*: Right-click an outline to render the image in JMARS or view it in a web browser.\n</unscrambled_text>",
+ "reasoning": "We need answer rearrange. Need infer order. Text describes using HRSC layer in JMARS. Need coherent steps. Given blocks:\n*1*: Open Stamp Layer by Add New Layer -> Instrument -> HRSC.\n*2*: Alternatively, open it by Add New Layer -> Imagery -> HRSC.\n*3*: Enter values for desired search parameters (more specific searches faster).\n*4*: Right-click an outline to render image in JMARS or view web browser.\n*5*: Click OK to perform search and display results.\n*6*: Click down arrow next to a category name to reveal its search parameters.\n\nNeed order. Let's reason. First open layer either instrument or imagery. So *1* then *2* (Alternatively). Then perhaps click down arrow to reveal search params (*6*), then enter values (*3*), click OK (*5*), right-click outline (*4*). That seems logical. Need check exact flow: In JMARS \"Add New Layer\" -> \"Instrument\" -> \"HRSC\" opens Stamp Layer? Or \"Add New Layer\" -> \"Imagery\" -> \"HRSC.\" The second \"alternatively\" follows first. After opening layer, the layer manager? Search parameters categories collapsed; click down arrow next to category to reveal search params. Then enter values, click OK to search, display results. Then right-click outline to render/view. Order: 1,2,6,3,5,4. Need preserve numbers and text? \"Numbers stay (*1*, *2*, etc.)\" means rearrange blocks but numbers remain with content? We should output lines with original number markers in final order. Need final in <unscrambled_text> tags. Could just list. Need ensure exact text maybe capitalization. Let's craft.\n\nPotential nuance: Step 4 could be before? Once results display, outlines. Right-click outline. Yes.\n\nNeed final only. ",
+ "latency_s": 4.3,
+ "time_to_first_token_s": 1.4
+}

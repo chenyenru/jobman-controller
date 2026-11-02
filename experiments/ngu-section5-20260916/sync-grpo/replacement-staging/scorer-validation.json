@@ -1,0 +1,51 @@
+{
+  "checked_at": 1789634586.1946394,
+  "state": "FIXED_SCORER_CASES_PASSED",
+  "cases": [
+    {
+      "expected": true,
+      "correct": true,
+      "extraction_fallback": false,
+      "extracted_candidates": [
+        "42"
+      ]
+    },
+    {
+      "expected": false,
+      "correct": false,
+      "extraction_fallback": false,
+      "extracted_candidates": [
+        "41"
+      ]
+    },
+    {
+      "expected": true,
+      "correct": true,
+      "extraction_fallback": false,
+      "extracted_candidates": [
+        "\\frac{1}{2}"
+      ]
+    },
+    {
+      "expected": false,
+      "correct": false,
+      "extraction_fallback": false,
+      "extracted_candidates": [
+        "0"
+      ]
+    }
+  ],
+  "package_pins": {
+    "sympy": "1.14.0",
+    "antlr4-python3-runtime": "4.11.0",
+    "mpmath": "1.3.0"
+  },
+  "source_sha256": {
+    "score.py": "7d9a6806cecf6740916570a70eeb8a459f5e8fa38326c9ac75f158ef9df535d2",
+    "score_batch.py": "94cb2380c89fd6a2a7c6e93727a87cb3479a6a7a50a5cbd8772d4e75be33eb82",
+    "upstream/open_instruct/math_utils.py": "8d341b58106c7e782197165b04a3e1ee2c3e7c0debc7eeb54478269630223573",
+    "upstream/open_instruct/logger_utils.py": "f8d0bb3be3fc51cd98a9be681bdd55a657cef44b5d5dcb3741a789b18bc1106d"
+  },
+  "scope": "Local fixed reward-function cases only; no dataset evaluation or TPU smoke",
+  "remote_staged": false
+}

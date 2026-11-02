@@ -1,0 +1,19 @@
+group: mmmu_pro_ours_sft
+task:
+  - mmmu_pro_vision_reasoning_ours_sft
+  - mmmu_pro_standard_reasoning_ours_sft
+metadata:
+  version: 0.0
+
+generation_kwargs:
+  max_new_tokens: 16384
+  temperature: 0.5
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 0.0
+  do_sample: True
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nAnswer in a single word or phrase."

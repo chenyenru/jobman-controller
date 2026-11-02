@@ -1,0 +1,13 @@
+[Unit]
+Description=Qwen3.8-27B ChartQA (Vero chartqa_reasoning, manifest v1 c8f7c2be; qwen38-27b-vero-chartqa-20261023; us-east5 pool TOP priority + v6e-8)
+
+[Service]
+WorkingDirectory=/home/rebecca/qwen38-27b-vero-chartqa-20261023
+ExecStart=/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/venv/bin/python -u /home/rebecca/qwen38-27b-vero-chartqa-20261023/code/supervisor.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/qwen38-27b-vero-chartqa-20261023/supervisor.log
+StandardError=append:/home/rebecca/qwen38-27b-vero-chartqa-20261023/supervisor.log
+
+[Install]
+WantedBy=default.target

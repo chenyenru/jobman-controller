@@ -1,0 +1,46 @@
+{
+ "uid": "deepscaler-2160",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792670385.168188,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 100,
+  "total_tokens": 1163,
+  "completion_tokens": 1063,
+  "completion_tokens_details": {
+   "reasoning_tokens": 568
+  }
+ },
+ "id": "chatcmpl-2752b8c6-50b0-9d55-abcc-7047326cb095",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "48"
+ },
+ "content": "## Setting Up\n\n**Perimeter of △BEC:**\n$$BE + CE + BC = 10 + 10 + 12 = 32$$\n\nSo the perimeter of △AED must be $2 \\times 32 = 64$.\n\n**Coordinates:** Let $AB = CD = x$. Place $B = (0,0)$, $C = (12,0)$. Since $BE = CE = 10$, point $E$ lies above the midpoint of $BC$:\n$$E = \\left(6, \\sqrt{10^2 - 6^2}\\right) = (6, 8)$$\n\nThen $A = (-x, 0)$ and $D = (12+x, 0)$.\n\n## Computing the Perimeter of △AED\n\n**Length $AD$:**\n$$AD = AB + BC + CD = x + 12 + x = 2x + 12$$\n\n**Length $AE$:**\n$$AE = \\sqrt{(6+x)^2 + 8^2}$$\n\n**Length $DE$:**\n$$DE = \\sqrt{(12+x-6)^2 + 8^2} = \\sqrt{(6+x)^2 + 64}$$\n\nSo $AE = DE$, and the perimeter condition gives:\n$$2\\sqrt{(x+6)^2 + 64} + (2x + 12) = 64$$\n\n## Solving\n\n$$\\sqrt{(x+6)^2 + 64} = 26 - x$$\n\nSquaring both sides:\n$$(x+6)^2 + 64 = (26-x)^2$$\n$$x^2 + 12x + 36 + 64 = x^2 - 52x + 676$$\n$$12x + 100 = -52x + 676$$\n$$64x = 576$$\n$$x = 9$$\n\n## Verification\n\nWith $x = 9$: $AE = DE = \\sqrt{15^2 + 64} = \\sqrt{289} = 17$, and $AD = 30$.\n- Perimeter of △AED: $17 + 17 + 30 = 64 = 2 \\times 32$ ✓\n\n$$AB = \\boxed{9}$$",
+ "reasoning": "We have points $A, B, C, D$ on a line in that order, with $AB = CD$ and $BC = 12$. Point $E$ is off the line with $BE = CE = 10$.\n\nLet $AB = CD = x$. Then $BD = BC + CD = 12 + x$, $AC = AB + BC = x + 12$, and $AD = AB + BC + CD = x + 12 + x = 2x + 12$.\n\nPerimeter of $\\triangle BEC$ = $BE + CE + BC = 10 + 10 + 12 = 32$.\n\nPerimeter of $\\triangle AED$ = $AE + DE + AD$. This equals $2 \\times 32 = 64$.\n\nSo $AE + DE = 64 - (2x + 12) = 52 - 2x$.\n\nNow compute $AE$ and $DE$. Since $BE = CE = 10$ and $BC = 12$, $E$ is above the midpoint of $BC$. The midpoint of $BC$ is at distance 6 from $B$ and $C$. Height: $h = \\sqrt{100 - 36} = 8$.\n\nSet coordinates: $B = (0,0)$, $C = (12, 0)$, $E = (6, 8)$. $A = (-x, 0)$, $D = (12 + x, 0)$.\n\n$AE = \\sqrt{(6+x)^2 + 64}$, $DE = \\sqrt{(6+x)^2 + 64}$. So $AE = DE = \\sqrt{(x+6)^2 + 64}$.\n\nSo $2\\sqrt{(x+6)^2 + 64} = 52 - 2x$, i.e., $\\sqrt{(x+6)^2 + 64} = 26 - x$.\n\nSquare: $(x+6)^2 + 64 = 676 - 52x + x^2$.\n\n$x^2 + 12x + 36 + 64 = x^2 - 52x + 676$.\n\n$12x + 100 = -52x + 676$.\n\n$64x = 576$, $x = 9$.\n\nCheck: $AE = \\sqrt{15^2 + 64} = \\sqrt{289} = 17$. $AD = 2(9) + 12 = 30$. Perimeter = $17 + 17 + 30 = 64 = 2 \\times 32$. ✓\n\nAnswer: $AB = 9$.",
+ "n_stream_chunks": 983,
+ "started_at": 1792670352.3048887,
+ "latency_s": 32.86,
+ "time_to_first_token_s": 0.43
+}

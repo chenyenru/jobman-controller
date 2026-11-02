@@ -1,0 +1,45 @@
+{
+ "uid": "logic-kalomaze_unscramble-unscramble_105879",
+ "status": "ok",
+ "domain": "logic",
+ "dataset": "kalomaze_unscramble",
+ "attempt": 1,
+ "completed_at": 1792751311.1942718,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000535,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 173,
+  "completion_tokens": 848,
+  "total_tokens": 1021,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 741
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 173
+ },
+ "id": "aebfba02-1d51-4be2-a672-680ef3ee570a",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "<unscrambled_text>\n*1*: The US surveillance industry employs millions across government and private sectors.\n*2*: A 2010 Washington Post report identified 1,271 government organizations and 1,931 private companies involved in intelligence work.\n*5*: The NSA and tech companies share interests in data collection and analysis.\n*4*: Congressional oversight exists but may not be sufficient for critics.\n*3*: Reforms to surveillance practices face strong institutional resistance.\n</unscrambled_text>",
+ "reasoning": "We need answer rearrange. Need think. Need determine logical order of five sentences. Need preserve numbering? User says Block numbers (*1*, *2*, etc.) don't change! Rearrange content to create proper logical order. Means output sentences with their original block numbers? Need arrange content, numbers attached. Need coherent order. We need infer best sequence.\n\nSentences:\n1 The US surveillance industry employs millions across government and private sectors.\n2 A 2010 Washington Post report identified 1,271 government organizations and 1,931 private companies involved in intelligence work.\n3 Reforms to surveillance practices face strong institutional resistance.\n4 Congressional oversight exists but may not be sufficient for critics.\n5 The NSA and tech companies share interests in data collection and analysis.\n\nNeed logical order. Likely starts general claim 1, then specific evidence 2. Then 5? Then oversight/reform? Let's examine.\n\nCould be from article about NSA surveillance. Need order:\n1 introduces size. 2 supports scale with report. 5 describes shared interests. 4 notes oversight but insufficient. 3 reform resistance.\nOr 1,2,5,4,3. Another possible 2,1? Sentence 1 is topic, sentence 2 evidence.\n\nNeed \"coherent order\" maybe an argument: Scale of industry -> private/public ties -> shared interests -> oversight inadequate -> reform resistance. Actually after 2, 5 is about NSA and tech companies shared interests. Then 4 congressional oversight exists but may not be sufficient. Then 3 reforms face resistance. Or 5 after 1? Let's parse.\n\nMaybe source article's paragraph order? It could be from \"The surveillance-industrial complex: ...\" The sentences likely excerpted and scrambled. Need reconstruct original? Let's search memory. Sentence 1 \"The US surveillance industry employs millions across government and private sectors.\" Maybe generated summary. 2 exact \"A 2010 Washington Post report identified 1,271 government organizations and 1,931 private companies involved in intelligence work.\" This is from \"Top Secret America\" by Washington Post. The actual order in a paragraph: \"In 2010, a Washington Post investigation found 1,271 government organizations and 1,931 private companies working on counterterrorism, homeland security and intelligence...\" etc. Then \"The NSA and tech companies share interests in data collection and analysis.\" \"Congressional oversight exists but may not be sufficient for critics.\" \"Reforms to surveillance practices face strong institutional resistance.\" Could be final.\n\nNeed logical:\n1 broad assertion of scale.\n2 specific data support.\n5 relationship of key actors within industry.\n4 oversight limitations.\n3 obstacles to reform (conclusion/result).\nSequence 1-2-5-4-3.\n\nCould also be 2-1-5-4-3. But 1 is topic statement. Sentence 1 says \"millions\" whereas 2 says 1,271 orgs and 1,931 companies, not millions; then \"The NSA and tech companies share interests...\" Might be general intro. Sentence 2 specifically shows scale. Then 5 about NSA and tech companies. Then oversight. Then reforms resistance. Yes.\n\nNeed wrap in <unscrambled_text> tags. Include block numbers? likely yes. They said block numbers don't change, so keep *1* etc. Output only. Need maybe new lines.\n\nLet's formulate:\n<unscrambled_text>\n*1*: ...\n*2*: ...\n*5*: ...\n*4*: ...\n*3*: ...\n</unscrambled_text>\n\nNeed ensure coherent. Let's final. ",
+ "latency_s": 6.1,
+ "time_to_first_token_s": 1.3
+}

@@ -1,0 +1,75 @@
+{
+ "created_at": "2026-10-04T08:08Z",
+ "reason": "User 2026-10-04: deduped + zstd archive of fp32 GRPO node-only data (replaces the 8 plain tars in node-archive-20261004)",
+ "dedupe": "intermediate-cache rollouts are byte-identical on all 8 hosts (verified by sha256 of the rollout files); stored once, in worker-0. Prepared shards and audit dirs are per host.",
+ "compression": "tar | zstd -6 -T32, integrity-tested (zstd -t) before upload",
+ "region": "us-central1 (same region)",
+ "archives": [
+  {
+   "worker": 0,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-0.tar.zst",
+   "bytes": 1046054951,
+   "raw_bytes": 6880253727,
+   "sha256": "5582d51e83b7dc730918696b1c11500e32e0359b1213582ef83e18805c302b69",
+   "contents": "intermediate-cache/worker-0/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-0.audit intermediate-cache/worker-0/rollouts"
+  },
+  {
+   "worker": 1,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-1.tar.zst",
+   "bytes": 1006120840,
+   "raw_bytes": 6518525162,
+   "sha256": "789c854ab9fbd3020b9251a98e724d980da31602613355238e3febc7f564e8c6",
+   "contents": "intermediate-cache/worker-1/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-1.audit"
+  },
+  {
+   "worker": 2,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-2.tar.zst",
+   "bytes": 1006120944,
+   "raw_bytes": 6518525178,
+   "sha256": "fc2268a9efcab1d1a14c3ab6b70387fa39455ce6ae76e8316d06def3dcc0fce2",
+   "contents": "intermediate-cache/worker-2/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-2.audit"
+  },
+  {
+   "worker": 3,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-3.tar.zst",
+   "bytes": 1006120917,
+   "raw_bytes": 6518525162,
+   "sha256": "c21387031f01be0b83614481d7561b0b58fbca4cf5787803e6260b1014cb8d21",
+   "contents": "intermediate-cache/worker-3/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-3.audit"
+  },
+  {
+   "worker": 4,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-4.tar.zst",
+   "bytes": 1006121581,
+   "raw_bytes": 6518529854,
+   "sha256": "e012ce1937eb0e7c271f0bbf386e76b70ae1a2a0b2cdb17d6552306b6663588f",
+   "contents": "intermediate-cache/worker-4/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-4.audit"
+  },
+  {
+   "worker": 5,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-5.tar.zst",
+   "bytes": 1006119210,
+   "raw_bytes": 6518529854,
+   "sha256": "a14c6f5d80c9a5b0bf59ee69db557b55d43ea538a5f7719c73e06104463c1ba0",
+   "contents": "intermediate-cache/worker-5/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-5.audit"
+  },
+  {
+   "worker": 6,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-6.tar.zst",
+   "bytes": 1006122422,
+   "raw_bytes": 6518529854,
+   "sha256": "d450840ea628d2081d23c336a353058c64d59d9370dd67ba62c881ffaea6e999",
+   "contents": "intermediate-cache/worker-6/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-6.audit"
+  },
+  {
+   "worker": 7,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004-zst/worker-7.tar.zst",
+   "bytes": 1006122019,
+   "raw_bytes": 6518529854,
+   "sha256": "595e63fe19a823888c6dadfb6e80e33d3a79fae18f62fcc2076c8cccab292436",
+   "contents": "intermediate-cache/worker-7/prepared gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1.worker-7.audit"
+  }
+ ],
+ "total_bytes": 8088902884,
+ "raw_bytes": 52509948645
+}

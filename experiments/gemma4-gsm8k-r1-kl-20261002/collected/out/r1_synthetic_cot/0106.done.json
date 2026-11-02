@@ -1,0 +1,49 @@
+{
+  "shard": "r1_synthetic_cot/0106",
+  "rows": 64,
+  "receipts": {
+    ".rows.jsonl": {
+      "uri": "gs://rebecca_europe_west4/afterpretraining/evaluations/gemma4-gsm8k-r1-kl-20261002/5fce86071f373e2e/west4-v6e8/r1_synthetic_cot/0106.rows.jsonl",
+      "generation": 1791005189579612,
+      "bytes": 19965,
+      "sha256": "13c2c75f090cfc06cb930edfec4d437ed5d7ccc09a86d6d1db104be3e5d8eec5"
+    },
+    ".logp.npy": {
+      "uri": "gs://rebecca_europe_west4/afterpretraining/evaluations/gemma4-gsm8k-r1-kl-20261002/5fce86071f373e2e/west4-v6e8/r1_synthetic_cot/0106.logp.npy",
+      "generation": 1791005189678463,
+      "bytes": 588368,
+      "sha256": "913662cff279ae94db17dae47843ecf963565699ef7382885d5aa6bab07bcbfb"
+    },
+    ".offsets.npy": {
+      "uri": "gs://rebecca_europe_west4/afterpretraining/evaluations/gemma4-gsm8k-r1-kl-20261002/5fce86071f373e2e/west4-v6e8/r1_synthetic_cot/0106.offsets.npy",
+      "generation": 1791005189769540,
+      "bytes": 648,
+      "sha256": "ad2b10ac0c5bd5db31c312e5121b07df8b334a2dda5a183217dddbab07d50b02"
+    }
+  },
+  "execution": {
+    "placement": "west4-v6e8",
+    "tpu": "rebecca-jobman-europe-west4-v6e8-extra--r8f9cc5c42cc90bf3ed57",
+    "instance_id": "6267260222318918642",
+    "region": "europe-west4",
+    "checkpoint": "gs://rebecca_europe_west4/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-west4-v1/0/items",
+    "topology": {
+      "type": "v6e-8",
+      "hosts": 1,
+      "devices": 8,
+      "fsdp": 1,
+      "ep": 4,
+      "tp": 2
+    },
+    "overrides_sha256": "6076e8d82b57f041ad74e73eab34c6caaeaadb9245c50e9e181f44604c6bb432",
+    "worker_sha256": "76ea0dd55e4ab724da01bddf16e450f0fac1631ceb4b667f308e17f74ceaaebb",
+    "versions": {
+      "jax": "0.11.0",
+      "jaxlib": "0.11.0",
+      "flax": "0.12.8",
+      "orbax-checkpoint": "0.12.4"
+    },
+    "session": "a61212abebbf"
+  },
+  "at": 1791005189.8002646
+}

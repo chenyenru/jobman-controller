@@ -1,0 +1,66 @@
+{
+ "uid": "deepscaler-31845",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 5,
+ "errors": [
+  {
+   "attempt": 1,
+   "at": 1792684232.0327187,
+   "elapsed_s": 281.06,
+   "error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))"
+  },
+  {
+   "attempt": 2,
+   "at": 1792684428.3915946,
+   "elapsed_s": 186.09,
+   "error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))"
+  },
+  {
+   "attempt": 3,
+   "at": 1792684583.240127,
+   "elapsed_s": 132.96,
+   "error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))"
+  },
+  {
+   "attempt": 4,
+   "at": 1792685730.6990314,
+   "elapsed_s": 1119.75,
+   "error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))"
+  }
+ ],
+ "completed_at": 1792686996.7791626,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "gateway_timeout",
+ "stop_reason": null,
+ "usage": null,
+ "id": "chatcmpl-e07fabb4-3059-9c7b-8ba6-36197ef51959",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "25"
+ },
+ "stream_error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
+ "content": "",
+ "reasoning": "We roll a die twice, getting $a$ and $b$, each from 1 to 6. We need the probability that $x^2 + ax + b = 0$ has two distinct real roots, both less than $-1$.\n\nFor the equation $x^2 + ax + b = 0$ with roots $r_1, r_2$:\n- Sum of roots: $r_1 + r_2 = -a$\n- Product of roots: $r_1 r_2 = b$\n\nBoth roots less than $-1$ and distinct real roots.\n\nConditions:\n1. Discriminant: $a^2 - 4b > 0$ (distinct real roots)\n2. Both roots less than $-1$.\n\nLet me think about the conditions for both roots to be less than $-1$.\n\nLet $f(x) = x^2 + ax + b$, opening upward. Both roots less than $-1$ means $-1$ is to the right of both roots.\n\nConditions:\n- Discriminant $> 0$: $a^2 - 4b > 0$\n- $f(-1) > 0$: $1 - a + b > 0$ (since $-1$ is outside the interval between roots)\n- The axis of symmetry $-a/2 < -1$, i.e., $a > 2$.\n\nLet's check: $f(-1) = 1 - a + b$. For both roots less than $-1$, we need $f(-1) > 0$ and the vertex position $x = -a/2 < -1$.\n\nWait, we need $-a/2 < -1$, i.e., $a > 2$.\n\nSo conditions:\n1. $a^2 > 4b$\n2. $1 - a + b > 0$, i.e., $a < b + 1$\n3. $a > 2$\n\nAlso $a \\geq 1$, $b \\geq 1$ from the die.\n\nLet's enumerate:\n\n$a = 3$: Need $9 > 4b$ → $b \\leq 2$ (since $4b < 9$ means $b < 2.25$, so $b \\in \\{1, 2\\}$). Need $3 < b + 1$ → $b > 2$ → $b \\geq 3$. Contradiction. No solutions.\n\n$a = 4$: Need $16 > 4b$ → $b < 4$ → $b \\in \\{1,2,3\\}$. Need $4 < b+1$ → $b > 3$ → $b \\geq 4$. Contradiction. No solutions.\n\n$a = 5$: Need $25 > 4b$ → $b < 6.25$ → $b \\in \\{1,...,6\\}$. Need $5 < b + 1$ → $b > 4$ → $b \\in \\{5, 6\\}$. Both work: $b = 5$: $25 > 20$ ✓. $b = 6$: $25 > 24$ ✓. So $(5,5)$ and $(5,6)$ work.\n\n$a = 6$: Need $36 > 4b$ → $b < 9$ → all $b \\in \\{1,...,6\\}$. Need $6 < b+1$ → $b > 5$ → $b = 6$. Check: $(6,6)$: discriminant $36 - 24 = 12 > 0$ ✓. So $(6,6)$ works.\n\nLet me verify these cases directly:\n\n$(a,b) = (5,5)$: $x^2 + 5x + 5 = 0$. Roots: $x = \\frac{-5 \\pm \\sqrt{25 - 20}}{2} = \\frac{-5 \\pm \\sqrt{5}}{2}$. $\\sqrt{5} \\approx 2.236$. Roots: $\\frac{-5 + 2.236}{2} = \\frac{-2.764}{2} = -1.382$ and $\\frac{-5 - 2.236}{2} = \\frac{-7.236}{2} = -3.618$. Both less than $-1$ ✓.\n\n$(a,b) = (5,6)$: $x^2 + 5x + 6 = 0$. Roots: $(x+2)(x+3) = 0$, so $x = -2, -3$. Both less than $-1$ ✓.\n\n$(a,b) = (6,6)$: $x^2 + 6x + 6 = 0$. Roots: $x = \\frac{-6 \\pm \\sqrt{36 - 24}}{2} = \\frac{-6 \\pm \\sqrt{12}}{2} = -3 \\pm \\sqrt{3}$. $\\sqrt{3} \\approx 1.732$. Roots: $-3 + 1.732 = -1.268$ and $-3 - 1.732 = -4.732$. Both less than $-1$ ✓.\n\nLet me double check other possibilities to make sure I haven't missed anything.\n\nActually, let me be more careful. The conditions for both roots (distinct real) to be less than $-1$:\n\n$f(x) = x^2 + ax + b$ with $a > 0$, so parabola opens up, vertex at $x = -a/2 < 0$.\n\nBoth roots less than $-1$ iff:\n- $f(-1) > 0$ (value at $-1$ positive, so $-1$ not between roots)\n- $-a/2 < -1$ (vertex to the left of $-1$; this ensures the larger root is less than $-1$ given $f(-1) > 0$)... \n\nHmm, actually let me think again. If discriminant $> 0$, roots $r_1 < r_2$. Both less than $-1$ iff $r_2 < -1$. Since $r_2 = -a/2 + \\sqrt{a^2/4 - b}$... \n\nCondition $r_2 < -1$: $-a/2 + \\sqrt{(a^2 - 4b)/4} < -1$, i.e., $\\sqrt{a^2 - 4b} < a - 2$ (multiplying by 2: $-a + \\sqrt{a^2 - 4b} < -2$, so $\\sqrt{a^2-4b} < a - 2$). This requires $a > 2$ and $a^2 - 4b < (a-2)^2 = a^2 - 4a + 4$, i.e., $-4b < -4a + 4$, i.e., $b > a - 1$, i.e., $b \\geq a$ (integers), i.e., $a \\leq b$.\n\nHmm wait: $b > a - 1$ means $b \\geq a$ for integers.\n\nAlso need $a^2 - 4b > 0$ (actually for distinct roots; but the inequality $\\sqrt{a^2-4b} < a-2$ with $a >",
+ "n_stream_chunks": 1507,
+ "started_at": 1792685795.518042,
+ "latency_s": 1201.26,
+ "time_to_first_token_s": 1.47
+}

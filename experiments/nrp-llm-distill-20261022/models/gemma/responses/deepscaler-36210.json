@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-36210",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792682290.9282558,
+ "manifest_sha256": "a6b3471c3e51a1456ff43b16b25f671328e52b774b23de92b7e34659a1b04d1c",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 425,
+  "total_tokens": 3042,
+  "completion_tokens": 2617
+ },
+ "id": "chatcmpl-ec71dcd5-d388-94cf-8f7e-38c5a445cf7c",
+ "model": "google/gemma-4-31B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-5f8afb9e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "24"
+ },
+ "content": "To find the measure of $\\angle RPQ$, we let the measures of the angles be defined based on the information given.\n\n1.  **Identify the angles in $\\triangle PQR$**:\n    *   We are given that $QP$ bisects $\\angle SQR$. Let $\\angle SQR = 2x^\\circ$. Then $\\angle SQP = \\angle PQR = x^\\circ$.\n    *   We are given that $PQ = PR$. In an isosceles triangle, the angles opposite the equal sides are equal. Thus, $\\angle PRQ = \\angle PQR = x^\\circ$.\n    *   We are given $\\angle RPQ = 3y^\\circ$.\n    *   The sum of the angles in $\\triangle PQR$ is $180^\\circ$, so:\n        $$x + x + 3y = 180 \\implies 2x + 3y = 180 \\quad \\text{(Equation 1)}$$\n\n2.  **Identify the angles in $\\triangle SQR$**:\n    *   The vertices are $S$, $Q$, and $R$.\n    *   $\\angle SQR = 2x^\\circ$ (as established above).\n    *   $\\angle RSQ = 2y^\\circ$ (given).\n    *   Since $P$ is on the segment $RS$, $\\angle SRQ$ is the same as $\\angle PRQ$, so $\\angle SRQ = x^\\circ$.\n    *   The sum of the angles in $\\triangle SQR$ is $180^\\circ$, so:\n        $$2x + 2y + x = 180 \\implies 3x + 2y = 180 \\quad \\text{(Equation 2)}$$\n\n3.  **Solve the system of equations**:\n    *   Eq 1: $2x + 3y = 180$\n    *   Eq 2: $3x + 2y = 180$\n    *   Subtracting Eq 1 from Eq 2 gives:\n        $$(3x + 2y) - (2x + 3y) = 180 - 180$$\n        $$x - y = 0 \\implies x = y$$\n    *   Substitute $x = y$ back into Equation 1:\n        $$2y + 3y = 180$$\n        $$5y = 180$$\n        $$y = 36$$\n\n4.  **Find $\\angle RPQ$**:\n    *   We know $\\angle RPQ = 3y^\\circ$.\n    *   Substituting $y = 36$:\n        $$\\angle RPQ = 3 \\times 36^\\circ = 108^\\circ$$\n\nThe measure of $\\angle RPQ$ is $108^\\circ$.\n\n\\boxed{108}",
+ "reasoning": "*   $P$ is on $RS$.\n    *   $QP$ bisects $\\angle SQR$. Let $\\angle SQR = 2x^\\circ$, then $\\angle SQP = \\angle PQR = x^\\circ$.\n    *   $PQ = PR$.\n    *   $\\angle RSQ = 2y^\\circ$.\n    *   $\\angle RPQ = 3y^\\circ$.\n    *   We need to find $\\angle RPQ = 3y^\\circ$.\n\n    *   Triangle $PQR$:\n        *   $PQ = PR$ (given).\n        *   In an isosceles triangle, the angles opposite the equal sides are equal.\n        *   So, $\\angle PQR = \\angle PRQ = x^\\circ$.\n        *   The angles of $\\triangle PQR$ add up to $180^\\circ$:\n            $\\angle RPQ + \\angle PQR + \\angle PRQ = 180^\\circ$\n            $3y + x + x = 180$\n            $2x + 3y = 180$  (Equation 1)\n\n    *   Triangle $SQR$:\n        *   The sum of angles in $\\triangle SQR$ is $180^\\circ$.\n        *   $\\angle SQR = 2x^\\circ$ (since $QP$ bisects it).\n        *   $\\angle RSQ = 2y^\\circ$ (given).\n        *   $\\angle SRQ$ is the same as $\\angle PRQ$ (since $P$ is on $RS$). Wait, let's re-examine this.\n        *   Let's re-read: \"$P$ is on $RS$\". This means $R, P, S$ are collinear.\n        *   The angles of $\\triangle SQR$ are $\\angle SQR, \\angle SRQ, \\angle RSQ$.\n        *   $\\angle SQR = 2x^\\circ$.\n        *   $\\angle RSQ = 2y^\\circ$.\n        *   $\\angle SRQ = \\angle PRQ = x^\\circ$.\n        *   The sum of angles in $\\triangle SQR$:\n            $\\angle SQR + \\angle SRQ + \\angle RSQ = 180^\\circ$\n            $2x + x + 2y = 180$\n            $3x + 2y = 180$  (Equation 2)\n\n    *   Eq 1: $2x + 3y = 180$\n    *   Eq 2: $3x + 2y = 180$\n\n    Subtract Eq 1 from Eq 2:\n    $(3x + 2y) - (2x + 3y) = 180 - 180$\n    $x - y = 0$\n    $x = y$\n\n    *   Substitute $x = y$ into Eq 1:\n        $2y + 3y = 180$\n        $5y = 180$\n        $y = 180 / 5$\n        $y = 36$\n\n    *   The question asks for $\\angle RPQ$.\n    *   $\\angle RPQ = 3y^\\circ$.\n    *   $\\angle RPQ = 3 \\times 36 = 108^\\circ$.\n\n    *   $x = y = 36$.\n    *   $\\angle PQR = x = 36^\\circ$.\n    *   $\\angle PRQ = x = 36^\\circ$.\n    *   $\\angle RPQ = 3y = 3 \\times 36 = 108^\\circ$.\n    *   Check $\\triangle PQR$ sum: $36 + 36 + 108 = 180^\\circ$. (Correct)\n    *   $\\angle SQR = 2x = 2 \\times 36 = 72^\\circ$.\n    *   $\\angle RSQ = 2y = 2 \\times 36 = 72^\\circ$.\n    *   $\\angle SRQ = \\angle PRQ = 36^\\circ$.\n    *   Check $\\triangle SQR$ sum: $72 + 72 + 36 = 180^\\circ$. (Correct)\n    *   Check if $P$ is on $RS$: $R, P, S$ are vertices. Since $P$ is on $RS$, $\\angle PRQ$ and $\\angle SRQ$ are the same angle. $\\angle SRQ = 36^\\circ$ and $\\angle PRQ = 36^\\circ$. This is consistent.\n\n    *   The diagram shows $P$ on $RS$. Let's verify if this is physically possible.\n    *   In $\\triangle SQR$, the angles are $72^\\circ, 72^\\circ, 36^\\circ$.\n    *   This means $SQ = QR$.\n    *   In $\\triangle PQR$, the angles are $108^\\circ, 36^\\circ, 36^\\circ$.\n    *   This means $PQ = PR$.\n    *   $\\angle SQR = 72^\\circ$, $\\angle SQP = 36^\\circ$, $\\angle PQR = 36^\\circ$.\n    *   The length of $RS$ can be calculated from the Law of Sines in $\\triangle SQR$:\n        $RS / \\sin(72^\\circ) = RQ / \\sin(72^\\circ) \\implies RS = RQ$. Wait, if $\\angle SQR=72^\\circ$ and $\\angle RSQ=72^\\circ$, then $\\angle SRQ=36^\\circ$, and $RQ = RS$. Let me re-calculate.\n        In $\\triangle SQR$, $\\angle RSQ = 72^\\circ$, $\\angle SQR = 72^\\circ$, so $\\angle SRQ = 180 - 72 - 72 = 36^\\circ$.\n        The sides opposite the equal angles are equal: $RQ = RS$.\n    *   In $\\triangle PQR$, $\\angle PQR = 36^\\circ$, $\\angle PRQ = 36^\\circ$, so $\\angle RPQ = 180 - 36 - 36 = 108^\\circ$.\n        The sides opposite the equal angles are equal: $PQ = PR$.\n    *   Is $P$ on $RS$?\n        The distance $RP$ in $\\triangle PQR$: $RP / \\sin(36^\\circ) = PQ / \\sin(36^\\circ) = RQ / \\sin(108^\\circ)$.\n        $RP = RQ \\sin(36^\\circ) / \\sin(108^\\circ) = RQ \\sin(36^\\circ) / \\sin(72^\\circ) = RQ \\sin(36^\\circ) / (2 \\sin(36^\\circ) \\cos(36^\\circ)) = RQ / (2 \\cos(36^\\circ))$.\n        $\\cos(36^\\circ) = (\\sqrt{5}+1)/4$, so $RP = RQ / ((\\sqrt{5}+1)/2) = RQ (\\sqrt{5}-1)/2$.\n        Since $RS = RQ$, $RP$ is indeed less than $RS$ (since $(\\sqrt{5}-1)/2 \\approx 0.618$), so $P$ is on the segment $RS$.\n\n    *   $P$ is on $RS$.\n    *   $QP$ bisects $\\angle SQR \\implies \\angle SQP = \\angle PQR = x$.\n    *   $PQ = PR \\implies \\angle PQR = \\angle PRQ = x$.\n    *   $\\angle RSQ = 2y$.\n    *   $\\angle RPQ = 3y$.\n    *   In $\\triangle PQR$: $x + x + 3y = 180 \\implies 2x + 3y = 180$.\n    *   In $\\triangle SQR$: $2x + 2y + \\angle SRQ = 180$.\n    *   Since $P$ is on $RS$, $\\angle SRQ = \\angle PRQ = x$.\n    *   In $\\triangle SQR$: $2x + 2y + x = 180 \\implies 3x + 2y = 180$.\n    *   Solving $2x + 3y = 180$ and $3x + 2y = 180$ gives $x=y=36$.\n    *   $\\angle RPQ = 3y = 3(36) = 108^\\circ$.",
+ "n_stream_chunks": 2288,
+ "started_at": 1792682256.258096,
+ "latency_s": 34.67,
+ "time_to_first_token_s": 0.57
+}

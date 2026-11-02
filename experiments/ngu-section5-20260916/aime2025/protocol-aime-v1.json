@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "experiment": "Qwen3-4B-Base Section 5 / D.2 AIME 2025 base evaluation",
+  "model": "Qwen/Qwen3-4B-Base",
+  "model_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "training_step": 0,
+  "dataset": "mnoukhov/aime_2025_openinstruct",
+  "dataset_revision": "c968739ed3b8d0f1f35c1612525ef1484f08b267",
+  "split": "train",
+  "selection": "all 30 AIME 2025 problems in published dataset order",
+  "sample_count": 30,
+  "samples_per_problem": 64,
+  "total_generations": 1920,
+  "num_fewshot": 0,
+  "exemplar_seed": null,
+  "seed": 1,
+  "seed_note": "Engine seed 1; per-request seed unsupported by TPU JAX backend and therefore None. Historical paper seed unavailable. RNG streams differ from reference GPU vLLM.",
+  "chat_template_name": "qwen_instruct_user_boxed_math",
+  "chat_template": "{% for message in messages %}{% if message['role'] == 'user' %}{{ '<|im_start|>user\n' + message['content'] + '\n\nPlease reason step by step, and put your final answer within \\\\boxed{}<|im_end|>\n' }}{% elif message['role'] == 'assistant' %}{{ '<|im_start|>assistant\n' + message['content'] + '<|im_end|>\n' }}{% endif %}{% if loop.last and add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}{% endfor %}",
+  "system_prompt": null,
+  "thinking_mode": "base model, no thinking prefix",
+  "dataset_sha256": "90610649ccd164761d94b9b31b33fecc824be8063aa6e9a9972e10ed04ec0f35",
+  "prompt_list_sha256": "191ea5013db4b385787c2574425b5bec0540284d1171100dd8cce052d3393525",
+  "prompt_token_ids_sha256": "dcc29eb3163a95e57f5fc959adf211dfb2da846118f17509c855912d214d1c01",
+  "max_prompt_tokens": 2048,
+  "observed_max_prompt_tokens": 791,
+  "max_new_tokens": 8192,
+  "max_model_len": 10240,
+  "eos_token_id": 151643,
+  "stop_note": "Reference base generator uses model EOS only; no additional im_end stop",
+  "sampling": {
+    "n": 64,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": -1,
+    "min_p": 0.0,
+    "max_tokens": 8192,
+    "seed": null,
+    "stop": null,
+    "stop_token_ids": [],
+    "ignore_eos": false,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "engine": {
+    "model": "/home/rebecca/ngu-section5-20260916/aime2025/model",
+    "hf_overrides": {
+      "architectures": [
+        "MaxTextForCausalLM"
+      ]
+    },
+    "additional_config": {
+      "maxtext_config": {
+        "model_name": "qwen3-4b",
+        "scan_layers": false,
+        "load_parameters_path": "/home/rebecca/ngu-section5-20260916/aime2025/checkpoint/0/items",
+        "weight_dtype": "bfloat16",
+        "dtype": "bfloat16",
+        "allow_split_physical_axes": true
+      }
+    },
+    "tensor_parallel_size": 8,
+    "max_model_len": 10240,
+    "max_num_seqs": 32,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.9,
+    "seed": 1,
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "auto",
+    "generation_config": "vllm",
+    "enable_prefix_caching": true
+  },
+  "runtime_versions": {
+    "jax": "0.11.0",
+    "jaxlib": "0.11.0",
+    "libtpu": "0.0.44",
+    "flax": "0.12.8",
+    "orbax-checkpoint": "0.12.4",
+    "transformers": "5.12.1",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "vllm": "0.23.1rc1.dev1474+g0ba2aa35a.tpu",
+    "tpu-inference": "0.0.0",
+    "maxtext": "0.2.4"
+  },
+  "sources": {
+    "evaluate.py": "60c354e1c27d19a86a9646ade699e411caa044e51cdd5f5dfebf2cdc1b13896e",
+    "score.py": "7d9a6806cecf6740916570a70eeb8a459f5e8fa38326c9ac75f158ef9df535d2",
+    "open_instruct/math_utils.py": "8d341b58106c7e782197165b04a3e1ee2c3e7c0debc7eeb54478269630223573",
+    "chat-template.jinja": "3851f35c6ce1570957eadc46cbacdd1f531665869d786469a599e25a7ce7e148",
+    "score_batch.py": "94cb2380c89fd6a2a7c6e93727a87cb3479a6a7a50a5cbd8772d4e75be33eb82"
+  },
+  "backend_source_hashes": {
+    "src/maxtext/integration/vllm/maxtext_vllm_adapter/adapter.py": "0d5731c6f6749d3d675602680ba05b2355aeeaac9a9c28aeaa596cd81e7c5e4e",
+    "src/maxtext/inference/maxengine/maxengine.py": "0370927fc6b1e93c4dc296670e496564197f4490ae0ea42b24250fcccb2efa2d",
+    "src/maxtext/models/qwen3.py": "b1c5fa33aea9be1e67ae90cb49de0ac1a6bf6e20c3c737d171fe203743881207"
+  },
+  "reference_code_revision": "96e70fd001af0dc710136be66300b2b795f63bbb",
+  "scorer_runtime": {
+    "sympy": "1.14.0",
+    "antlr4-python3-runtime": "4.11.0",
+    "isolation": "dedicated scorer-venv subprocess"
+  },
+  "precision": {
+    "weights": "bfloat16",
+    "compute": "bfloat16",
+    "kv_cache": "bfloat16"
+  },
+  "topology": {
+    "accelerator": "v6e-8",
+    "workers": 1,
+    "devices": 8,
+    "tensor_parallelism": 8
+  },
+  "metric": "mean pass@1 = correct completions / 1920; empirical pass@64 = problems with >=1 correct /30",
+  "verifier": "Reference MathVerifier flexible extraction: boxed, Minerva, last LaTeX, full-output fallback; is_equiv or hendrycks_is_equiv",
+  "extraction_failure_definition": "No structured candidate (full-output fallback); reported separately from incorrect",
+  "paper_target_pass_at_1_percent": 7.63,
+  "reference_audit": {
+    "published_32sample_correct": 22,
+    "published_32sample_total": 960,
+    "published_temperature": 1.0,
+    "published_top_p": 1.0,
+    "table2_exact_generation_provenance": "unresolved; sample count 64 follows Section 5 initial evaluation; do not assert identical Table 2 protocol"
+  },
+  "comparability": "Paper D.2 base-difficulty temperature/top-p override repository example 1.0/1.0. MaxText/vLLM TPU replaces GPU vLLM; numerical and RNG equivalence not claimed.",
+  "protocol_hash": "aa79f00be99a617e0d94c55e752d84bd90b1c7238ad76eb77e313e6a6e16a40f"
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Qwen3.5-4B GSM8K GRPO supervisor (qwen35-4b-base-gsm8k-grpo-20261012; Gemma recipe mirror, budget-instrumented)
+
+[Service]
+WorkingDirectory=/home/rebecca/repo/sft-rl-code-qwen35-gsm8k/experiments/qwen3.5-4b/gsm8k-grpo
+ExecStart=/usr/bin/python3 -u /home/rebecca/repo/sft-rl-code-qwen35-gsm8k/experiments/qwen3.5-4b/gsm8k-grpo/supervisor.py --tmp /home/rebecca/qwen35-4b-gsm8k-grpo-20261012/tmp
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/qwen35-4b-gsm8k-grpo-20261012/supervisor.log
+StandardError=append:/home/rebecca/qwen35-4b-gsm8k-grpo-20261012/supervisor.log
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,57 @@
+{
+  "_doc": "Evidence sources for status.py. Add a run here when it starts; remove it when it is retired. kinds: rlvr (controller.log + workers-latest.json), supervisor (supervisor-status.json), nrp (models/*/responses).",
+  "zones": [
+    "us-east5-a",
+    "us-east5-b",
+    "europe-west4-a"
+  ],
+  "pools": {
+    "us-east5": {
+      "pool_json": "/home/rebecca/grpo-gsm8k-20260912/pt98k-rlvr-20261020/pool.json",
+      "state_dir": "/home/rebecca/grpo-gsm8k-20260912/pt98k-rlvr-20261020/pool-state"
+    }
+  },
+  "runs": {
+    "VEROSFT": {
+      "kind": "supervisor",
+      "experiment": "qwen38-27b-vero-sft-traces-20261024",
+      "unit": "qwen38-27b-vero-sft-traces.service",
+      "dir": "/home/rebecca/qwen38-27b-vero-sft-traces-20261024"
+    },
+    "EVAL": {
+      "kind": "supervisor",
+      "experiment": "gemma4-rlzero-beta0-gsm8k-eval-20261023",
+      "unit": "gemma4-rlzero-beta0-gsm8k-eval.service",
+      "dir": "/home/rebecca/gemma4-rlzero-beta0-gsm8k-eval-20261023"
+    },
+    "SAMP": {
+      "kind": "supervisor",
+      "experiment": "gemma4-rlzero-behavior-sampling-20261023",
+      "unit": "gemma4-rlzero-behavior-sampling.service",
+      "dir": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023"
+    },
+    "KL": {
+      "kind": "supervisor",
+      "experiment": "gemma4-rlzero-behavior-scoring-20261023",
+      "unit": "gemma4-rlzero-behavior-scoring.service",
+      "dir": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023"
+    },
+    "SFT": {
+      "kind": "supervisor",
+      "experiment": "gemma4-26b-a4b-openr1-math-sft-20261022",
+      "unit": "gemma4-openr1-math-sft-supervisor.service",
+      "dir": "/home/rebecca/gemma4-openr1-math-sft-20261022"
+    },
+    "Q35EU": {
+      "kind": "supervisor",
+      "experiment": "qwen35-4b-base-gsm8k-cot6144-sft-euw4-20261012",
+      "unit": "qwen35-gsm8k-sft-euw4-supervisor.service",
+      "dir": "/home/rebecca/qwen35-4b-gsm8k-cot6144-sft-euw4-20261012"
+    },
+    "NRP": {
+      "kind": "nrp",
+      "dir": "/home/rebecca/nrp-llm-distill-20261022",
+      "total": 200
+    }
+  }
+}

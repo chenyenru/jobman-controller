@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-19027",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673821.397854,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 74,
+  "total_tokens": 2216,
+  "completion_tokens": 2142
+ },
+ "id": "chatcmpl-489a2fbf-39b0-9349-8283-6bcce5bc87a7",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-962d768c",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "47"
+ },
+ "content": "To find the maximum value of $\\cos a$ given the equation $\\cos(a - b) = \\cos a - \\cos b$, we proceed as follows:\n\n1.  **Expand the left side of the equation:**\n    Using the cosine difference identity, $\\cos(a - b) = \\cos a \\cos b + \\sin a \\sin b$.\n    The equation becomes:\n    $\\cos a \\cos b + \\sin a \\sin b = \\cos a - \\cos b$\n\n2.  **Rearrange and factor the equation:**\n    Group the terms involving $\\cos a$ and $\\cos b$:\n    $\\cos a \\cos b - \\cos a = -\\cos b - \\sin a \\sin b$\n    $\\cos a (\\cos b - 1) = -(\\cos b + \\sin a \\sin b)$\n\n    Alternatively, rearrange to group $\\cos b$:\n    $\\cos a \\cos b + \\cos b + \\sin a \\sin b = \\cos a$\n    $\\cos b (\\cos a + 1) + \\sin a \\sin b = \\cos a$\n\n3.  **Solve for $\\cos b$:**\n    From $\\cos a \\cos b + \\sin a \\sin b = \\cos a - \\cos b$:\n    $\\cos b (\\cos a + 1) = \\cos a - \\sin a \\sin b$\n    $\\cos b = \\frac{\\cos a - \\sin a \\sin b}{\\cos a + 1}$\n\n4.  **Use the identity $\\sin^2 b + \\cos^2 b = 1$:**\n    However, a more direct way is to treat $\\cos b$ as a variable. For a fixed $a$, $\\cos b$ must satisfy the equation.\n    $\\cos(a-b) + \\cos b = \\cos a$\n    Using the sum-to-product identity: $2 \\cos\\left(\\frac{a}{2}\\right) \\cos\\left(\\frac{a}{2} - b\\right) = \\cos a$\n    Using $\\cos a = 2 \\cos^2(a/2) - 1$:\n    $2 \\cos\\left(\\frac{a}{2}\\right) \\cos\\left(\\frac{a}{2} - b\\right) = 2 \\cos^2\\left(\\frac{a}{2}\\right) - 1$\n    $\\cos\\left(\\frac{a}{2} - b\\right) = \\frac{2 \\cos^2(a/2) - 1}{2 \\cos(a/2)} = \\frac{\\cos a}{2 \\cos(a/2)}$\n\n5.  **Determine the range of $\\cos a$:**\n    For a solution for $b$ to exist, we must have $|\\cos(\\frac{a}{2} - b)| \\le 1$.\n    $\\left| \\frac{\\cos a}{2 \\cos(a/2)} \\right| \\le 1$\n    $|\\cos a| \\le 2 |\\cos(a/2)|$\n    Since we want the maximum value of $\\cos a$, and $\\cos a$ is maximized when it is positive, we assume $\\cos a > 0$.\n    $\\cos a \\le 2 \\cos(a/2)$\n    $2 \\cos^2(a/2) - 1 \\le 2 \\cos(a/2)$\n    Let $x = \\cos(a/2)$. Then $2x^2 - 2x - 1 \\le 0$.\n    The roots of $2x^2 - 2x - 1 = 0$ are $x = \\frac{2 \\pm \\sqrt{4 + 8}}{4} = \\frac{1 \\pm \\sqrt{3}}{2}$.\n    Since $x = \\cos(a/2)$, we need $x \\in [-1, 1]$.\n    The interval for $x$ is $\\frac{1-\\sqrt{3}}{2} \\le x \\le \\frac{1+\\sqrt{3}}{2}$.\n    Since $x \\le 1$, the upper bound for $x$ is 1.\n    $\\cos(a/2) \\le \\frac{1+\\sqrt{3}}{2}$ is always true for some $a$ (since $\\frac{1+\\sqrt{3}}{2} > 1$).\n    Wait, we need to find the maximum $\\cos a$ such that there exists a $b$.\n    From $\\cos a = 2 \\cos(a/2) \\cos(a/2 - b)$, the maximum $\\cos a$ occurs when $\\cos(a/2 - b) = 1$.\n    Then $\\cos a = 2 \\cos(a/2)$.\n    $2 \\cos^2(a/2) - 1 = 2 \\cos(a/2)$\n    Let $c = \\cos(a/2)$. $2c^2 - 2c - 1 = 0$.\n    $c = \\frac{2 \\pm \\sqrt{4 + 8}}{4} = \\frac{1 \\pm \\sqrt{3}}{2}$.\n    Since $c = \\cos(a/2)$, we must have $|c| \\le 1$.\n    $c = \\frac{1-\\sqrt{3}}{2} \\approx -0.366$ (valid) or $c = \\frac{1+\\sqrt{3}}{2} \\approx 1.366$ (invalid).\n    So $\\cos(a/2) = \\frac{1-\\sqrt{3}}{2}$.\n    Then $\\cos a = 2(\\frac{1-\\sqrt{3}}{2})^2 - 1 = 2(\\frac{1 + 3 - 2\\sqrt{3}}{4}) - 1 = 2 - \\sqrt{3} - 1 = 1 - \\sqrt{3}$.\n    This is a negative value. Let's re-evaluate.\n\n6.  **Correct bound for $\\cos a$:**\n    From $\\cos a = 2 \\cos(a/2) \\cos(a/2 - b)$, the maximum value of $\\cos a$ is attained when $\\cos(a/2 - b) = 1$ or $\\cos(a/2 - b) = -1$ and $2 \\cos(a/2)$ is maximized.\n    If $\\cos(a/2 - b) = 1$, $\\cos a = 2 \\cos(a/2)$.\n    $2 \\cos^2(a/2) - 1 = 2 \\cos(a/2) \\implies 2c^2 - 2c - 1 = 0$. Roots: $c = \\frac{1 \\pm \\sqrt{3}}{2}$.\n    For $c = \\frac{1-\\sqrt{3}}{2}$, $\\cos a = 2(\\frac{1-\\sqrt{3}}{2}) = 1-\\sqrt{3}$.\n    If $\\cos(a/2 - b) = -1$, $\\cos a = -2 \\cos(a/2)$.\n    $2 \\cos^2(a/2) - 1 = -2 \\cos(a/2) \\implies 2c^2 + 2c - 1 = 0$.\n    Roots: $c = \\frac{-2 \\pm \\sqrt{4 + 8}}{4} = \\frac{-1 \\pm \\sqrt{3}}{2}$.\n    Since $|c| \\le 1$, $c = \\frac{-1+\\sqrt{3}}{2}$ or $c = \\frac{-1-\\sqrt{3}}{2}$.\n    If $c = \\frac{-1+\\sqrt{3}}{2}$, $\\cos a = -2(\\frac{-1+\\sqrt{3}}{2}) = 1-\\sqrt{3}$.\n    If $c = \\frac{-1-\\sqrt{3}}{2}$, $\\cos a = -2(\\frac{-1-\\sqrt{3}}{2}) = 1+\\sqrt{3}$ (Impossible, $>1$).\n\n    Let's re-check the inequality $|\\frac{\\cos a}{2 \\cos(a/2)}| \\le 1$.\n    $\\cos^2 a \\le 4 \\cos^2(a/2) = 4 (\\frac{1+\\cos a}{2}) = 2 + 2 \\cos a$.\n    $\\cos^2 a - 2 \\cos a - 2 \\le 0$.\n    Let $u = \\cos a$. $u^2 - 2u - 2 \\le 0$.\n    Roots are $u = \\frac{2 \\pm \\sqrt{4 + 8}}{2} = 1 \\pm \\sqrt{3}$.\n    So $1-\\sqrt{3} \\le \\cos a \\le 1+\\sqrt{3}$.\n    Since $\\cos a \\le 1$, the maximum value is 1.\n\n    Check $\\cos a = 1$: $1 = 2 \\cos(a/2) \\cos(a/2 - b)$. If $a=0$, $1 = 2 \\cos(0) \\cos(b) = 2 \\cos b$.\n    $\\cos b = 1/2 \\implies b = \\pm \\pi/3$.\n    $\\cos(0 - \\pi/3) = \\cos(-\\pi/3) = 1/2$.\n    $\\cos 0 - \\cos(\\pi/3) = 1 - 1/2 = 1/2$. Matches.\n\nThe maximum value of $\\cos a$ is 1.\n\n\\boxed{1}",
+ "reasoning": "",
+ "n_stream_chunks": 2123,
+ "started_at": 1792673773.228133,
+ "latency_s": 48.17,
+ "time_to_first_token_s": 0.47
+}

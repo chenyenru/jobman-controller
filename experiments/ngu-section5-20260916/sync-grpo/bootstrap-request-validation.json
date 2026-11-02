@@ -1,0 +1,17 @@
+{
+  "at": 1789699191.573008,
+  "state": "BOOTSTRAP_REQUEST_HANDOFF_IMPLEMENTED_LOCAL_TESTS_PASSED",
+  "tests_passed": 9,
+  "source": "/home/rebecca/ngu-section5-20260916/sync-grpo/replacement_recovery_request.py",
+  "entrypoint": "/home/rebecca/ngu-section5-20260916/sync-grpo/stage_recovery_claim.py --run-id CLAIM --idle-evidence FILE --checkpoint-receipt FILE --manifest FILE --stage-bootstrap-request",
+  "launch_capability": "Stages request through existing fenced transport; does not install or dispatch",
+  "restrictions": [
+    "step12 only, matching current smoke gate",
+    "exact claim and live worker boot",
+    "refuse newer local optimizer progress",
+    "preserve differing existing request",
+    "no credentials or GCS copies"
+  ],
+  "live_validation": false,
+  "next_action": "Use only after a compatible recovery claim and resolved checkpoint authorization; step19-to-step12 rollback remains blocked"
+}

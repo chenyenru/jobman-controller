@@ -1,0 +1,33 @@
+{
+  "order": 2,
+  "label": "paper-step0000",
+  "purpose": "paper-eval",
+  "step": 0,
+  "checkpoint": {
+    "source": "base",
+    "path": "checkpoint/0/items",
+    "note": "Qwen/Qwen3-4B-Base pinned revision converted to MaxText on CPU with the pinned runtime (as the base AIME eval)"
+  },
+  "datasets": [
+    {
+      "name": "aime_2025_openinstruct",
+      "hf_id": "mnoukhov/aime_2025_openinstruct",
+      "revision": "c968739ed3b8d0f1f35c1612525ef1484f08b267",
+      "count": 30,
+      "sha256": "90610649ccd164761d94b9b31b33fecc824be8063aa6e9a9972e10ed04ec0f35"
+    },
+    {
+      "name": "brumo_2025_openinstruct",
+      "hf_id": "mnoukhov/brumo_2025_openinstruct",
+      "revision": "997f311ed7d30147c32ebd85f342b285b78b0b3b",
+      "count": 30,
+      "sha256": "48cdf9ccabc2661b60be7f13ce142c574e6da54882f74498fc10ccec4b08942e"
+    }
+  ],
+  "sampling": {
+    "n": 32,
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "protocol": "ngu-paper-eval-v1: arXiv 2609.13443 App. D.2 \u2014 trained checkpoints at T=1.0/top-p 1.0, base difficulty at T=0.7/top-p 0.8 pass@64; 32 samples (authors script eval_pass_at_k 32); 8192 response tokens"
+}

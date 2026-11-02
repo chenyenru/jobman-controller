@@ -1,0 +1,87 @@
+{
+  "resource_id": "east5-v5p32-extra-20260915:0",
+  "identity": {
+    "tpu_name": "rebecca-jobman-east5-v5p32-extra-202609-r8a10c1e2a8ddeab24d80",
+    "generation": 8,
+    "queue_name": "east5-v5p32-extra-20260915",
+    "config_hash": "6e7d517fec6b3b754dc623d579e11ab638ccd8fdcf18a121e06ca044617ac091",
+    "project": "vision-mix",
+    "zone": "us-east5-a",
+    "accelerator": "v5p-32"
+  },
+  "node": {
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/rebecca-jobman-east5-v5p32-extra-202609-r8a10c1e2a8ddeab24d80",
+    "acceleratorType": "v5p-32",
+    "state": "READY",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-17T04:14:09.247591302Z",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "networkEndpoints": [
+      {
+        "ipAddress": "10.202.0.52",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.62.44"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.49",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.33.8"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.51",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "8.234.59.104"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.50",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.162.171.139"
+        }
+      }
+    ],
+    "health": "HEALTHY",
+    "labels": {
+      "jobman-recovery": "8a10c1e2a8ddeab24d80"
+    },
+    "id": "3962211830541860990",
+    "networkConfig": {
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default",
+      "enableExternalIps": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "apiVersion": "V2_ALPHA1",
+    "shieldedInstanceConfig": {},
+    "acceleratorConfig": {
+      "type": "V5P",
+      "topology": "2x2x4"
+    },
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/rebecca-jobman-east5-v5p32-extra-202609-r8a10c1e2a8ddeab24d80"
+  },
+  "checked_at": 1789621182.398303,
+  "workers": 4,
+  "devices": 16,
+  "fsdp": 8,
+  "micro": 1,
+  "attention_batch_shards": 2
+}

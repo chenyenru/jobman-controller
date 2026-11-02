@@ -1,0 +1,11 @@
+[Unit]
+Description=Reconsider assigned TPU capacity and unfinished work after each 30-second pause
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=30s
+AccuracySec=5s
+Unit=jobman-fleet-dispatch.service
+
+[Install]
+WantedBy=timers.target

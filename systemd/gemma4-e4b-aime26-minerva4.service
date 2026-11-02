@@ -1,0 +1,13 @@
+[Unit]
+Description=Gemma-4-E4B it + pt AIME 2026 Minerva 4-shot (gemma4-e4b-aime26-minerva4-20261026; us-east5 v5p-32)
+
+[Service]
+WorkingDirectory=/home/rebecca/gemma4-e4b-aime26-minerva4-20261026
+ExecStart=/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/venv/bin/python -u /home/rebecca/gemma4-e4b-aime26-minerva4-20261026/code/supervisor.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-e4b-aime26-minerva4-20261026/supervisor.log
+StandardError=append:/home/rebecca/gemma4-e4b-aime26-minerva4-20261026/supervisor.log
+
+[Install]
+WantedBy=default.target

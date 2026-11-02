@@ -1,0 +1,41 @@
+{
+ "uid": "deepscaler-32065",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792688198.0332994,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "gateway_timeout",
+ "stop_reason": null,
+ "usage": null,
+ "id": "chatcmpl-59e318c9-4261-9984-893c-fec6c9dcfb3e",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "24"
+ },
+ "stream_error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
+ "content": "",
+ "reasoning": "We need to simplify $\\frac{1}{b^2 + c^2 - 3a^2} + \\frac{1}{a^2 + c^2 - 3b^2} + \\frac{1}{a^2 + b^2 - 3c^2}$ given $a + b + c = 3$ with $a, b, c$ nonzero real numbers.\n\nHmm, wait. Let's think. The classic problem: if $a + b + c = 0$, then $\\frac{1}{a^3+b^3+c^3 - 3abc}$ type problems. But here it's $a+b+c = 3$ and denominators like $b^2 + c^2 - 3a^2$.\n\nLet me try to manipulate. Since $a + b + c = 3$, we have $3a = a(a+b+c) = a^2 + ab + ac$. Hmm.\n\nActually, consider $b^2 + c^2 - 3a^2$. Let's write $3a^2 = a^2 (a+b+c) \\cdot \\frac{3a}{...}$? Hmm, that's not right dimensionally: $3a^2$ vs $a^2(a+b+c) = a^2 \\cdot 3 = 3a^2$. Oh wait! Since $a+b+c = 3$, we have $3a^2 = a^2(a+b+c)$? No: $a^2(a+b+c) = a^2 \\cdot 3 = 3a^2$. Yes! Dimensionally it works because $a+b+c = 3$ is a number.\n\nSo $b^2 + c^2 - 3a^2 = b^2 + c^2 - a^2(a+b+c) = b^2 + c^2 - a^3 - a^2b - a^2 c$.\n\nHmm, that gives cubes... Alternatively, $b^2 = \\frac{b^2(a+b+c)}{3} = \\frac{ab^2 + b^3 + b^2c}{3}$. Hmm.\n\nAlternative approach: Let's denote $S = a+b+c = 3$. Then\n\n$b^2 + c^2 - 3a^2 = (b^2 + c^2 + a^2) - 4a^2$? No, $b^2+c^2-3a^2 = (a^2+b^2+c^2) - 4a^2$. Hmm, that's true: $a^2 + b^2 + c^2 - 4a^2 = b^2 + c^2 - 3a^2$. Yes.\n\nHmm, but that doesn't immediately simplify.\n\nWait, maybe the problem intends $a+b+c = 0$? Let me reconsider. Actually there's a known problem: If $a + b + c = 0$, simplify $\\frac{1}{b^2+c^2 - a^2} + \\ldots$? Hmm.\n\nActually, I recall a known identity: If $a+b+c = 0$, then $\\frac{a^2+b^2+c^2}{2} = -(ab+bc+ca)$ and $a^3+b^3+c^3 = 3abc$. Hmm.\n\nBut the given condition is $a+b+c = 3$. Let's just try to compute with the constraint.\n\nLet me denote $x = b^2 + c^2 - 3a^2$, $y = a^2 + c^2 - 3b^2$, $z = a^2 + b^2 - 3c^2$.\n\nHmm, let's think about what the answer might be. Perhaps the answer is $-\\frac{3}{2}$ or something constant? Let's test with $a = b = c = 1$: Then each denominator: $1 + 1 - 3 = -1$. So sum $= -1 -1 -1 = -3$.\n\nTest with $a=1, b=1, c=1$: sum is $-3$.\n\nTest another point: $a = 2, b = 0.5, c = 0.5$: sum $= 3$. Denominators:\n- $b^2 + c^2 - 3a^2 = 0.25 + 0.25 - 12 = -11.5$.\n- $a^2 + c^2 - 3b^2 = 4 + 0.25 - 0.75 = 3.5$.\n- $a^2 + b^2 - 3c^2 = 4 + 0.25 - 0.75 = 3.5$.\nSum $= 1/(-11.5) + 1/3.5 + 1/3.5 = -0.0869565... + 0.571428... = 0.4844720...$. Hmm, that's not $-3$. So it's not constant? Let me double check: $-1/11.5 = -0.0869565$, $2/3.5 = 0.5714286$. Sum $= 0.484472$.\n\nHmm so it's not a constant. Maybe the answer involves $a, b, c$? But \"simplify\" suggests a nice closed form.\n\nHmm wait, maybe I misread: perhaps the condition is $a + b + c = 0$ and the expression is $\\frac{1}{b^2+c^2-a^2} + \\frac{1}{a^2+c^2-b^2} + \\frac{1}{a^2+b^2-c^2}$? There's a known problem: With $a+b+c=0$, compute $\\frac{a^2+b^2+c^2}{...}$ hmm.\n\nActually, there's a known problem from an olympiad: Let $a+b+c = 0$, find $\\frac{1}{b^2+c^2-a^2} + \\frac{1}{c^2+a^2-b^2} + \\frac{1}{a^2+b^2-c^2}$. With $a+b+c=0$: $b^2 + c^2 - a^2 = b^2+c^2-(b+c)^2 = -2bc$. So expression becomes $-\\frac{1}{2}(\\frac{1}{ab} + \\frac{1}{bc} + \\frac{1}{ca}) = -\\frac{1}{2}\\cdot\\frac{a+b+c}{abc} = 0$. So the answer is 0. Hmm interesting.\n\nBut here we have $a+b+c = 3$ and coefficients $3a^2$ etc. Note: if $a+b+c = 3$, then $3a^2 = a^2(a+b+c)$. Hmm, but also we can write $b^2 + c^2 - 3a^2 = b^2 + c^2 - a^2 - 2a^2$. Hmm.\n\nAlternatively, maybe we can factor: $b^2 + c^2 - 3a^2 = (b+c)^2 - 2bc - 3a^2 = (3-a)^2 - 2bc - 3a^2 = 9 - 6a + a^2 - 2bc - 3a^2 = 9 - 6a - 2a^2 - 2bc$.\n\nHmm, $= -2(a^2 + ab + ac + bc - \\ldots)$? Let's compute $a^2 + ab + ac + bc = a(a+b+c) + bc = 3a + bc$. Hmm.\n\nSo $9 - 6a - 2a^2 - 2bc = 9 - 2(a^2 + 3a + bc)$. Hmm.\n\nAlternatively, note $(a+b)(a+c) = a^2 + ab + ac + bc = 3a + bc$. And $(b+c)^2 = 9 - 6a + a^2$.\n\nHmm, let's try to factor $b^2 + c^2 - 3a^2$ using the constraint. Since $b + c = 3 - a$:\n\n$b^2 + c^2 - 3a^2 = (b+c)^2 - 2bc - 3a^2 = (3-a)^2 - 2bc - 3a^2 = 9 - 6a - 2a^2 - 2bc$.\n\nAlso, $bc = ?$ in terms of... hmm, we can't eliminate both.\n\nLet's try: $9 - 6a - 2a^2 - 2bc = -2(a^2 + 3a + bc - 4.5)$. Hmm, $a^2 + 3a + bc = a^2 + a(a+b+c) + bc = 2a^2 + ab + ac + bc = (a+b)(a+c) + a^2$? Let's check: $(a+b)(a+c) = a^2 + ab + ac + bc$. So $a^2 + 3a + bc = a^2 + a^2 + ab + ac + bc = 2a^2 + ab + ac + bc = a^2 + (a+b)(a+c)$.\n\nHmm, so $b^2+c^2-3a^2 = 9 - 2(2a^2 + ab+ac+bc) = 9 - 2a^2 - 2(a+b)(a+c)$.\n\nAlternatively, think of it as: $b^2 + c^2 - 3a^2 = (b+c-?)(...)$? \n\nLet me think again. Perhaps the answer is",
+ "n_stream_chunks": 2038,
+ "started_at": 1792686996.7804484,
+ "latency_s": 1201.25,
+ "time_to_first_token_s": 11.34
+}

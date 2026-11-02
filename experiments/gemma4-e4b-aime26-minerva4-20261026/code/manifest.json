@@ -1,0 +1,185 @@
+{
+ "backend_by_accelerator": {
+  "v5p-32": "torchtpu",
+  "v5p-64": "torchtpu"
+ },
+ "capacity": {
+  "non_pool_accelerators": [],
+  "pause_at_launch": {},
+  "pool_accelerators": [
+   "v5p-32"
+  ],
+  "pool_run": "AIMEM",
+  "region": "us-east5",
+  "us_east5_unowned_ok": [],
+  "zones": [
+   "us-east5-a",
+   "us-east5-b",
+   "us-east5-c"
+  ]
+ },
+ "code": {
+  "aime_score.py": "a454c4d652b14bf9a41aab10f1d416d32fc53654077f715d6de1f97d524f0d97",
+  "host_setup.sh": "29aa4f1dc0d9dc1650b607f58905826c4a237aea6f77fc049bccb45565c2906c",
+  "lmeval_minerva_utils.py": "e6b10f05b1990d3e82a4414bbf8c04a9f6b7e029c00dfe336a040ecf78acdab0",
+  "minerva4_examples.json": "1045367ed641f3d11830dd771e9429a0f58f9e583fb57686787df4101ba2bdf0",
+  "problems.jsonl": "bb8edac77f1c4e7241fd0155a4b0f6bf50dc19dbd16274ce1bbee1280260d1cc",
+  "runner.py": "e6e0bbfd6cc530fb736bb0a89094ece6bf44ef9088c3d910a9fcbee120bce0c7",
+  "tracked.py": "f9f3a7c7fec6af7d523f3fcef0b216b1a6a01f79026891fed317393da353435d"
+ },
+ "created": "2026-10-26",
+ "dataset": {
+  "file": "data/train-00000-of-00001.parquet",
+  "local": "problems.jsonl (problem_idx, answer, problem; sorted by problem_idx)",
+  "parquet_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+  "problems": 30,
+  "repo": "MathArena/aime_2026",
+  "revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+  "split": "train"
+ },
+ "decided": {
+  "baselines": "zero-shot runs: it avg@16 0.485 (gemma4-e4b-it-aime26-repro-20261025, MathArena prompt + chat template + thinking); pt 0.000 (IT chat template) / 0.002 (zero-shot completion) (gemma4-e4b-base-aime26-20261026)",
+  "capacity": "us-east5 v5p-32 held from the distillation; hosts split it/pt; host Gemma files removed at the end",
+  "held_fixed": "problems, n=16, sampling (temperature 1.0 / top_p 0.95 / top_k 64), 32,768-token budget, engine, primary extraction; identical prompt tokens for both models",
+  "note": "Minerva 4-shot is a reconstruction of the Gemma 3 report's \"MATH 4-shot CoT\" setting (Google publishes no exemplars); harness decoding is greedy, this run keeps the AIME runs' sampling; the it model gets no chat template or thinking here",
+  "task": "user 2026-10-26: \"do Minerva 4 MATH examples on pt and it\" (after: Gemma 3 report Table 19 lists pre-trained MATH as 4-shot CoT; lm-evaluation-harness minerva_math is the public 4-shot Minerva prompt)"
+ },
+ "decoding": {
+  "max_new_tokens": 32768,
+  "min_p": 0.0,
+  "n": 16,
+  "seed_rule": "engine seed 1; no per-request seeds",
+  "source": "identical to the IT run (Gemma 4 model card best practices; the pre-trained generation_config.json has the same values)",
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "engine": {
+  "backend": "vllm-torchtpu",
+  "hbm_utilization": 0.85,
+  "layouts": {
+   "v5p-32": {
+    "chips_per_part": 4,
+    "parts": 4,
+    "split": true,
+    "tp": 1
+   },
+   "v5p-64": {
+    "chips_per_part": 4,
+    "parts": 8,
+    "split": true,
+    "tp": 1
+   }
+  },
+  "max_model_len": 34816,
+  "max_num_batched_tokens": 16384,
+  "max_num_seqs": 128,
+  "precision": "bfloat16 (model dtype)",
+  "prefix_caching": true,
+  "seed": 1,
+  "shard_cache_gib": 0
+ },
+ "engine_env": {},
+ "jobman_experiment": "gemma4-e4b-aime26-minerva4-20261026",
+ "model": {
+  "revision": "it@ee0ef6023621cff504d758262d4e04895a5af4a2+pt@411aa17b749aa952df1359d2dcea73917a544d9a"
+ },
+ "models": {
+  "it": {
+   "bytes": 16024822159,
+   "files": {
+    "README.md": "b21e4f69614ccd77baa2f3797d05311040dee07b989cb9f0d25111aa4b605b2c",
+    "chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "config.json": "33b10c02df3c2e8536cf323d29d53262aaa2f4d11dbe19bc729373fbe90295d4",
+    "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+    "model.safetensors": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+    "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+    "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+   },
+   "local_name": "gemma-4-E4B-it-ee0ef6023621",
+   "repo": "google/gemma-4-E4B-it",
+   "revision": "ee0ef6023621cff504d758262d4e04895a5af4a2"
+  },
+  "pt": {
+   "bytes": 16024801620,
+   "files": {
+    "README.md": "23ba22e9aadcf727659e511de593c6d365d87fc0f3a66dd297769aef591f5d38",
+    "config.json": "f27a045f32c39fb9cd930204920de6b0962810cf09929a8810901ffaec780f20",
+    "generation_config.json": "de16fa1d777387d5fe6df54a9565d9c0f1213f7b31f2a2cf44805e27686d9c7c",
+    "model.safetensors": "43fb96cec3045b72852c787540300dc5b258634b7a025f7c80355ac0788b9651",
+    "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+    "tokenizer.json": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6",
+    "tokenizer_config.json": "6a9383197f000d2723684efd2210f5bf217bc29fa2cf360ae1574201b47af060"
+   },
+   "local_name": "gemma-4-E4B-411aa17b749a",
+   "repo": "google/gemma-4-E4B",
+   "revision": "411aa17b749aa952df1359d2dcea73917a544d9a"
+  }
+ },
+ "outputs": {
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-e4b-aime26-minerva4-20261026",
+  "hf": "never",
+  "run_dir": "/home/rebecca/gemma4-e4b-aime26-minerva4-20261026"
+ },
+ "protocol": {
+  "bos_token_id": 2,
+  "chat_template": null,
+  "decode_text": "skip_special_tokens=False",
+  "extraction": "primary (changed 2026-10-26 03:20 after inspect-it, before any production result: the it model ends with the Minerva line and never writes \\boxed{}; 0/32 boxed vs 20/32 by the line): lm-evaluation-harness minerva_math get_unnormalized_answer (verbatim) parsed as an integer 0..999 with the aime_score rule; secondary: last balanced \\boxed{} (the earlier AIME runs' extraction) and a strict regex of the Minerva line",
+  "fewshot": {
+   "file": "minerva4_examples.json",
+   "harness_utils_sha256": "e6b10f05b1990d3e82a4414bbf8c04a9f6b7e029c00dfe336a040ecf78acdab0",
+   "source": "EleutherAI/lm-evaluation-harness @ d6de816 lm_eval/tasks/minerva_math/utils.py (list_fewshot_samples, doc_to_text) + lm_eval/config/task.py defaults target_delimiter \" \", fewshot_delimiter \"\\n\\n\"; until [\"Problem:\"]"
+  },
+  "metric": "avg@16 per model (primary); maj@16, pass@16, avg@4/8, truncation, parse failures",
+  "prompt": "<bos> + join(\"\\n\\n\", [\"Problem:\\n\" + ex.problem + \"\\n\\nSolution: \" + ex.solution for the 4 examples]) + \"\\n\\n\" + \"Problem:\\n\" + aime_problem + \"\\n\\nSolution:\"; plain text, identical tokens for it and pt; no MathArena instruction",
+  "system_prompt": null,
+  "tools": "none",
+  "variants": {
+   "minerva4": {
+    "stop": [
+     "Problem:"
+    ],
+    "stop_token_ids": [
+     1,
+     106,
+     50
+    ]
+   }
+  }
+ },
+ "runtime": {
+  "extra_packages": [
+   "huggingface_hub[hf_transfer]",
+   "numpy"
+  ],
+  "python": "3.12.14 (uv)",
+  "torch_backend": "cpu",
+  "tpu_inference": "0.31.0",
+  "vllm_tpu": "0.31.0"
+ },
+ "runtime_torchtpu": {
+  "extra_packages": [
+   "huggingface_hub",
+   "numpy"
+  ],
+  "host_prereqs": [
+   "loginctl enable-linger rebecca",
+   "mkdir -p /dev/shm/torch_tpu_cache/default"
+  ],
+  "jax": "0.11.2",
+  "libtpu": "0.0.50",
+  "python": "3.12.14 (uv)",
+  "torch": "2.13.0",
+  "torch_tpu": "0.2.0",
+  "vllm_torchtpu": "0.29.0",
+  "vllm_torchtpu_core": "0.29.0"
+ },
+ "schema": "gemma4-aime26-repro-manifest-v1",
+ "version": 1,
+ "wandb": {
+  "entity": "yec01764",
+  "project": "gemma4-aime26-repro"
+ }
+}

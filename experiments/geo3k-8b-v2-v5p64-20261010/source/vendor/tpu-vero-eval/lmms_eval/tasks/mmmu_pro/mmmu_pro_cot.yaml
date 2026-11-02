@@ -1,0 +1,13 @@
+group: mmmu_pro_cot
+task:
+- mmmu_pro_vision_cot
+# - mmmu_pro_composite # removing composite task in formal MMMU-Pro evaluation
+- mmmu_pro_standard_cot
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nThink step by step before answering."
+
+generation_kwargs:
+  max_new_tokens: 16384

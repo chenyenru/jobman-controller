@@ -1,0 +1,57 @@
+{
+  "status": "cpu-tests-passed",
+  "recorded_at": "2026-09-16T06:04:01.880527+00:00",
+  "distinct_tests_passed": 19,
+  "additional_final_transfer_rerun_passed": 1,
+  "runtime": {
+    "jax": "0.11.0",
+    "jaxlib": "0.11.0",
+    "flax": "0.12.8",
+    "optax": "0.2.6",
+    "devices": "8 logical CPU devices"
+  },
+  "source_sha256": {
+    "host_offload.py": "acd110c38ea3ef37140b1499c23f1d42ef0478fe4ad65dfb165abb03e43b923b",
+    "memory_diagnostic.py": "7b0e552c835b09aa5f3e53688673fe52e3669538fdfe4edab7591ab9d6d5e0dd",
+    "runtime_patch.py": "68ff466b3ea5caa8178ac6fa8bfc0076fe06162919d64d54ff804c8eda8c5164",
+    "run_nonpathways.sh": "b42effb931ad7c5dc67286ac60fad76c99758958dc86d071c8eac5d3077d0990",
+    "launch_gemma_host_smoke.py": "bce387a3992055f145b936b9056b0e82eef84de392d256dd69f95edcb33bd0e5",
+    "launch_gemma_v6e8_smoke.py": "91d89c9efc4782a13a94676eaa6b04f610064b740e1fa1f560a6534b7c5cfd8f",
+    "test_host_offload.py": "0575d96fdd6e02339f5a1ca3344504de1902113e212003a873b38e3fec31180a"
+  },
+  "upstream_sha256": {
+    "upstream/tunix/sft/peft_trainer.py": "bd623926467498c1990c53916445f3026cb336cdbe93ab6c585df9f16c73c613",
+    "upstream/tunix/sft/utils.py": "6ad3af9ef8daf1c604e526898d62a9e867e8b175385dcc46a5095448c47ecb59",
+    "upstream/tunix/rl/rl_cluster.py": "c27b6d98b9e61fd010dc7ac3d5ba2ea95fa5ac390bfbed4fa185112a37f4b227"
+  },
+  "tunix_revision": "c4ec573d29e4c3a3955b348256d464b119c8a6d1",
+  "coverage": [
+    "original pinned numerical core parity",
+    "FP32/BF16",
+    "weighted/unweighted/auxiliary loss",
+    "accumulation and direct updates",
+    "CPU optimizer and accumulator placement",
+    "actor gradient/weight sharding",
+    "Adam moments, clipping, weight decay, learning-rate schedule and step counters",
+    "Orbax state restore and next-update parity",
+    "RAM/multi-host guards",
+    "patch idempotence/source guards",
+    "opt-out behavior",
+    "mocked tracked launcher/shell syntax"
+  ],
+  "limitations": [
+    "No full-model TPU smoke",
+    "CPU core harness excludes serving and remote runtime setup",
+    "HBM fit, full-model RAM use, throughput and generated-text/reward correctness unverified"
+  ],
+  "tpu_smoke": {
+    "status": "not-launched",
+    "reason": "Both READY v6e-8 resources remain owned by the Gemma backend diagnostic",
+    "evidence": "capacity.json"
+  },
+  "logs": [
+    "tests.log",
+    "patch-tests.log",
+    "final-transfer-test.log"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-39530",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792692585.7026172,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 124,
+  "total_tokens": 544,
+  "completion_tokens": 420,
+  "completion_tokens_details": {
+   "reasoning_tokens": 142
+  }
+ },
+ "id": "chatcmpl-c7c66b62-ed27-9948-b153-b46b281663b4",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "24"
+ },
+ "content": "# Setting Up the Problem\n\n**Step 1: Find the number of quarters.**\n\nThe quarters are worth $10.00 total, and each quarter is worth $0.25:\n$$\\frac{\\$10.00}{\\$0.25} = 40 \\text{ quarters}$$\n\n**Step 2: Find the number of nickels.**\n\nThe nickels are worth $10.00 total, and each nickel is worth $0.05:\n$$\\frac{\\$10.00}{\\$0.05} = 200 \\text{ nickels}$$\n\n**Step 3: Find the number of pennies.**\n\nThe pennies are worth $10.00 total, and each penny is worth $0.01:\n$$\\frac{\\$10.00}{\\$0.01} = 1000 \\text{ pennies}$$\n\n**Step 4: Find the total number of coins.**\n\n$$40 + 200 + 1000 = 1240 \\text{ coins}$$\n\n**Step 5: Calculate the probability of choosing a quarter.**\n\n$$P(\\text{quarter}) = \\frac{40}{1240} = \\frac{1}{31}$$\n\nThe probability that Judith randomly chooses a quarter is:\n\n$$\\boxed{\\dfrac{1}{31}}$$",
+ "reasoning": "Let me work through this problem.\n\nValue of quarters = $10.00, so number of quarters = 10.00 / 0.25 = 40 quarters.\nValue of nickels = $10.00, so number of nickels = 10.00 / 0.05 = 200 nickels.\nValue of pennies = $10.00, so number of pennies = 10.00 / 0.01 = 1000 pennies.\n\nTotal coins = 40 + 200 + 1000 = 1240.\n\nProbability of choosing a quarter = 40/1240 = 4/124 = 2/62 = 1/31.",
+ "n_stream_chunks": 403,
+ "started_at": 1792692516.7339919,
+ "latency_s": 68.97,
+ "time_to_first_token_s": 2.2
+}

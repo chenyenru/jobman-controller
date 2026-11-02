@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-20975",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792678380.3260336,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 78,
+  "total_tokens": 1131,
+  "completion_tokens": 1053,
+  "completion_tokens_details": {
+   "reasoning_tokens": 565
+  }
+ },
+ "id": "chatcmpl-4a4cca13-4ee5-9db1-a257-92915d45543a",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "56"
+ },
+ "content": "## Setting Up Coordinates\n\nPlace the prism with:\n- $A = (0, 0, 0)$\n- $B = (1, 0, 0)$, $D = (0, 2, 0)$, so $C = (1, 2, 0)$  \n- $E = (0, 0, 3)$, so $G = (1, 2, 3)$\n\n## Computing the Vectors\n\nThe angle $\\angle GAC$ is at vertex $A$ between:\n$$\\vec{AG} = (1, 2, 3), \\qquad \\vec{AC} = (1, 2, 0)$$\n\n**Lengths:**\n$$|\\vec{AG}| = \\sqrt{1 + 4 + 9} = \\sqrt{14}, \\qquad |\\vec{AC}| = \\sqrt{1 + 4} = \\sqrt{5}$$\n\n## Finding the Sine via Cross Product\n\n$$\\vec{AG} \\times \\vec{AC} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 1 & 2 & 3 \\\\ 1 & 2 & 0 \\end{vmatrix} = (2\\cdot 0 - 3\\cdot 2)\\mathbf{i} - (1\\cdot 0 - 3\\cdot 1)\\mathbf{j} + (1\\cdot 2 - 2\\cdot 1)\\mathbf{k} = (-6, 3, 0)$$\n\n$$|\\vec{AG} \\times \\vec{AC}| = \\sqrt{36 + 9} = \\sqrt{45} = 3\\sqrt{5}$$\n\n## Computing the Sine\n\n$$\\sin \\angle GAC = \\frac{|\\vec{AG} \\times \\vec{AC}|}{|\\vec{AG}|\\,|\\vec{AC}|} = \\frac{3\\sqrt{5}}{\\sqrt{14}\\cdot\\sqrt{5}} = \\frac{3}{\\sqrt{14}}$$\n\nRationalizing:\n\n$$\\sin \\angle GAC = \\boxed{\\dfrac{3\\sqrt{14}}{14}}$$",
+ "reasoning": "We have a rectangular prism $ABCDEFGH$ with $AB = CD = EF = GH = 1$, $AD = BC = EH = FG = 2$, and $AE = BF = CG = DH = 3$.\n\nStandard labeling: $ABCD$ is the bottom face, $EFGH$ is the top face, with $A$ above $E$, etc. Actually typically $ABCD$ bottom, $EFGH$ top with $E$ above $A$.\n\nLet me set coordinates: $A = (0, 0, 0)$, $B = (1, 0, 0)$, $D = (0, 2, 0)$, $C = (1, 2, 0)$, $E = (0, 0, 3)$, $F = (1, 0, 3)$, $G = (1, 2, 3)$, $H = (0, 2, 3)$.\n\nWe need $\\sin \\angle GAC$.\n\nVector $AG = (1, 2, 3)$, vector $AC = (1, 2, 0)$.\n\n$|AG| = \\sqrt{1 + 4 + 9} = \\sqrt{14}$.\n$|AC| = \\sqrt{1 + 4} = \\sqrt{5}$.\n\nDot product: $1 + 4 + 0 = 5$.\n\nCross product: $AG \\times AC = \\begin{vmatrix} i & j & k \\\\ 1 & 2 & 3 \\\\ 1 & 2 & 0 \\end{vmatrix} = i(2\\cdot 0 - 3\\cdot 2) - j(1\\cdot 0 - 3\\cdot 1) + k(1\\cdot 2 - 2\\cdot 1) = i(-6) - j(-3) + k(0) = (-6, 3, 0)$.\n\nMagnitude of cross product: $\\sqrt{36 + 9} = \\sqrt{45} = 3\\sqrt{5}$.\n\n$\\sin \\angle GAC = \\frac{|AG \\times AC|}{|AG||AC|} = \\frac{3\\sqrt{5}}{\\sqrt{14}\\sqrt{5}} = \\frac{3}{\\sqrt{14}} = \\frac{3\\sqrt{14}}{14}$.\n\nSo $\\sin \\angle GAC = \\frac{3\\sqrt{14}}{14}$.\n\nThis matches the known AMC/AIME problem answer: $\\frac{3\\sqrt{14}}{14}$.",
+ "n_stream_chunks": 1005,
+ "started_at": 1792678264.567262,
+ "latency_s": 115.76,
+ "time_to_first_token_s": 5.2
+}

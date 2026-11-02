@@ -1,0 +1,117 @@
+{
+  "freshness": [
+    {
+      "age_seconds": 1.9,
+      "freshness": "fresh",
+      "max_age_seconds": 120,
+      "observed_at": 1789458939.322986,
+      "reason": "Exact TPU API observation",
+      "source": "Cloud inventory"
+    },
+    {
+      "age_seconds": 1.9,
+      "freshness": "fresh",
+      "max_age_seconds": 120,
+      "observed_at": 1789458939.3507054,
+      "reason": "Worker probe failed: Worker probe in progress or did not complete.",
+      "source": "Worker devices"
+    },
+    {
+      "age_seconds": null,
+      "freshness": "unknown",
+      "max_age_seconds": 300,
+      "observed_at": null,
+      "reason": "No matching dispatcher observation",
+      "source": "Dispatcher"
+    }
+  ],
+  "generated_at": 1789458941.269146,
+  "limitations": [
+    "Refresh inspection reads controller records. Verify TPU now performs an explicit read-only worker check.",
+    "Log timestamps and W&B links do not prove current device activity.",
+    "No log tail has been captured for this TPU's matching workload yet"
+  ],
+  "logs": [],
+  "resource": {
+    "accelerator": "v6e-32",
+    "assignment_identity": {
+      "accelerator": "v6e-32",
+      "config_hash": "bf02e795f76d32c3dbf83bb98aaf056b542ea1f87a1cda7052270981ef822632",
+      "generation": 0,
+      "project": "vision-mix",
+      "queue_name": "us-central1-b-v6e32-five-20260915",
+      "tpu_name": "rebecca-jobman-us-central1-b-v6e32-five-20260915-2",
+      "zone": "us-central1-b"
+    },
+    "attempt_count": null,
+    "autostart_adapter": null,
+    "autostart_freshness": "unknown",
+    "autostart_observed_at": null,
+    "autostart_reason": "No matching dispatcher observation",
+    "autostart_state": "UNKNOWN",
+    "availability": {
+      "can_assign": false,
+      "evidence_source": "worker-observer",
+      "freshness": "fresh",
+      "label": "Needs verification",
+      "observed_at": 1789458939.3507054,
+      "reason": "Worker probe failed: Worker probe in progress or did not complete.",
+      "state": "UNKNOWN"
+    },
+    "cloud_error": null,
+    "cloud_freshness": "fresh",
+    "cloud_observed_at": 1789458939.322986,
+    "cloud_state": "READY",
+    "generation": 0,
+    "job_id": null,
+    "job_status": null,
+    "jobman_state": "PROVISIONING",
+    "jobman_updated_at": 1789450619.7786875,
+    "mismatch": null,
+    "queue": "us-central1-b-v6e32-five-20260915",
+    "queued_resource_state": "UNKNOWN",
+    "region": "us-central1",
+    "reservation": {
+      "confirmed": true,
+      "experiment_id": null,
+      "job_id": null,
+      "kind": "NONE",
+      "label": "Unreserved",
+      "run_id": null
+    },
+    "resource_id": "us-central1-b-v6e32-five-20260915:1",
+    "slot": 1,
+    "task_name": null,
+    "tpu_name": "rebecca-jobman-us-central1-b-v6e32-five-20260915-2",
+    "verified_idle": false,
+    "vm_state": "READY",
+    "worker_observation": {
+      "freshness": "fresh",
+      "observed_at": 1789458939.3507054,
+      "reason": "Worker probe failed: Worker probe in progress or did not complete.",
+      "source": "worker-observer",
+      "state": "UNKNOWN",
+      "workers_expected": null,
+      "workers_observed": 0
+    },
+    "workload_activity": {
+      "label": "Work activity unverified",
+      "last_change_at": null,
+      "observed_at": 1789458939.3507054,
+      "progress_delta": null,
+      "reason": "Worker probe failed: Worker probe in progress or did not complete.",
+      "state": "UNVERIFIED",
+      "window_seconds": 300
+    },
+    "zone": "us-central1-b"
+  },
+  "runs": [],
+  "verification": {
+    "error": "Existing SSH trust for TPU worker 0 is missing; verification will not repair it.",
+    "observed_at": 1789458926.2814517,
+    "resource_id": "us-central1-b-v6e32-five-20260915:1",
+    "workers_expected": 8,
+    "workers_observed": 0
+  },
+  "wandb_urls": []
+}

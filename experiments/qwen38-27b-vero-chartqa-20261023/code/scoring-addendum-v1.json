@@ -1,0 +1,13 @@
+{
+ "schema": "qwen38-vero-chartqa-scoring-addendum-v1",
+ "applies_to_manifest_sha256": "c8f7c2be1ab0190af876c3c61c7212a356c50b61069f88f90dd5c0e43b149f68",
+ "decided": {
+  "date": "2026-10-24",
+  "choice": "Keep Vero + add lenient"
+ },
+ "primary": "Vero chartqa_reasoning strict (manifest v1 metric, unchanged): relaxed_overall / human / augmented",
+ "secondary": "lenient (labeled, never pooled with Vero numbers): correct if Vero strict is correct, or relaxed_correctness accepts the extracted answer's first line or first word (markdown ** __ removed, trailing '.' stripped)",
+ "reason": "Qwen3.8 wraps correct answers in prose; on the first 48 docs 11 of 16 Vero misses had the correct first word (32/48 strict, 43/48 lenient)",
+ "score_py_sha256": "c4b8f612aa203433a32174a43e9cbb60d3a72e016cf512b40d1c424930a16a2e",
+ "generations_unchanged": true
+}

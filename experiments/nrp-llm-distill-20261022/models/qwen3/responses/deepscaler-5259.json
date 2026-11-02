@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-5259",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792672985.4694352,
+ "manifest_sha256": "08e1b7b835cd4ff4a57682a34cf02e531f9cd9728c81a3a064c54cf27b8ad529",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 87,
+  "total_tokens": 196,
+  "completion_tokens": 109,
+  "completion_tokens_details": {
+   "reasoning_tokens": 61
+  }
+ },
+ "id": "chatcmpl-8f3f0569-a9cd-91ae-9c0a-0f77580be406",
+ "model": "Qwen/Qwen3.8-Flash-Next-FP8",
+ "system_fingerprint": "vllm-0.30.0-tp4-ep-193e1c38",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "1"
+ },
+ "content": "\n\n\\(9+9+9=27\\), so \\(3n=27\\). Dividing both sides by 3 gives \\(n=9\\).\n\n\\[\n\\boxed{9}\n\\]",
+ "reasoning": "We need answer simple math. We called. Now final concise with step-by-step maybe. Problem: If 3n=9+9+9, what is n? RHS 27. 3n=27 => n=9. Need boxed. Ensure no extra? Final.\n",
+ "n_stream_chunks": 108,
+ "started_at": 1792672979.1330729,
+ "latency_s": 6.34,
+ "time_to_first_token_s": 0.44
+}

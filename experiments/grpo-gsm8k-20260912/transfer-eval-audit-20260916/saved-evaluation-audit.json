@@ -1,0 +1,116 @@
+{
+  "gemma-base-math": {
+    "checks_passed": [
+      "manifest hash",
+      "all 500 row indices",
+      "per-row protocol",
+      "rendered prompt hash",
+      "question/gold dataset alignment",
+      "completion length",
+      "stop exclusion",
+      "truncation length",
+      "tokenizer hash",
+      "summary recount"
+    ],
+    "counts": {
+      "correct": 38,
+      "extraction_failures": 363,
+      "truncated": 204,
+      "repeated_character_40": 2,
+      "contains_old_less_than_corruption": 0,
+      "echoed_instruction": 372,
+      "contains_new_turn_token_105": 249,
+      "identical_line_at_least_5_times": 134
+    },
+    "special_tokens_in_completions": {
+      "<|turn>": 317
+    },
+    "first_four": [
+      {
+        "index": 0,
+        "correct": false,
+        "extraction_failed": true,
+        "finish_reason": "stop"
+      },
+      {
+        "index": 1,
+        "correct": false,
+        "extraction_failed": true,
+        "finish_reason": "stop"
+      },
+      {
+        "index": 2,
+        "correct": true,
+        "extraction_failed": false,
+        "finish_reason": "length"
+      },
+      {
+        "index": 3,
+        "correct": false,
+        "extraction_failed": false,
+        "finish_reason": "length"
+      }
+    ],
+    "provenance_gaps": [
+      "source_hashes lacks actual vLLM adapter and TPU inference code",
+      "scoring_worker_sha256 identifies unused helper; actual scoring is inline in controller.py",
+      "kvcache_source_sha256 inherited from original OfflineEngine manifest"
+    ]
+  },
+  "gemma-sft-math": {
+    "checks_passed": [
+      "manifest hash",
+      "all 500 row indices",
+      "per-row protocol",
+      "rendered prompt hash",
+      "question/gold dataset alignment",
+      "completion length",
+      "stop exclusion",
+      "truncation length",
+      "tokenizer hash",
+      "summary recount"
+    ],
+    "counts": {
+      "correct": 208,
+      "extraction_failures": 12,
+      "truncated": 73,
+      "repeated_character_40": 3,
+      "contains_old_less_than_corruption": 0,
+      "echoed_instruction": 0,
+      "contains_new_turn_token_105": 0,
+      "identical_line_at_least_5_times": 48
+    },
+    "special_tokens_in_completions": {},
+    "first_four": [
+      {
+        "index": 0,
+        "correct": true,
+        "extraction_failed": false,
+        "finish_reason": "stop"
+      },
+      {
+        "index": 1,
+        "correct": false,
+        "extraction_failed": false,
+        "finish_reason": "length"
+      },
+      {
+        "index": 2,
+        "correct": true,
+        "extraction_failed": false,
+        "finish_reason": "stop"
+      },
+      {
+        "index": 3,
+        "correct": true,
+        "extraction_failed": false,
+        "finish_reason": "stop"
+      }
+    ],
+    "provenance_gaps": [
+      "source_hashes lacks actual vLLM adapter and TPU inference code",
+      "scoring_worker_sha256 identifies unused helper; actual scoring is inline in controller.py",
+      "kvcache_source_sha256 inherited from original OfflineEngine manifest"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Observe and recover externally launched OLMo seed-0 inference
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Unit=jobman-inference-recovery.service
+
+[Install]
+WantedBy=timers.target

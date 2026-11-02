@@ -1,0 +1,217 @@
+{
+ "controller": {
+  "code_sha": "3a8df255c0a25529",
+  "pid": 3646737,
+  "started_at": 1792739508.439357
+ },
+ "at": 1793053724.3232615,
+ "experiment": "gemma4-rlzero-beta0-gsm8k-eval-20261023",
+ "lifecycle": "COMPLETED",
+ "manifest": "/home/rebecca/repo/sft-rl-code-rlzero-beta0-gsm8k-eval/experiments/gemma4-26b-a4b/rlzero-beta0-gsm8k-eval/eval/manifest-v2.json",
+ "manifest_sha256": "863a2b36556cd512aed86c94968033f1c2300635aa36bfa8403cc0a4995aade4",
+ "bundle_key": "5db0836036ed085f",
+ "phase": "COMPLETED",
+ "progress": {
+  "completed": 3138,
+  "total": 3138,
+  "unit": "scored predictions (GSM8K x2 prompt variants + MATH-500 RL prompt)",
+  "by_dataset": {
+   "gsm8k-rlprompt": {
+    "completed": 1319,
+    "total": 1319,
+    "correct": 1150,
+    "truncated": 16
+   },
+   "gsm8k-standard": {
+    "completed": 1319,
+    "total": 1319,
+    "correct": 548,
+    "truncated": 413
+   },
+   "math500-rlprompt": {
+    "completed": 500,
+    "total": 500,
+    "correct": 281,
+    "truncated": 60
+   }
+  }
+ },
+ "wanted": [],
+ "placements": [],
+ "pool": {
+  "member": true,
+  "note": "not waiting (lifecycle COMPLETED, wanted 0)",
+  "skip": {}
+ },
+ "capacity": {},
+ "labels": {
+  "rlzero-beta0-r1-step233": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "rlprompt": {
+     "passed": true,
+     "at": 1792730777.3940108,
+     "problems": []
+    },
+    "math500rl": {
+     "passed": true,
+     "at": 1792743780.9710767,
+     "problems": []
+    },
+    "standard": {
+     "passed": true,
+     "at": 1792744142.7987688,
+     "problems": []
+    }
+   },
+   "done_units": 393,
+   "total_units": 393,
+   "counts": {
+    "gsm8k-rlprompt": {
+     "total": 1319,
+     "correct": 1150,
+     "accuracy": 0.8719,
+     "truncated": 16,
+     "extraction_failures": 0,
+     "methods": {
+      "hash": 0,
+      "boxed": 3,
+      "last_number": 1316,
+      "answer_tag": 0,
+      "text": 0,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 1303,
+     "answer_tag_correct": 1150,
+     "repetition": 12,
+     "length": {
+      "mean": 330.0,
+      "median": 246,
+      "p95": 465.1999999999998,
+      "max": 6144
+     }
+    },
+    "gsm8k-standard": {
+     "total": 1319,
+     "correct": 548,
+     "accuracy": 0.4155,
+     "truncated": 413,
+     "extraction_failures": 0,
+     "methods": {
+      "hash": 13,
+      "boxed": 243,
+      "last_number": 1063,
+      "answer_tag": 0,
+      "text": 0,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 0,
+     "answer_tag_correct": 0,
+     "repetition": 341,
+     "length": {
+      "mean": 2111.1,
+      "median": 345,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    },
+    "math500-rlprompt": {
+     "total": 500,
+     "correct": 281,
+     "accuracy": 0.562,
+     "truncated": 60,
+     "extraction_failures": 12,
+     "methods": {
+      "hash": 0,
+      "boxed": 0,
+      "last_number": 0,
+      "answer_tag": 440,
+      "text": 60,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 439,
+     "answer_tag_correct": 280,
+     "repetition": 58,
+     "length": {
+      "mean": 1218.1,
+      "median": 494.5,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    }
+   },
+   "final": {
+    "gsm8k-rlprompt": {
+     "at": 1792737806.9904814,
+     "summary": "/home/rebecca/gemma4-rlzero-beta0-gsm8k-eval-20261023/results/rlzero-beta0-r1-step233/gsm8k-rlprompt/summary.json"
+    },
+    "gsm8k-standard": {
+     "at": 1792766711.8593566,
+     "summary": "/home/rebecca/gemma4-rlzero-beta0-gsm8k-eval-20261023/results/rlzero-beta0-r1-step233/gsm8k-standard/summary.json"
+    },
+    "math500-rlprompt": {
+     "at": 1792769080.4949083,
+     "summary": "/home/rebecca/gemma4-rlzero-beta0-gsm8k-eval-20261023/results/rlzero-beta0-r1-step233/math500-rlprompt/summary.json"
+    }
+   },
+   "reference_kl_on": {
+    "gsm8k-rlprompt": {
+     "experiment": "gemma4-grpo-stopturn4096-fp32-eval-rlprompt-20261003",
+     "correct": 1160,
+     "total": 1319,
+     "truncated": 14,
+     "extraction_failures": 0,
+     "complete": true,
+     "summary": "/home/rebecca/gemma4-grpo-stopturn4096-fp32-eval-rlprompt-20261003/results/233/gsm8k/summary.json",
+     "runtime": "MaxText cc79eb8b runtime (gemma4-cot6144-eval-runtime), zhuangl-v5p-64, us-central1"
+    },
+    "gsm8k-standard": {
+     "experiment": "gemma4-grpo-stopturn4096-fp32-eval-20261003",
+     "correct": 114,
+     "total": 209,
+     "truncated": 75,
+     "extraction_failures": 0,
+     "complete": false,
+     "note": "paused by the user at 209/1319 (2026-10-03); a partial result, not comparable as a full-set accuracy",
+     "summary": "/home/rebecca/gemma4-grpo-stopturn4096-fp32-eval-20261003/summary.json"
+    },
+    "math500-rlprompt": {
+     "experiment": "gemma4-grpo-stopturn4096-fp32-math500-rlprompt-20261004",
+     "correct": 269,
+     "total": 500,
+     "truncated": 70,
+     "extraction_failures": 11,
+     "complete": true,
+     "summary": "/home/rebecca/gemma4-grpo-stopturn4096-fp32-math500-rlprompt-20261004/summary.json"
+    }
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gsm8k-grpo-maxtext-tunix/runs/gemma4-rlzero-beta0-gsm8k-eval-rlzero-beta0-r1-step233-863a2b36"
+  }
+ },
+ "disabled_layouts": {},
+ "per_host": {
+  "v6e-32": {
+   "status": "validated",
+   "at": 1792733164.8524063,
+   "session": "50d83413b5ed",
+   "job": "gsm8k-rlprompt-0008-0023"
+  }
+ },
+ "failures_without_progress": {
+  "2753657496248371503": 1,
+  "9178633976720601565": 1,
+  "6639714906558173601": 1,
+  "84208291643131628": 1,
+  "7330040862051698438": 1,
+  "3232075503503291877": 1,
+  "16294786835166332": 1,
+  "3959989123949946493": 1
+ },
+ "wandb_error": null,
+ "wandb_pending": 0
+}

@@ -1,0 +1,40 @@
+{
+  "status": "running",
+  "mode": "continuous-capacity-recovery",
+  "round": 91,
+  "started_at": 1789398255.7478826,
+  "checked_at": 1789398261.2179394,
+  "retry_interval_seconds": 5,
+  "next_round_at": 1789398266.2179396,
+  "target": 7,
+  "resources": {
+    "us-east5-v6e32-five-20260914:0": {
+      "action": "monitor",
+      "cloud_state": "PROVISIONING"
+    },
+    "us-east5-v6e32-five-20260914:1": {
+      "action": "monitor",
+      "cloud_state": "PROVISIONING"
+    },
+    "us-east5-v6e32-five-20260914:2": {
+      "action": "monitor",
+      "cloud_state": "PROVISIONING"
+    },
+    "us-east5-v6e32-five-20260914:3": {
+      "action": "monitor",
+      "cloud_state": "PROVISIONING"
+    },
+    "us-east5-v6e32-five-20260914:4": {
+      "action": "blocked",
+      "error": "429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota limit 'QueuedResourcePerProjectPerZone' has been exceeded. Limit: 40 in zone us-east5-b.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"subject\": \"project:289186856710\",\n            \"description\": \"Quota 'QueuedResourcePerProjectPerZone' exhausted. Limit 40 in zone us-east5-b\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+    },
+    "us-central1-b-v6e32-two-20260914:0": {
+      "action": "monitor",
+      "cloud_state": "WAITING_FOR_RESOURCES"
+    },
+    "us-central1-b-v6e32-two-20260914:1": {
+      "action": "monitor",
+      "cloud_state": "ACTIVE"
+    }
+  }
+}

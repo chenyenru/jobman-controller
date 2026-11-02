@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "experiments": [
+    "qwen3vl-2b-grpo-20260904",
+    "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+    "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+    "olmo3-posttraining8k-step80-aime2022-2025-seed0-20260904",
+    "olmo3-base-posttraining98k-sft-20260906",
+    "posttraining88k-rlvr-grpo-20260905"
+  ],
+  "checkpoint_run": "olmo3-base7b-posttraining8k-one-epoch-evalcurve-20260901t0535z-r2",
+  "model_source": "public_hugging_face_to_tpu_local_disk_only",
+  "cross_region_gcs_copy": false,
+  "seed": 0,
+  "aime_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "generations_per_problem": 32,
+  "assignments": [
+    {
+      "resource_id": "olmo3-base-aime24-v5p8-x2-east5a-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-olmo3-base-aime24-v5p8-x2-east5a-20260905-r1-1",
+      "queue": "olmo3-base-aime24-v5p8-x2-east5a-20260905-r1",
+      "accelerator": "v5p-8",
+      "zone": "us-east5-a",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "olmo3-base-aime24-v5p8-x2-east5a-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-olmo3-base-aime24-v5p8-x2-east5a-20260905-r1-2",
+      "queue": "olmo3-base-aime24-v5p8-x2-east5a-20260905-r1",
+      "accelerator": "v5p-8",
+      "zone": "us-east5-a",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "olmo3-v6e8-retry4-east5b-20260826:0",
+      "tpu_name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-20260826-1",
+      "queue": "olmo3-v6e8-retry4-east5b-20260826",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "ACTIVE"
+    },
+    {
+      "resource_id": "olmo3-v6e8-retry4-east5b-20260826:2",
+      "tpu_name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-20260826-3",
+      "queue": "olmo3-v6e8-retry4-east5b-20260826",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "ACTIVE"
+    },
+    {
+      "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-olmo31-aime24-v5p16-x4-20260905-r1-1",
+      "queue": "olmo31-aime24-v5p16-x4-20260905-r1",
+      "accelerator": "v5p-16",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-olmo31-aime24-v5p16-x4-20260905-r1-2",
+      "queue": "olmo31-aime24-v5p16-x4-20260905-r1",
+      "accelerator": "v5p-16",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:2",
+      "tpu_name": "rebecca-jobman-olmo31-aime24-v5p16-x4-20260905-r1-3",
+      "queue": "olmo31-aime24-v5p16-x4-20260905-r1",
+      "accelerator": "v5p-16",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:3",
+      "tpu_name": "rebecca-jobman-olmo31-aime24-v5p16-x4-20260905-r1-4",
+      "queue": "olmo31-aime24-v5p16-x4-20260905-r1",
+      "accelerator": "v5p-16",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "NO_ACCEPTED_REQUEST"
+    },
+    {
+      "resource_id": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-qwen3vl-chartqa-v4-8-x5-central2-20260905-r1-1",
+      "queue": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-qwen3vl-chartqa-v4-8-x5-central2-20260905-r1-2",
+      "queue": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:2",
+      "tpu_name": "rebecca-jobman-qwen3vl-chartqa-v4-8-x5-central2-20260905-r1-3",
+      "queue": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:3",
+      "tpu_name": "rebecca-jobman-qwen3vl-chartqa-v4-8-x5-central2-20260905-r1-4",
+      "queue": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:4",
+      "tpu_name": "rebecca-jobman-qwen3vl-chartqa-v4-8-x5-central2-20260905-r1-5",
+      "queue": "qwen3vl-chartqa-v4-8-x5-central2-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "qwen3vl-visualprobe-v4x5-track-20260902:0",
+      "tpu_name": "rebecca-jobman-qwen3vl-visualprobe-v4x5-track-20260902-1",
+      "queue": "qwen3vl-visualprobe-v4x5-track-20260902",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "ACTIVE"
+    },
+    {
+      "resource_id": "qwen3vl-visualprobe-v4x5-track-20260902:3",
+      "tpu_name": "rebecca-jobman-qwen3vl-visualprobe-v4x5-track-20260902-4",
+      "queue": "qwen3vl-visualprobe-v4x5-track-20260902",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "ACTIVE"
+    },
+    {
+      "resource_id": "refresh-extra-east5b-v6e32-x2-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-refresh-extra-east5b-v6e32-x2-20260905-r1-1",
+      "queue": "refresh-extra-east5b-v6e32-x2-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "refresh-extra-east5b-v6e32-x2-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-refresh-extra-east5b-v6e32-x2-20260905-r1-2",
+      "queue": "refresh-extra-east5b-v6e32-x2-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "refresh-extra-east5b-v6e8-x2-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-refresh-extra-east5b-v6e8-x2-20260905-r1-1",
+      "queue": "refresh-extra-east5b-v6e8-x2-20260905-r1",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "ACTIVE"
+    },
+    {
+      "resource_id": "refresh-extra-east5b-v6e8-x2-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-refresh-extra-east5b-v6e8-x2-20260905-r1-2",
+      "queue": "refresh-extra-east5b-v6e8-x2-20260905-r1",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "ACTIVE"
+    },
+    {
+      "resource_id": "refresh-failed-asia-v6e64-x1-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-refresh-failed-asia-v6e64-x1-20260905-r1-1",
+      "queue": "refresh-failed-asia-v6e64-x1-20260905-r1",
+      "accelerator": "v6e-64",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "refresh-failed-east5b-v6e32-x2-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-refresh-failed-east5b-v6e32-x2-20260905-r1-1",
+      "queue": "refresh-failed-east5b-v6e32-x2-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "refresh-failed-east5b-v6e32-x2-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-refresh-failed-east5b-v6e32-x2-20260905-r1-2",
+      "queue": "refresh-failed-east5b-v6e32-x2-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "refresh-failed-europe-v6e32-x1-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-refresh-failed-europe-v6e32-x1-20260905-r1-1",
+      "queue": "refresh-failed-europe-v6e32-x1-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "europe-west4-a",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "CREATING"
+    },
+    {
+      "resource_id": "suspended-refresh-asia-v6e32-x6-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-asia-v6e32-x6-20260905-r1-1",
+      "queue": "suspended-refresh-asia-v6e32-x6-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-asia-v6e32-x6-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-suspended-refresh-asia-v6e32-x6-20260905-r1-2",
+      "queue": "suspended-refresh-asia-v6e32-x6-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-asia-v6e32-x6-20260905-r1:2",
+      "tpu_name": "rebecca-jobman-suspended-refresh-asia-v6e32-x6-20260905-r1-3",
+      "queue": "suspended-refresh-asia-v6e32-x6-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-asia-v6e32-x6-20260905-r1:3",
+      "tpu_name": "rebecca-jobman-suspended-refresh-asia-v6e32-x6-20260905-r1-4",
+      "queue": "suspended-refresh-asia-v6e32-x6-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-asia-v6e32-x6-20260905-r1:4",
+      "tpu_name": "rebecca-jobman-suspended-refresh-asia-v6e32-x6-20260905-r1-5",
+      "queue": "suspended-refresh-asia-v6e32-x6-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-asia-v6e32-x6-20260905-r1:5",
+      "tpu_name": "rebecca-jobman-suspended-refresh-asia-v6e32-x6-20260905-r1-6",
+      "queue": "suspended-refresh-asia-v6e32-x6-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "asia-northeast1-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-central2-v4-x4-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-central2-v4-x4-20260905-r1-1",
+      "queue": "suspended-refresh-central2-v4-x4-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-central2-v4-x4-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-suspended-refresh-central2-v4-x4-20260905-r1-2",
+      "queue": "suspended-refresh-central2-v4-x4-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-central2-v4-x4-20260905-r1:2",
+      "tpu_name": "rebecca-jobman-suspended-refresh-central2-v4-x4-20260905-r1-3",
+      "queue": "suspended-refresh-central2-v4-x4-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-central2-v4-x4-20260905-r1:3",
+      "tpu_name": "rebecca-jobman-suspended-refresh-central2-v4-x4-20260905-r1-4",
+      "queue": "suspended-refresh-central2-v4-x4-20260905-r1",
+      "accelerator": "v4-8",
+      "zone": "us-central2-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "WAITING_FOR_RESOURCES"
+    },
+    {
+      "resource_id": "suspended-refresh-east5a-v5p128-x2-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5a-v5p128-x2-20260905-r1-1",
+      "queue": "suspended-refresh-east5a-v5p128-x2-20260905-r1",
+      "accelerator": "v5p-128",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "NO_ACCEPTED_REQUEST"
+    },
+    {
+      "resource_id": "suspended-refresh-east5a-v5p128-x2-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5a-v5p128-x2-20260905-r1-2",
+      "queue": "suspended-refresh-east5a-v5p128-x2-20260905-r1",
+      "accelerator": "v5p-128",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "NO_ACCEPTED_REQUEST"
+    },
+    {
+      "resource_id": "suspended-refresh-east5a-v5p64-x2-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5a-v5p64-x2-20260905-r1-1",
+      "queue": "suspended-refresh-east5a-v5p64-x2-20260905-r1",
+      "accelerator": "v5p-64",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "NO_ACCEPTED_REQUEST"
+    },
+    {
+      "resource_id": "suspended-refresh-east5a-v5p64-x2-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5a-v5p64-x2-20260905-r1-2",
+      "queue": "suspended-refresh-east5a-v5p64-x2-20260905-r1",
+      "accelerator": "v5p-64",
+      "zone": "us-east5-a",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "NO_ACCEPTED_REQUEST"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e32-x3-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e32-x3-20260905-r1-1",
+      "queue": "suspended-refresh-east5b-v6e32-x3-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "posttraining88k-rlvr-grpo-20260905",
+      "assignment": "OLMo 3 Base PostTraining8.8K RLVR GRPO; exact slot automatically re-requested after two service preemptions; autostart performs hardware validation before production",
+      "last_request_state": "SUSPENDED_SERVICE_RETRY_WAIT"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e32-x3-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e32-x3-20260905-r1-2",
+      "queue": "suspended-refresh-east5b-v6e32-x3-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e32-x3-20260905-r1:2",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e32-x3-20260905-r1-3",
+      "queue": "suspended-refresh-east5b-v6e32-x3-20260905-r1",
+      "accelerator": "v6e-32",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-base-posttraining98k-sft-20260906",
+      "assignment": "OLMo 3 Base PostTraining9.8k SFT; direct Hugging Face transport only; no GCS access",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e64-x1-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e64-x1-20260905-r1-1",
+      "queue": "suspended-refresh-east5b-v6e64-x1-20260905-r1",
+      "accelerator": "v6e-64",
+      "zone": "us-east5-b",
+      "experiment_id": "qwen3vl-2b-grpo-20260904",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e8-x3-20260905-r1:0",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e8-x3-20260905-r1-1",
+      "queue": "suspended-refresh-east5b-v6e8-x3-20260905-r1",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e8-x3-20260905-r1:1",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e8-x3-20260905-r1-2",
+      "queue": "suspended-refresh-east5b-v6e8-x3-20260905-r1",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "PROVISIONING"
+    },
+    {
+      "resource_id": "suspended-refresh-east5b-v6e8-x3-20260905-r1:2",
+      "tpu_name": "rebecca-jobman-suspended-refresh-east5b-v6e8-x3-20260905-r1-3",
+      "queue": "suspended-refresh-east5b-v6e8-x3-20260905-r1",
+      "accelerator": "v6e-8",
+      "zone": "us-east5-b",
+      "experiment_id": "olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905",
+      "assignment": "reserved; launch requires verified free devices and validated task",
+      "last_request_state": "PROVISIONING"
+    }
+  ],
+  "unmanaged_requests": [
+    {
+      "name": "rebecca-us-east5-v6e-8-machine-11",
+      "zone": "us-east5-b",
+      "state": "PROVISIONING"
+    }
+  ],
+  "grpo": {
+    "model": "Qwen/Qwen3-VL-2B-Instruct",
+    "implementation": "qwen3vl-tpu vanilla JAX",
+    "dataset": "hiyouga/geometry3k",
+    "reference": "https://verl.readthedocs.io/en/latest/examples/multi_modal_example.html",
+    "launch_status": "original producer NOT_FOUND at 15:25 UTC; replacement request PROVISIONING; earlier local checkpoint/validation evidence is historical and cannot establish surviving state; 15-epoch run not started",
+    "selected_rollout_overrides": {"rollout.batch_size": 8, "rollout.fsdp": true, "vision.forced_length": 8192, "vision.forced_windows": 9, "vision.forced_hw": 8192},
+    "primary_validation_log": "/home/rebecca/four-experiments-20260905/geo3k/full-batch-batched-validation.log",
+    "europe_validation": {"workers": 8, "local_chips_per_worker": 4, "total_chips": 32, "historical_collective_validated": true, "current_instance_prepared": false, "current_resource_state": "CREATING", "observed_at_utc": "2026-09-05 15:25 UTC", "grpo_runtime_validated": false, "private_source_staged": false, "distributed_recovery_validated": false},
+    "standby_validation": "second assigned east5 v6e-8 passed adapter/config/reward tests and eight-device collective preflight with public model/dataset locally cached",
+    "prompt_audit": {"rows": 2101, "max_prompt_tokens": 350, "max_image_patches": 1024, "violations": 0, "dataset_revision": "fd21e533e1e50d0662a2bf7b223e60511bd5f8b7"},
+    "durability_approval_required": null,
+    "approved_checkpoint_bucket": "rebecca_east5",
+    "private_europe_source_deployment_approved": true,
+    "cross_region_bucket_transfers": "strictly prohibited; reject unknown, nonregional or mismatched locations before payload I/O",
+    "durability_status": "User explicitly approved at 15:25 UTC; no payload uploaded because original TPU/checkpoints are no longer accessible. Recovery validation must restart on available same-region capacity.",
+    "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "dataset_revision": "fd21e533e1e50d0662a2bf7b223e60511bd5f8b7",
+    "training_config": "/home/rebecca/repo/qwen3vl-tpu/config/grpo/geo3k-2b-train.yaml",
+    "production_prerequisites": ["successful optimizer and checkpoint validation", "durable Spot checkpoint recovery", "production batch validation"],
+    "reference_differences": ["Qwen3-VL-2B vanilla JAX instead of Qwen2.5-VL-7B GPU", "eight-completion rollout batching and single-completion gradient micro-batching", "periodic test evaluation not implemented"]
+  },
+  "olmo_checkpoints": {
+    "20": {
+      "repo": "dureduck/Olmo-3-7B-PostTraining8K-SFT-step-20",
+      "status": "public; corrected east5 evaluator has 32 committed predictions at 07:53 UTC and remains live; central2 v4 bounded validation still under observation; pre-fix outputs excluded",
+      "revision": "3fe7c5882eb3b978b1b1fae021a1f8a0186e5654",
+      "public": true
+    },
+    "40": {
+      "repo": "dureduck/Olmo-3-7B-PostTraining8K-SFT-step-40",
+      "status": "public; corrected east5 evaluator has 32 committed predictions at 07:53 UTC and remains live; central2 v4 bounded 32-request inference validation passed; pre-fix outputs excluded",
+      "revision": "1dae65b0c77415649320b8e1cef1f1adc8173cac",
+      "public": true
+    },
+    "80": {
+      "repo": "dureduck/Olmo-3-7B-PostTraining8K-SFT-step-80",
+      "revision": "0c0d8c921ee6c5ada457f8f0fb81478a64856826",
+      "public": true,
+      "seed0": "existing completion manifest observed on original worker"
+    }
+  }
+}

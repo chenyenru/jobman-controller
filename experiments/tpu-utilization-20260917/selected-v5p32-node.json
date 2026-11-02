@@ -1,0 +1,69 @@
+{
+  "name": "projects/vision-mix/locations/us-east5-a/nodes/rebecca-jobman-east5-v5p32-extra-202609-rc092e7f604a8159ea4df",
+  "acceleratorType": "v5p-32",
+  "state": "READY",
+  "runtimeVersion": "v2-alpha-tpuv5",
+  "cidrBlock": "10.202.0.0/20",
+  "createTime": "2026-09-18T06:02:35.359642826Z",
+  "schedulingConfig": {
+    "spot": true
+  },
+  "networkEndpoints": [
+    {
+      "ipAddress": "10.202.0.144",
+      "port": 8470,
+      "accessConfig": {
+        "externalIp": "136.83.52.7"
+      }
+    },
+    {
+      "ipAddress": "10.202.0.142",
+      "port": 8470,
+      "accessConfig": {
+        "externalIp": "136.83.14.65"
+      }
+    },
+    {
+      "ipAddress": "10.202.0.143",
+      "port": 8470,
+      "accessConfig": {
+        "externalIp": "136.83.37.224"
+      }
+    },
+    {
+      "ipAddress": "10.202.0.141",
+      "port": 8470,
+      "accessConfig": {
+        "externalIp": "136.83.49.161"
+      }
+    }
+  ],
+  "health": "HEALTHY",
+  "labels": {
+    "jobman-recovery": "c092e7f604a8159ea4df"
+  },
+  "id": "2043862730509160700",
+  "networkConfig": {
+    "network": "projects/vision-mix/global/networks/default",
+    "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default",
+    "enableExternalIps": true
+  },
+  "serviceAccount": {
+    "email": "289186856710-compute@developer.gserviceaccount.com",
+    "scope": [
+      "https://www.googleapis.com/auth/devstorage.read_write",
+      "https://www.googleapis.com/auth/logging.write",
+      "https://www.googleapis.com/auth/service.management",
+      "https://www.googleapis.com/auth/servicecontrol",
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/pubsub"
+    ]
+  },
+  "apiVersion": "V2_ALPHA1",
+  "shieldedInstanceConfig": {},
+  "acceleratorConfig": {
+    "type": "V5P",
+    "topology": "2x2x4"
+  },
+  "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/rebecca-jobman-east5-v5p32-extra-202609-rc092e7f604a8159ea4df"
+}

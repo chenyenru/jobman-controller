@@ -1,0 +1,18 @@
+{
+  "experiment": "gemma4-gsm8k-r1-kl-20261002",
+  "grants": [
+    {
+      "granted_at": "2026-10-02",
+      "experiment": "gemma4-gsm8k-r1-kl-20261002",
+      "scope": "Run on the europe-west4 v6e-8 the user requested via Jobman, starting from rebecca-jobman-europe-west4-v6e8-extra--r2e25837e0d69b1c094f8, including every Jobman recovery replacement of that request even when the TPU name changes",
+      "lineage_source": "/home/rebecca/queue-recovery-20260914/recover-all-ongoing-journal.json (old -> new edges)",
+      "user_statement": "i permit using the europe-west v6e-8 i requested via jobman, even if the name changes"
+    },
+    {
+      "granted_at": "2026-10-02T22:12Z",
+      "scope": "Also use rebecca-jobman-olmo3-v6e8-retry4-east5b-rb4bb3c2e16f041b1dd79 (us-east5-b), and the europe-west4 v6e-16 (Jobman request rebecca-jobman-europe-west4-v6e16-extra-r3a4ed562174611cf564e and its recovery replacements) when available",
+      "user_statement": "use rebecca-jobman-olmo3-v6e8-retry4-east5b-rb4bb3c2e16f041b1dd79, and when europe-west4's v6e-16 become available, use that also",
+      "notes": "east5 uses region-local gs://rebecca_east5/.../base-maxtext-24548b62-eager-validated-v1 (same converter command/revision as the west4 copy) and writes rebecca_east5; nothing crosses regions. east5 v6e-8 is used by exact name only."
+    }
+  ]
+}

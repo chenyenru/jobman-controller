@@ -1,0 +1,15 @@
+include: _default_template_yaml
+dataset_path: Mini-o3/VisualProbe_Hard
+task: "visual_probe_hard_ours_sft"
+tag: visual_search
+generation_kwargs:
+  max_new_tokens: 16384
+  temperature: 0.5
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 0.0
+  do_sample: True
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nAnswer in a single word or phrase."

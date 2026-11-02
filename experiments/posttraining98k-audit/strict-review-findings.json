@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-23",
+  "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+  "method": "strict answer-set audit (audit_strict.py, math_verify, both-direction item matching) over all 9888 rows -> 330 flags, ~300 formatting false positives triaged by hand; 30 candidate rows independently re-derived by two reviewer agents; plus multi-box scan (appended box == last of several boxes).",
+  "prior_confirmed_rows": [
+    321,
+    1918,
+    2090,
+    2316,
+    4128,
+    4152,
+    4171,
+    4594,
+    4688,
+    4704,
+    4729,
+    4852,
+    4862,
+    4887,
+    4911
+  ],
+  "new_findings": {
+    "appended_incomplete_and_reasoning_defect": {
+      "4554": "box keeps only beta=9; bounds asserted via local-max + numerics",
+      "4577": "box keeps only 1 of {0,1}; exclusion unproved",
+      "4617": "box keeps only -x of \u00b1x; linear ansatz only",
+      "4628": "box keeps only x of {0,x}; nonlinear dismissed by hand-wave",
+      "4647": "box keeps only 2n of {n+1,2n}; uniqueness unproved",
+      "4650": "box keeps only -x^2 of {x,-x^2}; invalid recurrence step over R",
+      "4656": "box keeps only -x of \u00b1x; assumes f=kx",
+      "4686": "box keeps only -x of \u00b1x; linear ansatz only"
+    },
+    "appended_incomplete": {
+      "7222": "reasoning gives f=0 and x^2-1/x; box keeps only x^2-1/x",
+      "7237": "box is prose covering only n=4; drops n=1 and n=3"
+    },
+    "wrong_answer": {
+      "4641": "answers k=2; correct is smallest k with 2^k>n (n=4 counterexample)",
+      "4671": "misses n=1",
+      "5707": "invents definitions, answers 2^n; correct 1 if n=2 else 0",
+      "6436": "redefines consistency; 202/14948/636805 vs 101/101/0",
+      "7294": "misses two function families; no proof",
+      "7563": "boxes 2; correct 2^n",
+      "7594": "invalid angle step; boxes 60, misses 90",
+      "7616": "misses f(x)=x+1",
+      "7617": "misses f(x)=2-x"
+    },
+    "reasoning_defect_answer_ok": {
+      "7105": "proof bounds |x|<=4n not 2n; gold \"0\" meaningless",
+      "7441": "heuristic divergence argument; false claim f(d)=d!"
+    },
+    "corrupted_problem": {
+      "6150": "middle equation x^2+y^2+z^2=3 lost; target solves stated system, mismatches gold (1,1,1)"
+    },
+    "format_only_prose_in_box": {
+      "6563": "box is a prose sentence; math correct",
+      "7139": "box is \"22** different lock codes...\"; math correct"
+    }
+  },
+  "defective_rows_total": 37,
+  "defective_rows": [
+    321,
+    1918,
+    2090,
+    2316,
+    4128,
+    4152,
+    4171,
+    4554,
+    4577,
+    4594,
+    4617,
+    4628,
+    4641,
+    4647,
+    4650,
+    4656,
+    4671,
+    4686,
+    4688,
+    4704,
+    4729,
+    4852,
+    4862,
+    4887,
+    4911,
+    5707,
+    6150,
+    6436,
+    7105,
+    7222,
+    7237,
+    7294,
+    7441,
+    7563,
+    7594,
+    7616,
+    7617
+  ],
+  "defective_fraction": 0.0037,
+  "not_covered": "Rows whose CoT reaches the gold answer through invalid or hand-waved steps, and rows where gold and teacher share the same omission, are not detectable by answer checks; only a stepwise judge pass over all rows would bound that. Numina functional-equation rows appear systematically hand-waved on uniqueness."
+}

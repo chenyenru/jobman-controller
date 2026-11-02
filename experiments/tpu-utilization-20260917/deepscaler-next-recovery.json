@@ -1,0 +1,85 @@
+{
+  "at": 1789689543.2405732,
+  "state": "PREEMPTED_RECOVERY_PENDING",
+  "loss_evidence": {
+    "at": 1789689376.2489922,
+    "identity": {
+      "tpu_name": "rebecca-jobman-europe-west4-v6e8-extra--ra33ce426e391194bf84d",
+      "generation": 19,
+      "queue_name": "europe-west4-v6e8-extra-20260914",
+      "config_hash": "bfb1418092880b9c2f8ec265adb9a40fba0515b4f670c37f119353410e540e5d",
+      "project": "vision-mix",
+      "zone": "europe-west4-a",
+      "accelerator": "v6e-8"
+    },
+    "error": "Cloud TPU identity lookup HTTP 404: exact resource not found"
+  },
+  "checkpoint": {
+    "optimizer_step": 19,
+    "manifest_uri": "gs://rebecca_europe_west4/ngu-sync-grpo/qwen3-4b-base-deepscaler-sync-grpo-20260917/step-00019/COMMITTED.json",
+    "manifest_sha256": "710d66eabc0cc851356e9b06c7448d9fccb79fb2e29754d5b37286ed258d7b1b",
+    "protocol_hash": "d04e14dee8462e5af2af088ba318d1a1bbde861cdc572b05cc26ec4121ecceef"
+  },
+  "candidate": {
+    "resource_id": "europe-west4-a-v6e8-extra2-20260913:1",
+    "identity": {
+      "tpu_name": "rebecca-europe-west4-a-v6e8-machine-2-r-rfbd4770e39c1f8c1e2ec",
+      "generation": 21,
+      "queue_name": "europe-west4-a-v6e8-extra2-20260913",
+      "config_hash": "fa35e4814d9a596e5d9487a7479397f7552c5256c6b42e96994386d23b1e1583",
+      "project": "vision-mix",
+      "zone": "europe-west4-a",
+      "accelerator": "v6e-8"
+    },
+    "cloud_node_id": "8158810171754050843",
+    "checked_at": 1789689430.9832373,
+    "workers": [
+      {
+        "boot_id": "9732ed04-9f03-4457-89ef-10dbd9eee9e9",
+        "device_idle": true,
+        "device_pids": [],
+        "index": 0,
+        "observed_at": 1789689432.696047,
+        "processes": []
+      }
+    ],
+    "verified_idle": true,
+    "physical_identity_rechecked": true,
+    "completed_at": 1789689432.9994504
+  },
+  "automatic_launch": false,
+  "blocker": "Existing stage_replacement.py is pinned to lost node 8093277981547329682; initial recovery smoke/bootstrap receipt still targets step12. Candidate retains a Gemma diagnostic assignment. No new claim or dispatch made.",
+  "next_actions": [
+    "Generalize exact-identity staging to a supplied fenced replacement claim and verified step19 manifest without overwriting historical receipts",
+    "Use supported assignment/claim APIs to reassign verified idle candidate while retaining Gemma diagnostic pending",
+    "Refresh identity, health, all-worker idleness, locality and existing approved credential scope before one bounded recovery smoke"
+  ],
+  "bounds": {
+    "identity_worker_seconds": 90,
+    "transport_seconds": 600,
+    "active_placements": 1,
+    "dispatches_per_fenced_attempt": 1
+  },
+  "checkpoint_reverification": {
+    "at": 1789690118.2175262,
+    "receipt": {
+      "optimizer_step": 19,
+      "manifest_uri": "gs://rebecca_europe_west4/ngu-sync-grpo/qwen3-4b-base-deepscaler-sync-grpo-20260917/step-00019/COMMITTED.json",
+      "manifest_sha256": "710d66eabc0cc851356e9b06c7448d9fccb79fb2e29754d5b37286ed258d7b1b",
+      "protocol_hash": "d04e14dee8462e5af2af088ba318d1a1bbde861cdc572b05cc26ec4121ecceef"
+    },
+    "manifest_verified": true,
+    "file_count": 55,
+    "native_restore_on_replacement_verified": false
+  },
+  "recovery_step_authorization": {
+    "at": 1789690643.204136,
+    "state": "RECOVERY_STEP_AUTHORIZATION_CONFLICT",
+    "code_change_applied": false,
+    "current_smoke_requires_step": 12,
+    "latest_verified_durable_step": 19,
+    "requested_resolution": "Explicit authorization to recover from verified full-state step19, with the same topology, protocol and all existing gates; preserve step12 as historical initial recovery evidence.",
+    "automatic_approval_rejection": "Rejected removing the explicit step12 restriction as beyond stated authorization. No workaround attempted.",
+    "risk": "Restarting from step12 would discard already completed optimizer/data progress; step19 change requires resolving conflicting instruction."
+  }
+}

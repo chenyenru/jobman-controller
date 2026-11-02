@@ -1,0 +1,76 @@
+{
+  "accelerator": "v6e-32",
+  "dataset": {
+    "note": "Train-only published dataset; historical 445-row held-out split not included.",
+    "receipt": "/home/rebecca/repo/AfterPretraining/data/publish/posttraining_9_8k/published.json",
+    "repo_id": "dureduck/PostTraining9.8k",
+    "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+    "train_rows": 9888,
+    "train_sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469",
+    "validation_rows": 0,
+    "visibility": "preserve existing private dataset visibility"
+  },
+  "deployment": {
+    "config": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-artifacts-europe-v6e32-20260907-r2/rlvr-config.json",
+      "sha256": "7e50e0340770f4b6f62ed17b5264625d4eafdc27b64bbfbdf0e265d0ed89af97"
+    },
+    "contract": "rlvr-europe-west4-v6e32-controller-v1",
+    "controller_launcher": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-artifacts-europe-v6e32-20260907-r3-memlock/controller-launcher.py",
+      "sha256": "f34677761b6381a62fada2a52cc9e9aea339ca050133f44645a5c659ffa0f474"
+    },
+    "launch_barrier_seconds": 300,
+    "preparation_deadline_seconds": 7200,
+    "source": {
+      "path": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-artifacts-europe-v6e32-20260907-r2/rlvr-source.tar.gz",
+      "sha256": "f198f786f5c427c7d89ebc26f29f666dbe1bddc79fea40cbb32cc003aa2fdfd9"
+    }
+  },
+  "durability": {
+    "final_model_policy": "Publish from Europe-local TPU disk to the private HF repository; preserve existing outputs.",
+    "final_model_private": true,
+    "public_final_model_repo": "dureduck/Olmo-3-7B-PostTraining9.8K-RLVR-GRPO-v6e32-Europe",
+    "regional_checkpoint_policy": "Immutable full-state cadence checkpoints every 25 updates in verified US-EAST5; deterministic metadata reads; transient logs remain TPU-local.",
+    "regional_checkpoint_prefix": "gs://rebecca_europe_west4/afterpretraining/rlvr/olmo3-base-posttraining98k-europe-v6e32-20260907-r1"
+  },
+  "experiment_id": "olmo3-base-posttraining98k-rlvr-europe-v6e32-20260907",
+  "launch_authorization": "User explicitly authorized Europe OLMo3 Base PostTraining9.8k RLVR GRPO on 2026-09-07, independent step-zero training if v5p checkpoint unavailable/incompatible. Preserve the existing v5p run. Require fresh all-worker idle ownership proof and exact dataset-bound full-state hardware continuation validation before production. User explicitly approved moving validation to East5 with rebecca_east5 storage and no Europe checkpoint transfer. Same logical v6e experiment; production still requires exact full-state validation.",
+  "project": "vision-mix",
+  "reason": "User requested one run on the recreated exact Europe TPU on 2026-09-07; validate this incarnation before production.",
+  "reserved_resource_id": "refresh-failed-europe-v6e32-x1-20260905-r1:0",
+  "spot_recovery": {
+    "first_takeover_checkpoint": 25,
+    "policy": "Resume only on v6e-32 from verified durable full optimizer/data/RNG state in US-EAST5. No topology substitution or automatic step-zero restart after production progress.",
+    "pre_step_25_behavior": "Fail closed after confirmed loss; request direction rather than silently restarting."
+  },
+  "start_mode": {
+    "checkpoint_path": null,
+    "independent_from": "posttraining88k-rlvr-grpo-20260905",
+    "mode": "fresh",
+    "start_step": 0
+  },
+  "starting_model": {
+    "repo_id": "allenai/Olmo-3-1025-7B",
+    "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+    "tokenizer_repo_id": "allenai/Olmo-3-7B-Think-SFT",
+    "tokenizer_revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66"
+  },
+  "state": "WAITING_PRODUCTION_VALIDATION",
+  "storage_policy": "No cross-region Google Cloud Storage access. Fetch model and dataset from Hugging Face. Keep transient logs and fine-grained recovery state TPU-local; choose durable checkpoint publication cadence during training configuration.",
+  "tpu_name": "rebecca-jobman-refresh-failed-europe-v6e32-x1-20260905-r1-1",
+  "training_schedule": {
+    "checkpoint_interval_updates": 25,
+    "completion_tokens": 1792,
+    "global_prompt_batch": 8,
+    "kl_beta": 0.04,
+    "learning_rate": 1e-06,
+    "optimizer_updates": 1236,
+    "padding_policy": "No padding required: 9888 rows divide exactly into 1236 global prompt batches of 8.",
+    "prompt_cap": 1612,
+    "prompt_measurement_receipt": "/home/rebecca/controller/four-experiments-20260905/rlvr98k-prompt-measurement-20260907.json",
+    "scheduled_rows": 9888,
+    "unique_rows": 9888
+  },
+  "zone": "europe-west4-a"
+}

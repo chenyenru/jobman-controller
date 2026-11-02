@@ -1,0 +1,271 @@
+{
+  "schema": "pt98k-rlvr-pool-v1",
+  "region": "us-east5",
+  "decided": {
+    "date": "2026-10-22",
+    "relayed_by": "coordinating session",
+    "words": "a tpu doesn't have to be strictly assigned to a task. i want maximize throughput on the task for one region",
+    "priority_choice": "Run A first (A > B > C)",
+    "grow_choice": "Add v5p-32 and v6e-64 (Recommended)",
+    "sft_joins": {
+      "date": "2026-10-22",
+      "relayed_by": "coordinating session",
+      "choice": "Join pool first (SFT > A > B > C)",
+      "meaning": "The SFT gets the next free slice; RLVR runs wait behind it for new slices (running ones are not stopped)."
+    },
+    "eval_joins": {
+      "date": "2026-10-23",
+      "words": "yes. i want you to put that evaluation finishing as the top priotity",
+      "choice": "EVAL > SFT > A > B > C",
+      "meaning": "The eval gets the next free pool slice; the other runs wait behind it for new slices (running ones are not stopped)."
+    },
+    "samp_joins": {
+      "date": "2026-10-23",
+      "choice": "Greedy first, then sampling, then KL",
+      "meaning": "SAMP sits right after EVAL; nothing running is stopped"
+    },
+    "kl_joins": {
+      "date": "2026-10-23",
+      "choice": "Greedy first, then sampling, then KL",
+      "meaning": "KL sits after EVAL and SAMP; nothing running is stopped"
+    },
+    "chartqa_joins": {
+      "date": "2026-10-23",
+      "words": "i want you to prioritize this as top 1",
+      "choice": "Join the east5 pool too (CHARTQA > EVAL > SAMP > KL > SFT > A > B > C)",
+      "meaning": "Qwen3.8-27B Vero ChartQA eval gets the next free pool slice; running work is not stopped",
+      "left_at": "2026-10-24T08:47:42Z"
+    },
+    "verosft_joins": {
+      "date": "2026-10-24",
+      "choice": "Top (before SAMP)",
+      "also": "use all of my v6e-32 available right now",
+      "meaning": "Qwen3.8 SFT-trace run gets every free pool slot it can use, ahead of all runs; running work is not stopped (A and B are paused by the user's separate choice)",
+      "left_at": "2026-10-25T22:54:36Z",
+      "rejoined": {
+        "date": "2026-10-25",
+        "words": "Pause A/B/C/SAMP again",
+        "purpose": "top-up + jigsaw 32k pilot"
+      },
+      "rejoined_2": {
+        "date": "2026-10-25",
+        "words": "yes, run the full jigsaw 2D top-up at 32k"
+      }
+    },
+    "aime_joins": {
+      "at": "2026-10-25T23:17:23Z",
+      "words": "user 2026-10-25: \"the job other than the distillation is to try to reproduce gemma4-e4b-it's results on the AIME 2026 no tools.\"",
+      "position": "second, after VEROSFT; usable v5p-32/v5p-64",
+      "left_at": "2026-10-26T00:56:29Z"
+    },
+    "aimeb_joins": {
+      "at": "2026-10-26T01:09:44Z",
+      "words": "user 2026-10-26: \"now try to do the same aime 2026 no tools evaluation on gemma-4-e4b (non instruction tuned version)\"",
+      "position": "second after VEROSFT; v5p-32 only (VEROSFT skips that slot for this eval)",
+      "left_at": "2026-10-26T02:38:50Z"
+    },
+    "aimem_joins": {
+      "at": "2026-10-26T02:56:48Z",
+      "words": "user 2026-10-26: \"do Minerva 4 MATH examples on pt and it\"",
+      "position": "second after VEROSFT; v5p-32 only (VEROSFT skips that slot for this eval)",
+      "left_at": "2026-10-26T03:48:20Z"
+    },
+    "mathm_joins": {
+      "at": "2026-10-26T06:22:02Z",
+      "words": "user 2026-10-26: capacity \"Next free slice\" (ahead of the distillation; it keeps its current slices)",
+      "position": "first; v5p-32/v5p-64/v6e-32; leaves the pool on completion",
+      "left_at": "2026-10-26T12:32:45Z"
+    },
+    "v5p32_extra2": {
+      "at": "2026-10-26T09:19:36Z",
+      "words": "user 2026-10-26: \"submit another v5p32\""
+    },
+    "rlvr_abc_cancelled": {
+      "at": "2026-10-26T21:36:35Z",
+      "words": "cancel RLVR A, B, and C runs",
+      "note": "A/B/C removed from priority; Jobman lifecycle ABANDONED; units stopped+disabled; runs entries kept for history"
+    },
+    "eval_sft_left": {
+      "at": "2026-10-26T22:29:30Z",
+      "note": "EVAL and SFT COMPLETED; supervisors stopped+disabled (user 2026-10-26 \"stop this\")"
+    },
+    "aime26b_joins": {
+      "at": "2026-10-26T22:35:36Z",
+      "words": "user 2026-10-26: capacity \"Next free slice\" for the gemma4-26b-a4b pretrained AIME completion eval",
+      "position": "first; v5p-32/v5p-64/v6e-32; leaves on completion",
+      "left_at": "2026-10-27T03:29:32Z"
+    },
+    "math26b_joins": {
+      "at": "2026-10-27T03:43:36Z",
+      "words": "user 2026-10-27: \"can you also try Gemma-4-26B-A4B pretrained on MATH\" (next free slice, as the earlier evals)",
+      "position": "first; v5p-32/v5p-64/v6e-32; leaves on completion",
+      "left_at": "2026-10-27T05:22:53Z"
+    },
+    "abandoned_samp_kl": {
+      "at": "2026-10-27T07:54:34Z",
+      "words": "user 2026-10-27: \"mark these as abandoned\" (SAMP, KL)"
+    }
+  },
+  "priority": [
+    "VEROSFT"
+  ],
+  "runs": {
+    "A": {
+      "dir": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft309-rlvr-beta0-20261020",
+      "experiment": "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020",
+      "unit": "gemma4-pt98k-sft309-rlvr.service"
+    },
+    "B": {
+      "dir": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020",
+      "experiment": "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020",
+      "unit": "gemma4-pt98k-sft103-rlvr.service"
+    },
+    "C": {
+      "dir": "/home/rebecca/grpo-gsm8k-20260912/pt98k-base-rlvr-beta0-20261022",
+      "experiment": "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022",
+      "unit": "gemma4-pt98k-base-rlvr.service"
+    },
+    "SFT": {
+      "dir": "/home/rebecca/gemma4-openr1-math-sft-20261022",
+      "experiment": "gemma4-26b-a4b-openr1-math-sft-20261022",
+      "unit": "gemma4-openr1-math-sft-supervisor.service",
+      "owner_session": "local_734a918b-cece-4aa6-82a0-b6f5cc01a6e6",
+      "accelerators": [
+        "v5p-64",
+        "v5p-32",
+        "v6e-32"
+      ],
+      "external_controller": true
+    },
+    "EVAL": {
+      "experiment": "gemma4-rlzero-beta0-gsm8k-eval-20261023",
+      "unit": "gemma4-rlzero-beta0-gsm8k-eval.service",
+      "dir": "/home/rebecca/gemma4-rlzero-beta0-gsm8k-eval-20261023",
+      "external_controller": true,
+      "accelerators": [
+        "v5p-64",
+        "v6e-32",
+        "v5p-32"
+      ],
+      "note": "KL-off RL-Zero r1 step-233 GSM8K held-out eval (inference); one pool placement at a time; drains when its work runs out"
+    },
+    "SAMP": {
+      "experiment": "gemma4-rlzero-behavior-sampling-20261023",
+      "unit": "gemma4-rlzero-behavior-sampling.service",
+      "dir": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023",
+      "external_controller": true,
+      "accelerators": [
+        "v5p-64",
+        "v6e-32",
+        "v5p-32"
+      ],
+      "note": "RL-Zero s233 behavior sampling (KL-off + KL-on, protocol v6 on the fork); one pool placement at a time"
+    },
+    "KL": {
+      "experiment": "gemma4-rlzero-behavior-scoring-20261023",
+      "unit": "gemma4-rlzero-behavior-scoring.service",
+      "dir": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023",
+      "external_controller": true,
+      "accelerators": [
+        "v5p-64",
+        "v6e-32",
+        "v5p-32"
+      ],
+      "note": "RL-Zero s233 base-scorer KL (prefill only); one pool placement at a time"
+    },
+    "CHARTQA": {
+      "accelerators": [
+        "v5p-64",
+        "v6e-32",
+        "v5p-32",
+        "v6e-64"
+      ],
+      "dir": "/home/rebecca/qwen38-27b-vero-chartqa-20261023",
+      "experiment": "qwen38-27b-vero-chartqa-20261023",
+      "external_controller": true,
+      "note": "Qwen3.8-27B ChartQA (Vero chartqa_reasoning) per-host vLLM TP4 data-parallel; one pool placement at a time; also may use the non-pool east5b v6e-8",
+      "unit": "qwen38-27b-vero-chartqa.service"
+    },
+    "VEROSFT": {
+      "accelerators": [
+        "v5p-64",
+        "v6e-64",
+        "v6e-32",
+        "v5p-32"
+      ],
+      "dir": "/home/rebecca/qwen38-27b-vero-sft-traces-20261024",
+      "experiment": "qwen38-27b-vero-sft-traces-20261024",
+      "external_controller": true,
+      "note": "Qwen3.8-27B teacher traces (Vero-600k chart/OCR + spatial, 120k traces); several pool placements at once (user: use all v6e-32); per-host vLLM engines",
+      "unit": "qwen38-27b-vero-sft-traces.service"
+    },
+    "AIME": {
+      "experiment": "gemma4-e4b-it-aime26-repro-20261025",
+      "unit": "gemma4-e4b-it-aime26-repro.service"
+    },
+    "AIMEB": {
+      "experiment": "gemma4-e4b-base-aime26-20261026",
+      "unit": "gemma4-e4b-base-aime26.service"
+    },
+    "AIMEM": {
+      "experiment": "gemma4-e4b-aime26-minerva4-20261026",
+      "unit": "gemma4-e4b-aime26-minerva4.service"
+    },
+    "MATHM": {
+      "experiment": "gemma4-e4b-math500-minerva4-20261026",
+      "unit": "gemma4-e4b-math500-minerva4.service"
+    },
+    "AIME26B": {
+      "experiment": "gemma4-26b-a4b-base-aime26-completion-20261026",
+      "unit": "gemma4-26b-a4b-base-aime26-completion.service"
+    },
+    "MATH26B": {
+      "experiment": "gemma4-26b-a4b-base-math500-minerva4-20261027",
+      "unit": "gemma4-26b-a4b-base-math500-minerva4.service"
+    }
+  },
+  "members": [
+    "east5-v5p32-extra-20260915:0",
+    "east5-v5p64-extra-20260915:0",
+    "us-east5-b-v6e32-extra-20260915:0",
+    "us-east5-b-v6e32-three-20261020:0",
+    "us-east5-b-v6e32-three-20261020:1",
+    "us-east5-b-v6e32-three-20261020:2",
+    "us-east5-b-v6e32-two-20261016:0",
+    "us-east5-b-v6e32-two-20261016:1",
+    "us-east5-b-v6e32-two-20261021:0",
+    "us-east5-b-v6e32-two-20261021:1",
+    "us-east5-b-v6e64-one-20261012:0",
+    "us-east5-v6e32-five-20260914:0",
+    "us-east5-v6e32-five-20260914:1",
+    "us-east5-v6e32-five-20260914:2",
+    "us-east5-v6e32-five-20260914:3",
+    "us-east5-v6e32-five-20260914:4",
+    "east5-v5p32-extra2-20261026:0"
+  ],
+  "nominal_owner": {
+    "east5-v5p64-extra-20260915:0": "A",
+    "east5-v5p32-extra-20260915:0": "A",
+    "us-east5-b-v6e64-one-20261012:0": "A",
+    "us-east5-v6e32-five-20260914:0": "A",
+    "us-east5-v6e32-five-20260914:1": "A",
+    "us-east5-v6e32-five-20260914:2": "A",
+    "us-east5-v6e32-five-20260914:3": "A",
+    "us-east5-v6e32-five-20260914:4": "C",
+    "us-east5-b-v6e32-three-20261020:0": "B",
+    "us-east5-b-v6e32-three-20261020:1": "C",
+    "us-east5-b-v6e32-three-20261020:2": "B",
+    "us-east5-b-v6e32-two-20261016:0": "B",
+    "us-east5-b-v6e32-two-20261016:1": "B",
+    "us-east5-b-v6e32-extra-20260915:0": "C",
+    "us-east5-b-v6e32-two-20261021:0": "C",
+    "us-east5-b-v6e32-two-20261021:1": "C"
+  },
+  "ownership": "Each pool slot keeps one nominal RLVR owner on the board and in the central reservation (unit of that run), so other experiments' controllers stay off and recovery restarts something. Any pool run may claim any pool slot: the Jobman claim names the run that actually trains on it; board assignments are not moved per placement.",
+  "coordination": "pool.lock (fcntl) around every placement decision; pool-state/<run>.json intents {waiting, placed, target, usable, skip, at}. A lower-priority run claims only when every live higher-priority run (intent < 30 min old, controller unit not inactive/failed) is placed or not waiting; a higher run that can use none of the free slots (layout disabled, slot skipped after a failed launch) does not hold them back. A failed launch skips that slot for 10 min. The Jobman claim, under the board request_lock, refuses any slot with an active claim; a run with no attempt closes its own leftover claims. Since 2026-10-22 the OpenR1-Math SFT supervisor (external) takes part with the same pool.lock and pool-state/SFT.json intent at top priority.",
+  "notes": {
+    "v5p32": "east5-v5p32-extra-20260915:0 joined from the completed SFT eval (gemma4-26b-a4b-posttraining98k-sft-eval-20261020).",
+    "v6e64": "us-east5-b-v6e64-one-20261012:0 joined from the PAUSED KL-off RL-Zero r2 (gemma4-26b-a4b-gsm8k-grpo-rlzero-beta0-fp32-r2-20261019), user-approved 2026-10-22. r2 keeps its experiment and NEEDS CAPACITY WHENEVER IT IS RESUMED (it resumes from its committed step 40). BEFORE resuming r2 on this slot, hand it back with capacity_handoff.py (move --to r2 --from the pool owner) so the board/central reservation names r2 and the pool controllers stay off it; otherwise a pool controller can find its chips idle during r2's runtime install and fence r2's claim (Fable pool review #2)."
+  },
+  "excluded": "europe-west4 v6e-8s: checkpoints and data are regional (us-east5 only)"
+}

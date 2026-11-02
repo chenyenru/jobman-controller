@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-40101",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792700266.5107863,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 43,
+  "total_tokens": 315,
+  "completion_tokens": 272
+ },
+ "id": "chatcmpl-55b77eae-a738-9712-8b78-83f0a13d851a",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "30"
+ },
+ "content": " Let  \n\\[\n\\theta=\\arcsin\\frac{2}{3}.\n\\]  \nThen \\(\\sin\\theta=\\frac{2}{3}\\) and \\(\\theta\\) lies in the range of \\(\\arcsin\\), namely \\(\\left[-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right]\\), so \\(\\cos\\theta\\ge 0\\).\n\nUsing the Pythagorean identity,\n\\[\n\\cos^2\\theta = 1-\\sin^2\\theta = 1-\\left(\\frac{2}{3}\\right)^2 = 1-\\frac{4}{9}=\\frac{5}{9}.\n\\]\n\nThus,\n\\[\n\\cos\\theta = \\sqrt{\\frac{5}{9}} = \\frac{\\sqrt{5}}{3}.\n\\]\n\n\\[\n\\boxed{\\frac{\\sqrt{5}}{3}}\n\\]",
+ "reasoning": " We need compute cos(arcsin(2/3)). We can explain. Let theta = arcsin(2/3), so sin theta = 2/3, theta in [-pi/2, pi/2], cos theta >=0. Then cos theta = sqrt(1 - sin^2 theta) = sqrt(1 - 4/9) = sqrt(5/9)=sqrt5/3. Final answer boxed sqrt5/3.",
+ "n_stream_chunks": 272,
+ "started_at": 1792700250.7644343,
+ "latency_s": 15.75,
+ "time_to_first_token_s": 0.41
+}

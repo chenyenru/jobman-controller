@@ -1,0 +1,22 @@
+version: 4
+name: gemma4-cot6144-test-east5-v6e8-20260918
+capacity: 1
+resource_name_prefix: rebecca-us-east5-v6e-8-machine
+resource_index_start: 15
+prepare_retries: 2
+idle_timeout: 30m
+tpu:
+  project: vision-mix
+  zone: us-east5-b
+  accelerator: v6e-8
+  runtime_version: v2-alpha-tpuv6e
+  spot: true
+storage:
+  bucket: rebecca_east5
+  mount: /home/rebecca/bucket
+remote:
+  user: rebecca
+  ssh_key: /home/rebecca/.ssh/google_compute_engine
+  files: []
+environment: {}
+bootstrap: []

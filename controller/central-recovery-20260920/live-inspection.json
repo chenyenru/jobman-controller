@@ -1,0 +1,104 @@
+{
+  "at": 1789875037.3849168,
+  "gemma_grpo": [
+    {
+      "worker": 0,
+      "active": true,
+      "progress": {
+        "phase": "TRAINING",
+        "optimizer_step": 3,
+        "microbatch": 96,
+        "total_optimizer_steps": 233,
+        "observed_at": 1789874963.3534148
+      },
+      "status": {
+        "state": "RUNNING",
+        "phase": "restoring-checkpoint",
+        "heartbeat_at": null,
+        "exit_code": null
+      },
+      "fatal_error": null,
+      "tail": "ize is done on all hosts.\nI0920 03:29:41.787894 126238920279616 checkpoint_manager.py:2072] [process=3][thread=Thread-1359 (_run_loop)][step=3][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=3.\n\nProcessed prompts:   1%|          | 1/128 [00:22<47:17, 22.34s/it, est. speed input: 5.86 toks/s, output: 20.77 toks/s]\nProcessed prompts:   2%|\u258f         | 2/128 [00:49<52:21, 24.93s/it, est. speed input: 5.34 toks/s, output: 30.31 toks/s]\nProcessed prompts:   6%|\u258b         | 8/128 [01:01<11:42,  5.86s/it, est. speed input: 17.04 toks/s, output: 124.06 toks/s]"
+    },
+    {
+      "worker": 1,
+      "active": true,
+      "progress": {
+        "phase": "TRAINING",
+        "optimizer_step": 3,
+        "microbatch": 96,
+        "total_optimizer_steps": 233,
+        "observed_at": 1789874963.3743827
+      },
+      "status": {
+        "state": "RUNNING",
+        "phase": "restoring-checkpoint",
+        "heartbeat_at": null,
+        "exit_code": null
+      },
+      "fatal_error": null,
+      "tail": "ize is done on all hosts.\nI0920 03:29:41.788009 137267379177024 checkpoint_manager.py:2072] [process=0][thread=Thread-1366 (_run_loop)][step=3][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=3.\n\nProcessed prompts:   1%|          | 1/128 [00:22<47:17, 22.34s/it, est. speed input: 5.86 toks/s, output: 20.77 toks/s]\nProcessed prompts:   2%|\u258f         | 2/128 [00:49<52:21, 24.93s/it, est. speed input: 5.34 toks/s, output: 30.31 toks/s]\nProcessed prompts:   6%|\u258b         | 8/128 [01:01<11:42,  5.86s/it, est. speed input: 17.03 toks/s, output: 124.06 toks/s]"
+    },
+    {
+      "worker": 2,
+      "active": true,
+      "progress": {
+        "phase": "TRAINING",
+        "optimizer_step": 3,
+        "microbatch": 96,
+        "total_optimizer_steps": 233,
+        "observed_at": 1789874963.3533108
+      },
+      "status": {
+        "state": "RUNNING",
+        "phase": "restoring-checkpoint",
+        "heartbeat_at": null,
+        "exit_code": null
+      },
+      "fatal_error": null,
+      "tail": ".787640 140026352502336 checkpoint_manager.py:2196] [process=2][thread=save_finalize][step=3] CheckpointManager Save Finalize is done on all hosts.\nI0920 03:29:41.787872 140026151175744 checkpoint_manager.py:2072] [process=2][thread=Thread-1359 (_run_loop)][step=3][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=3.\n\nProcessed prompts:   1%|          | 1/128 [00:22<47:17, 22.34s/it, est. speed input: 5.86 toks/s, output: 20.77 toks/s]\nProcessed prompts:   2%|\u258f         | 2/128 [00:49<52:21, 24.93s/it, est. speed input: 5.34 toks/s, output: 30.31 toks/s]"
+    },
+    {
+      "worker": 3,
+      "active": true,
+      "progress": {
+        "phase": "TRAINING",
+        "optimizer_step": 3,
+        "microbatch": 96,
+        "total_optimizer_steps": 233,
+        "observed_at": 1789874963.3533957
+      },
+      "status": {
+        "state": "RUNNING",
+        "phase": "restoring-checkpoint",
+        "heartbeat_at": null,
+        "exit_code": null
+      },
+      "fatal_error": null,
+      "tail": "ize is done on all hosts.\nI0920 03:29:41.787899 132380169864768 checkpoint_manager.py:2072] [process=1][thread=Thread-1359 (_run_loop)][step=3][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=3.\n\nProcessed prompts:   1%|          | 1/128 [00:22<47:17, 22.35s/it, est. speed input: 5.86 toks/s, output: 20.76 toks/s]\nProcessed prompts:   2%|\u258f         | 2/128 [00:49<52:21, 24.93s/it, est. speed input: 5.34 toks/s, output: 30.31 toks/s]\nProcessed prompts:   6%|\u258b         | 8/128 [01:01<11:42,  5.86s/it, est. speed input: 17.03 toks/s, output: 124.05 toks/s]"
+    }
+  ],
+  "evaluations": [
+    {
+      "session": "f0e58987888c4598",
+      "checkpoint": 0,
+      "active": true,
+      "progress": {
+        "phase": "EVALUATING",
+        "updated_at": 1789874765.2772696,
+        "checkpoint_step": 0,
+        "wandb_url": "https://wandb.ai/yec01764/gemma4-gsm8k-distilled-sft/runs/gemma4-step0-minishards-f0e58987888c4598",
+        "process_index": 0,
+        "process_count": 1,
+        "device_count": 8,
+        "dataset": "gsm8k",
+        "completed": 88,
+        "total": 1319,
+        "batch_start": 616,
+        "lease": "faa63c5335a34d788bf9a1a5c3df4fda"
+      },
+      "worker_count": 1,
+      "tail": ""
+    }
+  ]
+}

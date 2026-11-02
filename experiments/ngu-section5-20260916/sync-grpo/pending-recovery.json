@@ -1,0 +1,18 @@
+{
+  "at": 1789620894.8368604,
+  "phase": "PRODUCTION_CONTINUING_FROM_VERIFIED_STEP_2",
+  "production_optimizer_steps": 2,
+  "corrected_rollout_verified": true,
+  "storage_destination": "gs://rebecca_europe_west4/ngu-sync-grpo/qwen3-4b-base-deepscaler-sync-grpo-20260917/",
+  "storage_authorized": true,
+  "monitor_service": "ngu-sync-grpo-controller-20260917.service",
+  "restart_policy": "Same-host bounded transient retry from verified full-state checkpoint; never restart at zero or duplicate placement. Regional backups exclude raw responses/probabilities; retain these locally.",
+  "next_steps": [
+    "Continue the authorized 1000-step run",
+    "Monitor every 45 seconds; verify progress and bounded recovery",
+    "Keep raw response egress question pending without blocking checkpoint-only training"
+  ],
+  "authorization": "User explicitly approved this regional destination in the subsequent yes reply",
+  "response_diagnostics_egress_approved": false,
+  "approval_review_note": "Automatic review rejected the specific response/probability diagnostic archive twice despite prior general storage approval. Do not upload these artifacts through another path or background service while the narrower question is pending."
+}

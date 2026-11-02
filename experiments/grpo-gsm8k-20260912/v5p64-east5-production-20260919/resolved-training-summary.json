@@ -1,0 +1,28 @@
+{
+  "model_name": "gemma4-26b",
+  "batch_size": 32,
+  "train_micro_batch_size": 2,
+  "rl": {
+    "num_generations": 8,
+    "num_iterations": 1,
+    "grpo_beta": 0.05,
+    "grpo_epsilon": 0.2,
+    "loss_algo": "grpo",
+    "loss_agg_mode": "sequence-mean-token-mean",
+    "use_agentic_rollout": false,
+    "max_concurrency": 256,
+    "off_policy_steps": 0,
+    "system_prompt": "",
+    "epsilon_high": null,
+    "reshard_chunk_size": 420
+  },
+  "weight_dtype": "bfloat16",
+  "grad_dtype": "bfloat16",
+  "mu_dtype": "bfloat16",
+  "num_batches": 233,
+  "max_prefill_predict_length": 256,
+  "max_target_length": 1280,
+  "checkpoint_period": 1,
+  "checkpoint_dir": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-base-grpo-v5p64-east5-production-20260919-r1/gemma4-base-grpo-v5p64-east5-production-20260919-r1/checkpoints/",
+  "load_parameters_path": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/items"
+}

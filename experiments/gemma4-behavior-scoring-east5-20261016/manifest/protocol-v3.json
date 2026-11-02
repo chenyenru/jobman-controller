@@ -1,0 +1,187 @@
+{
+ "code": {
+  "attention_op_sha256": "20f7af8bf740febfbc854588aaff7acb6588d97aba6fbe97d652b76f95b1be00",
+  "attention_sha256": "878112cdc61dccc34ce335c2970922ae3927936e1d72d23950c63815b8b95477",
+  "engine_sha256": "de13b62775af6983cf031c1d51912efc45e363bb973476ec488b292778fc3310",
+  "inference_utils_sha256": "a6ce42e1871b008d5c0e8cb541ca6b7f484eac3183a8e86b5738591322d277af",
+  "maxengine_sha256": "0370927fc6b1e93c4dc296670e496564197f4490ae0ea42b24250fcccb2efa2d",
+  "maxtext_revision": "cc79eb8b0172849875f9dd767946113dc9c40d28",
+  "score_worker_sha256": "eaf96b0619170bb8a7a493f59d753e5ba404abd35177dba14e15fc6e941ff38e"
+ },
+ "engine": {
+  "excluded_topologies": "v6e: an 8,192-token prefill materializes [8192 x 262144] fp32 logits plus log-softmax (~17 GB) on 32 GB chips already holding weights",
+  "layouts": {
+   "v5p single-host part (v3 default)": "4 dev (one host, TPU_PROCESS_BOUNDS=1,1,1), ep2 tp2 fsdp1, pdbs 0.5; v5p-16 = 2 parts, v5p-32 = 4, v5p-64 = 8; one canary part per topology first",
+   "v5p whole slice (fallback if a single-host canary fails)": "v5p-16 8 dev ep4 tp2 fsdp1; v5p-32 16 dev fsdp2; v5p-64 32 dev fsdp4; pdbs 0.5"
+  },
+  "lease": "64 questions per lease (v3)",
+  "overrides": "as the sampling worker, except max_prefill_predict_length=8192, max_target_length=8224 (v2: per_device_batch_size x length must divide by num_vocab_tiling=16; v1 failed config validation at 8200), per_device_batch_size per layout",
+  "padding_buckets": [
+   1024,
+   1536,
+   2048,
+   3072,
+   4096,
+   6144,
+   8192
+  ],
+  "path": "upstream MaxEngine.prefill(params, padded_tokens, true_length, return_prompt_logp=True) -> inference_utils.prompt_logprobs_from_prefill; no model or engine changes",
+  "pipelining": "v3: up to 4 prefills queued on the device before the oldest result is fetched; results read in order (same outputs as one-at-a-time)",
+  "precision": "bfloat16 weights/compute (as sampled); per-token log-probs fp32 on output"
+ },
+ "experiment": "gemma4-behavior-scoring-east5-20261016",
+ "not_in_this_version": [
+  "held-out reasoning NLL (reference solutions: choice pending)",
+  "memorization gap (needs held-out teacher traces: availability pending)",
+  "off-target NLL (general-text corpus: choice pending)"
+ ],
+ "outputs": {
+  "arrays": "logp (scorer), saved (generator, from sampling), offsets; one row per sample with sums",
+  "object": "gs://rebecca_east5/afterpretraining/evaluations/gemma4-behavior-scoring-east5-20261016/<manifest16>/scores/<scorer>/<set>/q<start>/<lease>-<sha256>.npz",
+  "region": "us-east5 only; create-once uploads"
+ },
+ "priority": [
+  "phase 0: base scores all 20 sets (KL to base on own samples)",
+  "phase 1: each scorer scores its own sets (diagonal; numerics check)",
+  "phase 2: every remaining scorer x set pair (cross-likelihood matrix)"
+ ],
+ "request": {
+  "date": "2026-10-16",
+  "text": "queue tier 2 on the tpus since behavioral sampling is now done (tier 2 = metrics that need only the likelihood of existing rollouts under checkpoints: KL to base on own samples, cross-likelihood matrix; held-out NLL / memorization gap / off-target NLL pending reference-set decisions)"
+ },
+ "rollouts": {
+  "note": "T=1 full-distribution samples; RL checkpoints sampled under std and RL prompts; each set scored with exactly the prompt it was sampled with",
+  "questions_per_set": 200,
+  "rollouts_index_sha256": "8bd6c2c1bc76d2f943fea2147ae7d067c3a8b398af8ffe55156eef5e2dae6d45",
+  "samples_per_question": 8,
+  "sampling_manifest_sha256": "2652159335edb57dec2ce0459e4d8d830dd2c72c166d81da88f05f068803d43e",
+  "sets": [
+   "base.gsm8k",
+   "base.math500",
+   "rl0_233.gsm8k",
+   "rl0_233.gsm8k_rl",
+   "rl0_233.math500",
+   "rl0_233.math500_rl",
+   "rl153.gsm8k",
+   "rl153.gsm8k_rl",
+   "rl153.math500",
+   "rl153.math500_rl",
+   "sft160.gsm8k",
+   "sft160.math500",
+   "sft233.gsm8k",
+   "sft233.math500",
+   "sft80.gsm8k",
+   "sft80.math500",
+   "sftrl73.gsm8k",
+   "sftrl73.gsm8k_rl",
+   "sftrl73.math500",
+   "sftrl73.math500_rl"
+  ],
+  "source_experiment": "gemma4-behavior-sampling-east5-20261009",
+  "subset_sha256": "f263afa5190007bc050280470a77b2da22b392363054d8212d0fd068815c32e6"
+ },
+ "scorers": {
+  "base": {
+   "checkpoint_tree_prefix": null,
+   "label": "Base google/gemma-4-26B-A4B (step 0)",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/items",
+   "metadata_object": {
+    "generation": 1789173536509555,
+    "md5": "rtbEzAdXxp4nlXhR0nYI6w==",
+    "name": "items/_METADATA"
+   },
+   "order": 0,
+   "restore_overrides": [],
+   "source_sha256": "59debedc4c457ef672ade98e53cb2e1319aa5d07001395a1db87958d3973488f"
+  },
+  "rl0_233": {
+   "checkpoint_tree_prefix": "base",
+   "label": "RL-Zero (GRPO from base, fp32) step 233",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/cross-region-copies/rl0-233-from-central1-20261015/model_params",
+   "metadata_object": {
+    "generation": 1792050037850222,
+    "md5": "z5k1XhWX++fpx5M7fedTnA==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 6,
+   "restore_overrides": [],
+   "source_sha256": "a9394094387c8511cb0bfd48faeb4b52ef95b2db4dbcb38cac5012347159698c"
+  },
+  "rl153": {
+   "checkpoint_tree_prefix": "base",
+   "label": "SFT80 -> RLVR (beta 0) step 153",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft80-rlvr-beta0-v5p64-20261004-r1/gemma4-sft80-rlvr-beta0-v5p64-20261004-r1/checkpoints/actor/153/model_params",
+   "metadata_object": {
+    "generation": 1791108852379374,
+    "md5": "z5k1XhWX++fpx5M7fedTnA==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 4,
+   "restore_overrides": [],
+   "source_sha256": "d92e95db4c773ebee51bf8f248954ed62638cd058244d564db9ba66dab148593"
+  },
+  "sft160": {
+   "checkpoint_tree_prefix": null,
+   "label": "SFT step 160 (synthetic CoT6144 SFT)",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/sft-cot6144-inputs/72b412f36ac43db65278b7c3662fcf400f97fc72/checkpoints/160/model_params",
+   "metadata_object": {
+    "generation": 1790997665374027,
+    "md5": "QaHdZ6ICrb+z513Tk+cLGQ==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 2,
+   "restore_overrides": [],
+   "source_sha256": "fc1b6a467eb197e2873f0aca9b9574c0148987a77e7e2c7c2d75d8db931a2773"
+  },
+  "sft233": {
+   "checkpoint_tree_prefix": null,
+   "label": "SFT step 233 (synthetic CoT6144 SFT, final)",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/sft-cot6144-inputs/04b7a2c506e10a1d6686619c12233bf9831b2ded/checkpoints/233/model_params",
+   "metadata_object": {
+    "generation": 1792092462838340,
+    "md5": "QaHdZ6ICrb+z513Tk+cLGQ==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 3,
+   "restore_overrides": [],
+   "source_sha256": "584ff81697a792bab7372ee2a612cbf5f5963dc70c39ba0e199fcf38e6e842b2"
+  },
+  "sft80": {
+   "checkpoint_tree_prefix": null,
+   "label": "SFT step 80 (synthetic CoT6144 SFT)",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/sft-cot6144-inputs/0176ec98ab635ed68c3b7aab97950955fcecbc0c/checkpoints/80/model_params",
+   "metadata_object": {
+    "generation": 1790997335040963,
+    "md5": "QaHdZ6ICrb+z513Tk+cLGQ==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 1,
+   "restore_overrides": [],
+   "source_sha256": "ac7f97413bd323aa715772a502e53dccfabf4f53f0cae88d8af1bcac36b84f88"
+  },
+  "sftrl73": {
+   "checkpoint_tree_prefix": "base",
+   "label": "SFT160 -> RLVR (beta 0) step 73",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/checkpoints/actor/73/model_params",
+   "metadata_object": {
+    "generation": 1791041355699192,
+    "md5": "Cfwr0MkMvfkKq0aEnTbnig==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 5,
+   "restore_overrides": [],
+   "source_sha256": "b50db6460a8650f72d4739b33b103583902b8b68d5edd29e23206f79024eec38"
+  }
+ },
+ "self_check": {
+  "criteria": "mean |scored - saved| <= 0.05 nats/token and Pearson corr >= 0.99; failure blocks launches",
+  "what": "score the scorer's own samples for one question (8 sequences) and compare with the log-probs saved while sampling",
+  "when": "first launch of each scorer"
+ },
+ "sequence": {
+  "construction": "prompt = the sample shard's stored prompt string tokenized with add_special_tokens=False (asserted equal to the stored prompt_tokens); completion = the stored completion token ids, plus the stop token when the sample stopped (rows[].terminal)",
+  "max_tokens": 8192,
+  "scored_positions": "every completion token incl. the stop token: log P_scorer(token_t | all earlier tokens)"
+ },
+ "version": "v3"
+}

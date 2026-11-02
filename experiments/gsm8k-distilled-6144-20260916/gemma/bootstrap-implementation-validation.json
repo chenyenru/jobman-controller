@@ -1,0 +1,26 @@
+{
+  "at": 1789685014.601734,
+  "state": "BOOTSTRAP_CODE_PREPARED_PIN_TESTS_PASSED",
+  "tests_passed": 5,
+  "remote_installed": false,
+  "bootstrap_end_to_end_validated": false,
+  "tpu_smoke_passed": false,
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/bootstrap_runtime.py",
+  "command": "SFT_UV=STAGED_PINNED_UV TPU_NAME=EXACT_NODE EXPECTED_TPU=EXACT_NODE TPU_ZONE=us-east5-b TPU_WORKER_COUNT=1 COT_EXPECTED_RESTORE_STEP=0 STAGED_PYTHON_3_12_14 /home/rebecca/gsm8k-distilled-6144-20260916/gemma/bootstrap_runtime.py",
+  "source_hashes": {
+    "bootstrap_runtime.py": "f101b5870e2329cd8e62aacff004cda2cc3176d67e5678c1aea8c6461b2343f6",
+    "test_bootstrap_runtime.py": "b01f621a3001942f4cb61f98f685f25242af39afdd868606891994fa029b5346",
+    "runtime-bootstrap-pins.txt": "984c4c3f6d8480974aa8d0686798eb12850e62d1249263ab6c51275b988737c2"
+  },
+  "required_inputs": [
+    "Existing prepared claim and saved-attempt.json",
+    "Pinned Python3.12.14 and uv0.12.15",
+    "runtime-installed-provenance.json and reviewed sharding patch staged through exact claim transport"
+  ],
+  "remaining": [
+    "Controller staging and bounded setup-service invocation",
+    "End-to-end runtime replay validation",
+    "Fresh prerequisite producer and claim allocation",
+    "TPU smoke, durable restore and production cadence"
+  ]
+}

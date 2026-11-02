@@ -1,0 +1,288 @@
+{
+  "registered_at": 1789627791.229556,
+  "experiment_id": "gemma4-26b-a4b-gsm8k-synthetic-cot6144-sft-20260916",
+  "state": "SETUP_BLOCKED",
+  "automatic_launch": false,
+  "verification_timer": "gemma-cot6144-availability.timer",
+  "launch_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/launch_once.py",
+  "tracked_wrapper": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/tracked_entry.py",
+  "receipt_collector": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_receipt.py",
+  "controller_index": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/controller-checkpoint-index.json",
+  "supported_smoke_restore_steps": [
+    0,
+    1
+  ],
+  "production_recovery_supported": false,
+  "bounds": {
+    "launch_evidence_max_age_seconds": 120,
+    "receipt_ssh_timeout_seconds": 60,
+    "active_placements": 1,
+    "smoke_optimizer_updates": 1
+  },
+  "required_sequence": [
+    "Verify exact east5-b v6e-8 identity, existing trusted access, exclusive claim and every device idle",
+    "After normal controller allocates an exclusive claim, run prepare_attempt.py --run-id CLAIM to bind exact physical identity and observer; stage pinned runtime/sealed payload and produce fresh prerequisite evidence",
+    "Invoke launch_once.py through the pinned worker Python; reserve the single-use phase marker and hold the worker lock across tracked wrapper execution",
+    "Validate optimizer update, text diagnostics, immutable same-region checkpoint commit and collect controller receipt",
+    "Use receipt for distinct fresh-process step-one restore smoke under the same exclusive placement; verify full model/optimizer/data state",
+    "Enable production only after exact-configuration smoke and durable recovery checks; production recovery and checkpoint cadence remain unimplemented"
+  ],
+  "blocked_on": [
+    "No verified compatible east5-b v6e-8 capacity",
+    "Full-model exact TPU smoke and live regional checkpoint restore not validated",
+    "Declared Tunix/JAX version constraint conflict; tiny CPU backward passed, full-model TPU compatibility remains unverified",
+    "Controller must acquire/verify exclusive claim and produce fresh saved-attempt/prerequisite evidence; worker dispatch guard does not supply launch authority"
+  ],
+  "sealed_payload_receipt": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/staging/latest.json",
+  "launch_guard_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/launch-guard-validation.json",
+  "prerequisite_schema": {
+    "payload_manifest_sha256": "Exact SHA256 of staged payload-manifest.json",
+    "payload_hashes": "Every sealed manifest file; exact same membership and SHA256 values",
+    "verified_at": "Finite timestamp in the preceding 120 seconds",
+    "note": "Controller must produce fresh evidence after exact-claim/runtime/W&B checks; local guard is not a dispatcher"
+  },
+  "pinned_checkpoint_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/pinned-checkpoint-transport-validation.json",
+  "external_accumulation_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/multisteps-accumulator-validation.json",
+  "prepared_runtime_patch": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/sft-sharding-patch.json",
+  "local_runtime": {
+    "venv": "/home/rebecca/gsm8k-distilled-6144-20260916/sft-runtime-venv",
+    "provenance": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/runtime-installed-provenance.json",
+    "sources": "/home/rebecca/gsm8k-distilled-6144-20260916/sft-runtime-sources/sources.json",
+    "status": "IMPORT_AND_BACKWARD_CPU_VALIDATED",
+    "remote_staged": false,
+    "import_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/runtime-import-validation.json",
+    "actual_backward_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/actual-sft-step-validation.json"
+  },
+  "trainer_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/smoke_v6e8.sh",
+  "saved_attempt": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/saved-attempt.json",
+  "worker_dispatch_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/launch-once-validation.json",
+  "observer_adapter": {
+    "recorded_at": 1789641996.3677518,
+    "path": "/home/rebecca/controller/four-experiments-20260905/board_activity_observer.py",
+    "prior_sha256": "8c815f27c882fe5dfa3fc691484e969279d5d0c0bb2722c99a2c15fa5605daac",
+    "sha256": "f32b635ee7c106d81e0bc6a7aa53dc23314ce5975f229afbedaf64f81bcb9002",
+    "scope": "Only exact synthetic-CoT SFT workload observer; no scheduling/launch authority",
+    "live_worker_validated": false,
+    "tests_passed": 9,
+    "validated_at": 1789642142.7162986,
+    "test_sha256": "146dffd51b52f07ed27c8a689f240d471a306d95e2e2b67ef73c99e1bd7df066",
+    "service_reload_performed": false
+  },
+  "controller_attempt_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/prepare_attempt.py",
+  "controller_attempt_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/prepare-attempt-validation.json",
+  "updated_at": 1789692811.8219438,
+  "controller_binding_api": "ExternalRuns.observe UNKNOWN; preserves unmeasured progress and uses supported claim fencing",
+  "progress_callback_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/progress-callback-validation.json",
+  "transport_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/sft_transport.py",
+  "archive_staging_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_payload.py",
+  "transport_staging_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/transport-staging-validation.json",
+  "payload_install_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/install_payload.py",
+  "payload_install_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/extraction-validation.json",
+  "controller_dispatch_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/dispatch_smoke.py",
+  "controller_dispatch_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/dispatch-integration-validation.json",
+  "runtime_bootstrap_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/bootstrap_runtime.py",
+  "runtime_bootstrap_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/bootstrap-implementation-validation.json",
+  "bootstrap_staging_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_bootstrap.py",
+  "bootstrap_staging_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/bootstrap-staging-validation.json",
+  "setup_service_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/start_bootstrap.py",
+  "setup_service_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/setup-service-validation.json",
+  "claim_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/claim_capacity.py",
+  "claim_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/claim-allocation-validation.json",
+  "config_preflight_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/resolve_smoke_config.py",
+  "config_preflight_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/config-preflight-validation.json",
+  "worker_preflight_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/preflight_worker.py",
+  "prerequisite_assembly": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/prerequisite_evidence.py",
+  "preflight_integration_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/preflight-integration-validation.json",
+  "prerequisite_collection_entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_prerequisites.py",
+  "prerequisite_collection_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/prerequisite-collection-validation.json",
+  "collector_integration_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/collector-integration-validation.json",
+  "validation_dispatch_pipeline": {
+    "at": 1789688879.0628352,
+    "state": "BOUNDED_INITIAL_SMOKE_PIPELINE_IMPLEMENTED",
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/validate_and_dispatch.py",
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/validate_and_dispatch.py --run-id EXISTING_STAGED_EXCLUSIVE_SFT_CLAIM",
+    "tests_passed": 4,
+    "live_validated": false,
+    "tpu_smoke_passed": false,
+    "automatic_launch": false,
+    "bounds_seconds": {
+      "preflight": 660,
+      "collection": 360,
+      "dispatch": 150
+    },
+    "source_sha256": "ec510f0339ff6648a37f6f38b10446c90d81945e3c4699c52df0bbfe665b35f4",
+    "remaining": [
+      "Compatible east5-b capacity and completed runtime staging",
+      "Live initial smoke",
+      "Step-one restore and production cadence"
+    ]
+  },
+  "receipt_fencing_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/receipt-fencing-validation.json",
+  "restore_handoff": {
+    "at": 1789691649.4442399,
+    "state": "STEP_ONE_RESTORE_HANDOFF_IMPLEMENTED",
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_restore_smoke.py",
+    "tests_passed": 4,
+    "live_validated": false,
+    "tpu_smoke_passed": false,
+    "timeout_seconds": 90,
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_restore_smoke.py --run-id EXISTING_SFT_CLAIM",
+    "prerequisites": [
+      "Initial smoke succeeded and exact step-one durable receipt indexed",
+      "prepare_attempt.py --run-id EXISTING_SFT_CLAIM --restore-step 1 completed under same exclusive claim"
+    ],
+    "remaining": [
+      "Step-one prerequisite collector support",
+      "Live full-state restore smoke",
+      "Production cadence"
+    ]
+  },
+  "restore_handoff_integration": {
+    "at": 1789691944.1245663,
+    "state": "LOCAL_RESTORE_HANDOFF_SCRIPT_VALIDATED",
+    "tests_passed": 7,
+    "new_remote_script_fixture_checks": 3,
+    "live_tpu_validated": false,
+    "checks": [
+      "successful initial-to-restore handoff",
+      "prior dispatch leaves initial attempt unchanged",
+      "changed receipt leaves initial attempt unchanged"
+    ],
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_restore_smoke.py",
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_restore_smoke.py --run-id EXISTING_SFT_CLAIM",
+    "timeout_seconds": 90
+  },
+  "restore_prerequisites": {
+    "at": 1789692271.1519127,
+    "state": "STEP_ONE_PREREQUISITE_COLLECTION_IMPLEMENTED",
+    "tests_passed": 10,
+    "live_validated": false,
+    "tpu_smoke_passed": false,
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_prerequisites.py",
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_prerequisites.py --run-id EXISTING_SFT_CLAIM --restore-step 1",
+    "required_before_command": [
+      "Initial smoke and indexed full-state step-one receipt",
+      "Same-claim restore handoff staged",
+      "preflight_worker.py --run-id EXISTING_SFT_CLAIM --restore-step 1 passed with fresh evidence"
+    ],
+    "next_launch": "dispatch_smoke.py --run-id EXISTING_SFT_CLAIM --restore-step 1 only after fresh prerequisite collection passes",
+    "remaining": [
+      "Live exact-topology initial and restore smoke",
+      "Production checkpoint cadence"
+    ],
+    "automatic_launch": false
+  },
+  "restore_pipeline": {
+    "at": 1789692811.8219438,
+    "state": "INITIAL_AND_STEP_ONE_PIPELINES_CONNECTED",
+    "tests_passed": 6,
+    "live_validated": false,
+    "tpu_smoke_passed": false,
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/validate_and_dispatch.py",
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/validate_and_dispatch.py --run-id EXISTING_SFT_CLAIM --restore-step 1",
+    "required_before_command": "Initial smoke successful, durable step-one receipt indexed, same-claim restore1 attempt prepared",
+    "bounds_seconds": {
+      "handoff": 150,
+      "preflight": 660,
+      "collection": 360,
+      "dispatch": 150
+    },
+    "automatic_launch": false,
+    "remaining": [
+      "Live exact-topology smoke and native restore validation",
+      "Production checkpoint cadence"
+    ]
+  },
+  "production_checkpoint_helper": {
+    "at": 1789693789.825331,
+    "state": "PERIODIC_CHECKPOINT_HELPER_PREPARED",
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/production_checkpoints.py",
+    "tests_passed": 6,
+    "runtime_callback_connected": false,
+    "native_runtime_validated": false,
+    "tpu_smoke_passed": false,
+    "production_enabled": false,
+    "cadence": {
+      "interval_optimizer_updates": 10,
+      "final_optimizer_update": 233,
+      "immutable_commits": 24
+    },
+    "storage_tradeoff": "Publish immutable full-state checkpoints every ten updates and at completion; retain fine-grained worker-local checkpoints. Fewer Class A writes than every-step uploads, with intervening updates subject to recomputation after preemption.",
+    "remaining": [
+      "Validate helper against native pinned checkpoint API",
+      "Connect callback under production gate and resolve synchronous checkpoint configuration",
+      "Repeat exact-topology smoke with resolved configuration before production"
+    ],
+    "validation_command": "/home/rebecca/.venvs/jobman-v4/bin/python -m unittest test_production_checkpoints -v"
+  },
+  "production_checkpoint_native_validation": {
+    "optimizer_step": 10,
+    "local_only": true,
+    "at": 1789694891.909531,
+    "state": "NATIVE_PERIODIC_CHECKPOINT_CPU_ROUNDTRIP_PASSED",
+    "microbatches": 40,
+    "optimizer_updates": 10,
+    "model_and_optimizer_equal": true,
+    "tpu_smoke_passed": false,
+    "cloud_publication_tested": false
+  },
+  "periodic_checkpoint_hook": {
+    "at": 1789697336.1470811,
+    "state": "PERIODIC_HOOK_LOCAL_TESTS_PASSED",
+    "tests_passed": 12,
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python -m unittest test_production_checkpoints test_periodic_hook",
+    "implementation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/production_checkpoints.py",
+    "guards": [
+      "single host and process zero",
+      "completed optimizer index agreement",
+      "duplicate/skipped callback rejection",
+      "synchronous full-state save before publication",
+      "publication failures propagate"
+    ],
+    "production_entrypoint_enabled": false,
+    "tpu_smoke_passed": false,
+    "next_action": "Integrate explicit hook installation into validated production entrypoint after initial and restore TPU smokes; keep current smoke-only launch gate."
+  },
+  "native_periodic_hook_validation": {
+    "optimizer_step": 10,
+    "local_only": true,
+    "callback_invoked": true,
+    "at": 1789697713.4922972,
+    "state": "NATIVE_PERIODIC_CHECKPOINT_CPU_ROUNDTRIP_PASSED",
+    "microbatches": 40,
+    "optimizer_updates": 10,
+    "model_and_optimizer_equal": true,
+    "tpu_smoke_passed": false,
+    "cloud_publication_tested": false
+  },
+  "preparation_pipeline": {
+    "at": 1789701350.780086,
+    "state": "SFT_PREPARATION_PIPELINE_LOCAL_TESTS_PASSED",
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/prepare_and_setup.py",
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/prepare_and_setup.py --run-id EXISTING_SFT_CLAIM",
+    "required": "Existing exclusive compatible claim; approved trust, sealed current payload and existing adapters gates",
+    "phases": [
+      "prepare attempt",
+      "stage sealed payload",
+      "install payload",
+      "stage bootstrap inputs",
+      "dispatch bounded setup"
+    ],
+    "tests_passed": 3,
+    "tpu_smoke_passed": false,
+    "production_enabled": false,
+    "automatic_launch": false,
+    "timer_role": "Management wakeup, not a TPU launcher",
+    "next_after_setup": "Verify setup completion, then validate_and_dispatch.py --run-id EXISTING_SFT_CLAIM"
+  },
+  "setup_inspection": {
+    "at": 1789702280.0328822,
+    "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/inspect_setup.py",
+    "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/inspect_setup.py --run-id EXISTING_SFT_CLAIM",
+    "timeout_seconds": 60,
+    "tests_passed": 3,
+    "scope": "Exact claim setup owner/status/log/unit inspection; no launch, no system persistence changes",
+    "tpu_smoke_passed": false,
+    "next": "After setup completes, run existing validate_and_dispatch.py --run-id EXISTING_SFT_CLAIM"
+  }
+}

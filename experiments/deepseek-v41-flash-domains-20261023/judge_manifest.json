@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "purpose": "LLM judge for TextbookReasoning (free-text reference answers)",
+ "judge": {
+  "provider": "NRP managed LLM service",
+  "endpoint": "https://ellm.nrp-nautilus.io/v1/chat/completions",
+  "nrp_model": "qwen3",
+  "served_as": "Qwen/Qwen3.8-Flash-Next-FP8 per NRP catalog (nrp-llm-distill-20261022/models.json)",
+  "thinking": "server default (on, reasoning_effort xhigh); not sent"
+ },
+ "request": {
+  "model": "qwen3",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 32768,
+  "seed": 0
+ },
+ "template": "You are grading a student's answer to a textbook problem against the textbook's reference answer.\n\nProblem:\n{question}\n\nReference answer:\n{reference}\n\nStudent's final response (only the final answer matters; ignore presentation):\n{response}\n\nDecide whether the student's final answer is equivalent to the reference answer. Accept algebraically or numerically equivalent forms, equivalent units, and reasonable rounding (about 1% relative difference). If the reference has several parts, every part must match. If the student gives no final answer, or a different one, it is incorrect. Judge only against the reference answer; do not re-solve the problem to overrule it.\n\nReply with only a JSON object: {{\"verdict\": \"correct\" or \"incorrect\", \"reason\": \"<one sentence>\"}}",
+ "response_chars": 6000,
+ "inputs": "question (OSR-2 prefix stripped), reference_answer, last 6000 chars of the response's final content",
+ "n": 100,
+ "judge_code_sha256": "346ba4537e2b02b7ccfcdc8eeae50790caac934f5bce7fde5586ebb9d4058f4d",
+ "prompts_sha256": "68485e9c66859879571375e295bc6942a1f9a8e9a3cee0c0a3ed699596afc9b8"
+}

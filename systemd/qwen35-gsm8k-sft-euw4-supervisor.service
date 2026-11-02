@@ -1,0 +1,14 @@
+[Unit]
+Description=Qwen3.5-4B GSM8K CoT SFT supervisor, europe-west4 separate run (qwen35-4b-base-gsm8k-cot6144-sft-euw4-20261012; v6e-16; budget + token distribution)
+
+[Service]
+WorkingDirectory=/home/rebecca/repo/sft-rl-code-qwen35-gsm8k/experiments/qwen3.5-4b/gsm8k-cot6144-sft
+Environment=SFT_SITE=europe-west4
+ExecStart=/usr/bin/python3 -u /home/rebecca/repo/sft-rl-code-qwen35-gsm8k/experiments/qwen3.5-4b/gsm8k-cot6144-sft/supervisor.py --tmp /home/rebecca/qwen35-4b-gsm8k-cot6144-sft-euw4-20261012/tmp
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/qwen35-4b-gsm8k-cot6144-sft-euw4-20261012/supervisor.log
+StandardError=append:/home/rebecca/qwen35-4b-gsm8k-cot6144-sft-euw4-20261012/supervisor.log
+
+[Install]
+WantedBy=default.target

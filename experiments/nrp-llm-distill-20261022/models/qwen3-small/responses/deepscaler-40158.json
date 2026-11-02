@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-40158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677636.2215543,
+ "manifest_sha256": "d284e3ab9f0d7a003eb9b51d2541cf9ea3d78b07b29fe9409b24c20e3b95bd79",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 229,
+  "total_tokens": 962,
+  "completion_tokens": 733,
+  "completion_tokens_details": {
+   "reasoning_tokens": 568
+  }
+ },
+ "id": "chatcmpl-f7d42ee5-c7fc-9847-9824-7bb5507bd2a2",
+ "model": "Qwen/Qwen3.8-27B",
+ "system_fingerprint": "vllm-0.30.0-94b4d640",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199996",
+  "x-ratelimit-reset": "32"
+ },
+ "content": "\n\nSince \\(P\\) is beyond \\(B\\) and \\(AP:PB=10:3\\), we have\n\n\\[\nAB = AP - PB = 10k-3k=7k.\n\\]\n\nThus \\(P\\) is \\(\\frac{3}{7}\\) of the way from \\(B\\) further away from \\(A\\), so\n\n\\[\n\\vec P = \\vec B + \\frac{3}{7}(\\vec B-\\vec A)\n= -\\frac{3}{7}\\vec A + \\frac{10}{7}\\vec B.\n\\]\n\nTherefore,\n\n\\[\n(t,u)=\\boxed{\\left(-\\frac{3}{7},\\frac{10}{7}\\right)}.\n\\]",
+ "reasoning": "We need solve geometry/vector problem. Need reason step by step, final boxed.\n\nProblem: Line segment AB extended past B to P such that AP:PB = 10:3. Then vector P = t vector A + u vector B for constants t,u. Enter ordered pair (t,u).\n\nNeed interpret AP:PB? Usually ratio of lengths AP to PB =10:3. P lies beyond B, so AP = AB + BP. PB = BP. Ratio AP:PB=10:3. Let PB=3k, AP=10k => AB=7k. So P is beyond B by BP=3/7 AB. Coordinates with affine: if A and B as position vectors a,b. P = B + (PB/AB)(B-A) = b + (3/7)(b-a) = (10/7)b - (3/7)a. Thus t = -3/7, u=10/7. Check Asy: P = interp(A,B,10/7); In Asy interp(A,B,t) = A + t(B-A). t=10/7 => P = A + 10/7(B-A)= -3/7 A + 10/7 B. Yes.\n\nNeed output ordered pair (t,u) = (-3/7,10/7).\n\nNeed be careful: They use overrightarrow{P} = t overrightarrow{A} + u overrightarrow{B}. Position vectors. Yes.\n\nWe need final with boxed. Could include step-by-step. final concise. Ensure no extra? They ask Let's think step by step and output final answer within boxed. We can provide explanation.\n\nDouble-check ratio AP:PB = 10:3 could be directed? No lengths. Extended past B. If AP:PB=10:3, then total AP 10 parts, PB 3 parts, AB 7 parts. P divides externally in ratio? The section formula: P = (m A - n B? Let's derive). If AP:PB=m:n with external division? Coordinates: P = (n A - m? no). Let's verify using 1D: A=0,B=1,P=x>1. AP:PB = x:(x-1)=10:3 => 3x=10(x-1)=>3x=10x-10=>7x=10=>x=10/7. P = x B + (1-x)A = 10/7 B - 3/7 A. Good.\n\nFinal: boxed{(-\\frac37,\\frac{10}7)}.\n",
+ "n_stream_chunks": 409,
+ "started_at": 1792677628.0581307,
+ "latency_s": 8.16,
+ "time_to_first_token_s": 0.79
+}

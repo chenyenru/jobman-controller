@@ -1,0 +1,31 @@
+version: 4
+name: grpo-gsm8k-qwen35-v5p128-east5-20260912
+capacity: 2
+prepare_retries: 3
+idle_timeout: 30m
+tpu:
+  project: vision-mix
+  zone: us-east5-a
+  accelerator: v5p-128
+  runtime_version: v2-alpha-tpuv5
+  spot: true
+storage:
+  bucket: rebecca_east5
+  mount: /home/rebecca/bucket
+remote:
+  user: rebecca
+  ssh_key: /home/rebecca/.ssh/google_compute_engine
+  files:
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl_gsm8k_qwen3_5_35b_a3b_common.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl_gsm8k_qwen3_5_35b_a3b_common.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl_gsm8k_qwen3_5_35b_a3b_base_start.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl_gsm8k_qwen3_5_35b_a3b_base_start.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl_gsm8k_qwen3_5_35b_a3b_sft_start.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl_gsm8k_qwen3_5_35b_a3b_sft_start.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/examples/chat_templates/gsm8k_rl_messages.json, destination: /home/rebecca/grpo-gsm8k-20260912/templates/gsm8k_rl_messages.json, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/examples/chat_templates/gemma4_26b_gsm8k_sft_chat_template.json, destination: /home/rebecca/grpo-gsm8k-20260912/templates/gemma4_26b_gsm8k_sft_chat_template.json, mode: "0600"}
+    - {source: /home/rebecca/qwen35-gsm8k-20260911/assets/config.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/qwen35/config.json, mode: "0600"}
+    - {source: /home/rebecca/qwen35-gsm8k-20260911/assets/merges.txt, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/qwen35/merges.txt, mode: "0600"}
+    - {source: /home/rebecca/qwen35-gsm8k-20260911/assets/tokenizer.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/qwen35/tokenizer.json, mode: "0600"}
+    - {source: /home/rebecca/qwen35-gsm8k-20260911/assets/tokenizer_config.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/qwen35/tokenizer_config.json, mode: "0600"}
+    - {source: /home/rebecca/qwen35-gsm8k-20260911/assets/vocab.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/qwen35/vocab.json, mode: "0600"}
+    - {source: /home/rebecca/.cache/huggingface/token, destination: /home/rebecca/grpo-gsm8k-20260912/.hf-token, mode: "0600"}
+environment: {}

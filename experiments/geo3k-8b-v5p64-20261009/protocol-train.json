@@ -1,0 +1,345 @@
+{
+  "comparison": "TPU-only; reuses the Geo3K parity protocol at 8B; not paired with a VERL run",
+  "config_sha256": "db02980fe6e249bb36c4bc7a8cfffdfdba3d87ef8dd83024a89c34e165ca54d7",
+  "coordination": "all error/decision exchange in train_entry.py uses runtime.gather_host_int_array (JAX coordination service KV, bounded timeout), not TPU collectives",
+  "dataset": {
+    "fingerprints": {
+      "test": "6e672b2b167f8eae",
+      "train": "232d6a8d191cf5bd"
+    },
+    "id": "hiyouga/geometry3k",
+    "revision": "fd21e533e1e50d0662a2bf7b223e60511bd5f8b7",
+    "test_rows": 601,
+    "train_rows": 2101
+  },
+  "decision_record": {
+    "at": "2026-10-09",
+    "budget": 4096,
+    "by": "user",
+    "checkpoint_cadence": {
+      "at": "2026-10-09",
+      "by": "user",
+      "note": "overrides the AGENTS 15-minute lost-progress target; tradeoff explained to user",
+      "value": "every 80 optimizer updates"
+    },
+    "checkpoint_storage": {
+      "at": "2026-10-09",
+      "by": "user",
+      "storage_test": "storage-test.json (8/8 hosts saved, restored and matched; scratch deleted)",
+      "value": "Orbax directly to gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/checkpoints",
+      "why": "NFS not viable (25 GB free on worker-0 boot disk vs ~79 GB per checkpoint; multi-host disk attach is read-only)"
+    },
+    "early_stop": "review held-out curve at each eval; stop early if it plateaus (user decision)",
+    "evidence": {
+      "baseline_2048": "/home/rebecca/geo3k-8b-v5p64-20261009/evaluation/update-000000/summary.json",
+      "diagnostic_4096": "/home/rebecca/geo3k-8b-v5p64-20261009/evaluation/diag4096/summary.json"
+    },
+    "huggingface": {
+      "at": "2026-10-09",
+      "by": "user",
+      "note": "User opted out of HF publication (overrides AGENTS default); ~79 GB full state would cost ~$9.50 egress per upload",
+      "publish": false
+    },
+    "max_steps": {
+      "at": "2026-10-09",
+      "by": "user",
+      "evidence": "2B parity at 80 steps: held-out 24.3%->27.0%, training reward still rising; constant LR",
+      "value": 240
+    },
+    "overlong": "DAPO soft penalty",
+    "rollout_batch_size": {
+      "at": "2026-10-09",
+      "by": "user",
+      "note": "throughput setting; per-row image ownership checked on CPU",
+      "value": 16
+    }
+  },
+  "decoding": {
+    "max_new_tokens": 4096,
+    "max_prompt_tokens": 1024,
+    "stop_token_ids": [
+      151643,
+      151645
+    ],
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+  },
+  "evaluation": {
+    "batches": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ],
+    "evaluator_sha256": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "max_new_tokens": 4096,
+    "metric": "boxed-answer accuracy with mathruler; format reported separately",
+    "note": "greedy 4096-token held-out eval every 5 rollout batches (13 evals incl. step 0); shapes held fixed so scores are comparable",
+    "results_prefix": "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/evaluation/train-<manifest_sha256[:16]>/update-<optimizer_step>/",
+    "resume": "evaluator runs at the restored boundary on every start and skips steps whose summary exists",
+    "seed": 0,
+    "selection": "all 601 rows in original order",
+    "shots": 0,
+    "split": "test",
+    "temperature": 0.0,
+    "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "evaluator_sha256": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+  "experiment_id": "qwen3vl-8b-geo3k-v5p64-20261009",
+  "file_sha256": {
+    "checkpoint_archive.py": "7c00095ab4b27a81b2399003a393ec470d12dd799c59ada26ad24c365e4bfdd6",
+    "config-train.yaml": "db02980fe6e249bb36c4bc7a8cfffdfdba3d87ef8dd83024a89c34e165ca54d7",
+    "launch_train.py": "3001e3c005ca23dc9ee170c84497e47f3aad4770396727aa08cc56a2ae86618b",
+    "launch_worker_train.sh": "2aec8bd9411c091352a22ae5c01b6f8228cd8c1d7c1d99eca8a913d8fccbeed0",
+    "source/qwen3vl/grpo/data.py": "6fa8e6f79012206597addac9d1b97ca676bd2027ff57636e9566d7bbdb21377e",
+    "source/qwen3vl/grpo/parity_eval.py": "be40731bd50e23be2b25efb7aff1e12ebfe8f9843a00428b7fda59b4c06f8844",
+    "source/qwen3vl/grpo/runner.py": "d17cb1b9f0796b3ecaef98ee45c32cb31c3674e3c176a0b47a8c5ca840f7b774",
+    "source/qwen3vl/grpo/runtime.py": "5783f696254ccaffdd73f2a0e474f980f1825001bcfd8639815fbc55b4eed6c7",
+    "source/qwen3vl/grpo/tracking.py": "68f29b3fd57fb2ad3a2f47a24019fcff0b6416c797e9863927786f0d00eaf815",
+    "source/qwen3vl/model.py": "b0feb7ba3a170a986c8cc98f8418e31e73be110dbdebcc8b3136c6605036ac16",
+    "source/qwen3vl/reward_fn/geo3k.py": "4fa8759f044e1ef33ab71c555ce3e20acba710a41d73016ef046d94c0945a569",
+    "source/qwen3vl/rollout/qwen3vl_vanilla_rollout.py": "155e9ea32df8b554c6e40dbffce6ea5dffe86aa954cb6f3c972c0aa7aa766cdb",
+    "source/qwen3vl/sampler.py": "5aea22a0a35d36d63ffc9ec441497042c68289d423cdb3dcb1e6b2925ce061ba",
+    "source/qwen3vl/vision.py": "d1d28b67061c7890528f471b6adf4d54f8f880ee8b5abcedec6cb2e84b56dd9a",
+    "storage_test.py": "3f81cdbb2a3727c0c8fe914490e77ee053e517f72edc04ce399bfe902cac76d2",
+    "train-order-240.json": "ecbb5756088284be7893c40ee9578c5b8232e191f70ce5f7e9be2c3a4594bb6a",
+    "train_entry.py": "3881980eb2b2fd684f7ffd07a299bb50da538e1c7f029edbbe8eea4ad184d27f",
+    "train_worker.py": "5eacaa75d8bb9443246fb5e58892edbfed852f29a2ea51f8fc2c00215801044d"
+  },
+  "image": {
+    "max_pixels": 262144,
+    "preserve_aspect_ratio": true
+  },
+  "instruction": "Reason through the geometry problem inside <think>...</think> tags, then put the final answer inside \\boxed{}.",
+  "model": {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "size": "8b"
+  },
+  "parent_manifest_sha256": "e2909cfc560eee011c7e2d2404a84a6437e0da2347884d927d546124bc3293e0",
+  "performance": {
+    "at": "2026-10-09",
+    "changes": [
+      "rollout on all 4 local chips via local FSDP (rollout.fsdp=true) instead of one chip (tp1)",
+      "per-image vision attention in local rollout (QWEN3VL_VISION_WINDOW_MAX=1024); CPU check vs fp32 dense 5e-7; TPU differences equal the existing path noise floor (vision_check.py, vcheck2.log)",
+      "rollout batch 64 (5 chunks per host)",
+      "longest-first training micro-steps within each update (QWEN3VL_SORT_MICRO_BY_LENGTH=1; equal-size micro-batches only) + buckets 2048/3072/4096/5120"
+    ],
+    "decided_by": "user",
+    "gate": "new attempt step-0 held-out eval (fsdp4 + windowed vision) should be near 56.6% (attempt 1, tp1) within ~2 points",
+    "not_used": [
+      "per-rank JAX compilation cache: JAX 0.9.2 writes persistent cache entries only from process 0",
+      "tensor-parallel rollout (tp4): May-2026 vision-scatter bug unverified as fixed"
+    ],
+    "profile": "profile/RESULTS.md",
+    "projection": "rollout ~7 min per batch vs ~29 min (profiled); to be measured",
+    "reason": "attempt 1 (a4a0f147) stopped at step 36 to speed up; rollout was ~77% of time",
+    "semantics": "objective, data order, learning rate, 4096-token budget + DAPO, 240 steps, 80-step checkpoints, eval protocol unchanged; rollout/eval numerics change (layout and attention blocking)"
+  },
+  "phase": "GRPO training protocol (prepared; not launched)",
+  "precision": "bfloat16",
+  "purpose": "Qwen3-VL-8B Geo3K GRPO with a 4096-token budget and DAPO soft overlong penalty",
+  "recovery": {
+    "bucket": "rebecca_central1",
+    "checkpoint_cadence": "every 80 optimizer updates (user decision 2026-10-09); saves at 80, 160, 240; max_to_keep 2",
+    "checkpoint_uri": "gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/checkpoints",
+    "claims": "launch_train.py runs all preflight before claiming; a failed launch records a first ABSENT only on positive per-host wrapper absence (else UNKNOWN); Jobman frees the claim after a second absence >=30 s later and >=10 min after the claim (recovery supervisor)",
+    "hf_repository": null,
+    "lost_progress_target": "overridden by user: up to 80 updates (~20 rollout batches, roughly 10 h at current estimates) may be recomputed after a failure; restart before step 80 begins from the original model",
+    "max_to_keep": 2,
+    "prefix": "qwen3vl-8b-geo3k-v5p64-20261009",
+    "public": false,
+    "region": "us-central1",
+    "resume": "launch_worker_train.sh <worker> <coordinator> <attempt> <deadline> <resume_step>",
+    "resume_guard": "at every attempt start (rank 0 decides, all hosts act): unfinished step folders (partial saves of a dead attempt) are deleted; finished checkpoints newer than the resume step, or any on a fresh start, stop the run with a clear message; Orbax skipped saves fail loudly",
+    "save_every_optimizer_updates": 80,
+    "saves": [
+      80,
+      160,
+      240
+    ],
+    "tier": "Orbax full state written directly to gs://rebecca_central1/qwen3vl-8b-geo3k-v5p64-20261009/checkpoints (same region as zhuangl-v5p-64); commit verified and receipt written to checkpoint-receipts/ after each save"
+  },
+  "review": {
+    "fixes_applied": [
+      "vision caps for rollout batch 16",
+      "eval results namespaced by manifest hash and verified on reuse",
+      "W&B held-out step/axis and per-resume run id",
+      "eval at restored boundary on resume (incl. final)",
+      "preflight before Jobman claim; claim released on failed launch",
+      "all ranks report durable/restored steps",
+      "coordinated failure across hosts for save and eval",
+      "commit-timestamp guard against reused checkpoints",
+      "stale manifest fields"
+    ],
+    "performance_pass": {
+      "accepted_minor": [
+        "order-dependent unweighted ratio_mean alias in a finite-check (W&B ratio stats use sums/counts)"
+      ],
+      "fixed": [
+        "kernel cache role discriminator for windowed rollout vs actor",
+        "sort only equal-size micro-batches",
+        "oversize frames rejected during coordinated shape measurement"
+      ],
+      "report": "codex-review8.md"
+    },
+    "report": "codex-review.md",
+    "second_pass": {
+      "fixes_applied": [
+        "claim handling: honest first observation, all post-claim steps guarded",
+        "rank-0-only eval lookup with coordinated decision",
+        "per-attempt W&B run ids incl. restarts without checkpoint",
+        "existing eval summaries replayed into W&B; log before publish",
+        "host-only coordination instead of TPU collectives",
+        "save outcome checked; resume refused beneath newer checkpoints",
+        "stale recovery note removed"
+      ],
+      "report": "codex-review2.md"
+    },
+    "third_pass": {
+      "fixes_applied": [
+        "checkpoint reconciliation distinguishes finished vs unfinished saves (Orbax is_checkpoint_finalized) and covers fresh starts",
+        "exact pgrep status parsing for absence evidence",
+        "post-claim heartbeat guarded",
+        "generate_in_chunks joins the shape gather with an invalid sentinel on local measurement errors"
+      ],
+      "open": [
+        "recovery supervisor for second absence observation and relaunch",
+        "operation deadlines/watchdog sized from measured save/eval timings"
+      ],
+      "report": "codex-review3.md"
+    },
+    "tool": "codex-cli 0.154.0 (gpt-6-astra, xhigh, read-only)"
+  },
+  "reward": {
+    "answer_weight": 0.9,
+    "dapo_overlong": {
+      "buffer_length": 1024,
+      "formula": "min(-(L-(4096-1024))/1024*1.0, 0); -1.0 at the 4096 limit",
+      "max_response_length": 4096,
+      "penalty": 1.0
+    },
+    "format_weight": 0.1
+  },
+  "schema": 1,
+  "seed": 0,
+  "source_patches": {
+    "changes": [
+      "etils.epath for gs:// restore metadata and resolved-config paths",
+      "evaluate at the restored boundary on every start",
+      "save_full_state returns whether Orbax saved",
+      "generate_in_chunks never skips the cross-host shape gather on a local error",
+      "windowed per-image vision attention (vision.py) with its own kernel cache role",
+      "longest-first micro-batch ordering (runner.py)",
+      "optional per-rank compile cache (runtime.py, unused)",
+      "coordinated oversize-frame rejection (qwen3vl_vanilla_rollout.py)"
+    ],
+    "file": "source-changes.patch",
+    "sha256": "ddcaa8f7c243035776cfb0821e93469a3f4f93a5c9c9c73878f49773ad3c9aa3"
+  },
+  "source_snapshot": "copy of /home/rebecca/geo3k-parity-20260919/source (parity working tree, incl. uncommitted Geo3K files)",
+  "supervisor": {
+    "events": "supervisor-events.jsonl",
+    "file": "supervisor.py",
+    "fixed": [
+      "import os (status writes); status writes guarded",
+      "per-host ssh errors are unknown evidence, not tick aborts; GCS checks try every worker",
+      "absence requires no wrapper/entry process and no TPU device holder on all 8 hosts; never fence while any host shows a live wrapper/child",
+      "active attempt adopted from Jobman each tick; attempt-scoped state reset on run-id change",
+      "completion reconciled from Jobman (SUCCEEDED -> COMPLETED) and phase preserved"
+    ],
+    "known_limitations": [
+      "TPU replaced under the same name: old claim not reconciled automatically (unlikely for lent on-demand node)",
+      "attempts that never start are fenced but not counted toward the retry budget; backoff measured from launch time",
+      "finalized step-240 checkpoint without its receipt (crash within seconds of the final save) blocks automatic completion; fix by hand",
+      "a finalized but unusable checkpoint is retried instead of falling back to an older one",
+      "process liveness checked by PID without start-time identity",
+      "status omits progress first seen in exited wrappers; preflight lacks some transition tests; checkpoint discovery precedes the idle check"
+    ],
+    "pause": "PAUSE file",
+    "preflight": "test_preflight.py",
+    "review": [
+      "codex-review4.md"
+    ],
+    "start_gate": "START_AUTHORIZED file",
+    "status": "supervisor-status.json",
+    "unit": "geo3k-8b-v5p64-20261009-supervisor.service",
+    "worst_case": "recovery stalls and needs a human; training data and checkpoints are not affected"
+  },
+  "system_prompt": "You are a helpful assistant.",
+  "template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+  "topology": "v5p-64: 8 hosts x 4 chips (zhuangl-v5p-64, us-central1-a, lent capacity re-granted 2026-10-09)",
+  "tpu_git_commit": "c38e8cb69e60c7eed7b8496e5c5a6c5422f45a08",
+  "train_order": {
+    "file": "train-order-240.json",
+    "generator": "Python Random(0) epoch permutations of 2101 rows; first 10240 identical to the parity order",
+    "length": 30720,
+    "parity_order_sha256": "509d9d61ca3aca69703054391692f7e3e0722396c05787dd12010b2752006c3c",
+    "sha256": "ecbb5756088284be7893c40ee9578c5b8232e191f70ce5f7e9be2c3a4594bb6a"
+  },
+  "train_order_sha256": "ecbb5756088284be7893c40ee9578c5b8232e191f70ce5f7e9be2c3a4594bb6a",
+  "training": {
+    "completion_micro_batch_size": 1,
+    "generations_per_prompt": 5,
+    "global_prompts": 512,
+    "max_sequence_length": 5120,
+    "mesh_shape": [
+      8,
+      4
+    ],
+    "optimizer_updates": 240,
+    "passes_over_train": 14.62,
+    "prompts_per_update": 128,
+    "rollout_batch_size": 64,
+    "rollout_batches": 60,
+    "rollout_layout": "fsdp4 (rollout.fsdp=true)",
+    "sequence_buckets": [
+      2048,
+      3072,
+      4096,
+      5120
+    ],
+    "train_epochs_cap": 15,
+    "training": {
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_epsilon": 1e-08,
+      "advantage_epsilon": 1e-06,
+      "advantage_std_ddof": 1,
+      "clip_ratio": 0.2,
+      "dual_clip": 3.0,
+      "epochs_per_rollout": 1,
+      "grad_clip": 1.0,
+      "kl_coefficient": 0.01,
+      "kl_estimator": "exp(ref-current)-(ref-current)-1",
+      "loss_reduction": "sequence-mean-token-mean",
+      "lr": 1e-06,
+      "weight_decay": 0.01
+    }
+  },
+  "vision_caps": {
+    "forced_hw": 65536,
+    "forced_length": 65536,
+    "forced_windows": 65,
+    "why": "rollout batch 64 x up to 1024 patches per image; windows = images + 1 padding window"
+  },
+  "wandb": {
+    "entity": "yec01764",
+    "history": "held-out metrics staged at history step optimizer_step+1 (uncommitted) with axis heldout/optimizer_step; logged before the summary is published; an existing summary is replayed into the current run; every attempt logs to run <base>-<attempt8>[-r<resume_step>]",
+    "logged_from": "JAX rank 0 = physical worker 1 on zhuangl-v5p-64 (observed in both eval launches); credential staged only there at launch",
+    "project": "qwen3vl-8b-geo3k",
+    "run_id": "qwen3vl-8b-geo3k-v5p64-20261009-train-seed0"
+  }
+}

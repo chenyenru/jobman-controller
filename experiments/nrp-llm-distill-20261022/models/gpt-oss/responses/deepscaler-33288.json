@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-33288",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677056.7830687,
+ "manifest_sha256": "b69191f4051d02729596e1b831c58416d6cd37b1b19e7920b8c9be8130d22b88",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gpt-oss",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 43008,
+  "seed": 0,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 106,
+  "total_tokens": 429,
+  "completion_tokens": 323,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "id": "chatcmpl-caa993ed-8fdf-9492-b753-701ef25ea4b2",
+ "model": "openai/gpt-oss-120b",
+ "system_fingerprint": "vllm-0.30.0-tp2-ep-91b56d86",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "6"
+ },
+ "content": "The distance between two points \\((x_1,y_1)\\) and \\((x_2,y_2)\\) is\n\n\\[\nd=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.\n\\]\n\nHere \\((x_1,y_1)=(1,-1)\\) and \\((x_2,y_2)=(7,7)\\).\n\n\\[\n\\begin{aligned}\nx_2-x_1 &= 7-1 = 6,\\\\\ny_2-y_1 &= 7-(-1) = 8.\n\\end{aligned}\n\\]\n\nSo\n\n\\[\nd = \\sqrt{6^2+8^2}= \\sqrt{36+64}= \\sqrt{100}=10.\n\\]\n\n\\[\n\\boxed{10}\n\\]",
+ "reasoning": "We need to compute distance between (1, -1) and (7,7). Use distance formula: sqrt((7-1)^2 + (7-(-1))^2) = sqrt(6^2 + 8^2) = sqrt(36+64)= sqrt(100) =10. So answer 10 in box.\n\nBut the instruction: \"Let's think step by step and output the final answer within \\boxed{}.\" So need to provide step-by-step reasoning and then final answer in \\boxed{10}.\n\nI'll just produce the final answer.\n\nWe should be mindful not to include anything else around bounding box, but okay.\n\nProceed.",
+ "n_stream_chunks": 315,
+ "started_at": 1792677054.3486316,
+ "latency_s": 2.43,
+ "time_to_first_token_s": 0.29
+}

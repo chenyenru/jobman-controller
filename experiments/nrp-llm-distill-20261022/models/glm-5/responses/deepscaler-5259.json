@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-5259",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671932.3789625,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 47,
+  "total_tokens": 208,
+  "completion_tokens": 161,
+  "completion_tokens_details": {
+   "reasoning_tokens": 25
+  }
+ },
+ "id": "chatcmpl-d623b646-3f3d-9738-ba7c-9ce40ef227d5",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "32"
+ },
+ "content": "# Solving for n\n\n**Step 1: Simplify the right side of the equation.**\n\n$$3n = 9 + 9 + 9$$\n\n$$3n = 27$$\n\n**Step 2: Divide both sides by 3 to isolate n.**\n\n$$n = \\frac{27}{3}$$\n\n$$n = 9$$\n\n**Step 3: Verify the answer.**\n\nIf $n = 9$, then $3n = 3 \\times 9 = 27 = 9 + 9 + 9$ ✓\n\nThe value of $n$ is $\\boxed{9}$.",
+ "reasoning": "Simple problem: 3n = 9 + 9 + 9 = 27, so n = 9.",
+ "n_stream_chunks": 155,
+ "started_at": 1792671928.4102094,
+ "latency_s": 3.97,
+ "time_to_first_token_s": 0.42
+}

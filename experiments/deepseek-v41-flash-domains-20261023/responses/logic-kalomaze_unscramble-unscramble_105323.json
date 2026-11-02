@@ -1,0 +1,45 @@
+{
+ "uid": "logic-kalomaze_unscramble-unscramble_105323",
+ "status": "ok",
+ "domain": "logic",
+ "dataset": "kalomaze_unscramble",
+ "attempt": 1,
+ "completed_at": 1792750973.3769622,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000321,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 157,
+  "completion_tokens": 496,
+  "total_tokens": 653,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 408
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 157
+ },
+ "id": "bc779313-8d26-42f3-bfc2-c4506b793263",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "<unscrambled_text>*2*: Geisinger Medical Center holds a Kangaroo-A-Thon event\n*1*: Families earn tickets for each hour of kangaroo care\n*3*: Tickets are entered into a drawing for prizes\n*4*: Parents report babies are calmer during kangaroo care\n*5*: Event encourages more parents to practice kangaroo care</unscrambled_text>",
+ "reasoning": "We need answer rearrange. Need determine coherent order. We have five statements about Kangaroo-A-Thon. Need arrange into coherent sequence.\n\nStatements:\n1 Families earn tickets for each hour of kangaroo care\n2 Geisinger Medical Center holds a Kangaroo-A-Thon event\n3 Tickets are entered into a drawing for prizes\n4 Parents report babies are calmer during kangaroo care\n5 Event encourages more parents to practice kangaroo care\n\nNeed most coherent sequence. Likely: 2 event held. 1 families earn tickets per hour. 3 tickets entered drawing. 4 parents report calmer. 5 event encourages more practice. But could be: 2, 4, 1,3,5? Let's parse.\n\nThis may be from article summary. We need order of facts. Coherent order: Start with event: Geisinger Medical Center holds Kangaroo-A-Thon (2). During event, families earn tickets for each hour kangaroo care (1). Tickets are entered into drawing for prizes (3). Parents report babies are calmer during kangaroo care (4). Event encourages more parents to practice kangaroo care (5). This seems natural. But maybe 2,1,3,5,4? Since event encourages, and parents report calmer as reason/result? Let's think.\n\nCould be an explanatory paragraph:\nGeisinger Medical Center holds a Kangaroo-A-Thon event. Families earn tickets for each hour of kangaroo care, and tickets are entered into a drawing for prizes. Parents report babies are calmer during kangaroo care. The event encourages more parents to practice kangaroo care.\nThis is exactly 2,1,3,4,5. Good.\n\nNeed final in tags and include numbers? \"2. Geisinger...\"? It says numbers stay (*1*, *2*, etc.) Move content around. So final answer likely preserve labels. Need put within <unscrambled_text>. No extra.\n\nLet's provide. ",
+ "latency_s": 3.4,
+ "time_to_first_token_s": 1.1
+}

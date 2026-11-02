@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-5886",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671947.1453135,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 80,
+  "total_tokens": 361,
+  "completion_tokens": 281,
+  "completion_tokens_details": {
+   "reasoning_tokens": 66
+  }
+ },
+ "id": "chatcmpl-67c56de4-a6e1-9603-ab31-7939a56262fa",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "19"
+ },
+ "content": "# Finding Which Division Is Not a Whole Number\n\nLet me evaluate each division step by step:\n\n**Step 1:** $\\frac{60}{12} = 5$ — a whole number ✓\n\n**Step 2:** $\\frac{60}{8} = 7.5$ — **not** a whole number ✗\n(Verification: $8 \\times 7 = 56$ and $8 \\times 8 = 64$, so 60 is not divisible by 8)\n\n**Step 3:** $\\frac{60}{5} = 12$ — a whole number ✓\n\n**Step 4:** $\\frac{60}{4} = 15$ — a whole number ✓\n\n**Step 5:** $\\frac{60}{3} = 20$ — a whole number ✓\n\nOnly $\\frac{60}{8}$ does not yield a whole number, since $60 = 8 \\times 7 + 4$ leaves a remainder.\n\n$$\\boxed{\\frac{60}{8}}$$",
+ "reasoning": "Simple question: which division is not a whole number.\n\n60/12 = 5, whole.\n60/8 = 7.5, not whole.\n60/5 = 12, whole.\n60/4 = 15, whole.\n60/3 = 20, whole.\n\nAnswer: 60/8.",
+ "n_stream_chunks": 271,
+ "started_at": 1792671941.280391,
+ "latency_s": 5.86,
+ "time_to_first_token_s": 0.4
+}

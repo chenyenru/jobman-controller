@@ -1,0 +1,32 @@
+{
+ "label": "Base google/gemma-4-26B-A4B (step 0), europe-west4 copy",
+ "load_parameters_path": "gs://rebecca_europe_west4/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-west4-v1/0/items",
+ "provenance": {
+  "model": "google/gemma-4-26B-A4B",
+  "model_revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
+  "conversion_source": "/home/rebecca/grpo-gsm8k-20260912/west4_gemma_convert.sh",
+  "used_by": "gemma4-eval-minishards-20260919 base step-0 greedy GSM8K/MATH-500 (148/1319, 34/500), metadata_sha256 7b7512ff84023e2ff1a2ada08996ba153799240fd0c4a9024e78beb6f8b3e8c1",
+  "same_weights_as": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/items (the base used by the us-east5 sampling run; same HF revision, different storage format)"
+ },
+ "metadata_object": {
+  "name": "0/items/_METADATA",
+  "generation": 1789448810482293,
+  "md5": "dVd1Zrb12KjowSV3R7SCdA=="
+ },
+ "format": {
+  "use_ocdbt": false,
+  "use_zarr3": false,
+  "tree": "linen params/params (+ step)",
+  "note": "eager (non-OCDBT) copy; restored with the overrides below, as the minishard worker did for STEP==0"
+ },
+ "checkpoint_tree_prefix": null,
+ "restore_overrides": [
+  "checkpoint_storage_use_ocdbt=false",
+  "checkpoint_storage_use_zarr3=false"
+ ],
+ "checkpoint_label": "base",
+ "region": "europe-west4",
+ "bucket": "rebecca_europe_west4",
+ "bucket_location_verified": "EUROPE-WEST4 (gcloud storage buckets describe, 2026-10-16)",
+ "added": "2026-10-16, user: 'on europe-west4-a, try to finish the rest of the full gsm8k eval for the base model' -> 'Base T=1 sampling, all GSM8K'"
+}

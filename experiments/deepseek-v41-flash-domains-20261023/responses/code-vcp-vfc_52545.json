@@ -1,0 +1,45 @@
+{
+ "uid": "code-vcp-vfc_52545",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "vcp",
+ "attempt": 1,
+ "completed_at": 1792749758.3803356,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000731,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 670,
+  "completion_tokens": 1051,
+  "total_tokens": 1721,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 708
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 670
+ },
+ "id": "772a165f-af84-4819-b997-faf5a8700fc2",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    idx = 0\n\n    subtask_id = data[idx]\n    idx += 1\n\n    t = data[idx]\n    idx += 1\n\n    answers = []\n\n    for _ in range(t):\n        x1, y1, x2, y2, x3, y3 = data[idx:idx + 6]\n        idx += 6\n\n        def dist2(ax, ay, bx, by):\n            return (ax - bx) ** 2 + (ay - by) ** 2\n\n        side1 = dist2(x1, y1, x2, y2)\n        side2 = dist2(x2, y2, x3, y3)\n        side3 = dist2(x3, y3, x1, y1)\n\n        sides = [side1, side2, side3]\n\n        if len(set(sides)) == 2:\n            side_class = \"Isosceles\"\n        else:\n            side_class = \"Scalene\"\n\n        a, b, c = sorted(sides)\n\n        if c == a + b:\n            angle_class = \"right\"\n        elif c < a + b:\n            angle_class = \"acute\"\n        else:\n            angle_class = \"obtuse\"\n\n        if subtask_id == 1:\n            answers.append(f\"{side_class} triangle\")\n        else:\n            answers.append(f\"{side_class} {angle_class} triangle\")\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer with code likely explanation minimal. Need solve. Need be careful with classification exactly two equal sides? Statement says isosceles exactly two sides equal; equilateral absent. So side classification: if any two distances equal -> Isosceles else Scalene.\n\nAngle classification using coordinates integer up to 100. Need robust avoid floating. Compute squared side lengths a,b,c between points. Sort or identify largest. Since non-collinear, triangle. Angle largest opposite largest side. Compare c^2? Let squared lengths A,B,C. Right if for some pair sum squares equals third (largest^2 equals sum other two). Acute if largest squared < sum of other two. Obtuse if >. With integer exact.\n\nNeed parse SUBTASK_ID. If 1 output side only: \"Scalene triangle\" or \"Isosceles triangle\". If 2 output side + angle: angle classification lower-case? Sample: \"Scalene acute triangle\", \"Scalene right triangle\", \"Scalene obtuse triangle\". Side capital. Angle lowercase. Format exactly.\n\nPotential pitfalls: \"exactly two sides equal\" and equilateral absent. If squared lengths equal -> side. Duplicate vertices? Non-collinear implies distinct? Points non-collinear, could two points coincide? Three points with two coincide are collinear? If two same and third different, all three? Collinear definition usually any set lying on line; duplicate point doesn't define line? But triangle formed by three points with two equal impossible. It says non-collinear likely distinct. Also triangle no zero side. Fine.\n\nNeed provide code. Could just code. Need no markdown? User says provide code. Usually final with code block. Let's formulate.\n\nImplementation:\nimport sys\ndata=list(map(int, sys.stdin.buffer.read().split()))\nit=iter(data)\nsubtask=next(it)\nt=next(it)\nout=[]\nfor _ in range(t):\n x1=next...\n def dist2(ax,ay,bx,by): ...\n lengths = [d12,d23,d31]\n # side\n side = \"Isosceles\" if len(set(lengths))<3 else \"Scalene\" ; equilateral absent, but if all equal? Statement says none. If all equal, len set=1 but would classify isosceles? But not appear. Could implement exactly two: if any equals and not all. But all absent. Better comply: exactly two equal -> Isosceles; all different -> Scalene. Since equilateral not appear. If all equal not possible. But code with len(set)==2 -> Isosceles else if len(set)==3 -> Scalene. If set 1 unknown. Could handle but irrelevant. However constraints guarantee no equilateral. Use if len(set(lens))==2.\n # angle:\n s=sorted(lens)\n if s[2] == s[0]+s[1] right\n elif s[2] < s[0]+s[1] acute\n else obtuse\n # Actually for squared side lengths, compare s_largest to sum other. Since s are squared lengths. yes.\n if subtask==1: out.append(f\"{side} triangle\")\n else: out.append(f\"{side} {angle} triangle\")\nprint(\"\\n\".join(out))\n\nNeed ensure angle names: lower-case \"acute\", \"right\", \"obtuse\". Yes.\n\nPotential issue: side length equality computed squared equals same as length equality because positive.\n\nLet's produce final code only. ",
+ "latency_s": 6.6,
+ "time_to_first_token_s": 1.2
+}

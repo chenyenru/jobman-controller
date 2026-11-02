@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-40158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792682821.8400412,
+ "manifest_sha256": "a6b3471c3e51a1456ff43b16b25f671328e52b774b23de92b7e34659a1b04d1c",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 195,
+  "total_tokens": 2219,
+  "completion_tokens": 2024
+ },
+ "id": "chatcmpl-8c02e512-1d4d-96d6-a3c7-ff910cb5197c",
+ "model": "google/gemma-4-31B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-5f8afb9e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "26"
+ },
+ "content": "To find the vectors $t$ and $u$ such that $\\overrightarrow{P} = t \\overrightarrow{A} + u \\overrightarrow{B}$, we use the information given about the line segment $\\overline{AB}$ and its extension to $P$.\n\n1.  **Identify the positions of the points:** Let $\\vec{a}, \\vec{b}, \\vec{p}$ be the position vectors of points $A, B$, and $P$, respectively.\n2.  **Use the ratio of lengths:** We are given that point $P$ is an extension of $\\overline{AB}$ past $B$, and $AP:PB = 10:3$. Since $P$ is beyond $B$, the point $B$ lies between $A$ and $P$. Thus, the length of $AP$ is the sum of the lengths of $AB$ and $BP$:\n    \\[AP = AB + BP\\]\n3.  **Determine the relationship between $AB$ and $BP$:** From $AP:PB = 10:3$, we can let $AP = 10x$ and $PB = 3x$ for some constant $x$. Then:\n    \\[AB = AP - BP = 10x - 3x = 7x\\]\n4.  **Express $\\overrightarrow{P}$ in terms of $\\vec{a}$ and $\\vec{b}$:** The vector $\\vec{AP}$ is in the same direction as $\\vec{AB}$, and its magnitude is $10x$ compared to $AB$'s $7x$. Therefore:\n    \\[\\vec{p} - \\vec{a} = \\frac{AP}{AB} (\\vec{b} - \\vec{a})\\]\n    \\[\\vec{p} - \\vec{a} = \\frac{10x}{7x} (\\vec{b} - \\vec{a})\\]\n    \\[\\vec{p} = \\vec{a} + \\frac{10}{7} (\\vec{b} - \\vec{a})\\]\n5.  **Simplify the expression for $\\vec{p}$:**\n    \\[\\vec{p} = \\vec{a} + \\frac{10}{7}\\vec{b} - \\frac{10}{7}\\vec{a}\\]\n    \\[\\vec{p} = \\left(1 - \\frac{10}{7}\\right)\\vec{a} + \\frac{10}{7}\\vec{b}\\]\n    \\[\\vec{p} = -\\frac{3}{7}\\vec{a} + \\frac{10}{7}\\vec{b}\\]\n6.  **Identify $t$ and $u$:** Comparing $\\vec{p} = t\\vec{a} + u\\vec{b}$ with our derived formula, we get:\n    \\[t = -\\frac{3}{7}, \\quad u = \\frac{10}{7}\\]\n\nThe ordered pair $(t, u)$ is $\\left(-\\frac{3}{7}, \\frac{10}{7}\\right)$.\n\n\\boxed{(-3/7, 10/7)}",
+ "reasoning": "*   Line segment $\\overline{AB}$ is extended past $B$ to $P$.\n    *   $AP : PB = 10 : 3$.\n    *   We need to find $t$ and $u$ such that $\\overrightarrow{P} = t \\overrightarrow{A} + u \\overrightarrow{B}$.\n    *   The notation $\\overrightarrow{P}$ typically means the vector from the origin to point $P$. Let's denote the positions of points $A, B, P$ by vectors $\\vec{a}, \\vec{b}, \\vec{p}$.\n\n    *   Points $A, B, P$ are collinear.\n    *   $P$ is beyond $B$ relative to $A$.\n    *   $AP : PB = 10 : 3$.\n\n    *   $P$ lies on the line $AB$.\n    *   Since $P$ is past $B$, the distance $AP$ is greater than $AB$.\n    *   Let $AP$ be the distance from $A$ to $P$ and $PB$ be the distance from $P$ to $B$.\n    *   $AP = AB + BP$. (Since $B$ is between $A$ and $P$)\n    *   Given $AP : PB = 10 : 3$.\n    *   Let $AP = 10x$ and $PB = 3x$.\n    *   Then $AB = AP - PB = 10x - 3x = 7x$.\n\n    *   The vector $\\vec{AP}$ is in the same direction as $\\vec{AB}$.\n    *   $\\vec{AP} = \\frac{AP}{AB} \\vec{AB}$\n    *   $\\vec{AP} = \\frac{10x}{7x} \\vec{AB} = \\frac{10}{7} \\vec{AB}$.\n\n    *   $\\vec{P} - \\vec{A} = \\frac{10}{7} (\\vec{B} - \\vec{A})$.\n    *   $\\vec{P} = \\vec{A} + \\frac{10}{7} (\\vec{B} - \\vec{A})$.\n    *   $\\vec{P} = \\vec{A} + \\frac{10}{7} \\vec{B} - \\frac{10}{7} \\vec{A}$.\n    *   $\\vec{P} = (1 - \\frac{10}{7}) \\vec{A} + \\frac{10}{7} \\vec{B}$.\n    *   $\\vec{P} = -\\frac{3}{7} \\vec{A} + \\frac{10}{7} \\vec{B}$.\n\n    *   Comparing $\\vec{P} = -\\frac{3}{7} \\vec{A} + \\frac{10}{7} \\vec{B}$ with $\\vec{P} = t \\vec{A} + u \\vec{B}$, we get:\n    *   $t = -\\frac{3}{7}$\n    *   $u = \\frac{10}{7}$\n\n    *   $AP = \\text{distance between } A \\text{ and } P = |\\vec{P} - \\vec{A}| = |-\\frac{3}{7} \\vec{A} + \\frac{10}{7} \\vec{B} - \\vec{A}| = |-\\frac{10}{7} \\vec{A} + \\frac{10}{7} \\vec{B}| = \\frac{10}{7} |\\vec{B} - \\vec{A}| = \\frac{10}{7} AB$.\n    *   $PB = \\text{distance between } P \\text{ and } B = |\\vec{P} - \\vec{B}| = |-\\frac{3}{7} \\vec{A} + \\frac{10}{7} \\vec{B} - \\vec{B}| = |-\\frac{3}{7} \\vec{A} + \\frac{3}{7} \\vec{B}| = \\frac{3}{7} |\\vec{B} - \\vec{A}| = \\frac{3}{7} AB$.\n    *   $AP : PB = (\\frac{10}{7} AB) : (\\frac{3}{7} AB) = 10 : 3$.\n    *   This matches the given condition.\n\n    *   The ordered pair is $(t,u) = (-\\frac{3}{7}, \\frac{10}{7})$.\n\n    *   $P$ is past $B$ starting from $A$.\n    *   $A, B, P$ are in that order.\n    *   $AP = AB + BP$\n    *   $AP/PB = 10/3$\n    *   $AP = (10/3) PB$\n    *   $AB + PB = (10/3) PB$\n    *   $AB = (7/3) PB$\n    *   $PB = (3/7) AB$\n    *   $\\vec{P} = \\vec{B} + \\vec{BP}$\n    *   Since $P$ is past $B$, $\\vec{BP}$ is in the same direction as $\\vec{AB}$.\n    *   $\\vec{BP} = \\frac{BP}{AB} \\vec{AB} = \\frac{3}{7} (\\vec{B} - \\vec{A})$.\n    *   $\\vec{P} = \\vec{B} + \\frac{3}{7} (\\vec{B} - \\vec{A}) = \\vec{B} + \\frac{3}{7} \\vec{B} - \\frac{3}{7} \\vec{A} = \\frac{10}{7} \\vec{B} - \\frac{3}{7} \\vec{A}$.\n    *   This is the same result.",
+ "n_stream_chunks": 1880,
+ "started_at": 1792682794.4254494,
+ "latency_s": 27.41,
+ "time_to_first_token_s": 0.74
+}

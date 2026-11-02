@@ -1,0 +1,45 @@
+{
+ "uid": "code-deepcoder-primeintellect-1-1-944",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "deepcoder",
+ "attempt": 1,
+ "completed_at": 1792749633.9499013,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.00028,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 278,
+  "completion_tokens": 397,
+  "total_tokens": 675,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 294
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 278
+ },
+ "id": "2b6c749d-f350-4b13-805a-c08409771421",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\nx, y = map(int, sys.stdin.readline().split())\n\ndef prize(place):\n    if place == 1:\n        return 300000\n    elif place == 2:\n        return 200000\n    elif place == 3:\n        return 100000\n    else:\n        return 0\n\nanswer = prize(x) + prize(y)\n\nif x == 1 and y == 1:\n    answer += 400000\n\nprint(answer)\n```",
+ "reasoning": "We need answer code likely explain? User says solve by providing code. Need produce final with code. Need parse. Problem AtCoder ABC003 B? Actually competition money: 3rd=100000, 2nd=200000, 1st=300000; plus if both first additional 400000. Given X Y. Need total. Constraints up to 205, places beyond 3 get 0. Need sum prize based on X and Y, plus bonus if both 1. Note first receives 300000 in each, total 600000 plus 400000=1,000,000. Example.\n\nNeed provide Python code reading stdin output. Could define prize.\n\nNeed be careful wording \"In each competition, contestants taking 3rd, 2nd, 1st receive 100000,200000,300000 respectively.\" Formula for place p: max? Could dictionary.\n\nImplementation:\nimport sys\nx,y=map(int,sys.stdin.readline().split())\ndef prize(p):\n    if p==1:return 300000\n    if p==2:return 200000\n    if p==3:return 100000\n    return 0\nans=prize(x)+prize(y)\nif x==1 and y==1: ans+=400000\nprint(ans)\n\nNeed final maybe just code block. Since \"provide code\" only. We'll final code. Ensure no extra. ",
+ "latency_s": 3.2,
+ "time_to_first_token_s": 1.4
+}

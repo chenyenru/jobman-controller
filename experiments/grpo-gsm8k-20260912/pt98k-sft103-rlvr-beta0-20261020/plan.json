@@ -1,0 +1,315 @@
+{
+  "job_id": "gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+  "experiment_id": "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020",
+  "run": "B",
+  "command": [
+    "/home/rebecca/grpo-gsm8k-runtime/venv/bin/python",
+    "-u",
+    "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/gemma_production_entry_20260919.py",
+    "src/maxtext/configs/post_train/rl_pt98k_gemma4_26b_a4b_sft_start.yml",
+    "run_name=gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "base_output_directory=gs://rebecca_east5/gemma4-posttraining98k-rlvr/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "num_batches=515",
+    "batch_size=32",
+    "train_micro_batch_size=4",
+    "rollout_micro_batch_size=16",
+    "num_test_batches=0",
+    "num_epoch=1",
+    "rl.num_generations=8",
+    "rl.num_iterations=1",
+    "rl.grpo_beta=0.0",
+    "hf_train_files=/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/data/train.parquet",
+    "dataset_processor_path=/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/pt98k_process_data.py",
+    "reward_functions_path=/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/pt98k_reward.py",
+    "reward_functions=pt98k_correctness,pt98k_format",
+    "learning_rate_schedule_steps=515",
+    "checkpoint_period=2",
+    "max_num_checkpoints_to_keep=100000",
+    "enable_tunix_perf_metrics=false",
+    "wandb_project_name=gemma4-posttraining98k-sft",
+    "wandb_run_name=gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "log_period=1",
+    "async_scheduling=false",
+    "ici_fsdp_parallelism=16",
+    "ici_tensor_parallelism=2",
+    "ici_expert_parallelism=1",
+    "rollout_data_parallelism=1",
+    "rollout_tensor_parallelism=2",
+    "rollout_expert_parallelism=16",
+    "enable_expert_parallel=true",
+    "enable_dp_attention=true",
+    "max_num_seqs=16",
+    "max_prefill_predict_length=2048",
+    "max_target_length=8192",
+    "kv_cache_buffer=256",
+    "hbm_utilization_vllm=0.6",
+    "rl_offload_to_cpu=true",
+    "vllm_num_gpu_blocks_override=36864",
+    "use_weight_converter=false",
+    "enable_prefix_caching=false",
+    "sa_block_q=256",
+    "sa_block_kv=256",
+    "sa_block_kv_compute=256",
+    "sa_block_q_dkv=256",
+    "sa_block_kv_dkv=256",
+    "sa_block_kv_dkv_compute=256",
+    "sa_block_q_dq=256",
+    "sa_block_kv_dq=256",
+    "local_sa_block_q=256",
+    "local_sa_block_kv=256",
+    "local_sa_block_kv_compute=256",
+    "local_sa_block_q_dkv=256",
+    "local_sa_block_kv_dkv=256",
+    "local_sa_block_kv_dkv_compute=256",
+    "local_sa_block_q_dq=256",
+    "local_sa_block_kv_dq=256",
+    "save_checkpoint_on_completion=true",
+    "load_parameters_path=gs://rebecca_east5/gemma4-posttraining98k-sft/gemma4-26b-a4b-pt98k-sft-r1-regen309/checkpoints/206/model_params",
+    "weight_dtype=float32",
+    "mu_dtype=float32",
+    "grad_dtype=float32",
+    "dtype=bfloat16",
+    "skip_jax_distributed_system=true"
+  ],
+  "env": {
+    "TPU_ZONE": "us-east5-a",
+    "TPU_ACCELERATOR": "v5p-64",
+    "TPU_WORKER_COUNT": "8",
+    "GEMMA_GRPO_MEMORY_FIXES": "1",
+    "GEMMA_GRPO_HOST_OPTIMIZER": "0",
+    "GEMMA_GRPO_PRODUCTION": "1",
+    "JAX_PLATFORMS": "tpu,cpu",
+    "JAX_COMPILATION_CACHE_DIR": "/home/rebecca/grpo-gsm8k-runtime/jax-cache-gemma-v6e16-production",
+    "WANDB_SILENT": "true",
+    "WANDB_PROJECT": "gemma4-posttraining98k-sft",
+    "WANDB_MODE": "online",
+    "WANDB_ENTITY": "yec01764",
+    "JOB_ID": "gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "WANDB_RUN_ID": "gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "WANDB_RESUME": "allow",
+    "PYTHONUNBUFFERED": "1",
+    "MAXTEXT_VLLM_GLOBAL_MESH": "1",
+    "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+    "NEW_MODEL_DESIGN": "1",
+    "NUM_PRECOMPILE_WORKERS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "GRPO_TOTAL_STEPS": "515",
+    "GRPO_TRAIN_FILE": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/data/train.parquet"
+  },
+  "cwd": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28",
+  "output_uri": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+  "checkpoint_root": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1/checkpoints/actor",
+  "resource_id": "us-east5-b-v6e32-three-20261020:0",
+  "total_steps": 515,
+  "fresh_start": true,
+  "entry_sha256": "73983350cfdfc8943376f10dfcc3f412197008ccde28327ed34107bdafcf176f",
+  "checkpoint_period": 2,
+  "final_checkpoint": true,
+  "controller_unit": "gemma4-pt98k-sft103-rlvr.service",
+  "shard_id": "pt98k-sft103-rlvr-beta0-v5p64",
+  "placement_policy": "one-active-placement-per-topology",
+  "wandb": {
+    "entity": "yec01764",
+    "project": "gemma4-posttraining98k-sft",
+    "run_id": "gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "url": "https://wandb.ai/yec01764/gemma4-posttraining98k-sft/runs/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1",
+    "verified": false
+  },
+  "init_checkpoint": {
+    "kind": "sft",
+    "sft_experiment": "gemma4-26b-a4b-posttraining98k-sft-20261020",
+    "sft_variant": "regen309",
+    "sft_update": 103,
+    "sft_trainer_step": 206,
+    "model_params": "gs://rebecca_east5/gemma4-posttraining98k-sft/gemma4-26b-a4b-pt98k-sft-r1-regen309/checkpoints/206/model_params",
+    "commit_metadata": "gs://rebecca_east5/gemma4-posttraining98k-sft/gemma4-26b-a4b-pt98k-sft-r1-regen309/checkpoints/206/_CHECKPOINT_METADATA",
+    "note": "Regenerated identical-training copy of the production run's deleted update-103 save (losses within ~1e-4); MaxText/tunix SFT layout, item model_params with the same 879-leaf tree as the GSM8K SFT checkpoint the GSM8K RLVR loaded via .../checkpoints/80/model_params. Params only: fresh RL optimizer (as GSM8K)."
+  },
+  "data": {
+    "dataset": "dureduck/PostTraining9.8k",
+    "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+    "file": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/data/train.parquet",
+    "sha256": "a7bb29a10d8550180b93b9b0cb9f0aa2b1f88baa36dbc1fb46313a6323df0056",
+    "processor": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/pt98k_process_data.py",
+    "step_blocks_sha256": "c7d37bc504b4b50f2f9cb407b5c2418e6319adc307050ed7be575ca3b6f3bbc6",
+    "rows": 16480,
+    "unique_rows": 9888,
+    "sft_updates": [
+      104,
+      618
+    ],
+    "order": "RL step k = the 32 rows the SFT trained on at update 103+k (MaxText d1e1677e streaming json, per-epoch IterableDataset.shuffle seeds 42/43 with buffer 9,888, concatenate_datasets; datasets 5.0.1), parquet in step order, grain shuffle disabled in the entry, per-step guard in the reward hook",
+    "verification": {
+      "file": "/home/rebecca/grpo-gsm8k-20260912/pt98k-rlvr-20261020/data/order-verification.json",
+      "sft_order_sha256": "2934c35f3f280b8c7506bf50cfadc63eb75acd863ad2b1a7fbccb6cba2b424db",
+      "result": "SFT total_weights minus predicted completion tokens = 131072 (16 x 8192 filler) on all 1,236 production and 618 regen309 microbatches; alternative orders do not match"
+    }
+  },
+  "prompt": {
+    "template": "<bos><|turn>user\\n{question}<turn|>\\n<|turn>model\\n",
+    "system_prompt": null,
+    "chat_template": "gemma4_26b_gsm8k_sft_chat_template.json (identical to the SFT worker/chat-template.jinja)",
+    "max_prompt_tokens": 1836,
+    "prompt_slot": 2048
+  },
+  "generation": {
+    "total_tokens": 8192,
+    "prompt_slot": 2048,
+    "max_new_tokens": 6144,
+    "kv_cache_buffer": 256,
+    "stop_token_ids": [
+      1,
+      105,
+      106
+    ],
+    "temperature": 0.9,
+    "top_k": 50,
+    "top_p": 0.95,
+    "num_generations": 8,
+    "note": "8192 total = 2048 prompt slot + 6144 generated, as GSM8K's 4096 = 256 + 3840. The 9.8k SFT targets: completion median 489, p99 2,237, max 8,140 tokens (1 of 9,888 over 6,144)."
+  },
+  "reward": {
+    "functions": [
+      "pt98k_correctness",
+      "pt98k_format"
+    ],
+    "description": "1.0 if the answer after the last </think> matches reference_answer or canonical_final_answer under the SFT eval primary grader answers.py fe6cb885 (extract_final_answer + answers_equivalent, problem=question); +0.1 for the eval format_ok (<think>...</think> then exactly one closed \\boxed{}): the GSM8K RLVR correctness 1.0 + exact-format 0.1 design on the 9.8k target format",
+    "answers_sha256": "fe6cb885ce4857bd5c5b91dd404319bba1f33b9c8e7aa585f03143dd39555909",
+    "sft_target_check": "9,888/9,888 SFT targets score 1.1 (9,885 against reference_answer alone): data/sft-target-reward-check.json",
+    "file": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020/pt98k_reward.py"
+  },
+  "optimizer": {
+    "learning_rate": 5e-07,
+    "adam_b1": 0.9,
+    "adam_b2": 0.99,
+    "adam_weight_decay": 0.0,
+    "gradient_clipping_threshold": 1.0,
+    "warmup_steps_fraction": 0.03,
+    "learning_rate_final_fraction": 0.1,
+    "lr_schedule_type": "cosine"
+  },
+  "grpo": {
+    "beta": 0.0,
+    "epsilon": 0.2,
+    "num_iterations": 1,
+    "loss_algo": "grpo",
+    "loss_agg_mode": "sequence-mean-token-mean",
+    "old_policy": "rollout raw log-probs (num_iterations 1)",
+    "reference_model": "none (beta 0)"
+  },
+  "precision": {
+    "weight_dtype": "float32",
+    "mu_dtype": "float32",
+    "grad_dtype": "float32",
+    "dtype": "bfloat16",
+    "rollout": "bfloat16"
+  },
+  "checkpoint_publication": {
+    "enabled": false,
+    "reason": "Never publish to Hugging Face (AGENTS.md); checkpoints stay in rebecca_east5."
+  },
+  "durability": {
+    "recovery_tier": "same-region bucket (multi-host TPU: no shared writable durable disk)",
+    "bucket": "rebecca_east5",
+    "save_interval_optimizer_steps": 2,
+    "bucket_upload_interval_optimizer_steps": 2,
+    "checkpoint_size_estimate_gib": 256,
+    "save_interval": {
+      "steps": 2,
+      "destination": "gs://rebecca_east5/gemma4-posttraining98k-rlvr/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1/gemma4-pt98k-sft103-rlvr-beta0-v5p64-r1/checkpoints/actor",
+      "tier": "direct to the same-region bucket (durable across TPU replacement; no separate local tier or upload interval)",
+      "target": "<= 15 min of lost progress (AGENTS.md)",
+      "measured_step_minutes": 7.1,
+      "measured_save_seconds": null,
+      "approval": {
+        "date": "2026-10-22",
+        "relayed_by": "coordinating session",
+        "choice": "Per-run to meet 15 min (Recommended): A every step, B every 2 steps, C every step"
+      },
+      "previous": "every 5 steps (2026-10-20 recipe)"
+    },
+    "cadence_tradeoff": "Per run since 2026-10-22 (user: \"Per-run to meet 15 min\"): A every step (~12 min/step), B every 2 steps (~14 min), C every step (~48 min/step on the base model: as good as it gets). Each save is ~268 GB / 673 objects to the same-region bucket (~$0.003 of Class A writes); retention (latest 3 + every 50th + final + two newest restore-verified + pinned) bounds storage. Previously every 5 steps (the GSM8K recipe).",
+    "retention": {
+      "policy": "LATEST2_EVERY50_VERIFIED_PINNED",
+      "orbax_max_to_keep": 100000,
+      "keep_latest": 2,
+      "keep_every": 50,
+      "pinned": [],
+      "latest2_decision": {
+        "date": "2026-10-25",
+        "words": "RLVR keep latest 2",
+        "previous": "keep_latest=3 (user 2026-10-20)",
+        "note": "also applied while a run has no attempt (pending/held)"
+      },
+      "milestone_weights_only": true,
+      "milestone_weights_only_decision": {
+        "date": "2026-10-23",
+        "words": "3d. From now on, save the every-50th checkpoints as weights only / 3c. Both runs: delete the optimizer state from the step-50 checkpoint and keep its weights",
+        "mechanics": "controller.strip_plan/strip_optimizer_state: once a milestone leaves the full-state keep set, delete its optimizer_state/, keep model_params/ + metadata; never a restore point after"
+      },
+      "rule": "latest 2 (user 2026-10-25; was 3) + every 50th step + final + the two newest restore-verified (user 2026-10-22) + pinned + the live attempt restore point; delete only checkpoints older than the newest committed one; log every deletion",
+      "user_decision": {
+        "date": "2026-10-20",
+        "choice": "Latest 3 + every 50th (Recommended)",
+        "relayed_by": "SFT session",
+        "note": "User-approved exception to AGENTS.md keep-all-unverified, for these RLVR runs only"
+      },
+      "deletes_approved": {
+        "date": "2026-10-21",
+        "words": "i allow deletes under gs://rebecca_east5/gemma4-posttraining98k-rlvr/",
+        "given_in": "the RLVR session (also earlier in the coordinating session: \"i allow deletes\")"
+      },
+      "mechanics": "controller.apply_retention after each newly committed checkpoint, at most 3 deletions per tick; scope guard: only this run's <job>/checkpoints/actor/<step>/ under gs://rebecca_east5/gemma4-posttraining98k-rlvr/; metadata first, then the folder objects (one prefix listing per folder), then a one-object check; log: <run dir>/checkpoint-deletions.jsonl",
+      "expected_peak": {
+        "per_run_checkpoints": 9,
+        "tib": 2.3,
+        "usd_per_day": 1.6
+      }
+    }
+  },
+  "capacity_policy": {
+    "accelerators": [
+      "v5p-64",
+      "v6e-64",
+      "v6e-32",
+      "v5p-32"
+    ],
+    "unvalidated_layouts": [
+      "v6e-32",
+      "v5p-32",
+      "v6e-64"
+    ],
+    "name_contains": "rebecca",
+    "user_authorized": true,
+    "zones": {
+      "v5p-64": "us-east5-a",
+      "v6e-32": "us-east5-b",
+      "v5p-32": "us-east5-a",
+      "v6e-64": "us-east5-b"
+    },
+    "resource_ids": "pool.json members (shared us-east5 pool; board assignments are nominal owners)",
+    "pool": "/home/rebecca/grpo-gsm8k-20260912/pt98k-rlvr-20261020/pool.json",
+    "explicit_nodes": [],
+    "explicit_nodes_approved": false,
+    "note": "User 2026-10-20: the us-east5-a v5p-64 goes to these RLVR runs. User 2026-10-22 (\"Both runs, in parallel\"): run A prefers the v5p-64 and falls back to an idle us-east5-b v6e-32, resuming from its latest committed checkpoint on either; run B starts now on a v6e-32 instead of queueing behind A. v6e-32 at 8192 tokens is guarded (a failure before an attempt's first new step disables it). One active placement per run; slots beyond one are preemption fallbacks. No provisioning, no preemption of other experiments. A and B may train on different hardware: hardware_log in controller-state.json and hardware_by_attempt in W&B record which TPU trained which steps. User 2026-10-22 (shared pool): any run may place on any READY, verified-idle, unclaimed pool slot in us-east5 (pool.json: the 13 v6e-32s, the v5p-64, the eval's v5p-32, r2's v6e-64); priority A > B > C under pool.lock with intent records; at most one placement per run; a running run is never stopped to free a slice. v5p-32 and v6e-64 are guarded like v6e-32."
+  },
+  "queue": null,
+  "siblings": [
+    "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft309-rlvr-beta0-20261020",
+    "/home/rebecca/grpo-gsm8k-20260912/pt98k-base-rlvr-beta0-20261022"
+  ],
+  "protocol_change": {
+    "source": "GSM8K SFT->RLVR beta-0 continuation (sft80-rlvr-beta0-v5p64-20261004) and its controller lineage (rlzero-beta0-fp32-r2-20261019)",
+    "changes": [
+      "init: PostTraining9.8k SFT regen309 update 103 model_params; fresh optimizer",
+      "data: PostTraining9.8k rows in the SFT order for updates 104-618 (515 RL steps x 32), no shuffle",
+      "prompt: question verbatim in the SFT chat template, no system prompt (GSM8K used a <reasoning>/<answer> system prompt)",
+      "reward: answers.py correctness 1.0 + target-format 0.1 (GSM8K: check_numbers 1.0 + exact format 0.1)",
+      "tokens: 2048 + 6144 = 8192 (GSM8K 256 + 3840 = 4096); v5p-64: KV 36,864 x 16-token blocks (vLLM picks 16-token blocks at max_model_len 8448), train micro 4 (accumulation 8); v6e-32 (2026-10-22, guarded): FSDP8xCP2xTP2, micro 1 (accumulation 32), KV 1,152 x 128-token blocks; v5p-32 (pool, guarded): FSDP8xTP2, micro 2 (accumulation 16), KV 18,432 x 16; v6e-64 (pool, guarded): FSDP16xCP2xTP2, micro 2 (accumulation 16), 3 sequences per attention group, KV 1,664 x 128",
+      "LR schedule over 515 steps (cosine, 3% warmup, final 0.1, peak 5e-7 as GSM8K)",
+      "W&B project gemma4-posttraining98k-sft; retention latest 3 + every 50th (user 2026-10-20/21)"
+    ],
+    "unchanged": "beta 0, 32 prompts x 8 generations, num_iterations 1 (rollout logps), fp32 master weights/bf16 compute, AdamW b1 0.9 b2 0.99 wd 0 clip 1.0, temperature 0.9/top-k 50/top-p 0.95, stop ids [1,105,106], checkpoint every 5 steps, rollout EP (chips / 2) x TP2 with offload on every layout",
+    "authorized_by": "user 2026-10-20 (relayed by the SFT session): RLVR continuations from SFT updates 309 then 103, KL 0, prompts equal to the SFT-only run, 8192 total tokens, GSM8K recipe otherwise"
+  }
+}

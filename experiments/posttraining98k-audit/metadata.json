@@ -1,0 +1,68 @@
+{
+  "_id": "6a9ccc8de73c6dc7d84e37a0",
+  "id": "dureduck/PostTraining9.8k",
+  "author": "dureduck",
+  "sha": "e714a7fec65d4548650cffe42fc5177fd266684f",
+  "lastModified": "2026-09-06T06:34:33.000Z",
+  "private": true,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-generation",
+    "language:en",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:tabular",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tPostTraining9.8k\n\t\n\nPostTraining9.8k is a private, 9,888-row mathematical reasoning SFT dataset.\nEach row pairs a canonical problem and trusted gold answer with a verified\nteacher-generated worked solution in <think>...</think> training format.\nThe exact assistant-target contract is\n<think>worked solution</think>\\n\\boxed{answer}; no <answer> wrapper is used.\n\n\t\n\t\t\n\t\n\t\n\t\tWhat changed from PostTraining8.8K\n\t\n\n\nCleaned the original pool and retained 8,194 training rows after\u2026 See the full description on the dataset page: https://huggingface.co/datasets/dureduck/PostTraining9.8k.",
+  "downloads": 1,
+  "likes": 0,
+  "cardData": {
+    "pretty_name": "PostTraining9.8k",
+    "task_categories": [
+      "text-generation"
+    ],
+    "language": [
+      "en"
+    ],
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "train-00000-of-00001.parquet"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "manifest.json"
+    },
+    {
+      "rfilename": "reasoning-field-correction.json"
+    },
+    {
+      "rfilename": "train-00000-of-00001.parquet"
+    },
+    {
+      "rfilename": "verification-audit.json"
+    }
+  ],
+  "createdAt": "2026-09-06T02:14:37.000Z",
+  "usedStorage": 74089686
+}

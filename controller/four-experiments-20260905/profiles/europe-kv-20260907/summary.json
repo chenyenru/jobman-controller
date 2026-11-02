@@ -1,0 +1,84 @@
+{
+  "trace_bytes": 590994751,
+  "sha256": "6613fa436617ccbf65b58c8e81b1f9bb9779e1434067313ab942212ea05db689",
+  "baseline_seconds": 7.046215403999213,
+  "candidate_seconds": 6.206380908999108,
+  "time_reduction_percent": 11.918944381453922,
+  "token_logprob_parity": {
+    "passed": true,
+    "max_abs_logprob_error": 0.0,
+    "atol": 1e-06
+  },
+  "device_duty_cycle": "99.3%",
+  "cores": "8",
+  "top_ops": [
+    {
+      "self_time_percent": 32.59689423907478,
+      "operation": "jit(_decode_fn)/while/body/attention/vmap(BTNH,BSNH->BNTS)/dot_general"
+    },
+    {
+      "self_time_percent": 27.802167134557738,
+      "operation": "jit(_decode_fn)/while/body/attention/vmap(BNTS,BSNH->BTNH)/dot_general"
+    },
+    {
+      "self_time_percent": 12.26964076120597,
+      "operation": "jit(_decode_fn)/while/body/linear/BTD,DF->BTF/dot_general"
+    },
+    {
+      "self_time_percent": 11.28942028249703,
+      "operation": "jit(_decode_fn)/while/body/rms_norm/reduce_sum"
+    },
+    {
+      "self_time_percent": 6.960433330263936,
+      "operation": "jit(_decode_fn)/while/body/attention/einsum/BSD,DKH->BSKH/dot_general"
+    },
+    {
+      "self_time_percent": 1.5441320387325117,
+      "operation": "jit(_decode_fn)/while/body/BTD,VD->BTV/dot_general"
+    },
+    {
+      "self_time_percent": 0.9950514787704825,
+      "operation": "jit(_decode_fn)/while/body/linear/BTF,FD->BTD/dot_general"
+    },
+    {
+      "self_time_percent": 0.9785698769220903,
+      "operation": "jit(_decode_fn)/while/body/attention/vmap()/reduce_sum"
+    },
+    {
+      "self_time_percent": 0.7622169349908084,
+      "operation": "jit(_decode_fn)/while/body/reduce"
+    },
+    {
+      "self_time_percent": 0.7522462320751525,
+      "operation": "jit(_decode_fn)/while/body/attention/cond/branch_1_fun/dynamic_update_slice"
+    }
+  ],
+  "tpu_info_snapshot": {
+    "pid": 79576,
+    "tensorcore_utilization_percent": [
+      11.9,
+      11.84,
+      11.9,
+      12.4,
+      11.75,
+      11.75,
+      11.65,
+      11.75
+    ],
+    "hbm_gib_per_chip": 12.44,
+    "hbm_capacity_gib_per_chip": 31.25,
+    "duty_cycle_percent": 100
+  },
+  "full_rollout_chunk_observation": {
+    "step": 6,
+    "chunks_done": 22,
+    "total_chunks": 320,
+    "last_chunk_seconds": 8.9,
+    "completions_per_chunk": 8,
+    "max_new_tokens": 2048
+  },
+  "limitations": [
+    "128-token benchmark only; full-length parity and optimizer validation pending",
+    "No step markers: ignore overview MXU/HBM/roofline zero fields"
+  ]
+}

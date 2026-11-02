@@ -1,0 +1,67 @@
+{
+  "batch": "1 sequence per prefill, padded to bucket",
+  "checkpoint_lineage": "MaxText cc79eb8 to_maxtext eager safetensors conversion of HF rev 24548b62, bf16, scan_layers=false; one region-local copy per region",
+  "checkpoints": {
+    "europe-west4": "gs://rebecca_europe_west4/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-west4-v1/0/items",
+    "us-east5": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-validated-v1/0/items"
+  },
+  "data": {
+    "chat_template_sha256": "6dff0dcba45508c2be660c519b9560b61be368ea84ac426279f717b189c1ccc4",
+    "dataset": "camel-ai/gsm8k_distilled",
+    "dataset_file": "records/records.json",
+    "dataset_revision": "8bcb2469f88500aa997f70624aad7db76c2a1021",
+    "dataset_sha256": "d6acf6f44960ddad44a12db0f4c99dd8e1b436862ff2ec5c0787a7027bce3e7f",
+    "ids_sha256": "ff39f4c66b2390e25a572f33c5dfdd6d2b7fc3a98e49c0714ec7c2383b62447a",
+    "prepare_data_sha256": "bc7a5a8ed2d58d3d33e03bd0b1cad61b408bd388b2413939fef9258c43dc6015",
+    "rendering": "<bos><|turn>user\\n{problem}<turn|>\\n<|turn>model\\n{completion}<turn|>",
+    "rows": 7455,
+    "scored_span": "all completion tokens plus closing <turn|>; prompt tokens conditioned on, not scored",
+    "selection": "all rows (train records), including 529 boxed_answer_success=false",
+    "stats": {
+      "human_reference": {
+        "max_len": 843,
+        "missing_think_close": 0,
+        "p99_len": 408,
+        "scored_tokens": 943633,
+        "sequences": 7455,
+        "source_column": "groud_truth_solution"
+      },
+      "r1_synthetic_cot": {
+        "max_len": 5390,
+        "missing_think_close": 134,
+        "p99_len": 4402,
+        "scored_tokens": 9478448,
+        "sequences": 7455,
+        "source_column": "reasoning_solution"
+      }
+    },
+    "tokenizer": "google/gemma-4-26B-A4B@24548b62aa021d562695c04aaf7758a1ea47990b",
+    "tokenizer_json_sha256": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6"
+  },
+  "estimator": "Monte-Carlo forward KL(p_data || p_base) up to the data entropy: E_data[-log p_base] = KL + H(p_data)",
+  "legacy_protocol_hash": "c1d7e212658497ab2a0516a407fea30f673c1fa2630bb1606d5e928ec7e30e84",
+  "maxtext_revision": "cc79eb8b0172849875f9dd767946113dc9c40d28",
+  "measurement": "teacher-forced log p_base(y_t | x, y_<t) over the scored span; no sampling or decoding",
+  "model": "google/gemma-4-26B-A4B",
+  "model_revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
+  "parity": {
+    "shard": "human_reference/0000",
+    "tolerance_nats_per_token": 0.01
+  },
+  "precision": "bf16 weights/activations, fp32 logits and log_softmax",
+  "prefill_buckets": [
+    256,
+    512,
+    1024,
+    2048,
+    3072,
+    4096,
+    6144
+  ],
+  "protocol_hash": "5fce86071f373e2ed3b7acdf0d024b226044548f689b1b1aafa4d238119a756d",
+  "runtime": "pinned evaluator runtime (west4 bundle 8342393f or east5 replay with version/attention-hash verification)",
+  "seed": null,
+  "shard_rows": 64,
+  "shots": 0,
+  "thinking_mode": "none added; R1 <think> text is part of the scored completion"
+}

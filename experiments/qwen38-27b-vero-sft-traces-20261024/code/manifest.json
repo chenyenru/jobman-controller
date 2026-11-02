@@ -1,0 +1,398 @@
+{
+ "backend_by_accelerator": {
+  "v5p-16": "torchtpu",
+  "v5p-32": "torchtpu",
+  "v5p-64": "torchtpu",
+  "v6e-16": "torchtpu",
+  "v6e-32": "torchtpu",
+  "v6e-64": "torchtpu",
+  "v6e-8": "torchtpu"
+ },
+ "capacity": {
+  "europe": "europe-west4 slots no other experiment owns (v6e-8, v6e-16, v6e-32)",
+  "non_pool_accelerators": [
+   "v6e-8",
+   "v5p-16"
+  ],
+  "pause_at_launch": {
+   "gemma4-26b-a4b-pt98k-base-rlvr-beta0-20261022": "/home/rebecca/grpo-gsm8k-20260912/pt98k-base-rlvr-beta0-20261022",
+   "gemma4-26b-a4b-pt98k-sft103-rlvr-beta0-20261020": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft103-rlvr-beta0-20261020",
+   "gemma4-26b-a4b-pt98k-sft309-rlvr-beta0-20261020": "/home/rebecca/grpo-gsm8k-20260912/pt98k-sft309-rlvr-beta0-20261020",
+   "gemma4-rlzero-behavior-sampling-20261023": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023"
+  },
+  "pool_accelerators": [
+   "v5p-64",
+   "v6e-64",
+   "v6e-32",
+   "v5p-32"
+  ],
+  "pool_run": "VEROSFT",
+  "region": "us-east5",
+  "us_east5_unowned_ok": [
+   "v5p-16"
+  ],
+  "zones": [
+   "us-east5-a",
+   "us-east5-b",
+   "us-east5-c"
+  ]
+ },
+ "code": {
+  "build_extend.py": "cfc40728233b3d1272ff125b20726aba393b5cde4472c623e752e879fd444226",
+  "build_resample.py": "b929d4e100d5568b3c292008f6f48b4d73b4f9a4820f71244540643f2a2d7aa6",
+  "build_resample2.py": "c7d016d615c741e1e1f5d3c37a01cc3ba671f2c775eb98a94c30119b302c2d07",
+  "build_selection.py": "1051fdd740a0de1d76995812fde7e78c497c4d60c8793c796fe8b89107fbc7c7",
+  "classify_traces.py": "6ca643e8167ef5d5ca87063604963eb40aa8e7f39be576bb081645e023fc98b0",
+  "extend.json": "816420d95206eeda4b189b8c8c4e0f118fa2a79254f761d6ac813dfdea7511c1",
+  "host_setup.sh": "06b1d735e3051ec48e7d1b9d54c2644e80075412c22cbbc3629b3831c7161b77",
+  "judge.py": "4a6d0d87b7427a0f6c6a7ac1cfdc1172e96d1b246aa1fc0ea483af3ef6c42a84",
+  "partial_score.py": "94749c16e49b57e5d071e2edee3fcace3ae81f1ae5b70a930cf1f8b62f08f417",
+  "resample.json": "c2978119de773e301e607573b932af66eb56c00e75dea7210f96ea67867eb980",
+  "resample2.json": "879090883ec1188146ccda7a12d71ac0a64e6f36f4384ad106df0c05db8c2bc5",
+  "runner.py": "ae896abfa271a106e2180b0670d37e0b17a7e254491ae7f5c349683215ead299",
+  "scan_spatial.py": "b0ff6f8a420d0b26e245aa16bc717fd5926a7b6cc3c32717f5b72b3bd9ba1ec2",
+  "selection.jsonl": "bdc44d0cd4c1ab8f456def4ae43149681a87cf3efecb2767f5fe02ae85be7bd2",
+  "survivors.py": "287e0e7da8b70926a1bd60b3f6050426b48c69a7d96d22dc0c091f347bdf0d2c",
+  "topup.json": "b37464eec06178350de2a97ef957c702d6bed8c33916cbc6812dfaa2469aeb81",
+  "trace_score.py": "f26ab9a8cbd48e039efd0c1d8e55f5be6ad248c05898ae9d2d51e715c027ff51",
+  "tracked.py": "f9f3a7c7fec6af7d523f3fcef0b216b1a6a01f79026891fed317393da353435d",
+  "unsolved.py": "b0ab593c4e1f73c1f54eac69b67a2077f343508651485bb6b6e1151c790be667",
+  "web_action_lenient.py": "e02b92665508af872aa61d90d9e360b80aa6f711aace41c2ba6bd337f01b997e"
+ },
+ "created": "2026-10-24",
+ "dataset": {
+  "categories": [
+   "chart_ocr",
+   "spatial_action"
+  ],
+  "repo": "zlab-princeton/Vero-600k",
+  "revision": "a7ee5f0ecd80d91ef5fefebf7694ecc0d2c6c34a",
+  "split": "train"
+ },
+ "decided": {
+  "capacity": "\"use all of my v6e-32 available right now\"; \"Stop A and B now\" -> \"At trace-run launch\"",
+  "categories": "Chart and OCR + Spatial reasoning and action (Vero-600k)",
+  "concurrency": "v5p \"128, fall back 64/32\"",
+  "effort": "xhigh (template default)",
+  "europe": "Yes, same as ChartQA",
+  "priority": "Top (before SAMP)",
+  "prompt": "\"use qwen3.8-27b's official one\" -> \"No system + boxed suffix\"",
+  "size": "\"10k per category. 3 samples each. need to do SFT on all\" -> \"actually no, we want 60k per domain\" = 60k traces per domain"
+ },
+ "decoding": {
+  "max_new_tokens": 16384,
+  "min_p": 0.0,
+  "n": 3,
+  "presence_penalty": 0.0,
+  "repetition_penalty": 1.0,
+  "seed_rule": "none per request (tpu-inference rejects per-request seeds: v1 failed its inspection job with \"JAX does not support per-request seed\"); engine seed 1; samples are not individually reproducible",
+  "seed_salt": "qwen38-vero-sft-v1",
+  "source": "Qwen3.8-27B model card Best Practices, thinking mode",
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95
+ },
+ "engine": {
+  "backend": "vLLM on TPU (tpu-inference), in-process",
+  "hbm_utilization": 0.85,
+  "layouts": {
+   "v5p-16": {
+    "chips_per_part": 4,
+    "parts": 2,
+    "split": true,
+    "tp": 4
+   },
+   "v5p-32": {
+    "chips_per_part": 4,
+    "parts": 4,
+    "split": true,
+    "tp": 4
+   },
+   "v5p-64": {
+    "chips_per_part": 4,
+    "parts": 8,
+    "split": true,
+    "tp": 4
+   },
+   "v6e-32": {
+    "chips_per_part": 4,
+    "parts": 8,
+    "split": true,
+    "tp": 4
+   },
+   "v6e-64": {
+    "chips_per_part": 4,
+    "parts": 16,
+    "split": true,
+    "tp": 4
+   },
+   "v6e-8": {
+    "chips_per_part": 8,
+    "parts": 1,
+    "split": false,
+    "tp": 8
+   }
+  },
+  "max_model_len": 36864,
+  "max_num_batched_tokens": 16384,
+  "max_num_seqs": 32,
+  "max_num_seqs_by_accelerator": {
+   "v5p": [
+    128,
+    64,
+    32
+   ],
+   "v6e": [
+    32,
+    16
+   ]
+  },
+  "precision": "bfloat16 (model dtype)",
+  "prefix_caching": true,
+  "seed": 1,
+  "shard_cache_gib": 8
+ },
+ "engine_env": {
+  "JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS": "0",
+  "JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES": "-1",
+  "NUM_PRECOMPILE_WORKERS": "16"
+ },
+ "extend": {
+  "decided": "user 2026-10-26: \"actually it should be we choose a larger subset first, run distillation, and filter so that the resulting is 60k\" -> \"60k distinct prompts\" per domain, \"20% margin\" (same seed, more samples), \"Proportional after filter\"; then \"Yes, all rows\" and weak sources \"Same as now\". Filter (SFT export, not this run): 60k distinct prompts per domain with >=1 correct well-formatted trace, each source near its proportional share, shortfalls filled from high-yield sources in the same domain",
+  "file": "extend.json",
+  "jobs": 2583,
+  "prompts": 160000,
+  "rule": "every row of chart_ocr-* and spatial_action-* (Vero-600k @ a7ee5f0) not in selection.jsonl; <=64 rows of one shard per job; n and max_new_tokens from the manifest decoding (3 x 16,384); phase extend",
+  "sha256": "816420d95206eeda4b189b8c8c4e0f118fa2a79254f761d6ac813dfdea7511c1"
+ },
+ "jobman_experiment": "qwen38-27b-vero-sft-traces-20261024",
+ "judge": {
+  "decided": "user 2026-10-30 \"also have the following: 1. Tag 1 CoT different from ground truth 2. Logically inconsistent 3. Reasoning is weird\" -> judge \"Qwen3.8-27B\", \"With image\", \"Now, lower priority\", \"Tag only, decide later\" (no trace is dropped by these tags)",
+  "decoding": {
+   "max_new_tokens": 4096,
+   "min_p": "manifest decoding",
+   "n": 1,
+   "temperature": "manifest decoding",
+   "top_k": "manifest decoding",
+   "top_p": "manifest decoding"
+  },
+  "deterministic_tag1": "last \\boxed{} inside <think>, else the last \"answer is X\" there, graded with the final-answer matcher (Vero acc_reward; tolerant parser too for web_action): match / mismatch / none",
+  "elision": "reasoning over max_model_len - source prompt_tokens - 1400 - 4096 - 256 tokens keeps its head and tail halves with an \"[... N tokens omitted for length ...]\" marker (recorded per judged trace)",
+  "model": "the teacher (manifest model), same engine and image preprocessing as generation",
+  "outputs": "<region bucket>/sft/<exp>/<manifest12>/jobs/judge-<source job>.jsonl.gz (one line per prompt: det + judged with the full judge output and parsed verdict); summary counts under agg judge:<key>",
+  "prompt": "You are auditing a model-written solution to a visual question, for a training-data filter. You are given the image, the question, the reference answer, and the solution: its reasoning, then its final answer. Judge the SOLUTION, not the question or the reference.\n\nQuestion:\n<question>\n@@QUESTION@@\n</question>\n\nReference answer: @@REFERENCE@@\n\nSolution:\n<reasoning>\n@@REASONING@@\n</reasoning>\n<final>\n@@FINAL@@\n</final>\n\nReport three things.\n1. cot_conclusion: the answer the reasoning itself settles on before the final answer is written, as briefly as possible, or \"none\" if the reasoning never settles on one answer. cot_matches_reference: true if that answer is equivalent to the reference answer, false if it differs, null if cot_conclusion is \"none\".\n2. inconsistent: true only if (a) a step contradicts an earlier step or an earlier observation without the solution noticing and correcting it, (b) an arithmetic or counting error changes the result, or (c) the final answer does not follow from the reasoning, including reaching the reference answer for a wrong reason. Explicit self-corrections (\"wait, that is wrong, ...\") are not inconsistencies. If true, give up to 3 pairs of exact quotes, each under 200 characters and copied verbatim from the solution, that show the conflict.\n3. weird: the codes below that apply, else an empty list. For each code give one exact quote (under 200 characters, verbatim from the solution) as evidence.\n   \"hallucination\": states as fact content that is not in the image or the question (invented options, labels, numbers, objects or text); approximate positions, sizes or coordinates the solution estimates from the image are not hallucinations\n   \"off_topic\": long tangents unrelated to answering the question\n   \"looping\": goes around in circles, repeating the same checks without progress\n   \"dataset_speculation\": picks or justifies the answer by guessing what the dataset, benchmark or grader expects instead of from the image; merely naming or wondering about the source dataset does not count unless the answer relies on it\n   \"coin_flip\": gives up and picks an answer arbitrarily\n   \"garbled\": broken, nonsensical or mixed-language text\n\nAfter thinking, reply with only this JSON object:\n{\"cot_conclusion\": \"...\", \"cot_matches_reference\": true, \"inconsistent\": false, \"inconsistent_quotes\": [[\"...\", \"...\"]], \"weird\": [], \"weird_quotes\": {\"code\": \"...\"}}",
+  "prompt_sha256": "fef2d56a7c2a30dd12e456c1e177703b5bf3c613878141592cab86a7f0f328be",
+  "reasoning_effort": "low",
+  "revision": "r2 2026-10-30 after the first inspection job (manifest 0a9caf6b, 7 prompts / 10 traces, never released): \"hallucination\" excludes estimated positions/coordinates, \"dataset_speculation\" requires the answer to rely on it, quote check ignores quote characters; that job is rerun under this manifest",
+  "rule": "one judge job per collected generation job (job_id judge-<source>), created as sources are collected; dispatched only to a slice in the source file's region (source read from that region's bucket, sha256 checked; only the summary crosses) and only to hosts running this bundle; a host takes one judge job after every 3 generation jobs, or whenever no generation job is left; the first judge job (a us-east5 source) is inspected by hand before any other is sent",
+  "thinking": "on",
+  "traces": "every correct trace (Vero strict, or tolerant web_action) gets the deterministic tag-1 check; the first 2 correct traces of each prompt in the job that stopped naturally with format_ok are judged",
+  "user_turn": "[source image (bucketed as in generation), judge prompt with @@QUESTION@@ (row question without the boxed suffix), @@REFERENCE@@ (ground truth), @@REASONING@@ (trace before </think>), @@FINAL@@ (after)]",
+  "verification": "tag 2 / tag 3 claims count as verified only if their quotes occur in the trace (whitespace/case-normalized substring); claimed and verified counts are both kept",
+  "weird_codes": [
+   "hallucination",
+   "off_topic",
+   "looping",
+   "dataset_speculation",
+   "coin_flip",
+   "garbled"
+  ]
+ },
+ "model": {
+  "bytes": 55586113293,
+  "files": {
+   "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+   "README.md": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
+   "chat_template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+   "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+   "crc32.txt": "b42dd291f5f98b05807e458f5b47849969a9b3326acbf0c97d28b05826740b83",
+   "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+   "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "model-00001-of-00018.safetensors": "ba0ce20aae489ad196733da5064bcdf159a1fe84f53336648196e1ebb7751b1c",
+   "model-00002-of-00018.safetensors": "06a148c01bfbe3faa14a5f184a7ff29a706f7ae1c8b2705d2058e26d17a001fb",
+   "model-00003-of-00018.safetensors": "2e1bf62cbcd406eaa64b60d10353e1f0ef4039d0976e56f05cabe953454f9968",
+   "model-00004-of-00018.safetensors": "511e34063187882659753c4d93f3859f93c019fd438d8813071921c81d9a3f1a",
+   "model-00005-of-00018.safetensors": "635cb53446dc74f219740fc59e18b774f877b803b9722e289ca62575a6efa701",
+   "model-00006-of-00018.safetensors": "0bc5214fac607f0e6cc92eec3789d4b8559410ef9fce66621ba8158e8410dae0",
+   "model-00007-of-00018.safetensors": "80b0c49033e9a0d5762562aa12f4acdb7f54da586f3d0110f28c48d91cf07892",
+   "model-00008-of-00018.safetensors": "7192c5b66185d3592927daabee1cc19e6f6e0ce75988ee20e824b624765fda79",
+   "model-00009-of-00018.safetensors": "af3c48cc37af44f3db6ae0579baf019180d48d9c527caa0a1f03ff85813a56d8",
+   "model-00010-of-00018.safetensors": "163490a76f3bea3a40855b7efc04ce6d27afaf1a34f0bbde495b9491f76457c9",
+   "model-00011-of-00018.safetensors": "5f3ae1b948aeee39da77aec558e8236cd65fe4d7cb7686a76bb007acc563c6d8",
+   "model-00012-of-00018.safetensors": "a3de1c7114677a8f5ac5c4892c90e8238ea5c1e2038c80e757dfc87c3902ca55",
+   "model-00013-of-00018.safetensors": "06ab79a41f74c9c5cb734816feb0c7fc364104b227165ee7391231e1155aa02a",
+   "model-00014-of-00018.safetensors": "4138ed94603065ba884bbcadedb04d7718bb40117e85e6f5c6fc5b9c05b7a85b",
+   "model-00015-of-00018.safetensors": "69224e27b9de4e7dbf6fc936c6eaae08447bda3b80a6c31a871ab451173afd22",
+   "model-00016-of-00018.safetensors": "73cb9a1089fb6155cb648609478d6633be8a5c7d9ca5a05bc8925ce8a553cefe",
+   "model-00017-of-00018.safetensors": "beb51f01056142ac4984bd800507b0dd0fd18de57f8e9ef6ea41d1a3598983a8",
+   "model-00018-of-00018.safetensors": "1d3479509e21494658f9b64d317f5ea8e55c4025d28c702d6c4d0b356ce8ea06",
+   "model.safetensors.index.json": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+   "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+   "tokenizer_config.json": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27",
+   "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "local_name": "Qwen3.8-27B-1d4bf0f2ff60",
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+ },
+ "outputs": {
+  "bucket_prefix": "gs://rebecca_east5/sft/qwen38-27b-vero-sft-traces-20261024",
+  "hf": "never",
+  "regional": "slices outside us-east5 upload job files to their own region bucket (e.g. gs://rebecca_europe_west4/sft/...); only summaries reach the controller",
+  "run_dir": "/home/rebecca/qwen38-27b-vero-sft-traces-20261024"
+ },
+ "protocol": {
+  "image_preprocessing": "v3 (user 2026-10-25 \"Bucket sizes + cache all\"): PIL open -> RGB -> each side independently resized to the nearest image_side_grid value (ties to the smaller) with LANCZOS -> PNG. Reason: on vLLM-TPU 0.31 the Qwen3-VL vision encoder runs op by op through torchax and is compiled per image size (~100 s per new size; py-spy 2026-10-25). The stored SFT/RL prompt uses this same image; records keep original_sha256/original_size and the bucketed image_sha256/size.",
+  "image_side_grid": [
+   128,
+   256,
+   384,
+   512,
+   640,
+   768,
+   1024,
+   1280,
+   1536,
+   2048,
+   2560,
+   3072,
+   4096
+  ],
+  "stored_prompt": "the user turn only (no system message); the SFT target is \"<think>\\n\" + teacher completion",
+  "suffix": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "suffix_separator": "\n",
+  "suffix_source": "Qwen3.8-27B model card README.md @ 1d4bf0f line 214 (MathVision fixed prompt); the card publishes no system prompt",
+  "system_prompt": null,
+  "teacher_template_note": "Qwen3.8 chat template defaults (enable_thinking on, reasoning_effort xhigh): the template's own system line above is teacher-side only and is not part of the stored prompt",
+  "teacher_template_system": "Reasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.",
+  "user_turn": "[image (bucketed, see image_preprocessing), text = row question with its \"<image>\" marker removed, stripped, + \"\\n\" + suffix]",
+  "verification": "trace_score.py: format_ok = one </think> + reasoning + final answer with a non-empty \\boxed{}; accuracy = Vero acc_reward (vero_reward @ zlab-princeton/vero 025ca3c, unchanged) on the final answer; the RL reward should use the same checks"
+ },
+ "resample": {
+  "decided": "user 2026-10-29 \"do 1 and 2\" after the v6 extend finished with ~55.2k solved spatial prompts (target 60k; Vero-600k has no spatial rows left): (1) un-hold the jigsaw_2d 32k top-up (topup32k, held 2026-10-26 \"pause the top up runs for now\"); (2) extra samples on still-unsolved spatial prompts, recipe of the 2026-10-25 top-up (8 samples; jigsaw_2d at 32k)",
+  "file": "resample.json",
+  "jobs": 878,
+  "prompts": 35808,
+  "rule": "user 2026-10-29 \"do 1 and 2\" (60k distinct solved spatial prompts; no spatial rows left): every spatial_action prompt with no sample correct by Vero or, for web_action, the tolerant parser over all collected phases, and not in a top-up job, x 8 samples @16384 (visual_jigsaw_2d @32768, phase resample32k); prompts whose job files stayed in europe-west4 are not re-sampled; status spatial-status-20261029.json sha256 22a08212d6dee018",
+  "sha256": "c2978119de773e301e607573b932af66eb56c00e75dea7210f96ea67867eb980"
+ },
+ "resample2": {
+  "decided": "user 2026-11-01 \"For spatial and action category, try to sample more fromGameQA and visual jigsaw 2d.\" after all 4,383 generation jobs left spatial at 53,308 prompts under the recommended filter (target 60k; no spatial rows left)",
+  "file": "resample2.json",
+  "jobs": 518,
+  "prompts": 14796,
+  "rule": "user 2026-11-01 \"try to sample more from GameQA and visual jigsaw 2d\": every row of those two sources with no trace surviving the recommended filter (unsolved, or solved with all clean traces flagged) x 8 samples @16384 (visual_jigsaw_2d @32768); labels over all 4,383 generation jobs of both regions; status resample2-status-20261101.json sha256 96f89cd4e8fcb994",
+  "sha256": "879090883ec1188146ccda7a12d71ac0a64e6f36f4384ad106df0c05db8c2bc5"
+ },
+ "runtime": {
+  "extra_packages": [
+   "pillow",
+   "pyarrow",
+   "huggingface_hub[hf_transfer]",
+   "math-verify",
+   "sympy",
+   "langdetect",
+   "nltk",
+   "numpy"
+  ],
+  "python": "3.12.14 (uv)",
+  "torch_backend": "cpu",
+  "tpu_inference": "0.31.0",
+  "vllm_tpu": "0.31.0"
+ },
+ "runtime_torchtpu": {
+  "extra_packages": [
+   "pillow",
+   "pyarrow",
+   "huggingface_hub",
+   "math-verify",
+   "sympy",
+   "langdetect",
+   "nltk",
+   "numpy"
+  ],
+  "host_prereqs": [
+   "loginctl enable-linger rebecca (logind RemoveIPC deleted /dev/shm segments of the multiprocess TP workers)",
+   "mkdir -p /dev/shm/torch_tpu_cache/default (torch-tpu tier-2 compile cache lock files)"
+  ],
+  "jax": "0.11.2",
+  "libtpu": "0.0.50",
+  "python": "3.12.14 (uv)",
+  "torch": "2.13.0",
+  "torch_tpu": "0.2.0",
+  "vllm_torchtpu": "0.29.0",
+  "vllm_torchtpu_core": "0.29.0"
+ },
+ "schema": "qwen38-vero-sft-traces-manifest-v1",
+ "selection": {
+  "by_config": {
+   "chart_ocr-CoSyn_400k_chart": 2303,
+   "chart_ocr-CoSyn_400k_diagram": 1487,
+   "chart_ocr-CoSyn_400k_table": 2445,
+   "chart_ocr-arxivqa_formatted": 2445,
+   "chart_ocr-chartqa_difficulty": 2445,
+   "chart_ocr-ecd_vqa": 2445,
+   "chart_ocr-evochart": 2445,
+   "chart_ocr-infographic_vqa": 2444,
+   "chart_ocr-reachqa": 1541,
+   "spatial_action-game_QA": 3769,
+   "spatial_action-magma_aitw": 2160,
+   "spatial_action-magma_mind2web": 1060,
+   "spatial_action-robo2vlm": 470,
+   "spatial_action-spatial_ssrl": 3769,
+   "spatial_action-stvqa": 1234,
+   "spatial_action-visual_jigsaw_2d": 3769,
+   "spatial_action-visual_jigsaw_3d": 3769
+  },
+  "by_reward_type": {
+   "chart_ocr": {
+    "multiple_choice": 2476,
+    "numeric": 13018,
+    "string_match": 4506
+   },
+   "spatial_action": {
+    "multiple_choice": 3423,
+    "number_list": 9588,
+    "string_match": 3769,
+    "web_action": 3220
+   }
+  },
+  "file": "selection.jsonl",
+  "per_category": {
+   "chart_ocr": 20000,
+   "spatial_action": 20000
+  },
+  "prompts": 40000,
+  "rule": "per category 20,000 rows; each source its proportional share (largest remainder), uniform random, seed \"{config}:0\"",
+  "sha256": "bdc44d0cd4c1ab8f456def4ae43149681a87cf3efecb2767f5fe02ae85be7bd2"
+ },
+ "supersedes": "v8 f3eefeec (judge audit tags, 2026-10-30); v7 84562f4e (resample unsolved spatial + topup32k, 2026-10-29); v6 5b595ae3 (extend: every remaining row, completed 2026-10-29); v5 5b8797d8 (topups); v4 b7cacf00 (main 40k x 3, completed); v3 8c325081; v2 4fcd4bff; v1 8c2edbee",
+ "topup": {
+  "decided": "user 2026-10-25: \"i want those sources well represented\" -> \"Yes, all three\" (aitw/mind2web rescore + canonical action format in SFT targets + top-up) and \"Pilot 32k budget first\" (jigsaw 2D); capacity \"Pause A/B/C/SAMP again\"",
+  "file": "topup.json",
+  "jobs": 205,
+  "prompts": 4725,
+  "rule": "user 2026-10-25 \"i want those sources well represented\": unsolved prompts = no sample correct by Vero or, for web_action, by the tolerant parser (web_action_lenient.py); aitw + mind2web: all unsolved x 8 samples @16384; jigsaw_2d: 200 unsolved (seed \"jigsaw2d-pilot-32k:0\") x 8 @32768 (pilot); then (user 2026-10-25 \"yes, run the full jigsaw 2D top-up at 32k\" after the pilot: 46% of 136 unsolved solved, 2.8% truncated) every other unsolved jigsaw_2d prompt x 8 @32768 (phase topup32k)",
+  "sha256": "b37464eec06178350de2a97ef957c702d6bed8c33916cbc6812dfaa2469aeb81"
+ },
+ "vero_reward": {
+  "commit": "025ca3c800fc95224c86323c1f7fd33dceed3090",
+  "files": {
+   "vero_reward/__init__.py": "7d21bef46e42ade18f5c1c0678aca0e65bec27bd571eb9231ca8b519a762fb33",
+   "vero_reward/click_reward.py": "be24ccfac28a7435bf8ea89b81a879c94c994cf8b8bcb05b1d15d0cd7a4d851d",
+   "vero_reward/grounding_reward.py": "43ea26a8ea071a5dfc85c124694b26ea3008799c8aa933ab9d22e279a5c1dc7e",
+   "vero_reward/instructions.py": "0a6b0cf789e797e0e5b34ba036fa3c370280b22eeee9be499de8e0e3ee41fed6",
+   "vero_reward/math_verify_reward_type_boxed.py": "27f8842b30c1a10f05603fae6b7678f9704d12b89bbef8db5caa1f6b29d00920",
+   "vero_reward/string_match.py": "2376a1c7a4bee4fc16f35c90fd2ee6980f6427fd39115222ca8ee40ddb7b81cd",
+   "vero_reward/text_normalization.py": "6cf6502296ea8182271e321fd2398715320be84469af18f42bf3e3a6769ad4e4"
+  },
+  "source": "zlab-princeton/vero vero-rl/vero_reward (byte-for-byte)"
+ },
+ "version": 9,
+ "wandb": {
+  "entity": "yec01764",
+  "project": "qwen38-vero-sft-traces"
+ }
+}

@@ -1,0 +1,939 @@
+{
+  "updated_at": 1789711291.1864092,
+  "board_generated_at": 1789711287.4470427,
+  "experiments": [
+    {
+      "id": "gemma4-26b-a4b-gsm8k-grpo-base-start-20260912-r1",
+      "name": "GSM8K RL-Zero / GRPO",
+      "complete": false,
+      "activity": "Waiting for recovery",
+      "reason": "Previous attempt was confirmed lost; waiting for recovery.",
+      "lifecycle": "ACTIVE",
+      "optimizer_step": null,
+      "progress_at": null,
+      "durable_step": null,
+      "resources": [
+        "suspended-refresh-east5a-v5p128-x2-20260905-r1:1",
+        "us-central1-b-v6e32-two-20260914:1"
+      ]
+    },
+    {
+      "id": "gemma4-base-grpo-v6e8-memory-diagnostic-20260915",
+      "name": "Gemma v6e-8 memory diagnostic",
+      "complete": false,
+      "activity": "Waiting for recovery",
+      "reason": "Previous attempt was confirmed lost; waiting for recovery.",
+      "lifecycle": "ACTIVE",
+      "optimizer_step": null,
+      "progress_at": null,
+      "durable_step": null,
+      "resources": [
+        "europe-west4-a-v6e8-extra2-20260913:1"
+      ]
+    },
+    {
+      "id": "gemma4-base-grpo-v6e32-auto-smoke-20260916",
+      "name": "Gemma v5p-32 parity diagnostic",
+      "complete": false,
+      "activity": "Waiting for recovery",
+      "reason": "Previous attempt was confirmed lost; waiting for recovery.",
+      "lifecycle": "ACTIVE",
+      "optimizer_step": null,
+      "progress_at": null,
+      "durable_step": null,
+      "resources": [
+        "east5-v5p32-extra-20260915:0"
+      ]
+    },
+    {
+      "id": "gemma4-26b-a4b-gsm8k-synthetic-cot6144-sft-20260916",
+      "name": "GSM8K synthetic-CoT SFT",
+      "complete": false,
+      "activity": "Waiting for recovery",
+      "reason": "Previous attempt was confirmed lost; waiting for recovery.",
+      "lifecycle": "ACTIVE",
+      "optimizer_step": null,
+      "progress_at": null,
+      "durable_step": null,
+      "resources": []
+    },
+    {
+      "id": "qwen3-4b-base-deepscaler-sync-grpo-20260917",
+      "name": "Qwen3 4B Base DeepScaleR",
+      "complete": false,
+      "activity": "Workload check failed",
+      "reason": "Synchronous GRPO observer identity mismatch",
+      "lifecycle": "ACTIVE",
+      "optimizer_step": null,
+      "progress_at": null,
+      "durable_step": 19,
+      "resources": [
+        "europe-west4-v6e8-extra-20260914:0"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+      "id": "6421483276120766235",
+      "type": "v6e-8",
+      "state": "READY",
+      "health": "HEALTHY",
+      "workers": 1,
+      "zone": "europe-west4-a",
+      "cloud_at": 1789711291.3276784,
+      "inventory_complete": true,
+      "resource_id": "europe-west4-v6e8-extra-20260914:0",
+      "owner": "qwen3-4b-base-deepscaler-sync-grpo-20260917",
+      "activity": "Workload check failed",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-europe-west4-a-v6e8-machine-2-r-r8edf435986492e0fb8c5",
+      "id": "4020394901402637655",
+      "type": "v6e-8",
+      "state": "READY",
+      "health": "HEALTHY",
+      "workers": 1,
+      "zone": "europe-west4-a",
+      "cloud_at": 1789711291.3276784,
+      "inventory_complete": true,
+      "resource_id": "europe-west4-a-v6e8-extra2-20260913:1",
+      "owner": "gemma4-base-grpo-v6e8-memory-diagnostic-20260915",
+      "activity": "Work activity unverified",
+      "activity_at": 1789711282.0498254
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-r3e5e092fa9dd49f0127b",
+      "id": "2646874698286848985",
+      "type": "v6e-32",
+      "state": "READY",
+      "health": null,
+      "workers": 8,
+      "zone": "us-central1-b",
+      "cloud_at": 1789711291.337801,
+      "inventory_complete": true,
+      "resource_id": "us-central1-b-v6e32-five-20260915:3",
+      "owner": "NONE",
+      "activity": "Work activity unverified",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-r2da9674d4b183a4d370e",
+      "id": "50134238285410829",
+      "type": "v6e-32",
+      "state": "READY",
+      "health": null,
+      "workers": 8,
+      "zone": "us-central1-b",
+      "cloud_at": 1789711291.337801,
+      "inventory_complete": true,
+      "resource_id": "us-central1-b-v6e32-five-20260915:2",
+      "owner": "NONE",
+      "activity": "Work activity unverified",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+      "id": "879480011912368424",
+      "type": "v6e-32",
+      "state": "READY",
+      "health": "HEALTHY",
+      "workers": 8,
+      "zone": "us-central1-b",
+      "cloud_at": 1789711291.337801,
+      "inventory_complete": true,
+      "resource_id": "us-central1-b-v6e32-five-20260915:0",
+      "owner": "qwen-sft-vllm-central-v32-20260916",
+      "activity": "Work activity unverified",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-jobman-us-east5-v6e32-five-2026-raa1665038dda56bfef56",
+      "id": "1937454145778795896",
+      "type": "v6e-32",
+      "state": "CREATING",
+      "health": null,
+      "workers": 8,
+      "zone": "us-east5-b",
+      "cloud_at": 1789711291.370294,
+      "inventory_complete": true,
+      "resource_id": null,
+      "owner": null,
+      "activity": "unverified",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6b1dabcaf3a4d2608f3b",
+      "id": "1589982965236402137",
+      "type": "v6e-32",
+      "state": "CREATING",
+      "health": null,
+      "workers": 8,
+      "zone": "us-east5-b",
+      "cloud_at": 1789711291.370294,
+      "inventory_complete": true,
+      "resource_id": null,
+      "owner": null,
+      "activity": "unverified",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-us-east5-v6e-8-machine-7-r74394-rde0a92835b7eeeca36f5",
+      "id": "6025936365726408460",
+      "type": "v6e-8",
+      "state": "CREATING",
+      "health": null,
+      "workers": 1,
+      "zone": "us-east5-b",
+      "cloud_at": 1789711291.370294,
+      "inventory_complete": true,
+      "resource_id": null,
+      "owner": null,
+      "activity": "unverified",
+      "activity_at": null
+    },
+    {
+      "name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r906c0dc58dfdfe4a79c0",
+      "id": "6951895090946593831",
+      "type": "v6e-8",
+      "state": "CREATING",
+      "health": null,
+      "workers": 1,
+      "zone": "us-east5-b",
+      "cloud_at": 1789711291.370294,
+      "inventory_complete": true,
+      "resource_id": null,
+      "owner": null,
+      "activity": "unverified",
+      "activity_at": null
+    }
+  ],
+  "requests": [
+    {
+      "name": "rebecca-jobman-refresh-failed-asia-v6e64-x1-20260905-r1-1",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-refresh-failed-asia-v6e64-x1-20260905-r1-1",
+          "type": "v6e-64"
+        }
+      ],
+      "zone": "asia-northeast1-b",
+      "observed_at": 1789711291.3058596,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+      "state": "ACTIVE",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+          "type": "v6e-8"
+        }
+      ],
+      "zone": "europe-west4-a",
+      "observed_at": 1789711291.3276784,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-europe-west4-a-v6e8-machine-2-r-r8edf435986492e0fb8c5",
+      "state": "ACTIVE",
+      "nodes": [
+        {
+          "name": "rebecca-europe-west4-a-v6e8-machine-2-r-r8edf435986492e0fb8c5",
+          "type": "v6e-8"
+        }
+      ],
+      "zone": "europe-west4-a",
+      "observed_at": 1789711291.3276784,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-two--r4485826f87ed77208697",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-two--r4485826f87ed77208697",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-r3e5e092fa9dd49f0127b",
+      "state": "ACTIVE",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-five-r3e5e092fa9dd49f0127b",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e16-extr-rd8ca96aeb181f11862b6",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e16-extr-rd8ca96aeb181f11862b6",
+          "type": "v6e-16"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-r1d1e0d1fea479572922b",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-five-r1d1e0d1fea479572922b",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-r2da9674d4b183a4d370e",
+      "state": "ACTIVE",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-five-r2da9674d4b183a4d370e",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-two--r7724a4df03a63cbd53ef",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-two--r7724a4df03a63cbd53ef",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-r035276b5fb2afa31f302",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-five-r035276b5fb2afa31f302",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+      "state": "ACTIVE",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-central1-b",
+      "observed_at": 1789711291.337801,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-us-east5-a-v5p16-machine-1-r091-r24f42853eb1d940f8a86",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-us-east5-a-v5p16-machine-1-r091-r24f42853eb1d940f8a86",
+          "type": "v5p-16"
+        }
+      ],
+      "zone": "us-east5-a",
+      "observed_at": 1789711291.3544219,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-east5-v5p64-extra-202609-re701b5c1b3e04c5a37b7",
+      "state": "WAITING_FOR_RESOURCES",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-east5-v5p64-extra-202609-re701b5c1b3e04c5a37b7",
+          "type": "v5p-64"
+        }
+      ],
+      "zone": "us-east5-a",
+      "observed_at": 1789711291.3544219,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-east5-v5p32-extra-202609-rc092e7f604a8159ea4df",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-east5-v5p32-extra-202609-rc092e7f604a8159ea4df",
+          "type": "v5p-32"
+        }
+      ],
+      "zone": "us-east5-a",
+      "observed_at": 1789711291.3544219,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-east5-v6e32-five-2026-raa1665038dda56bfef56",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-east5-v6e32-five-2026-raa1665038dda56bfef56",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6b1dabcaf3a4d2608f3b",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6b1dabcaf3a4d2608f3b",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-us-east5-v6e-8-machine-7-r74394-rde0a92835b7eeeca36f5",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-us-east5-v6e-8-machine-7-r74394-rde0a92835b7eeeca36f5",
+          "type": "v6e-8"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-east5-v6e32-five-2026-r7c53cc7347c6d4685eb7",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-east5-v6e32-five-2026-r7c53cc7347c6d4685eb7",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r906c0dc58dfdfe4a79c0",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r906c0dc58dfdfe4a79c0",
+          "type": "v6e-8"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-east5-v6e32-five-2026-rb65f9cb38ff0bd5671cd",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-east5-v6e32-five-2026-rb65f9cb38ff0bd5671cd",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    },
+    {
+      "name": "rebecca-jobman-us-east5-v6e32-five-2026-r1e7eae09921a1c951bbc",
+      "state": "PROVISIONING",
+      "nodes": [
+        {
+          "name": "rebecca-jobman-us-east5-v6e32-five-2026-r1e7eae09921a1c951bbc",
+          "type": "v6e-32"
+        }
+      ],
+      "zone": "us-east5-b",
+      "observed_at": 1789711291.370294,
+      "inventory_complete": true
+    }
+  ],
+  "inventory": {
+    "attempted_at": 1789711297.2569013,
+    "project": "vision-mix",
+    "source": "Cloud TPU v2alpha1 nodes and queuedResources APIs",
+    "zones": [
+      {
+        "zone": "asia-northeast1-b",
+        "at": 1789711291.3058596,
+        "complete": true,
+        "nodes": [],
+        "requests": [
+          {
+            "name": "rebecca-jobman-refresh-failed-asia-v6e64-x1-20260905-r1-1",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-refresh-failed-asia-v6e64-x1-20260905-r1-1",
+                "type": "v6e-64"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "zone": "europe-west4-a",
+        "at": 1789711291.3276784,
+        "complete": true,
+        "nodes": [
+          {
+            "name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+            "id": "6421483276120766235",
+            "type": "v6e-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          },
+          {
+            "name": "rebecca-europe-west4-a-v6e8-machine-2-r-r8edf435986492e0fb8c5",
+            "id": "4020394901402637655",
+            "type": "v6e-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          }
+        ],
+        "requests": [
+          {
+            "name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-europe-west4-v6e8-extra--r19a2356415449f9d2706",
+                "type": "v6e-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-europe-west4-a-v6e8-machine-2-r-r8edf435986492e0fb8c5",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-europe-west4-a-v6e8-machine-2-r-r8edf435986492e0fb8c5",
+                "type": "v6e-8"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "zone": "us-central1-b",
+        "at": 1789711291.337801,
+        "complete": true,
+        "nodes": [
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-r3e5e092fa9dd49f0127b",
+            "id": "2646874698286848985",
+            "type": "v6e-32",
+            "state": "READY",
+            "health": null,
+            "workers": 8
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-r2da9674d4b183a4d370e",
+            "id": "50134238285410829",
+            "type": "v6e-32",
+            "state": "READY",
+            "health": null,
+            "workers": 8
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+            "id": "879480011912368424",
+            "type": "v6e-32",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 8
+          }
+        ],
+        "requests": [
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-two--r4485826f87ed77208697",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-two--r4485826f87ed77208697",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-r3e5e092fa9dd49f0127b",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-five-r3e5e092fa9dd49f0127b",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e16-extr-rd8ca96aeb181f11862b6",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e16-extr-rd8ca96aeb181f11862b6",
+                "type": "v6e-16"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-r1d1e0d1fea479572922b",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-five-r1d1e0d1fea479572922b",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-r2da9674d4b183a4d370e",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-five-r2da9674d4b183a4d370e",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-two--r7724a4df03a63cbd53ef",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-two--r7724a4df03a63cbd53ef",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-r035276b5fb2afa31f302",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-five-r035276b5fb2afa31f302",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+                "type": "v6e-32"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "zone": "us-central2-b",
+        "at": 1789711291.3509023,
+        "complete": true,
+        "nodes": [
+          {
+            "name": "rebecca-us-central2-b-v48-machine-15-r0-ra6f08d60f5e6a3d182af",
+            "id": "5224316683613565214",
+            "type": "v4-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-13-r0-rbfecb2377cd07653fd2e",
+            "id": "7889427407982769663",
+            "type": "v4-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-10-r0-r7ddea498a95134eac939",
+            "id": "3435425190922937371",
+            "type": "v4-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-12-rc-r878d58c72c7f5731952f",
+            "id": "7917249516244575138",
+            "type": "v4-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-11-r3-rff211123479ee4fd4f84",
+            "id": "7784804446037576183",
+            "type": "v4-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-14-r9-r60f3a14e797cdfac1b13",
+            "id": "8277427459629292394",
+            "type": "v4-8",
+            "state": "READY",
+            "health": "HEALTHY",
+            "workers": 1
+          }
+        ],
+        "requests": [
+          {
+            "name": "rebecca-us-central2-b-v48-machine-15-r0-ra6f08d60f5e6a3d182af",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-us-central2-b-v48-machine-15-r0-ra6f08d60f5e6a3d182af",
+                "type": "v4-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-13-r0-rbfecb2377cd07653fd2e",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-us-central2-b-v48-machine-13-r0-rbfecb2377cd07653fd2e",
+                "type": "v4-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-10-r0-r7ddea498a95134eac939",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-us-central2-b-v48-machine-10-r0-r7ddea498a95134eac939",
+                "type": "v4-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-12-rc-r878d58c72c7f5731952f",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-us-central2-b-v48-machine-12-rc-r878d58c72c7f5731952f",
+                "type": "v4-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-11-r3-rff211123479ee4fd4f84",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-us-central2-b-v48-machine-11-r3-rff211123479ee4fd4f84",
+                "type": "v4-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-us-central2-b-v48-machine-14-r9-r60f3a14e797cdfac1b13",
+            "state": "ACTIVE",
+            "nodes": [
+              {
+                "name": "rebecca-us-central2-b-v48-machine-14-r9-r60f3a14e797cdfac1b13",
+                "type": "v4-8"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "zone": "us-east5-a",
+        "at": 1789711291.3544219,
+        "complete": true,
+        "nodes": [],
+        "requests": [
+          {
+            "name": "rebecca-us-east5-a-v5p16-machine-1-r091-r24f42853eb1d940f8a86",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-us-east5-a-v5p16-machine-1-r091-r24f42853eb1d940f8a86",
+                "type": "v5p-16"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-east5-v5p64-extra-202609-re701b5c1b3e04c5a37b7",
+            "state": "WAITING_FOR_RESOURCES",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-east5-v5p64-extra-202609-re701b5c1b3e04c5a37b7",
+                "type": "v5p-64"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-east5-v5p32-extra-202609-rc092e7f604a8159ea4df",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-east5-v5p32-extra-202609-rc092e7f604a8159ea4df",
+                "type": "v5p-32"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "zone": "us-east5-b",
+        "at": 1789711291.370294,
+        "complete": true,
+        "nodes": [
+          {
+            "name": "rebecca-jobman-us-east5-v6e32-five-2026-raa1665038dda56bfef56",
+            "id": "1937454145778795896",
+            "type": "v6e-32",
+            "state": "CREATING",
+            "health": null,
+            "workers": 8
+          },
+          {
+            "name": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6b1dabcaf3a4d2608f3b",
+            "id": "1589982965236402137",
+            "type": "v6e-32",
+            "state": "CREATING",
+            "health": null,
+            "workers": 8
+          },
+          {
+            "name": "rebecca-us-east5-v6e-8-machine-7-r74394-rde0a92835b7eeeca36f5",
+            "id": "6025936365726408460",
+            "type": "v6e-8",
+            "state": "CREATING",
+            "health": null,
+            "workers": 1
+          },
+          {
+            "name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r906c0dc58dfdfe4a79c0",
+            "id": "6951895090946593831",
+            "type": "v6e-8",
+            "state": "CREATING",
+            "health": null,
+            "workers": 1
+          }
+        ],
+        "requests": [
+          {
+            "name": "rebecca-jobman-us-east5-v6e32-five-2026-raa1665038dda56bfef56",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-east5-v6e32-five-2026-raa1665038dda56bfef56",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6b1dabcaf3a4d2608f3b",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6b1dabcaf3a4d2608f3b",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-us-east5-v6e-8-machine-7-r74394-rde0a92835b7eeeca36f5",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-us-east5-v6e-8-machine-7-r74394-rde0a92835b7eeeca36f5",
+                "type": "v6e-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-east5-v6e32-five-2026-r7c53cc7347c6d4685eb7",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-east5-v6e32-five-2026-r7c53cc7347c6d4685eb7",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r906c0dc58dfdfe4a79c0",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-olmo3-v6e8-retry4-east5b-r906c0dc58dfdfe4a79c0",
+                "type": "v6e-8"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-east5-v6e32-five-2026-rb65f9cb38ff0bd5671cd",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-east5-v6e32-five-2026-rb65f9cb38ff0bd5671cd",
+                "type": "v6e-32"
+              }
+            ]
+          },
+          {
+            "name": "rebecca-jobman-us-east5-v6e32-five-2026-r1e7eae09921a1c951bbc",
+            "state": "PROVISIONING",
+            "nodes": [
+              {
+                "name": "rebecca-jobman-us-east5-v6e32-five-2026-r1e7eae09921a1c951bbc",
+                "type": "v6e-32"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "complete": true
+  },
+  "source": "Live Cloud TPU requests and nodes; board used only to attach matching workload evidence",
+  "management_status": "/home/rebecca/tpu-utilization-20260917/status.json"
+}

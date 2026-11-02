@@ -1,0 +1,1783 @@
+{
+  "at": 1789722241.7030857,
+  "records": [
+    {
+      "identity": {
+        "project": "vision-mix",
+        "zone": "us-central1-b",
+        "tpu_name": "rebecca-jobman-us-central1-b-v6e32-five-re46ec899c5deecfb97cc",
+        "accelerator": "v6e-32"
+      },
+      "node": {
+        "name": "projects/vision-mix/locations/us-central1-b/nodes/rebecca-jobman-us-central1-b-v6e32-five-re46ec899c5deecfb97cc",
+        "acceleratorType": "v6e-32",
+        "state": "READY",
+        "runtimeVersion": "v2-alpha-tpuv6e",
+        "cidrBlock": "10.128.0.0/20",
+        "createTime": "2026-09-18T08:57:25.032854942Z",
+        "schedulingConfig": {
+          "spot": true
+        },
+        "networkEndpoints": [
+          {
+            "ipAddress": "10.128.0.109",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "136.114.167.248"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.80",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.58.98.91"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.107",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.59.219.56"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.108",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.10.112.49"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.103",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.56.173.205"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.105",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.59.100.237"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.110",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.71.176.245"
+            }
+          },
+          {
+            "ipAddress": "10.128.0.106",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.192.134.212"
+            }
+          }
+        ],
+        "health": "HEALTHY",
+        "labels": {
+          "jobman-recovery": "e46ec899c5deecfb97cc"
+        },
+        "id": "5503749355662654056",
+        "networkConfig": {
+          "network": "projects/vision-mix/global/networks/default",
+          "subnetwork": "projects/vision-mix/regions/us-central1/subnetworks/default",
+          "enableExternalIps": true
+        },
+        "serviceAccount": {
+          "email": "289186856710-compute@developer.gserviceaccount.com",
+          "scope": [
+            "https://www.googleapis.com/auth/devstorage.read_write",
+            "https://www.googleapis.com/auth/logging.write",
+            "https://www.googleapis.com/auth/service.management",
+            "https://www.googleapis.com/auth/servicecontrol",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/pubsub"
+          ]
+        },
+        "apiVersion": "V2_ALPHA1",
+        "shieldedInstanceConfig": {},
+        "acceleratorConfig": {
+          "type": "V6E",
+          "topology": "4x8"
+        },
+        "queuedResource": "projects/289186856710/locations/us-central1-b/queuedResources/rebecca-jobman-us-central1-b-v6e32-five-re46ec899c5deecfb97cc"
+      },
+      "workers": [
+        {
+          "worker": 0,
+          "at": 1789722238.286786,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "462e333d-fc2d-4db1-94ef-cb7314e90431",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 0,
+            "observed_at": 1789722238.2528,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7177,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7224
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 1,
+          "at": 1789722238.2568307,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "05ab8fbe-631b-47cf-b6b9-351294d91082",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 1,
+            "observed_at": 1789722238.2347324,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7192,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 8391
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 2,
+          "at": 1789722238.3158178,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "5a39089d-e9f0-4ccc-b6f5-ce3bb44fdf9f",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 2,
+            "observed_at": 1789722238.291774,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7159,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/runtime_monitor_files/bin/runtime_monitor"
+                  },
+                  {
+                    "executable": "/usr/bin/containerd-shim-runc-v2",
+                    "systemd_units": [
+                      "containerd.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/docker",
+                "pid": 9877
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 9911
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 3,
+          "at": 1789722238.3754408,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "51efa736-ce34-4016-9d2c-b5df3c31fb5d",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 3,
+            "observed_at": 1789722238.290604,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7137,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 9868
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 4,
+          "at": 1789722238.5988271,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "492b2d77-cbca-48bd-bb1d-3a234d57fdd2",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 4,
+            "observed_at": 1789722238.5735223,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7151,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 10000
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily-upgrade.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily-upgrade.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/apt-get",
+                "pid": 10095,
+                "systemd_units": [
+                  "apt-daily-upgrade.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/dash",
+                "pid": 10075,
+                "systemd_units": [
+                  "apt-daily-upgrade.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily-upgrade.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/dash",
+                "pid": 10079,
+                "systemd_units": [
+                  "apt-daily-upgrade.service"
+                ]
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 5,
+          "at": 1789722238.3878946,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "b55d51f7-a814-4750-a6ed-2891be789e94",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 5,
+            "observed_at": 1789722238.270964,
+            "processes": [
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/apt-get",
+                "pid": 7149,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/apt-get",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/lib/apt/methods/http",
+                "pid": 7160,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/apt-get",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/lib/apt/methods/http",
+                "pid": 7161,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/apt-get",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/lib/apt/methods/http",
+                "pid": 7162,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/apt-get",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/lib/apt/methods/http",
+                "pid": 7163,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/apt-get",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/lib/apt/methods/gpgv",
+                "pid": 7171,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/apt-get",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  },
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/lib/apt/methods/store",
+                "pid": 7260,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7690,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 10515
+              },
+              {
+                "executable": "/usr/bin/dash",
+                "pid": 7110,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/usr/bin/dash",
+                    "systemd_units": [
+                      "apt-daily.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/dash",
+                "pid": 7114,
+                "systemd_units": [
+                  "apt-daily.service"
+                ]
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 6,
+          "at": 1789722238.413736,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "3e7e59db-6d5a-4f78-81f6-b633ea2a69e5",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 6,
+            "observed_at": 1789722238.3528757,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7209,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7257
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 7,
+          "at": 1789722238.4427822,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "a4255be8-e375-4edd-9d8d-caf2fd464bb7",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 7,
+            "observed_at": 1789722238.4201593,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7256,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "ancestors": [
+                  {
+                    "executable": "/runtime_monitor_files/bin/runtime_monitor"
+                  },
+                  {
+                    "executable": "/usr/bin/containerd-shim-runc-v2",
+                    "systemd_units": [
+                      "containerd.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/docker",
+                "pid": 7287
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7321
+              }
+            ]
+          },
+          "error": ""
+        }
+      ],
+      "trust_verified": true,
+      "identity_stable": true,
+      "final_state": "READY",
+      "ssh_success": 8,
+      "idle_workers": 0
+    },
+    {
+      "identity": {
+        "project": "vision-mix",
+        "zone": "us-central1-b",
+        "tpu_name": "rebecca-jobman-us-central1-b-v6e32-five-r1717ddf425d854759368",
+        "accelerator": "v6e-32"
+      },
+      "node": {
+        "name": "projects/vision-mix/locations/us-central1-b/nodes/rebecca-jobman-us-central1-b-v6e32-five-r1717ddf425d854759368",
+        "acceleratorType": "v6e-32",
+        "state": "READY",
+        "runtimeVersion": "v2-alpha-tpuv6e",
+        "cidrBlock": "10.128.0.0/20",
+        "createTime": "2026-09-18T08:57:44.709587852Z",
+        "schedulingConfig": {
+          "spot": true
+        },
+        "networkEndpoints": [
+          {
+            "ipAddress": "10.128.1.17",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.28.237.78"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.24",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.171.137.12"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.19",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.70.95.96"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.31",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.69.103.167"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.22",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "136.116.18.110"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.21",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.27.74.157"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.23",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.136.97.240"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.32",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.58.204.58"
+            }
+          }
+        ],
+        "health": "HEALTHY",
+        "labels": {
+          "jobman-recovery": "1717ddf425d854759368"
+        },
+        "id": "4349227404013725565",
+        "networkConfig": {
+          "network": "projects/vision-mix/global/networks/default",
+          "subnetwork": "projects/vision-mix/regions/us-central1/subnetworks/default",
+          "enableExternalIps": true
+        },
+        "serviceAccount": {
+          "email": "289186856710-compute@developer.gserviceaccount.com",
+          "scope": [
+            "https://www.googleapis.com/auth/devstorage.read_write",
+            "https://www.googleapis.com/auth/logging.write",
+            "https://www.googleapis.com/auth/service.management",
+            "https://www.googleapis.com/auth/servicecontrol",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/pubsub"
+          ]
+        },
+        "apiVersion": "V2_ALPHA1",
+        "shieldedInstanceConfig": {},
+        "acceleratorConfig": {
+          "type": "V6E",
+          "topology": "4x8"
+        },
+        "queuedResource": "projects/289186856710/locations/us-central1-b/queuedResources/rebecca-jobman-us-central1-b-v6e32-five-r1717ddf425d854759368"
+      },
+      "workers": [
+        {
+          "worker": 0,
+          "at": 1789722238.5438447,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "b13a3622-55fd-4a8a-abf1-b711f847a664",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 0,
+            "observed_at": 1789722238.5145528,
+            "processes": [
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7193,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7214
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 1,
+          "at": 1789722238.566309,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "84ac113b-799b-40bc-be83-8a53305b546b",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 1,
+            "observed_at": 1789722238.538404,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7218
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 2,
+          "at": 1789722238.5168104,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "474a4315-0e03-4803-8879-fb5f4c528bcd",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 2,
+            "observed_at": 1789722238.4978359,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7251
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 3,
+          "at": 1789722238.6490347,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "ed54f3b9-4b73-4cda-a9a4-a021196f661a",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 3,
+            "observed_at": 1789722238.5967934,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7244
+              },
+              {
+                "executable": "/usr/lib/systemd/systemd-timedated",
+                "pid": 7283,
+                "systemd_units": [
+                  "systemd-timedated.service"
+                ]
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 4,
+          "at": 1789722238.7457802,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "dec480b2-4254-45bb-97f9-a1c9bdfde9d7",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 4,
+            "observed_at": 1789722238.72716,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7168
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 5,
+          "at": 1789722238.9098282,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "cecbbd05-0de3-4515-b8dc-0de3073101fb",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 5,
+            "observed_at": 1789722238.8557434,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7214
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 6,
+          "at": 1789722238.7732816,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "f42eb895-9f67-442b-85da-c03170203ccd",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 6,
+            "observed_at": 1789722238.727042,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7198
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 7,
+          "at": 1789722238.812905,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "f376d30c-418f-4678-91e8-91f434eeb2e5",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 7,
+            "observed_at": 1789722238.7558396,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7193
+              }
+            ]
+          },
+          "error": ""
+        }
+      ],
+      "trust_verified": true,
+      "identity_stable": true,
+      "final_state": "READY",
+      "ssh_success": 8,
+      "idle_workers": 0
+    },
+    {
+      "identity": {
+        "project": "vision-mix",
+        "zone": "us-central1-b",
+        "tpu_name": "rebecca-jobman-us-central1-b-v6e32-two--rf35c4b3322d60ef594d3",
+        "accelerator": "v6e-32"
+      },
+      "node": {
+        "name": "projects/vision-mix/locations/us-central1-b/nodes/rebecca-jobman-us-central1-b-v6e32-two--rf35c4b3322d60ef594d3",
+        "acceleratorType": "v6e-32",
+        "state": "READY",
+        "runtimeVersion": "v2-alpha-tpuv6e",
+        "cidrBlock": "10.128.0.0/20",
+        "createTime": "2026-09-18T08:57:56.258609902Z",
+        "schedulingConfig": {
+          "spot": true
+        },
+        "networkEndpoints": [
+          {
+            "ipAddress": "10.128.1.109",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.192.121.0"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.106",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.136.164.36"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.105",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.71.165.27"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.104",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.253.47.228"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.108",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.224.211.234"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.107",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "104.154.80.200"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.103",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.170.217.135"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.110",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.225.163.166"
+            }
+          }
+        ],
+        "health": "HEALTHY",
+        "labels": {
+          "jobman-recovery": "f35c4b3322d60ef594d3"
+        },
+        "id": "5596378075910070207",
+        "networkConfig": {
+          "network": "projects/vision-mix/global/networks/default",
+          "subnetwork": "projects/vision-mix/regions/us-central1/subnetworks/default",
+          "enableExternalIps": true
+        },
+        "serviceAccount": {
+          "email": "289186856710-compute@developer.gserviceaccount.com",
+          "scope": [
+            "https://www.googleapis.com/auth/devstorage.read_write",
+            "https://www.googleapis.com/auth/logging.write",
+            "https://www.googleapis.com/auth/service.management",
+            "https://www.googleapis.com/auth/servicecontrol",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/pubsub"
+          ]
+        },
+        "apiVersion": "V2_ALPHA1",
+        "shieldedInstanceConfig": {},
+        "acceleratorConfig": {
+          "type": "V6E",
+          "topology": "4x8"
+        },
+        "queuedResource": "projects/289186856710/locations/us-central1-b/queuedResources/rebecca-jobman-us-central1-b-v6e32-two--rf35c4b3322d60ef594d3"
+      },
+      "workers": [
+        {
+          "worker": 0,
+          "at": 1789722238.8708513,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "32b91da7-f2ba-47eb-98eb-15805f52e3c8",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 0,
+            "observed_at": 1789722238.825464,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7200
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 1,
+          "at": 1789722238.9808323,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "a766fb15-8bbf-44e8-bdf0-6f773d9adec8",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 1,
+            "observed_at": 1789722238.958784,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7173
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 2,
+          "at": 1789722238.9550495,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "3171cb0d-0865-4e7a-bf83-19df752ece39",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 2,
+            "observed_at": 1789722238.9372437,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7198
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 3,
+          "at": 1789722239.0575705,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "1a30702c-d2cf-4ec9-9acb-88ceb88911d8",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 3,
+            "observed_at": 1789722239.0386593,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7188
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 4,
+          "at": 1789722239.0233083,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "a9e24a75-252c-422c-8670-8a9558804031",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 4,
+            "observed_at": 1789722239.004958,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7188
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 5,
+          "at": 1789722239.042694,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "f4521021-8aaf-484b-8ffb-e2ae1aeab158",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 5,
+            "observed_at": 1789722239.0212388,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7185
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 6,
+          "at": 1789722239.1658528,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "eea1b74a-c6ec-4198-90d9-08a496a2b569",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 6,
+            "observed_at": 1789722239.1420805,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7175
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 7,
+          "at": 1789722239.203083,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "7d9072d0-12e6-48ac-b7ac-879155446741",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 7,
+            "observed_at": 1789722239.18452,
+            "processes": [
+              {
+                "ancestors": [
+                  {
+                    "executable": "/runtime_monitor_files/bin/runtime_monitor"
+                  },
+                  {
+                    "executable": "/usr/bin/containerd-shim-runc-v2",
+                    "systemd_units": [
+                      "containerd.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/docker",
+                "pid": 7145
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7197
+              }
+            ]
+          },
+          "error": ""
+        }
+      ],
+      "trust_verified": true,
+      "identity_stable": true,
+      "final_state": "READY",
+      "ssh_success": 8,
+      "idle_workers": 0
+    },
+    {
+      "identity": {
+        "project": "vision-mix",
+        "zone": "us-central1-b",
+        "tpu_name": "rebecca-jobman-us-central1-b-v6e32-five-rfcf00ff25525730a917f",
+        "accelerator": "v6e-32"
+      },
+      "node": {
+        "name": "projects/vision-mix/locations/us-central1-b/nodes/rebecca-jobman-us-central1-b-v6e32-five-rfcf00ff25525730a917f",
+        "acceleratorType": "v6e-32",
+        "state": "READY",
+        "runtimeVersion": "v2-alpha-tpuv6e",
+        "cidrBlock": "10.128.0.0/20",
+        "createTime": "2026-09-18T08:58:06.560094310Z",
+        "schedulingConfig": {
+          "spot": true
+        },
+        "networkEndpoints": [
+          {
+            "ipAddress": "10.128.15.215",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "136.116.139.165"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.212",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.68.140.169"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.216",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.45.215.168"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.209",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.44.113.110"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.211",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.57.129.187"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.213",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.255.131.106"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.214",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.70.215.167"
+            }
+          },
+          {
+            "ipAddress": "10.128.15.210",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.134.188.221"
+            }
+          }
+        ],
+        "health": "HEALTHY",
+        "labels": {
+          "jobman-recovery": "fcf00ff25525730a917f"
+        },
+        "id": "8860073125338438668",
+        "networkConfig": {
+          "network": "projects/vision-mix/global/networks/default",
+          "subnetwork": "projects/vision-mix/regions/us-central1/subnetworks/default",
+          "enableExternalIps": true
+        },
+        "serviceAccount": {
+          "email": "289186856710-compute@developer.gserviceaccount.com",
+          "scope": [
+            "https://www.googleapis.com/auth/devstorage.read_write",
+            "https://www.googleapis.com/auth/logging.write",
+            "https://www.googleapis.com/auth/service.management",
+            "https://www.googleapis.com/auth/servicecontrol",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/pubsub"
+          ]
+        },
+        "apiVersion": "V2_ALPHA1",
+        "shieldedInstanceConfig": {},
+        "acceleratorConfig": {
+          "type": "V6E",
+          "topology": "4x8"
+        },
+        "queuedResource": "projects/289186856710/locations/us-central1-b/queuedResources/rebecca-jobman-us-central1-b-v6e32-five-rfcf00ff25525730a917f"
+      },
+      "workers": [
+        {
+          "worker": 0,
+          "at": 1789722240.0718021,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "e9751687-a24c-4ebd-b446-bb4ea50efe2f",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 0,
+            "observed_at": 1789722240.0499291,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7178
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 1,
+          "at": 1789722240.1328564,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "d13ffb05-ede3-4557-8598-922b207b9b6d",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 1,
+            "observed_at": 1789722240.1124983,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7286
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 2,
+          "at": 1789722240.1114743,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "76d0ee62-490f-4863-99e5-832bd8be77c2",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 2,
+            "observed_at": 1789722240.0906184,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7202
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 3,
+          "at": 1789722240.1205351,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "beb97a83-483b-4d13-8b44-6dfbcdd7d7e5",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 3,
+            "observed_at": 1789722240.098774,
+            "processes": [
+              {
+                "ancestors": [
+                  {
+                    "executable": "/runtime_monitor_files/bin/runtime_monitor"
+                  },
+                  {
+                    "executable": "/usr/bin/containerd-shim-runc-v2",
+                    "systemd_units": [
+                      "containerd.service"
+                    ]
+                  }
+                ],
+                "executable": "/usr/bin/docker",
+                "pid": 7083
+              },
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7147
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 4,
+          "at": 1789722240.1588943,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "d8b3ae9f-0292-4496-a5fa-dfe3aac04461",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 4,
+            "observed_at": 1789722240.1320856,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7184
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 5,
+          "at": 1789722240.1682503,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "9a93c0b0-7385-43cc-83c6-206d89ad356b",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 5,
+            "observed_at": 1789722240.1477575,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7159
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 6,
+          "at": 1789722240.1674984,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "efdc8b6c-05f6-4f46-a14e-00eb48c1efbe",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 6,
+            "observed_at": 1789722240.148895,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7163
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 7,
+          "at": 1789722240.344813,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "7f70653d-b0ff-4d76-8733-b73bc3439e41",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 7,
+            "observed_at": 1789722240.3255246,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7196
+              }
+            ]
+          },
+          "error": ""
+        }
+      ],
+      "trust_verified": true,
+      "identity_stable": true,
+      "final_state": "READY",
+      "ssh_success": 8,
+      "idle_workers": 0
+    },
+    {
+      "identity": {
+        "project": "vision-mix",
+        "zone": "us-central1-b",
+        "tpu_name": "rebecca-jobman-us-central1-b-v6e32-two--r7fde82b2fcdc39314f52",
+        "accelerator": "v6e-32"
+      },
+      "node": {
+        "name": "projects/vision-mix/locations/us-central1-b/nodes/rebecca-jobman-us-central1-b-v6e32-two--r7fde82b2fcdc39314f52",
+        "acceleratorType": "v6e-32",
+        "state": "READY",
+        "runtimeVersion": "v2-alpha-tpuv6e",
+        "cidrBlock": "10.128.0.0/20",
+        "createTime": "2026-09-18T08:57:52.954310653Z",
+        "schedulingConfig": {
+          "spot": true
+        },
+        "networkEndpoints": [
+          {
+            "ipAddress": "10.128.1.52",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.223.143.220"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.46",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.29.243.117"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.39",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.188.188.218"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.33",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.121.227.251"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.41",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.122.54.143"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.102",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "35.254.164.134"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.51",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.56.132.195"
+            }
+          },
+          {
+            "ipAddress": "10.128.1.42",
+            "port": 8470,
+            "accessConfig": {
+              "externalIp": "34.56.192.65"
+            }
+          }
+        ],
+        "health": "HEALTHY",
+        "labels": {
+          "jobman-recovery": "7fde82b2fcdc39314f52"
+        },
+        "id": "1779642367173787091",
+        "networkConfig": {
+          "network": "projects/vision-mix/global/networks/default",
+          "subnetwork": "projects/vision-mix/regions/us-central1/subnetworks/default",
+          "enableExternalIps": true
+        },
+        "serviceAccount": {
+          "email": "289186856710-compute@developer.gserviceaccount.com",
+          "scope": [
+            "https://www.googleapis.com/auth/devstorage.read_write",
+            "https://www.googleapis.com/auth/logging.write",
+            "https://www.googleapis.com/auth/service.management",
+            "https://www.googleapis.com/auth/servicecontrol",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/pubsub"
+          ]
+        },
+        "apiVersion": "V2_ALPHA1",
+        "shieldedInstanceConfig": {},
+        "acceleratorConfig": {
+          "type": "V6E",
+          "topology": "4x8"
+        },
+        "queuedResource": "projects/289186856710/locations/us-central1-b/queuedResources/rebecca-jobman-us-central1-b-v6e32-two--r7fde82b2fcdc39314f52"
+      },
+      "workers": [
+        {
+          "worker": 0,
+          "at": 1789722240.4185762,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "0a8684bf-dd1e-49c0-9dc4-0144d69bfe94",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 0,
+            "observed_at": 1789722240.3976295,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7233
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 1,
+          "at": 1789722240.4168487,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "18ce3fef-bb08-4ef1-aaf3-75bcb6bd42c7",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 1,
+            "observed_at": 1789722240.3916106,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7211
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 2,
+          "at": 1789722240.3897822,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "8c4a18a5-9cb7-44b9-b590-0b79215128df",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 2,
+            "observed_at": 1789722240.3675816,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7200
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 3,
+          "at": 1789722240.4428356,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "a0c88fba-3afd-4bc0-b0d4-0c2e46d44c6e",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 3,
+            "observed_at": 1789722240.4120352,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7171
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 4,
+          "at": 1789722240.5732734,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "78e869e6-49ed-4296-8bcb-5140c1de72d6",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 4,
+            "observed_at": 1789722240.5545838,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7240
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 5,
+          "at": 1789722240.5853765,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "575a572a-1ab7-4531-ae6f-22027506829e",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 5,
+            "observed_at": 1789722240.56455,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7201
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 6,
+          "at": 1789722240.5931747,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "fd6f581c-14fc-4a6b-a1a0-9900e6e448dc",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 6,
+            "observed_at": 1789722240.5744433,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7185
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "worker": 7,
+          "at": 1789722240.622861,
+          "rc": 0,
+          "evidence": {
+            "boot_id": "f4ac9440-4811-4a55-944e-78c5ceb9ead8",
+            "device_idle": false,
+            "device_pids": [],
+            "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+            "error_code": "PROCESS_UNCLASSIFIED",
+            "index": 7,
+            "observed_at": 1789722240.6007555,
+            "processes": [
+              {
+                "executable": "/usr/bin/python3.10",
+                "pid": 7221
+              }
+            ]
+          },
+          "error": ""
+        }
+      ],
+      "trust_verified": true,
+      "identity_stable": true,
+      "final_state": "READY",
+      "ssh_success": 8,
+      "idle_workers": 0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-35428",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792696877.8147962,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 83,
+  "total_tokens": 274,
+  "completion_tokens": 191
+ },
+ "id": "chatcmpl-e837939b-9d40-9235-a81e-3d6460cd156c",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "54"
+ },
+ "content": " Step 1: Choose the 7 players who will be on the starting team.\n\n\\[\n\\binom{15}{7} = 6435\n\\]\n\nStep 2: From those 7 chosen players, choose 1 to be the goalie.\n\n\\[\n\\binom{7}{1} = 7\n\\]\n\nStep 3: Multiply these together.\n\n\\[\n6435 \\times 7 = 45045\n\\]\n\n\\[\n\\boxed{45045}\n\\]",
+ "reasoning": " We need solve combinatorics. Choose 7 players from 15, designate one as goalie among chosen 7. Count = C(15,7)*7 = 6435*7=45045. Also can think 15 choices goalie then choose 6 remaining from 14 = 15*C(14,6)=15*3003=45045. Need output with step-by-step and final in boxed. Ensure clear.",
+ "n_stream_chunks": 191,
+ "started_at": 1792696866.4600503,
+ "latency_s": 11.35,
+ "time_to_first_token_s": 0.41
+}

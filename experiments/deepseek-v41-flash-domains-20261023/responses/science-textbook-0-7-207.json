@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-7-207",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792749638.132426,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.00019,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 72,
+  "completion_tokens": 299,
+  "total_tokens": 371,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 264
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 72
+ },
+ "id": "7d7f5ceb-f8eb-43de-8130-e95c558a4c36",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\boxed{2\\mathrm{AsH_3}(g)\\xrightarrow{\\Delta}2\\mathrm{As}(s)+3\\mathrm{H_2}(g)}",
+ "reasoning": "We need answer only inside boxed. Need solve. Question: \"What is the reaction that occurs when arsine gas (AsH₃) is heated?\" Need likely decomposition: 2 AsH3 -> 2 As + 3 H2 upon heating. Maybe with formation mirror. Need formulate. Could be \"2AsH3 → 2As + 3H2\" perhaps \"arsine decomposes into arsenic and hydrogen when heated.\" Need answer only inside boxed{}.\n\nNeed be cautious: arsine gas heated decomposes to arsenic and hydrogen. Reaction: 2 AsH3(g) → 2 As(s) + 3 H2(g). If heated in limited air? But standard Marsh test: arsine decomposes on heating to form arsenic mirror: 2AsH3(g) → 2As(s)+3H2(g). Since \"What is the reaction that occurs when arsine gas is heated?\" likely from chemistry textbook. It may say \"AsH3 when heated decomposes: 2AsH3 → 2As + 3H2.\" Also maybe AsH3 → As + 3/2 H2. Include heat symbol.\n\nNeed final only answer inside boxed{}. Use LaTeX. No extra. ",
+ "latency_s": 2.8,
+ "time_to_first_token_s": 1.2
+}

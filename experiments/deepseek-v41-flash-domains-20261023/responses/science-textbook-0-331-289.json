@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-331-289",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792750927.8670998,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000433,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 65,
+  "completion_tokens": 705,
+  "total_tokens": 770,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 680
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 65
+ },
+ "id": "96deb87d-1403-4f50-bb6a-e3b4945e818f",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\boxed{\\text{Psychology is the science of mental life, both of its phenomena and their conditions.}}",
+ "reasoning": "We need answer based on reference document? We don't have document provided. Need infer. Problem asks: \"According to the reference document, how did William James define psychology?\" Need answer only inside boxed{}. Maybe from some reference doc in previous context? None. Need know common definition: William James defined psychology as \"the science of mental life, both of its phenomena and their conditions.\" He wrote in Principles of Psychology (1890): \"Psychology is the Science of Mental Life, both of its phenomena and their conditions.\" Also \"the science of mental life, both of its phenomena and their conditions\" with definition. Need exact phrasing according to reference document. Could be \"the science of mental life\" or \"the science of mental life, both of its phenomena and their conditions.\" Let's craft only answer inside \\boxed{}.\n\nNeed ensure only answer inside box. final: \\boxed{\\text{Psychology is the science of mental life, both of its phenomena and their conditions.}} Need maybe \"the science of mental life, both of its phenomena and their conditions.\" If reference doc said \"Psychology is the science of mental life, both of its phenomena and their conditions.\" Let's answer.\n\nBut let's consider if from \"reference document\" could be a specific document, maybe asks based on Wikipedia? The question wording \"According to the reference document, how did William James define psychology?\" In a QA benchmark, reference document might be an attached passage. We don't see it. Common in textbook: William James defined psychology as \"the science of mental life\". Let's search memory. In Psychology 2e, William James \"defined psychology as 'the science of mental life'\". Or \"the science of mental life, both of its phenomena and their conditions.\" The phrase in most intro psych textbooks: \"William James described psychology as 'the science of mental life'.\" They may ask \"According to the reference document, how did William James define psychology?\" The document likely states: \"James defined psychology as 'the science of mental life'.\" If exact. Which one?\n\nNeed infer from phrasing. \"According to the reference document, how did William James define psychology?\" They may expect quote from doc. No doc. The common reference document in these benchmark datasets maybe from \"What is Psychology?\" Let's recall standard passages.\n\nWilliam James (1842–1910) was an American philosopher and psychologist. He wrote The Principles of Psychology in 1890. He defined psychology as \"the science of mental life, both of its phenomena and their conditions.\" Many encyclopedias say: \"William James defined psychology as 'the science of mental life, both of its phenomena and their conditions'.\" In Britannica? \"Psychology is the science of mental life, both of its phenomena and their conditions. The phenomena are such things as we call feelings, desires, cognitions, reasonings, decisions, and the like; and, superficially considered, their variety and complexity is such as to leave a chaotic impression on the observer.\" That is James 1890. If document asks, likely exact quote includes full clause. To be safe, include full canonical phrase.\n\nCould answer: \"the science of mental life, both of its phenomena and their conditions.\" Put in \\boxed{\\text{...}}. Need only answer. Ensure no extra.\n\nLet's final. ",
+ "latency_s": 4.8,
+ "time_to_first_token_s": 1.0
+}

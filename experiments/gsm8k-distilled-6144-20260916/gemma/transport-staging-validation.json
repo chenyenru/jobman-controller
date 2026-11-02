@@ -1,0 +1,26 @@
+{
+  "validated_at": 1789683580.3343396,
+  "state": "LOCAL_TRANSPORT_AND_ARCHIVE_STAGING_TESTS_PASSED",
+  "tests_passed": 15,
+  "remote_staged": false,
+  "tpu_smoke_passed": false,
+  "bounds": {
+    "ssh_timeout_seconds": 600,
+    "max_archive_bytes": 67108864
+  },
+  "source_hashes": {
+    "sft_transport.py": "b12f78b770ddbe816bcc208cb642fde11a602d187287903ade921d5d0c2d07a3",
+    "stage_payload.py": "7e41878c4d9ae02c78e4e72059a98288a9299605464aa33c58ec476ca6d89419",
+    "test_sft_transport.py": "e9f3a377c93b754a352938b19b15814b98fca77a0b88de702e1fc4c22dcc84a5",
+    "test_stage_payload.py": "21a52533ee9b0dea305ca959cd153c20442e1c1362a5b6d7c9943956d0d97c36"
+  },
+  "next_command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_payload.py --run-id EXISTING_EXCLUSIVE_SFT_CLAIM",
+  "prerequisites": "prepare_attempt.py for same claim, exact healthy east5-b v6e-8, existing exact-node SSH trust; does not allocate or bootstrap trust",
+  "remaining": [
+    "Exclusive claim allocation when compatible capacity verified",
+    "Pinned remote runtime installation and payload extraction",
+    "Fresh prerequisite evidence and dispatch integration",
+    "Exact TPU smoke and full-state restore validation",
+    "Production checkpoint cadence"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-40158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792692771.8346553,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 176,
+  "total_tokens": 1022,
+  "completion_tokens": 846,
+  "completion_tokens_details": {
+   "reasoning_tokens": 251
+  }
+ },
+ "id": "chatcmpl-b7d4acf8-e35d-98a3-839f-39e507ef1859",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "46"
+ },
+ "content": "## Setting Up the Problem\n\nSince $P$ lies beyond $B$ on line $AB$, and $AP:PB = 10:3$, I need to find where $P$ sits relative to $A$ and $B$.\n\n**Finding AB in terms of AP:** Since $P$ is past $B$, the segment $AP$ contains $B$:\n$$AP = AB + PB$$\n\nLet $AP = 10k$ and $PB = 3k$. Then:\n$$AB = AP - PB = 10k - 3k = 7k$$\n\n**Ratio of AB to BP:**\n$$\\frac{BP}{AB} = \\frac{3k}{7k} = \\frac{3}{7}$$\n\n## Expressing $\\overrightarrow{P}$\n\nSince $P$ is a distance $\\frac{10}{7} \\cdot AB$ from $A$ along the direction from $A$ to $B$:\n$$\\overrightarrow{P} = \\overrightarrow{A} + \\frac{10}{7}\\left(\\overrightarrow{B} - \\overrightarrow{A}\\right)$$\n\nExpanding:\n$$\\overrightarrow{P} = \\overrightarrow{A} - \\frac{10}{7}\\overrightarrow{A} + \\frac{10}{7}\\overrightarrow{B} = -\\frac{3}{7}\\overrightarrow{A} + \\frac{10}{7}\\overrightarrow{B}$$\n\n## Verification\n\nCheck with $A = (0,0)$, $B = (5,1)$ as in the diagram:\n$$P = -\\frac{3}{7}(0,0) + \\frac{10}{7}(5,1) = \\left(\\frac{50}{7}, \\frac{10}{7}\\right)$$\n\n- $AP = \\sqrt{\\left(\\frac{50}{7}\\right)^2 + \\left(\\frac{10}{7}\\right)^2} = \\frac{10}{7}\\sqrt{26}$ ✓ (matches $\\text{interp}(A, B, 10/7)$)\n- $PB = AP - AB = \\frac{10}{7}\\sqrt{26} - \\sqrt{26} = \\frac{3}{7}\\sqrt{26}$ ✓\n\nThen $AP:PB = \\frac{10}{7}:\\frac{3}{7} = 10:3$ ✓\n\nComparing with $\\overrightarrow{P} = t\\overrightarrow{A} + u\\overrightarrow{B}$, we get $t = -\\frac{3}{7}$ and $u = \\frac{10}{7}$.\n\n$$\\boxed{\\left(-\\frac{3}{7}, \\frac{10}{7}\\right)}$$",
+ "reasoning": "We have line segment AB extended past B to P such that AP:PB = 10:3.\n\nSince P is past B, AP = AB + BP. We have AP:PB = 10:3, so if AP = 10k and PB = 3k, then AB = AP - PB = 7k.\n\nSo AB:BP = 7:3, meaning BP = (3/7)AB.\n\nPosition vector: $\\vec{P} = \\vec{B} + \\vec{BP} = \\vec{B} + \\frac{3}{7}(\\vec{B} - \\vec{A}) = -\\frac{3}{7}\\vec{A} + \\frac{10}{7}\\vec{B}$.\n\nSo t = -3/7, u = 10/7.\n\nCheck: AP = 10/7 AB, so P = A + (10/7)(B - A) = (1 - 10/7)A + (10/7)B = (-3/7)A + (10/7)B. Yes.\n\nAnswer: (t, u) = (-3/7, 10/7).",
+ "n_stream_chunks": 672,
+ "started_at": 1792692614.5924132,
+ "latency_s": 157.24,
+ "time_to_first_token_s": 1.06
+}

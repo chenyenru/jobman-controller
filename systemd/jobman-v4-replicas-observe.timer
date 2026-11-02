@@ -1,0 +1,12 @@
+[Unit]
+Description=Track separately scoped central2 v4 OLMo replicas
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=75s
+AccuracySec=5s
+Unit=jobman-v4-replicas-observe.service
+
+[Install]
+WantedBy=timers.target
+

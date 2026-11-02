@@ -1,0 +1,41 @@
+{
+ "uid": "deepscaler-35959",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792691351.8210537,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "gateway_timeout",
+ "stop_reason": null,
+ "usage": null,
+ "id": "chatcmpl-701bd356-75b8-9d51-8dab-de3ff7eaec32",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "50"
+ },
+ "stream_error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
+ "content": "",
+ "reasoning": "We have circles:\n$w_1: x^2 + y^2 + 10x - 24y - 87 = 0$\n$w_2: x^2 + y^2 - 10x - 24y + 153 = 0$\n\nComplete squares:\n$w_1$: $(x+5)^2 + (y-12)^2 = 87 + 25 + 144 = 256$. So center $C_1 = (-5, 12)$, radius $r_1 = 16$.\n$w_2$: $(x-5)^2 + (y-12)^2 = -153 + 25 + 144 = 16$. So center $C_2 = (5, 12)$, radius $r_2 = 4$.\n\nWait, let me check: $153 - 25 - 144 = -16$. So $(x-5)^2 + (y-12)^2 = 16$. Yes, radius 4.\n\nBoth circles centered at $(±5, 12)$ with radii 16 and 4.\n\nDistance between centers: 10. Since $r_1 - r_2 = 12 > 10$, $w_2$ is inside $w_1$. Indeed, distance from $C_1$ to $C_2$ is 10, and $r_1 - r_2 = 12$, so $w_2$ is internally tangent... wait no, $10 < 12$ means $w_2$ is strictly inside $w_1$ (not tangent since $10 \\ne 12$).\n\nWe want a circle with center $(x, y)$ on the line $y = ax$, that is externally tangent to $w_2$ and internally tangent to $w_1$.\n\nLet the circle have center $(x, y)$ and radius $r > 0$.\n\nExternal tangency to $w_2$: distance from $(x,y)$ to $C_2 = (5, 12)$ equals $r + 4$.\nInternal tangency to $w_1$: distance from $(x,y)$ to $C_1 = (-5, 12)$ equals $16 - r$.\n\nAdding: $d_1 + d_2 = (16 - r) + (r + 4) = 20$ where $d_1$ = distance to $C_1$, $d_2$ = distance to $C_2$.\n\nSo the locus of centers is an ellipse with foci $C_1 = (-5, 12)$ and $C_2 = (5, 12)$, with sum of distances $= 20$.\n\nEllipse: foci at $(\\pm 5, 12)$, so center $(0, 12)$, $c = 5$, $2a_{ell} = 20$ so $a_{ell} = 10$, $b_{ell}^2 = 100 - 25 = 75$, $b_{ell} = 5\\sqrt{3}$.\n\nEquation: $\\frac{x^2}{100} + \\frac{(y-12)^2}{75} = 1$.\n\nWe need the center of the tangent circle on line $y = ax$ for smallest positive $a$. Hmm, but also we need $r > 0$, which requires $d_1 < 16$, i.e., distance to $C_1$ less than 16. Since $d_1 = 16 - r$, we need $r > 0$ so $d_1 < 16$.\n\nActually, let's parametrize: On the ellipse, $d_1 + d_2 = 20$. Also $d_2 - d_1 = (r+4) - (16 - r) = 2r - 12$. So $r = (d_2 - d_1 + 12)/2$. For $r > 0$, need $d_2 - d_1 > -12$, i.e., $d_1 - d_2 < 12$. Hmm, on the ellipse with $d_1 + d_2 = 20$, $d_1 - d_2 < 12$ means $d_1 < 16$ (since $d_1 - d_2 = 2d_1 - 20 < 12 \\Rightarrow d_1 < 16$). That's consistent.\n\nWe want points $(x, y)$ on the ellipse such that the line from origin through the point has slope $a = y/x$, and we want the smallest positive $a$.\n\nThe line $y = ax$ passes through the origin. As $a$ varies, we want the smallest positive slope such that the line intersects the ellipse (at a point that gives valid $r > 0$).\n\nThe ellipse: $\\frac{x^2}{100} + \\frac{(y-12)^2}{75} = 1$, i.e., $75 x^2 + 100 (y-12)^2 = 7500$, or $3x^2 + 4(y-12)^2 = 300$.\n\nHmm wait, let me double check: multiply by 100: $x^2 + \\frac{100}{75}(y-12)^2 = 100$, i.e., $x^2 + \\frac{4}{3}(y - 12)^2 = 100$. Multiply by 3: $3x^2 + 4(y-12)^2 = 300$. Yes.\n\nLines through origin: $y = ax$. Substitute: $3x^2 + 4(ax - 12)^2 = 300$.\n\n$3x^2 + 4a^2 x^2 - 96 a x + 576 = 300$\n$(3 + 4a^2) x^2 - 96 a x + 276 = 0$.\n\nFor intersection, discriminant $\\ge 0$: $(96a)^2 - 4(3 + 4a^2)(276) \\ge 0$.\n\n$9216 a^2 - 1104(3 + 4a^2) \\ge 0$\n$9216 a^2 - 3312 - 4416 a^2 \\ge 0$\n$4800 a^2 \\ge 3312$\n$a^2 \\ge 3312/4800 = 0.69 = 69/100$.\n\nHmm interesting. $3312/4800$: divide by 48: $69/100$. So $a^2 \\ge 69/100$, $a \\ge \\sqrt{69}/10 \\approx 0.8307$.\n\nWait, but we also need $r > 0$. Let me check the tangency point condition.\n\nAt the tangent line case, the line touches the ellipse at one point. Let's find the point of tangency when $a^2 = 69/100$.\n\n$x = \\frac{96a}{2(3 + 4a^2)} = \\frac{48a}{3 + 4a^2}$. With $a^2 = 69/100$: $3 + 4a^2 = 3 + 276/100 = 576/100$. So $x = \\frac{48a}{5.76} = \\frac{4800a}{576} = \\frac{25a}{3}$. With $a = \\sqrt{69}/10$: $x = \\frac{25\\sqrt{69}}{30} = \\frac{5\\sqrt{69}}{6}$. Then $y = ax = \\frac{\\sqrt{69}}{10} \\cdot \\frac{5\\sqrt{69}}{6} = \\frac{69 \\cdot 5}{60} = \\frac{345}{60} = \\frac{23}{4}$.\n\nSo point of tangency: $(5\\sqrt{69}/6, 23/4)$. Let's verify it's on the ellipse: $3x^2 + 4(y-12)^2 = 3 \\cdot \\frac{25 \\cdot 69}{36} + 4(23/4 - 12)^2 = \\frac{25 \\cdot 69}{12} + 4(25/4)^2 = \\frac{1725}{12} + 4 \\cdot \\frac{625}{16} = 143.75 + 156.25 = 300$. \n\nNow check $r > 0$: $d_1$ = distance from $(x, y)$ to $(-5, 12)$, $d_2$ = distance to $(5, 12)$.\n\n$d_1^2 = (x + 5)^2 + (y - 12)^2$. With $x = 5\\sqrt{69}/6 \\approx 5 \\cdot 8.3066/6 \\approx 6.922$, $y - 12 = 23/4 - 12 = -25/4 = -6.25$.\n\n$d_1^2 \\approx (11.922)^2 + 39.0625 \\approx 142.13 + 39.06 \\approx 181.2$, $d_1 \\approx 13.46$. So $r = 16 - d_1 \\approx 2.54 > 0$. Good.\n\nHmm wait, but actually I should double-check the problem. This is AIME 2024 or similar... Actually this is from AIME... Let me recall: \"Let $w_1$ and $w_2$",
+ "n_stream_chunks": 1629,
+ "started_at": 1792690150.564527,
+ "latency_s": 1201.26,
+ "time_to_first_token_s": 5.48
+}

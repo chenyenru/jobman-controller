@@ -1,0 +1,41 @@
+{
+ "label": "SFT80 -> RLVR (beta 0) step 153",
+ "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft80-rlvr-beta0-v5p64-20261004-r1/gemma4-sft80-rlvr-beta0-v5p64-20261004-r1/checkpoints/actor/153/model_params",
+ "provenance": {
+  "checkpoint_dir": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft80-rlvr-beta0-v5p64-20261004-r1/gemma4-sft80-rlvr-beta0-v5p64-20261004-r1/checkpoints/actor/",
+  "checkpoint_step": 153,
+  "region": "us-east5",
+  "branch": "sft80-rlvr-beta0-v5p64-20261004",
+  "label": "gemma4 GRPO (RLVR, KL beta 0) from CoT6144 SFT checkpoint 80 on SFT-unseen GSM8K train rows, fp32 master weights (final step 153)",
+  "experiment_id": "gemma4-26b-a4b-gsm8k-sft80-rlvr-beta0-v5p64-20261004",
+  "training_job_id": "gemma4-sft80-rlvr-beta0-v5p64-20261004-r1",
+  "checkpoint_tree_prefix": "base",
+  "checkpointables": [
+   "model_params"
+  ],
+  "metadata_sha256": "610c3056924f9e21fc52842a28eb2ec34814c0d064259e7a5ef13261ae518066",
+  "precision_note": "fp32 master-weight checkpoint, evaluated in bf16 (weight_dtype=bfloat16), same as every prior eval",
+  "verified": {
+   "_CHECKPOINT_METADATA": "read by the training controller (completion.json) after all workers exited 0",
+   "tree_prefix": "model_params/_METADATA top-level key 'base' (checked 2026-10-04)",
+   "read": "region-local (us-east5 TPUs read rebecca_east5)"
+  }
+ },
+ "metadata_object": {
+  "name": "model_params/_METADATA",
+  "generation": 1791108852379374,
+  "md5": "z5k1XhWX++fpx5M7fedTnA=="
+ },
+ "format": {
+  "use_ocdbt": true,
+  "use_zarr3": true,
+  "tree": "nnx, nested under 'base'"
+ },
+ "checkpoint_tree_prefix": "base",
+ "restore_overrides": [],
+ "restore_evidence": "evaluated greedily by gemma4-sft80-rlvr-step153-eval-20261004 (same loader, same layout)",
+ "checkpoint_label": "rl153",
+ "region": "us-east5",
+ "bucket": "rebecca_east5",
+ "bucket_location_verified": "US-EAST5 (gcloud storage buckets describe, 2026-10-09)"
+}

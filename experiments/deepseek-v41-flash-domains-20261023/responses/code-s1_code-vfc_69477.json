@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_code-vfc_69477",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_code",
+ "attempt": 1,
+ "completed_at": 1792749645.0242066,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000736,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 325,
+  "completion_tokens": 1145,
+  "total_tokens": 1470,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1022
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 325
+ },
+ "id": "15387028-d259-4f9b-a604-332d92c7d70e",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\nfrom itertools import permutations\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    answers = []\n\n    for i in range(1, t + 1):\n        n = int(data[i])\n        nums = [\n            ''.join(map(str, perm))\n            for perm in permutations(range(1, n + 1))\n        ]\n        answers.append(' '.join(nums))\n\n    sys.stdout.write('\\n'.join(answers))\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer likely provide Python code solution. Need reason carefully about problem interpretation. We need generate all possible N-digit numbers such that all digits of every number are distinct, non-zero and <= N. Wait sample N=2 outputs \"12 21\" only, not e.g. \"1\"? It says N-digit numbers. So length exactly N, digits distinct nonzero <= N. Since N digits chosen from {1..N} of size N, exactly all 1..N used. Permutations of 1..N, sorted ascending numerically. For N=3 sample all permutations of 123 ascending. N=1 output 1. For N=9, all permutations 1..9, count 362880. T up to3, output huge but manageable maybe ~3 million numbers? Wait 9! = 362,880 numbers each 9 digits, output ~3.6M chars? Actually 362k*10~3.6M per test, times 3 ~10.8MB, fine.\n\nNeed produce code. But let's examine sample N=2 outputs 12 21 only. Yes.\n\nNeed ascending order. For fixed length N and digits all distinct <=N nonzero, to be N-digit number need choose N distinct from N possibilities = all digits 1..N. Thus generate permutations in lexicographic order of digit sequences. Is lexicographic order same as ascending numeric for fixed length? Yes. Digits are 1..N and all permutations; lex sort ascending yields numeric ascending. Use itertools.permutations(range(1,N+1)) which yields lexicographic if input sorted. Then join. Print each case on new line. Need be mindful of output if N? N≥1.\n\nCould simply:\n\nimport sys,itertools\ndata=sys.stdin.read().split()\nif not data: exit\nt=int(data[0])\nout=[]\nfor i in range(1,t+1):\n n=int(data[i])\n # produce permutations\n perms = itertools.permutations(range(1,n+1))\n out.append(' '.join(''.join(map(str,p)) for p in perms))\nsys.stdout.write('\\n'.join(out))\n\nThis creates huge strings per test. Fine max ~3.6MB per case, up to 11MB. But generator join creates list? str.join over generator internally collects maybe memory fine. At N=9 3.6 million? Wait count 362,880 * average string 10 = 3.6MB, yes. all test maybe 10MB. Fine.\n\nPotential issue: For N=9, T=3, storing all in out plus line per case ~11MB. Good. But maybe output could be enormous? 9!*9 digits + spaces = 3.6MB per case, not 3.6M numbers. Yes.\n\nBut wait problem statement says all N-digit numbers such that all digits every number distinct, non-zero and <= N. Maybe \"all possible N-digit numbers\" means up to N digits? But sample N=2 only 12 and 21, excludes 1,2. So exactly N digits. And digits <= N. Since N distinct digits from 1..N all used. Good.\n\nNeed \"Solve by providing code\". Could include explanation? They asked provide code. Final likely code only maybe with minimal explanation. Need ensure no markdown? Typically final include code block. Let's provide robust code.\n\nBut let's consider if T lines, maybe T absent? no.\n\nPotential optimization: avoid generating all string if N repeated? T<=3, can cache. But not needed. Yet cache can avoid duplication. Use dict. But code simple.\n\nNeed perhaps produce output exactly no trailing spaces. join handles.\n\nLet's craft final answer:\n\nimport sys\nfrom itertools import permutations\n\ndef solve():\n    data=sys.stdin.read().split()\n    if not data: return\n    t=int(data[0])\n    res=[]\n    for idx in range(1,t+1):\n        n=int(data[idx])\n        nums=[''.join(map(str,p)) for p in permutations(range(1,n+1))]\n        res.append(' '.join(nums))\n    sys.stdout.write('\\n'.join(res))\nif __name__==\"__main__\": solve()\n\nWait `map(str,p)` works. `permutations` yields tuples of ints. Good.\n\nBut potential memory for N=9 list of 362880 strings fine. Could use generator. But list easier.\n\nOne nuance: itertools.permutations(range(1,n+1)) yields in lexicographic order? It emits according to input order. For range sorted. It is lexicographic over positions; yes.\n\nLet's test N=3: permutations 123,132,213,231,312,321. Sorted ascending numeric. yes.\n\nNo issue.\n\nCould consider n=0? no.\n\nThus final with code.\n\nNeed maybe not mention markdown? The final answer can be code block. Good. ",
+ "latency_s": 6.9,
+ "time_to_first_token_s": 1.0
+}

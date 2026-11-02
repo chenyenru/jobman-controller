@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "purpose": "staged diagnostic, not benchmark evaluation or production",
+  "checkpoint": "gs://rebecca_europe_west4/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-west4-v1/0/items",
+  "checkpoint_step": 0,
+  "hf_revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
+  "maxtext_revision": "cc79eb8b0172849875f9dd767946113dc9c40d28",
+  "config_file": "/home/rebecca/grpo-gsm8k-20260912/staged-smoke-20260917/proposed-trainer.json",
+  "config_sha256": "f85ce3a8557df99d74f967cafd9e5c4beb50c5a0c42b891dd134a55bc828cf0a",
+  "training": {
+    "prompts": 32,
+    "generations_per_prompt": 8,
+    "prompt_tokens": 256,
+    "max_new_tokens": 1024,
+    "total_scoring_length": 1280,
+    "microbatch_sequences": 8,
+    "accumulation": 32,
+    "optimizer_updates": 1
+  },
+  "kernel_probes": {
+    "prompts": 16,
+    "max_new_tokens": 8,
+    "scoring_shape": [
+      16,
+      1280
+    ],
+    "actor_scoring_microbatch": 8,
+    "raw_logps": true,
+    "actor_scoring_temperature": 1,
+    "post_update_max_new_tokens": 8
+  },
+  "decoding": {
+    "temperature": 0.9,
+    "top_k": 50,
+    "top_p": 0.95
+  },
+  "memory": {
+    "weight_dtype": "bfloat16",
+    "kv_dtype": "bfloat16",
+    "vllm_blocks": 64,
+    "max_num_seqs": 4,
+    "actor": "FSDP4 TP2 EP1",
+    "rollout": "DP1 TP2 EP4",
+    "host_optimizer": true,
+    "phase_policy": "prepare all batches, wait producer, host-offload vLLM and delete KV, 32 actor microbatches, restore before sync"
+  },
+  "cache": {
+    "location": "worker-local disk",
+    "prepared_batch": "step-zero-update-cache/<identity-and-input-hash>",
+    "compilation": "jax-cache-gemma-v6e8-staged-v1",
+    "scope": "single-host-only",
+    "writes": "one immutable NPZ/manifest per prepared chunk; no GCS writes",
+    "durability": "survives process failure, not worker loss",
+    "prior_verified_microbatches": 16
+  },
+  "limits": [
+    "full TPU smoke unverified",
+    "effective BF16 parameter deltas remain unmeasured",
+    "short probes do not alone cover sliding-window boundary; first uncached training rollout retains 1024-token generation budget"
+  ],
+  "retry_reason": "r3 backward OOM: serialize physically overlapping meshes and offload native vLLM state/KV across actor training"
+}

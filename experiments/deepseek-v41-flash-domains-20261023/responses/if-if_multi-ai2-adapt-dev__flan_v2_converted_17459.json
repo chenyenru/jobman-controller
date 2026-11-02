@@ -1,0 +1,45 @@
+{
+ "uid": "if-if_multi-ai2-adapt-dev/flan_v2_converted_17459",
+ "status": "ok",
+ "domain": "if",
+ "dataset": "if_multi",
+ "attempt": 1,
+ "completed_at": 1792751056.584694,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000332,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 660,
+  "completion_tokens": 389,
+  "total_tokens": 1049,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 385
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 660
+ },
+ "id": "be05ce63-2f5b-48eb-9dcd-f59a9ca33b68",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\"0\"",
+ "reasoning": "We need answer. Need obey user: wrap entire response with double quotes. Entire response in Gujarati language, no other language. Need classify answer 0/1 likely question: \"with regard to pressure gradient force air will always move from low to high pressure\" Passage says force directed higher to lower pressure. Statement says low to high => false => 0. Need respond in Gujarati only. Need perhaps just \"0\". But entire response in Gujarati; numbers acceptable? They want classification 0/1. Maybe answer in Gujarati: \"0 (ખોટું)\" But \"0\" universal. Need wrap entire response in double quotation marks. So final should be `\"0\"` or `\"0 (ખોટું)\"`. Need ensure no English. Gujarati script for false: ખોટું. The task asks classify as 0 or 1; likely output just 0. Entire response in Gujarati language? \"0\" is not language. Could include explanation? Desired answer concise. Maybe `\"૦ (ખોટું)\"`? But classifier expects 0/1 likely Latin digit. Need not convert to Gujarati digit? The instruction says answer question by classifying answer as 0 or 1. We should output 0. Entire response in Gujarati; a digit doesn't violate. Wrap double quotes. Use `\"0\"` exactly. Does this count as entire response in Gujarati? Hmm maybe if strict, we can use Gujarati phrase but then label not exact? They ask classify as 0/1, so final `\"0\"`.\n\nNeed consider if student prefix includes instruction \"Student: Wrap your entire response...\" The actual task likely asks answer. Need not address teacher? Just output. \nUse double quotation marks as outer. Ensure no extra text outside. \nFinal: \"0\". ",
+ "latency_s": 3.1,
+ "time_to_first_token_s": 0.9
+}

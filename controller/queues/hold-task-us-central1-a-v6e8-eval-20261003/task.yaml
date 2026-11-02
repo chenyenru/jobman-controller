@@ -1,0 +1,10 @@
+version: 4
+name: managed-capacity-hold
+retry_for: 3650d
+source:
+  repo: https://github.com/octocat/Hello-World.git
+  ref: master
+environment: {}
+run:
+  script: hold.sh
+  workers: all

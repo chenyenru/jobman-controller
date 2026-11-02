@@ -1,0 +1,15 @@
+{
+ "model": "gemma-small",
+ "at": 1792670289.4782877,
+ "http": 400,
+ "elapsed_s": 0.45,
+ "headers": {
+  "server": "uvicorn",
+  "content-type": "application/json",
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "51"
+ },
+ "body": "{\"error\":{\"code\":400,\"message\":\"max_tokens=100000000 cannot be greater than max_model_len=max_total_tokens=262144. Please request fewer output tokens. (parameter=max_tokens, value=100000000)\",\"param\":\"max_tokens\",\"type\":\"BadRequestError\"}}",
+ "served_context": 262144
+}

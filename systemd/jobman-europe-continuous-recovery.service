@@ -1,0 +1,15 @@
+[Unit]
+Description=Continuous recovery of the authorized Europe v6e-16 and v6e-8
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/queue-recovery-20260914
+Environment=PATH=/home/rebecca/.venvs/jobman-v4/bin:/snap/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/queue-recovery-20260914/recover_europe.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

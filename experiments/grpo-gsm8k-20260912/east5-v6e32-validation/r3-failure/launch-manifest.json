@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "created_at": 1789552848.2132676,
+  "experiment": "gemma4-base-grpo-v6e32-auto-smoke-20260916",
+  "job_id": "gemma4-base-grpo-v6e32-auto-smoke-20260916-east5-r3",
+  "region": "us-east5",
+  "project": "vision-mix",
+  "accelerator": "v6e-32",
+  "workers": 8,
+  "devices": 32,
+  "smoke_steps": 1,
+  "production": false,
+  "checkpoint_metadata": "gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/_CHECKPOINT_METADATA",
+  "validated_sources": {
+    "/home/rebecca/grpo-gsm8k-20260912/auto_gemma_v6e32_smoke.py": "face7c1becdf75de6b8fc4b0766196d996cccecd322dfd573b6cebcccfe05265",
+    "/home/rebecca/grpo-gsm8k-20260912/launch_gemma_central.py": "ce29c577b03acc90951de65923d2312f336295b5fabab6cdd82a03ab5431856f",
+    "/home/rebecca/grpo-gsm8k-20260912/launch_qwen_pair.py": "47224979733d9a74927e46a817e41960050c34d064896ca35a3df69e1c2118e8",
+    "/home/rebecca/grpo-gsm8k-20260912/test_auto_gemma_v6e32_smoke.py": "4e2e31afdc309433e8554fdc8ab910444655c6c101d988e6ec01ccddaf9fceb9",
+    "/home/rebecca/grpo-gsm8k-20260912/test_gemma_v6e32_smoke.py": "86b88607d0f4a584eabe8510a7895fe427e7a6e69abbdcfd721e21128ee17c17",
+    "/home/rebecca/controller/four-experiments-20260905/board_cloud_reader.py": "48f1af17178bad7da2b8088998bb6b62c0ec6b238ec79ccb1f290d8e65fec7c4",
+    "/home/rebecca/grpo-gsm8k-20260912/test_gemma_safe_transfer.py": "a238533de9bdce0b8e4616c55ddb8038286d41e35c688dda6bf549d0f3e84589",
+    "/home/rebecca/grpo-gsm8k-20260912/test_gemma_smoke_parity.py": "353c38638a9770d3fdb5486c02ce46d0722772b19dd68c0b531dd9b537a436da",
+    "/home/rebecca/grpo-gsm8k-20260912/test_gemma_rollout_ownership.py": "b33e2c4d803fc523c2135c478d42b6d64d348b8cefb8426a02cd3ef2c0e00ea5",
+    "/home/rebecca/grpo-gsm8k-20260912/test_memory_kind_transfer.py": "366a17e0f64f5712cd5b43909c056e05fa3e63e575e796a9b8de76cff67ab54a",
+    "/home/rebecca/grpo-gsm8k-20260912/test_host_offload.py": "e71c0e9ec7b53154410e49595d30db1d2fcf4912608b02956cf92181aa3cff34",
+    "/home/rebecca/controller/four-experiments-20260905/board_activity_observer.py": "c76e0234b2cf887ed462ccf77932f1daebb3312390715069a4cf6084d3eff67b",
+    "/home/rebecca/grpo-gsm8k-20260912/auto_gemma_east5_v6e32.py": "384eca6296a6185dc82f1ce968a620b319215c4c87822ec7c454ed8feeb8c68c"
+  },
+  "files": [
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/external_entry.sh",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/external_entry.sh",
+      "sha256": "5616fca39d67e18a9c50ae9533d06db844a79ff30a489c508a1a72bce4ca4c84"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/run_nonpathways.sh",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/run_nonpathways.sh",
+      "sha256": "18059ebdee7bf247aa49dfccf3fe013e461679b952146cd58acffdf69f257e69"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/runtime_patch.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/runtime_patch.py",
+      "sha256": "68ff466b3ea5caa8178ac6fa8bfc0076fe06162919d64d54ff804c8eda8c5164"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/memory_diagnostic.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/memory_diagnostic.py",
+      "sha256": "7b0e552c835b09aa5f3e53688673fe52e3669538fdfe4edab7591ab9d6d5e0dd"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/tracked_entry.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/tracked_entry.py",
+      "sha256": "ad676bcb8ead4931d21d3eb79fa0b469357004d3afed3caff0a656f5faf65676"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/gemma_v6e32_train_entry.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/gemma_v6e32_train_entry.py",
+      "sha256": "dcd3a330d8e4dabc077331a0af7aca89eb63a62878ddcd3524dff69ce6ca5c4c"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/gemma_direct_sync_guard.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/gemma_direct_sync_guard.py",
+      "sha256": "ed66674faa93955225f8b75ae81fdd1c3c30fa89b4e880c6ffc7a631765217c6"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28.tar.gz",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28.tar.gz",
+      "sha256": "e7809e7d78b8d5b76cf688bb7503f4fd8725ec71ec53c6d0c9331272e47e95de"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/tpu_inference-0.0.0.post2.tar.gz",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/tpu_inference-0.0.0.post2.tar.gz",
+      "sha256": "20bda8fa2ce7876d75fbea100fca92d6294428fe182934feb72c282b57cda20a"
+    },
+    {
+      "source": "/home/rebecca/.netrc",
+      "destination": "/home/rebecca/.netrc",
+      "sha256": "9f7522d449a5f9d990bc5b4b551e9248cd784e59e83bfd3d2849ee0f107ef9ff"
+    },
+    {
+      "source": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/config.json",
+      "destination": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/config.json",
+      "sha256": "0364256c5de7863a22b5dd666043d542d42b681c02fd83eb67dc7b483d859e96"
+    },
+    {
+      "source": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/generation_config.json",
+      "destination": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/generation_config.json",
+      "sha256": "de16fa1d777387d5fe6df54a9565d9c0f1213f7b31f2a2cf44805e27686d9c7c"
+    },
+    {
+      "source": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/model.safetensors.index.json",
+      "destination": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/model.safetensors.index.json",
+      "sha256": "907826a6e46ff454272bd6db1fee629d5531a2303be22986d825a0871d7dc7a7"
+    },
+    {
+      "source": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/processor_config.json",
+      "destination": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/processor_config.json",
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    {
+      "source": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/tokenizer.json",
+      "destination": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/tokenizer.json",
+      "sha256": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6"
+    },
+    {
+      "source": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/tokenizer_config.json",
+      "destination": "/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/tokenizer_config.json",
+      "sha256": "6a9383197f000d2723684efd2210f5bf217bc29fa2cf360ae1574201b47af060"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/memory_kind_transfer.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/memory_kind_transfer.py",
+      "sha256": "431823d8f98377d4b0c1e4ec59067ff70daabd9b7cc06d3f8969510c06643372"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/gemma_safe_transfer.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/gemma_safe_transfer.py",
+      "sha256": "5abb3bc0282bfe24f8ee0b3625922f8659209677fb358f22a300cfc93d0b1db7"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/gemma_rollout_ownership.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/gemma_rollout_ownership.py",
+      "sha256": "667344c808be4d0d691e363b7325de6b4d1aa18de76f8a9d27bd8477551cb940"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/gemma_smoke_parity.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/gemma_smoke_parity.py",
+      "sha256": "d089885eaca9e865e8185e4c3bd0a1867f354e2ada223fd3d0c685419b8097ed"
+    },
+    {
+      "source": "/home/rebecca/grpo-gsm8k-20260912/host_offload.py",
+      "destination": "/home/rebecca/grpo-gsm8k-20260912/host_offload.py",
+      "sha256": "e1cfcaaea65b9520d26bbc4adca44ad4fdd0af10a4fff6dc5f674b45ca967da4"
+    }
+  ],
+  "auto_tests_passed": 11,
+  "config_tests_passed": 4,
+  "direct_sync_tests_previously_passed": 4,
+  "transport_validation": {
+    "updated_at": 1789545963.372163,
+    "tests_passed": 16,
+    "reason": "gcloud worker probe startup exceeded 45 seconds; use existing exact REST reader and strict direct SSH"
+  },
+  "retry_protocol": {
+    "path": "/home/rebecca/grpo-gsm8k-20260912/east5-v6e32-validation/protocol.json",
+    "sha256": "bacd5584072dfd5b00e7f9b15232ed1f1458fae9c2b8e49ad110f83dc7aff3fb"
+  },
+  "validation": {
+    "transfer_and_host_initial": "32 passed; 1 test introspection needed adapting to new partial callable",
+    "host_wrapper_followup": "2 passed including donation and actual trainer cache access",
+    "parity_ownership": "8 passed",
+    "parity_integration": "7 passed",
+    "configuration": "4 passed",
+    "auto_retry": "14 passed",
+    "tpu_numerical_parity": "PENDING",
+    "end_to_end_smoke": "PENDING",
+    "production": false
+  },
+  "exact_target": [
+    "us-east5-b-v6e32-extra-20260915:0",
+    "rebecca-jobman-us-east5-b-v6e32-extra-2-r713d1c55727af836cfb8"
+  ],
+  "east5_validation": "14 launcher tests plus exact target, region, resolved configuration and observer checks passed"
+}

@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_code-prime_rl_code_9675",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_code",
+ "attempt": 1,
+ "completed_at": 1792749731.8284063,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.001444,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 534,
+  "completion_tokens": 2274,
+  "total_tokens": 2808,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2118
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 534
+ },
+ "id": "4f680933-40ed-4d39-bb00-ad038e1919ba",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndata = list(map(int, sys.stdin.read().split()))\na = data[:14]\nn = 14\n\nans = 0\n\nfor start in range(n):\n    if a[start] == 0:\n        continue\n\n    stones = a[start]\n    full, rem = divmod(stones, n)\n\n    b = a[:]\n    b[start] = 0\n\n    for i in range(n):\n        b[i] += full\n\n    for k in range(1, rem + 1):\n        b[(start + k) % n] += 1\n\n    score = sum(x for x in b if x % 2 == 0)\n    ans = max(ans, score)\n\nprint(ans)\n```",
+ "reasoning": "We need answer with solution code. Need reason. Need produce final code likely. Need understand problem. Classic Codeforces 975B Mancala. Inputs 14, ai either zero or odd. Need max score after one move. Choose any hole positive. Take all stones, distribute one by one to subsequent holes (cyclic) excluding? Standard: take from i, distribute to next holes; does original hole receive stones if q full cycles? Yes he takes all, then starts at i+1, one by one, if many stones may wrap and land on i as well. After distribution, score = sum of stones in holes that contain even number (including zero? Even number of stones; zeros are even. But collecting all stones from holes containing even number; zeros add nothing, irrelevant). However in CF 975B, score after move includes all stones in holes with even count after redistribution, possibly the starting hole if even. The player collects all stones from all holes with even number after move. Need max total sum of even piles.\n\nConstraints huge but 14 small. We can simulate per starting hole. Need be careful original removed before redistribution. ai up to 1e9; total stones up to 14e9, answer 64-bit, Python int okay.\n\nInput can include multiple demo? Actual input single. The statement demo lists two cases, but judge one case. Need read first 14 ints.\n\nLet's recall CF 975B: n=14, ai either odd/0. Operation: choose i with ai > 0, remove ai stones, distribute one to next positions cyclically. Then calculate sum of even piles. If ai large, formula. Simple simulation per i using q = ai // 14, r = ai % 14. Add q to every pile? Wait initial remove from i, then distribute ai stones. Equivalent: for all positions, add q; for next r positions after i add 1; set? Need also subtract original from starting position first. Let's derive.\n\nOriginal array a. Choose start index s (0-based). stones = a[s]. Create b = a copy; b[s]=0. For k=1..stones: pos=(s+k)%14; b[pos]+=1. If stones >=14, wraps; original gets q or q+? Equivalent after set zero:\nbase q = stones //14, r=stones%14.\nFor all positions j, add q.\nFor positions j = (s+1)..(s+r mod 14) cyclic add 1. Starting index s itself: if r? Since positions after s excluding start for first step; over complete cycles includes s once per 14. Using all positions q plus next r. At j=s, it gets q from full cycles only (since r<14, next r excludes s unless r=14 impossible). Then plus original zero. Good. At other positions b[j] = a[j]+q+(j in first r?1:0), except if j=s then a[s] removed then q.\n\nAlternatively iterate j and compute if j in range. n small, for each s, for each j simulate formula. Then sum b[j] if even. Note zeros count zero.\n\nCan also brute for each start with q/r. n=14 trivial.\n\nBut need consider if chosen pile positive. Guaranteed at least one. If a[s]=0 skip. Need choose any. If only zeros? not.\n\nPotential issue: In Codeforces problem, score is sum of even number of stones in all holes after move, but do they collect stones from holes that had even before? only after. yes.\n\nLet's validate samples.\n\nCase1: a = [0,1,1,0,0,0,0,0,0,7,0,0,0,0] index? 1-based: a10=7? Let's compute if choose hole with 7 at pos10. n=14. stones=7, q=0,r=7; b after remove at idx9. Add to idx10..? 0-based s=9. next indices 10,11,12,13,0,1,2. Original a at those: [0,1,1,0,0,0,0,0,0,0,0,0,0,0]? Let's list idx 0..13: 0,1,1,0,0,0,0,0,0,7,0,0,0,0. After remove s9=0. Add +1 to idx10=1,11=1,12=1,13=1,0=1,1 becomes2,2 becomes2. b = idx0=1,1=2,2=2,3=0,4=0,5=0,6=0,7=0,8=0,9=0,10=1,11=1,12=1,13=1. Matches note: 1 2 2 0 0 0 0 0 0 0 1 1 1 1. Even piles: idx1=2, idx2=2 sum4, zeros none. Score4. Good.\n\nCase2: [5,1,1,1,1,0...]. Choose? Need max 8. Let's test possible. If choose s0=5. b remove: [0,1,1,1,1,0...]; distribute to idx1..5: idx1=2, idx2=2, idx3=2, idx4=2, idx5=1. b=[0,2,2,2,2,1,0...]; even piles idx1-4 sum8. score 8. yes. Note idx0=0 even contributes0. Good.\n\nNeed provide code only? Prompt says write Python code, present code. Final include code block. Could include explanation? Desired oververbosity 5, but likely just code.\n\nNeed be cautious: There may be multiple test cases? Problem statement Codeforces has one. Demo input shows two separate strings due platform. It might be generated from two sample cases, not combined. The actual input only one line. Could there be T? No. Need no T.\n\nLet's design code:\n\nimport sys\ndata=list(map(int, sys.stdin.read().split()))\nif not data: exit\na=data[:14]\nn=14\nans=0\nfor s in range(n):\n    if a[s]==0: continue\n    stones=a[s]\n    q,r=divmod(stones,n)\n    b=[a[j]+q for j in range(n)]\n    b[s]-=? Wait b = [a[j]+q] then need remove original a[s]. If we start from a and add q to all, starting hole b[s]=a[s]+q but should be 0 + q? Because we removed all a[s] and then after full cycles gets q. So need subtract a[s] from b[s]. Or set b = a copy; b[s]=0; then add q all; simpler.\n    b = a.copy()\n    b[s]=0\n    for j in range(n):\n        b[j]+=q\n    for k in range(1,r+1):\n        b[(s+k)%n]+=1\n    score=sum(x for x in b if x%2==0)\n    ans=max(ans,score)\nprint(ans)\n\nCheck if q full cycles includes adding q to starting hole after removed: b[s]=0 then +q. Correct.\nAlternative more efficient: for j loop and compute but n small. q up to 7e7? Actually a up to 1e9, n14. fine. For each s copy 14.\n\nNeed ensure score includes only collected stones from holes with even number. If a pile has even number, all stones in that pile collected; zeros 0. sum x if x %2==0. correct.\n\nPotential nuance: The rule says \"After the move, the player collects all the stones from holes that contain even number of stones.\" Does he remove from holes? One move score only. sum.\n\nNeed note all a_i zero or odd initial. This may allow formula but simulation works.\n\nLet's think about edge cases: All zeros except one odd. choose it. ans maybe even sum. Fine.\nIf no positive? guaranteed at least one. If only one at s with a[s]=? Could be 1. Choose, redistribute to next =1. Then original 0. b has two odd? score even holes zeros. ans 0. Code.\n\nPotential issue: a_i up to 1e9, q + a can exceed 32-bit. Python fine.\n\nNow, the final code. Could use range. Code block. Since final expected exactly code. Should we include ```python ...```. Yes.\n\nNeed not include explanation.\n\nBut let's consider if there is any subtlety from original Codeforces 975B. In that problem, n is always 14, values all either odd or zero. Standard accepted algorithm often loops i and j and adds a[i]/14 to all, then remainder, subtract chosen. Need ensure our b formula equals. Let's test a scenario where a[s] >= n. Example a[0]=15, others maybe. q=1,r=1. Remove 15 from s0, add q=1 to all, plus one to idx1. b0=1. This matches distributing 15: first 14 stones make each other +1 and idx0 +1 on 14th? Let's simulate s0=0, stones15. Take. positions 1..13 +1, pos0 +1 (14th), pos1 +1 (15th). b0 initial0+1 yes. idx1 initial+1+1? q=1 plus remainder1 =>2. Other idx+1. good.\n\nScore: b values. Great.\n\nBut wait: when we choose s, should starting pile b[s] be removed before adding q. b = a.copy(); b[s]=0. Add q to all. yes.\n\nNow final answer. ",
+ "latency_s": 14.5,
+ "time_to_first_token_s": 1.0
+}

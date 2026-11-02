@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-37192",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676863.4786832,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 142,
+  "total_tokens": 1863,
+  "completion_tokens": 1721
+ },
+ "id": "chatcmpl-dd06889c-cef7-9d28-945f-1e4affb69b2d",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-962d768c",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "42"
+ },
+ "content": "To find the number of points in the plane that are on two of these parabolas, we first need to determine the number of parabolas and then apply the properties of intersections.\n\n**1. Identify the number of parabolas:**\nThe parabolas are defined by a focus $F(0,0)$ and directrices $L: y = ax + b$.\nThe parameters $a$ and $b$ are chosen from:\n$a \\in \\{-2, -1, 0, 1, 2\\}$ (5 possible values)\n$b \\in \\{-3, -2, -1, 1, 2, 3\\}$ (6 possible values)\nThe total number of such pairs $(a, b)$ is $5 \\times 6 = 30$.\nEach pair $(a, b)$ defines a unique directrix, and since the focus is fixed at $(0,0)$, each pair defines a unique parabola. Thus, there are $n = 30$ parabolas.\n\n**2. Determine the intersection of two parabolas:**\nA parabola is the locus of points $(x, y)$ equidistant from the focus $F(0,0)$ and the directrix $L: ax - y + b = 0$.\nThe distance from $(x, y)$ to $(0,0)$ is $\\sqrt{x^2 + y^2}$.\nThe distance from $(x, y)$ to $ax - y + b = 0$ is $\\frac{|ax - y + b|}{\\sqrt{a^2 + 1}}$.\nThe equation of the parabola is:\n$x^2 + y^2 = \\frac{(ax - y + b)^2}{a^2 + 1}$\n$(x^2 + y^2)(a^2 + 1) = (ax - y + b)^2$\n\nFor two distinct parabolas with the same focus $F(0,0)$, let their directrices be $L_1: a_1x - y + b_1 = 0$ and $L_2: a_2x - y + b_2 = 0$.\nA point $P$ lies on both parabolas if and only if its distance to $F$ is equal to its distance to $L_1$ AND equal to its distance to $L_2$.\n$d(P, F) = d(P, L_1) = d(P, L_2)$\nThis implies $d(P, L_1) = d(P, L_2)$. The set of points $P$ such that $d(P, L_1) = d(P, L_2)$ is the pair of angle bisectors of the lines $L_1$ and $L_2$.\nAdditionally, since $d(P, F) = d(P, L_1)$, $P$ must lie on the parabola defined by $F$ and $L_1$.\nThe intersection of two parabolas with a common focus $F$ occurs at points $P$ such that $P$ is equidistant from $F$ and two lines $L_1, L_2$. This occurs at the intersection of the parabola $P_1$ and the bisector of $L_1$ and $L_2$.\nBecause the focus $F$ is common, any point $P$ on the intersection of $P_1$ and $P_2$ must satisfy $d(P, F) = d(P, L_1)$ and $d(P, F) = d(P, L_2)$.\nIn the general case, two parabolas with a common focus and distinct directrices intersect at most at 2 points. However, if the directrices are $L_1$ and $L_2$, the distance from $P$ to $L_1$ is the same as the distance to $L_2$. This means $P$ lies on a bisector of $L_1$ and $L_2$.\nLet $B_1, B_2$ be the two bisectors of $L_1$ and $L_2$. A point $P$ on $B_1$ and $P_1$ is an intersection point. A point $P$ on $B_2$ and $P_1$ is an intersection point.\nSince $P$ is equidistant from $F$ and $L_1$, it is the vertex or a point on the parabola.\nCrucially, for two parabolas with a common focus, the intersection points are the points $P$ such that $d(P, F) = d(P, L_1) = d(P, L_2)$.\nGeometry tells us that if two lines $L_1, L_2$ intersect at a point $V$ (the vertex of the intersection), the points $P$ satisfy $d(P, L_1) = d(P, L_2)$. The distance from $F$ to the bisectors is constant.\nFor any two distinct directrices $L_1$ and $L_2$, there are exactly 2 such points $P$ unless the lines are parallel (1 point) or identical (infinite).\nHowever, there is a special case: the point $F$ is not on the parabola unless the directrix passes through it. Since $b \\neq 0$, $F(0,0)$ is never on any directrix ($0 = a(0) + b \\implies b=0$).\nSince no three parabolas share a common point, every pair of parabolas intersects in exactly 2 points (the bisectors and the focus property ensure 2 points for non-parallel lines).\nWait, if $L_1 \\parallel L_2$, they intersect in only 1 point.\n$L_1 \\parallel L_2 \\iff a_1 = a_2$.\nNumber of pairs $(a_1, a_2)$ with $a_1 \\neq a_2$ is $\\binom{5}{2} = 10$. For each, there are $6 \\times 6 = 36$ pairs of $b$'s. Total pairs with $a_1 \\neq a_2$ is $10 \\times 36 = 360$.\nNumber of pairs $(a_1, a_2)$ with $a_1 = a_2$ is $\\binom{5}{1} \\times \\binom{6}{2} = 5 \\times 15 = 75$.\nFor $a_1 = a_2$ (parallel lines), there is 1 intersection point.\nFor $a_1 \\neq a_2$, there are 2 intersection points.\nTotal points $= 360 \\times 2 + 75 \\times 1 = 720 + 75 = 795$.\n\nWait, the question says \"No three of these parabolas have a common point\".\nTotal intersections = $\\sum_{1 \\le i < j \\le 30} (\\text{points in } P_i \\cap P_j)$.\nNumber of pairs = $\\binom{30}{2} = \\frac{30 \\times 29}{2} = 435$.\nFor $a_1 \\neq a_2$ (360 pairs), they intersect in 2 points.\nFor $a_1 = a_2$ (75 pairs), they intersect in 1 point.\nTotal points = $360 \\times 2 + 75 \\times 1 = 720 + 75 = 795$.\n\nCheck: $b$ values are $\\{-3, -2, -1, 1, 2, 3\\}$. $b \\neq 0$ is satisfied.\nThe \"no three parabolas have a common point\" condition simplifies the counting because we don't have to subtract multiplicities.\n\n\\boxed{795}",
+ "reasoning": "",
+ "n_stream_chunks": 1722,
+ "started_at": 1792676837.927326,
+ "latency_s": 25.55,
+ "time_to_first_token_s": 0.46
+}

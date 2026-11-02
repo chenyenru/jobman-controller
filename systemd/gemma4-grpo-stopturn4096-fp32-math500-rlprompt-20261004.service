@@ -1,0 +1,15 @@
+[Unit]
+Description=MATH-500 eval, RL training prompt variant, fp32 stop-turn GRPO step 233 (zhuangl-v5p-64)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-grpo-stopturn4096-fp32-math500-rlprompt-20261004
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/gemma4-grpo-stopturn4096-fp32-math500-rlprompt-20261004/controller.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-grpo-stopturn4096-fp32-math500-rlprompt-20261004/controller.log
+StandardError=append:/home/rebecca/gemma4-grpo-stopturn4096-fp32-math500-rlprompt-20261004/controller.log
+
+[Install]
+WantedBy=default.target

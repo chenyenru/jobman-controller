@@ -1,0 +1,30 @@
+{
+ "addendum": "checkpoint-addendum-sftrl73",
+ "applies_to_manifest_sha256": "2652159335edb57dec2ce0459e4d8d830dd2c72c166d81da88f05f068803d43e",
+ "checkpoints": {
+  "sftrl73": {
+   "checkpoint_tree_prefix": "base",
+   "dataset_keys": [
+    "gsm8k_rl",
+    "math500_rl",
+    "gsm8k",
+    "math500"
+   ],
+   "label": "SFT160 -> RLVR (beta 0) step 73",
+   "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/gemma4-sft160-rlvr-beta0-v5p32-20261003-r1/checkpoints/actor/73/model_params",
+   "metadata_object": {
+    "generation": 1791041355699192,
+    "md5": "Cfwr0MkMvfkKq0aEnTbnig==",
+    "name": "model_params/_METADATA"
+   },
+   "order": 4,
+   "source_sha256": "b50db6460a8650f72d4739b33b103583902b8b68d5edd29e23206f79024eec38"
+  }
+ },
+ "created_utc": "2026-10-15T06:45:40Z",
+ "not_added": {
+  "rl0_233": "RL-Zero step 233 exists only in gs://rebecca_central1 (us-east5 copy 404 on 2026-10-15); this run reads checkpoints only in us-east5 and AGENTS.md forbids cross-region copies. Pending a user decision."
+ },
+ "requested_by": "user 2026-10-15: add RL-Zero and SFT160->RL s73 to the sampling run",
+ "unchanged": "subset, prompts (std and RL variants exactly as for rl153), templates, seeds, sampling key, temperature, token budgets, stops, precision, scoring, worker and behavior_sampling code, layouts"
+}

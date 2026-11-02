@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ROOT=/home/rebecca/geo3k-8b-v3-v5p64-20261011
+worker=$1
+coordinator=$2
+attempt=$3
+deadline=$4
+resume_step=${5:-}
+test "$(date +%s)" -lt "$deadline"
+exec 9>"$ROOT/training.lock"
+flock -n 9 || exit 75
+python3 - <<'PY'
+from pathlib import Path
+import subprocess
+p=[str(x) for x in Path('/dev/vfio').iterdir() if x.name.isdecimal()]
+assert len(p)==4
+r=subprocess.run(['sudo','-n','fuser',*p],capture_output=True,text=True)
+assert r.returncode==1 and not r.stdout.strip() and not r.stderr.strip(),'TPU occupied'
+PY
+# Preserve the lock inode; repair only an unheld legacy lock that this user cannot create-open.
+python3 - <<'LOCKCHECK'
+import os,fcntl,subprocess
+p='/tmp/libtpu_lockfile'
+try:
+    f=os.open(p,os.O_CREAT|os.O_RDWR,0o666)
+except PermissionError:
+    code="import os,fcntl,subprocess; p='/tmp/libtpu_lockfile'; r=subprocess.run(['fuser',p],capture_output=True); assert r.returncode==1 and not r.stdout and not r.stderr; f=os.open(p,os.O_RDWR); fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB); os.fchown(f,"+str(os.getuid())+","+str(os.getgid())+"); os.close(f)"
+    subprocess.run(['sudo','-n','python3','-c',code],check=True)
+    f=os.open(p,os.O_CREAT|os.O_RDWR,0o666)
+fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+os.close(f)
+LOCKCHECK
+export PATH="$ROOT/venv/bin:$PATH" PYTHONPATH="$ROOT:$ROOT/source" QWEN_PARITY_ROOT="$ROOT" QWEN_PARITY_PROTOCOL="$ROOT/protocol-train.json"
+export HF_HOME="$ROOT/hf-cache" HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1 PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+# W&B credential is staged only on the physical worker that becomes JAX rank 0 (worker 1 on this TPU).
+unset HF_TOKEN HUGGING_FACE_HUB_TOKEN WANDB_API_KEY
+if [[ -f "$ROOT/.auth/wandb" ]]; then export WANDB_API_KEY="$(cat "$ROOT/.auth/wandb")"; fi
+export WANDB_DIR="$ROOT/wandb"; mkdir -p "$WANDB_DIR"
+export QWEN_ATTEMPT_ID="$attempt"
+# Performance settings (2026-10-09, profiled): per-image vision attention in rollout, longest-first training
+# micro-steps. (Per-rank compilation cache not used: JAX 0.9.2 writes cache entries only from process 0.)
+export QWEN3VL_VISION_WINDOW_MAX=1024 QWEN3VL_SORT_MICRO_BY_LENGTH=1
+# Diagnostic for the step-1 NaN of attempt 7202cb93: log the first non-finite micro-step per host, then fail.
+export QWEN3VL_DEBUG_NONFINITE=1
+# Every attempt logs to its own W&B run, so a restart (from a checkpoint or from the original model)
+# never has its replayed steps dropped or mixed into a failed attempt's history.
+run_id="qwen3vl-8b-geo3k-v3-v5p64-20261011-train-seed0-${attempt:0:8}"
+extra=()
+if [[ -n "$resume_step" ]]; then
+  run_id="${run_id}-r${resume_step}"
+  extra=(--set "checkpoint.resume_from=gs://rebecca_central1/qwen3vl-8b-geo3k-v3-v5p64-20261011/checkpoints" --set "checkpoint.resume_step=$resume_step")
+fi
+extra+=(--set "logging.wandb_run_id=$run_id" --set "logging.wandb_run_name=$run_id")
+export JAX_PLATFORMS=tpu TUNIX_JAX_DISTRIBUTED_AUTO_INIT=1 TUNIX_JAX_DISTRIBUTED_INIT_TIMEOUT_SECONDS=600 JAX_COORDINATOR_ADDRESS="$coordinator:8476" JAX_PROCESS_COUNT=8 JAX_PROCESS_ID="$worker" JAX_ENABLE_COMPILATION_CACHE=false
+exec "$ROOT/venv/bin/python" -u "$ROOT/train_worker.py" "$worker" "$attempt" "${extra[@]}"

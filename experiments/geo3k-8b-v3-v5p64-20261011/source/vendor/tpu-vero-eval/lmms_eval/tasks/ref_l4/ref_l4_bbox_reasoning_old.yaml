@@ -1,0 +1,13 @@
+include: ref_l4_bbox.yaml
+task: "ref_l4_bbox_reasoning_old"
+process_docs: !function utils.ref_l4_process_docs
+doc_to_text: !function utils.ref_l4_doc_to_text
+generation_kwargs:
+  max_new_tokens: 16384
+  temperature: 0.6
+  do_sample: True
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: " Return only one JSON array with a single object: [{\"bbox_2d\": [x_min, y_min, x_max, y_max], \"label\": \"<class name>\"}]. Use absolute pixel coordinates (origin at top-left; x_min,y_min upper-left, x_max,y_max lower-right)."

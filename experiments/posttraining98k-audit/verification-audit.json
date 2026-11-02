@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "rows": 9888,
+    "cot_nonempty": 9888,
+    "reasoning_nonempty": 9888,
+    "reference_solution_nonempty": 9751,
+    "parsed": 9888,
+    "tool_use": 0,
+    "truncated": 0,
+    "reasoning_at_least_8_tokens": 9888,
+    "automatically_answer_equivalent": 9885,
+    "manually_reviewed_correct": 3,
+    "answer_correct_after_review": 9888
+  },
+  "qualification": "All final answers are accepted as correct after automatic equivalence checks and three documented manual reviews. This does not prove every intermediate reasoning step is correct.",
+  "automatic_equivalence_exceptions": [
+    {
+      "id": "math_easy_reference:prealgebra:189",
+      "dataset": "math_easy_r1",
+      "gold": "840\\text{ square inches}",
+      "parsed_raw": "840",
+      "parsed_normalized": "840",
+      "parse_method": "post_think+last_boxed",
+      "stored_verification": "released_teacher_content_answer_equivalence",
+      "manual_status": "accepted_correct",
+      "manual_reason": "boxed numeric value with the required square-inch unit immediately adjacent"
+    },
+    {
+      "id": "math_easy_reference:precalculus:567",
+      "dataset": "math_easy_r1",
+      "gold": "75^\\circ, 75^\\circ",
+      "parsed_raw": "30, 75, 75",
+      "parsed_normalized": "30,75,75",
+      "parse_method": "post_think+last_boxed",
+      "stored_verification": "released_teacher_content_answer_equivalence",
+      "manual_status": "accepted_correct",
+      "manual_reason": "solution supplies the complete requested angle list; stored gold omits the already-derived 30-degree angle"
+    },
+    {
+      "id": "math_easy_reference:precalculus:739",
+      "dataset": "math_easy_r1",
+      "gold": "-\\frac{\\pi}{3}",
+      "parsed_raw": "\\dfrac{\\pi}{3}",
+      "parsed_normalized": "\\frac{\\pi}{3}",
+      "parse_method": "post_think+last_boxed",
+      "stored_verification": "released_teacher_content_answer_equivalence",
+      "manual_status": "accepted_correct",
+      "manual_reason": "reference explicitly accepts the equivalent positive phase shift"
+    }
+  ]
+}

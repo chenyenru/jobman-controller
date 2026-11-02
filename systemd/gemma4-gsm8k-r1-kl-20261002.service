@@ -1,0 +1,14 @@
+[Unit]
+Description=Gemma4 base KL vs GSM8K R1-CoT and human demonstrations (europe-west4 v6e-8)
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-gsm8k-r1-kl-20261002
+ExecStart=/usr/bin/python3 -u /home/rebecca/gemma4-gsm8k-r1-kl-20261002/controller.py
+StandardOutput=append:/home/rebecca/gemma4-gsm8k-r1-kl-20261002/controller.log
+StandardError=append:/home/rebecca/gemma4-gsm8k-r1-kl-20261002/controller.log
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,122 @@
+include: chartqa_qwen3_zs.yaml
+
+task: "chartqa_qwen3vl_zs_pass@128"
+
+generation_kwargs:
+  max_new_tokens: 16
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 40
+  presence_penalty: 2.0
+  do_sample: True
+
+repeats: 128
+
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 128
+
+process_results: !function utils_passk.pass_at_k
+metric_list:
+  - metric: relaxed_overall
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_augmented_split
+    aggregation: mean
+    higher_is_better: true
+
+  - metric: pass@1
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@1_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@1_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@3
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@3_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@3_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@16
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@16_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@16_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@32
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@32_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@32_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@40
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@40_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@40_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@64
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@64_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@64_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@100
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@100_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@100_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@128
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@128_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@128_augmented_split
+    aggregation: mean
+    higher_is_better: true

@@ -1,0 +1,45 @@
+{
+ "uid": "math-s2_math-sky_work_math_79693",
+ "status": "ok",
+ "domain": "math",
+ "dataset": "s2_math",
+ "attempt": 1,
+ "completed_at": 1792751217.5152764,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000827,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 132,
+  "completion_tokens": 1345,
+  "total_tokens": 1477,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1009
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 132
+ },
+ "id": "72e05991-490e-4325-8244-81e61fe3799d",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Let  \n\\[\na=BC,\\qquad b=CA,\\qquad c=AB.\n\\]\nHere \\(A=(-6,0)\\) and \\(C=(6,0)\\), so\n\\[\nb=CA=12.\n\\]\n\nBy the Law of Sines,\n\\[\n\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c},\n\\]\nso\n\\[\n\\frac{\\sin A-\\sin C}{\\sin B}\n=\\frac{a-c}{b}\n=\\frac{BC-AB}{AC}.\n\\]\n\nNow the hyperbola is\n\\[\n\\frac{x^2}{25}-\\frac{y^2}{11}=1.\n\\]\nFor this hyperbola,\n\\[\na^2=25,\\quad b^2=11,\\quad c^2=a^2+b^2=36,\n\\]\nso its foci are\n\\[\n(\\pm 6,0).\n\\]\nThese are exactly the points \\(A\\) and \\(C\\).\n\nThus \\(B\\) lies on a hyperbola whose foci are \\(A\\) and \\(C\\). For any point on the hyperbola,\n\\[\n|BC-AB|=2a=2\\cdot 5=10.\n\\]\nSince \\(B\\) is on the left branch, it is closer to \\(A=(-6,0)\\) than to \\(C=(6,0)\\), hence\n\\[\nBC-AB=10.\n\\]\n\nTherefore,\n\\[\n\\frac{\\sin A-\\sin C}{\\sin B}\n=\\frac{BC-AB}{AC}\n=\\frac{10}{12}\n=\\frac56.\n\\]\n\n\\[\n\\boxed{\\frac56}\n\\]",
+ "reasoning": "We need solve. Need be careful. We have triangle ABC, A(-6,0), C(6,0). B on left branch hyperbola x^2/25 - y^2/11=1, left branch x<= -5. Need value (sin A - sin C)/sin B. Need interpret A,C angles at vertices A,C, B angle. We can use sine rule: in triangle, sin A / a? Standard a=BC opposite A, c=AB opposite C, b=AC opposite B. Then sin A = a/(2R), sin C=c/(2R), sin B=b/(2R). Ratio = (a-c)/b. Here b=AC=12. a=BC distance from B to C(6,0), c=AB distance from B to A(-6,0). Need (BC - AB)/AC. B on hyperbola left branch. Need compute? Hyperbola relation may give difference distances to foci? Wait foci of hyperbola x^2/25 - y^2/11=1: a^2=25,b^2=11,c^2=36 => foci ±6,0. Exactly A,C are foci! Hyperbola is locus where absolute difference of distances to foci = 2a=10. On left branch, which distance larger? B x<= -5. Distance to right focus C is larger? Let's test vertex (-5,0): distance to A(-6)=1, to C(6)=11, difference=10. Thus BC - AB =10. Then ratio (a-c)/b=(BC-AB)/AC=10/12=5/6. But careful sin A - sin C maybe orientation? sin A positive, sin C positive. Ratio positive 5/6. Need consider angle labels and sine rule: a=|BC|, c=|AB|. If BC>AB then sin A>sin C. Yes.\n\nNeed produce step-by-step. But maybe issue: B lies on left branch, triangle nondegenerate? y not 0? At vertex (-5,0) degenerate (B collinear with A,C) not triangle. But difference remains, limit? For any y nonzero on left branch. Also B might x=-5,y=0 invalid triangle but not needed. Could B on lower/upper branch no difference. Hyperbola left branch. Need perhaps x<-5. The difference of distances =10. Ratio.\n\nNeed also possibly if B on left branch but triangle angles: A/C maybe one obtuse? Sine rule still. Need maybe sign? Let's verify with coordinates example B(-5, sqrt? hyperbola at x=-5 y=0 only vertex; choose x=-? maybe -? x=-? Let x=-10: 100/25=4; y^2/11=3 => y^2=33, y≈5.744. Distances: to A (-6): sqrt(4^2+y²)=sqrt(16+33)=7; to C (6): sqrt(16^2+33)=sqrt289=17; difference=10; AC=12; ratio=10/12. Yes.\n\nNeed final answer \\boxed{5/6}. But requested \"reason step by step\". Need include law of sines and hyperbola definition. Need ensure not overly verbose. Let's craft final.\n\nBut wait: Let's not overlook if \\frac{\\sin A - \\sin C}{\\sin B} could be absolute? We computed positive because on left branch BC-AB=10. If left branch exactly B x negative. Good.\n\nCould there be issue with sine of angle A or C if angles? In a triangle, all angles between 0 and pi, sines positive. Law of sines holds. All good.\n\nLet's provide rigorous derivation:\n\nLet a=BC, c=AB, b=AC=12. By sine rule, \\sin A/a = \\sin B/b = \\sin C/c =1/(2R). Hence ratio=(a-c)/b.\n\nFor hyperbola x²/25 - y²/11=1, standard x²/a_h² - y²/b_h²=1 with a_h=5 and c_h=sqrt(25+11)=6. Foci at (±6,0)=A,C. For point B on hyperbola, |BC-BA|=2a_h=10. On left branch, B is closer to A (left focus) than C (right focus), so BC-BA=10. Since b=AC=12, ratio=10/12=5/6.\n\nNeed maybe show B closer to A: x_B<=-5, distances? The left branch property; or at vertex. We can say on left branch, distance to right focus larger by hyperbola definition.\n\nFinal \\boxed{5/6}. Done.",
+ "latency_s": 7.7,
+ "time_to_first_token_s": 0.8
+}

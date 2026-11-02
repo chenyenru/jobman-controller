@@ -1,0 +1,17 @@
+group: screenspot_rec
+task: "screenspot_rec_test_reasoning_samplingq3"
+include: _default_template_rec_yaml
+test_split: test
+process_docs: !function utils_rec.screenspot_rec_process_docs_rel1000
+doc_to_text: !function utils_rec.screenspot_rec_doc_to_text_rel1000
+generation_kwargs:
+  until:
+    - "ASSISTANT:"
+  max_new_tokens: 16384
+
+
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  presence_penalty: 1.5
+  do_sample: True

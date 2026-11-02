@@ -1,0 +1,20 @@
+{
+  "at": 1789692271.1519127,
+  "state": "STEP_ONE_PREREQUISITE_COLLECTION_IMPLEMENTED",
+  "tests_passed": 10,
+  "live_validated": false,
+  "tpu_smoke_passed": false,
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_prerequisites.py",
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_prerequisites.py --run-id EXISTING_SFT_CLAIM --restore-step 1",
+  "required_before_command": [
+    "Initial smoke and indexed full-state step-one receipt",
+    "Same-claim restore handoff staged",
+    "preflight_worker.py --run-id EXISTING_SFT_CLAIM --restore-step 1 passed with fresh evidence"
+  ],
+  "next_launch": "dispatch_smoke.py --run-id EXISTING_SFT_CLAIM --restore-step 1 only after fresh prerequisite collection passes",
+  "remaining": [
+    "Live exact-topology initial and restore smoke",
+    "Production checkpoint cadence"
+  ],
+  "automatic_launch": false
+}

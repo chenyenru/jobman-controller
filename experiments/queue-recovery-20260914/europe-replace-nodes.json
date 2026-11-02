@@ -1,0 +1,199 @@
+{
+  "nodes": [
+    {
+      "name": "projects/vision-mix/locations/europe-west4-a/nodes/tpuswarm-v6e32-europe-8rwu-7bfcb694-head-6vb000sd-tpu",
+      "acceleratorType": "v6e-32",
+      "state": "READY",
+      "runtimeVersion": "v2-alpha-tpuv6e",
+      "cidrBlock": "10.164.0.0/20",
+      "createTime": "2026-09-14T10:27:18.136006245Z",
+      "schedulingConfig": {
+        "spot": true
+      },
+      "networkEndpoints": [
+        {
+          "ipAddress": "10.164.0.58",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.187.100.77"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.39",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.158.173.87"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.55",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.187.38.44"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.49",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.32.130.155"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.60",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.90.104.169"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.27",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.6.81.57"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.54",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.178.16.239"
+          }
+        },
+        {
+          "ipAddress": "10.164.0.56",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.91.210.45"
+          }
+        }
+      ],
+      "health": "HEALTHY",
+      "labels": {
+        "skypilot-head-node": "1",
+        "skypilot-user": "sk7524",
+        "use-managed-instance-group": "0",
+        "ray-cluster-name": "tpuswarm-v6e32-europe-8rwu-7bfcb694",
+        "skypilot-cluster-name": "tpuswarm-v6e32-europe-8rwu-7bfcb694",
+        "ray-node-type": "head"
+      },
+      "id": "7386396323506199019",
+      "metadata": {
+        "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+      },
+      "networkConfig": {
+        "network": "projects/vision-mix/global/networks/default",
+        "subnetwork": "projects/vision-mix/regions/europe-west4/subnetworks/default",
+        "enableExternalIps": true
+      },
+      "serviceAccount": {
+        "email": "289186856710-compute@developer.gserviceaccount.com",
+        "scope": [
+          "https://www.googleapis.com/auth/devstorage.read_write",
+          "https://www.googleapis.com/auth/logging.write",
+          "https://www.googleapis.com/auth/service.management",
+          "https://www.googleapis.com/auth/servicecontrol",
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/pubsub"
+        ]
+      },
+      "apiVersion": "V2_ALPHA1",
+      "shieldedInstanceConfig": {},
+      "acceleratorConfig": {
+        "type": "V6E",
+        "topology": "4x8"
+      },
+      "queuedResource": "projects/289186856710/locations/europe-west4-a/queuedResources/tpuswarm-v6e32-europe-8rwu-7bfcb694-head-6vb000sd-tpu-q"
+    },
+    {
+      "name": "projects/vision-mix/locations/europe-west4-a/nodes/rebecca-europe-west4-a-v6e8-machine-2-r0914-cd6a6f",
+      "acceleratorType": "v6e-8",
+      "state": "READY",
+      "runtimeVersion": "v2-alpha-tpuv6e",
+      "cidrBlock": "10.164.0.0/20",
+      "createTime": "2026-09-14T10:43:27.120902088Z",
+      "schedulingConfig": {
+        "spot": true
+      },
+      "networkEndpoints": [
+        {
+          "ipAddress": "10.164.0.64",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.158.123.254"
+          }
+        }
+      ],
+      "health": "HEALTHY",
+      "id": "4624836200517214641",
+      "networkConfig": {
+        "network": "projects/vision-mix/global/networks/default",
+        "subnetwork": "projects/vision-mix/regions/europe-west4/subnetworks/default",
+        "enableExternalIps": true
+      },
+      "serviceAccount": {
+        "email": "289186856710-compute@developer.gserviceaccount.com",
+        "scope": [
+          "https://www.googleapis.com/auth/devstorage.read_write",
+          "https://www.googleapis.com/auth/logging.write",
+          "https://www.googleapis.com/auth/service.management",
+          "https://www.googleapis.com/auth/servicecontrol",
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/pubsub"
+        ]
+      },
+      "apiVersion": "V2_ALPHA1",
+      "shieldedInstanceConfig": {},
+      "acceleratorConfig": {
+        "type": "V6E",
+        "topology": "2x4"
+      },
+      "queuedResource": "projects/289186856710/locations/europe-west4-a/queuedResources/rebecca-europe-west4-a-v6e8-machine-2-r0914-cd6a6f"
+    },
+    {
+      "name": "projects/vision-mix/locations/europe-west4-a/nodes/rebecca-jobman-gemma4-26b-gsm8k-base-eval-v6e8-west4-20260911-1",
+      "acceleratorType": "v6e-8",
+      "state": "PREEMPTED",
+      "healthDescription": "The TPU had a maintenance event at 2026-09-14T04:37:40.558731366Z",
+      "runtimeVersion": "v2-alpha-tpuv6e",
+      "cidrBlock": "10.164.0.0/20",
+      "createTime": "2026-09-12T16:04:03.425800271Z",
+      "schedulingConfig": {
+        "spot": true
+      },
+      "networkEndpoints": [
+        {
+          "ipAddress": "10.164.0.17",
+          "port": 8470,
+          "accessConfig": {
+            "externalIp": "34.7.52.60"
+          }
+        }
+      ],
+      "id": "5788561587430154170",
+      "networkConfig": {
+        "network": "projects/vision-mix/global/networks/default",
+        "subnetwork": "projects/vision-mix/regions/europe-west4/subnetworks/default",
+        "enableExternalIps": true
+      },
+      "serviceAccount": {
+        "email": "289186856710-compute@developer.gserviceaccount.com",
+        "scope": [
+          "https://www.googleapis.com/auth/devstorage.read_write",
+          "https://www.googleapis.com/auth/logging.write",
+          "https://www.googleapis.com/auth/service.management",
+          "https://www.googleapis.com/auth/servicecontrol",
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/pubsub"
+        ]
+      },
+      "apiVersion": "V2_ALPHA1",
+      "shieldedInstanceConfig": {},
+      "acceleratorConfig": {
+        "type": "V6E",
+        "topology": "2x4"
+      },
+      "queuedResource": "projects/289186856710/locations/europe-west4-a/queuedResources/rebecca-jobman-gemma4-26b-gsm8k-base-eval-v6e8-west4-20260911-1"
+    }
+  ]
+}

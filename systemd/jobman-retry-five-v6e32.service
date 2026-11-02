@@ -1,0 +1,15 @@
+[Unit]
+Description=Retry five authorized v6e-32 Spot requests in us-east5-b
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/queue-recovery-20260914
+Environment=PATH=/home/rebecca/.venvs/jobman-v4/bin:/snap/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/queue-recovery-20260914/retry_five.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_code-vfc_125653",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_code",
+ "attempt": 1,
+ "completed_at": 1792749720.831513,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.001355,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 865,
+  "completion_tokens": 2042,
+  "total_tokens": 2907,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1753
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 865
+ },
+ "id": "faa36ec5-d5db-49f5-8473-1158733a3716",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef solve() -> None:\n    tokens = sys.stdin.read().split()\n    idx = 0\n    answers = []\n\n    direction = {\n        'N': (0, 1),\n        'E': (1, 0),\n        'S': (0, -1),\n        'W': (-1, 0),\n    }\n\n    while idx < len(tokens):\n        n = int(tokens[idx])\n        idx += 1\n\n        if n == 0:\n            break\n\n        gems = set()\n        for _ in range(n):\n            x = int(tokens[idx])\n            y = int(tokens[idx + 1])\n            idx += 2\n            gems.add((x, y))\n\n        m = int(tokens[idx])\n        idx += 1\n\n        x, y = 10, 10\n\n        for _ in range(m):\n            d = tokens[idx]\n            length = int(tokens[idx + 1])\n            idx += 2\n\n            dx, dy = direction[d]\n\n            for _ in range(length):\n                x += dx\n                y += dy\n\n                if (x, y) in gems:\n                    gems.remove((x, y))\n\n        answers.append(\"Yes\" if not gems else \"No\")\n\n    sys.stdout.write(\"\\n\".join(answers))\n\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need solve. Need provide code likely explanation? User says return code. Need final with code. Need parse problem. Need be careful sample input has typo \"Five\"? Original sample weird: third dataset N=3 lines gems then M? In first sample given: \n3\n0 15\n5 10\n5 15\nFive\nW 10...\nLooks like typo \"Five\" maybe number 5? In Example it has 5. Need normal parse M integer. Use Python.\n\nWe need determine if robot collects all gems over path described by sequential axis-aligned segments starting (10,10), within grid. Gems on grid points. Robot collects on movement path including endpoints. Need if every listed gem lies on union of traversed segments. Coordinates integer endpoints because start integer and l integer direction. Gems at integer grid points. Path includes all points along segment continuous. A gem at integer coords collected iff it lies on any segment. N up to20, M30, coords0-20, easy.\n\nNeed parse multiple datasets until N=0. Directions lines: char and integer. Could read tokens. N first. Then N pairs. Then M. Then M*(dir, length). Need token parsing works if sample has \"Five\"? The official sample text in statement shows \"Five\" but Example shows 5. Wait user pasted sample input:\nSample Input\n...\n3\n0 15\n5 10\n5 15\nFive\nW 10\nS 10\nN 20\nE 10\nS 10\n0\n\nOutput...\nMaybe original problem intentionally uses digit? It says \"Five\" due OCR? Then Example input corrected. We need handle only valid input; no need \"Five\". But if judge maybe valid integer 5. Could robustly parse token \"Five\" as 5? Unneeded but maybe include? Could support word Five maybe dangerous. The judge won't.\n\nNeed understand robot collects during each command; path of a segment. If gem lies at any integer point along segment. Could simulate set of visited coordinates or check segment. Starting point? Robot descends to (10,10). Gems guaranteed other than center. Does it collect at starting location before commands? \"When robot finds jewels on movement path (including destination)\" initial maybe not path? All gems not center, so irrelevant. Could gem lie on path only at turns etc yes visited.\n\nNeed all gems. Use set remaining, for each command move step direction l one grid point at a time, remove positions encountered. Since l and bounds small. At end if all removed Yes else No. Simpler. Start at (10,10). For each command, for step in range(l): x+=dx etc; if current in gems set remove. Include destination each step. Does \"movement path\" includes all continuous points. All gem coords integer, endpoints and intermediate integer grid points. If moving from (10,10) N 2 includes (10,11),(10,12). Step sim covers. It may pass through non-integer? Coordinates all integer and movement length integer, gems integer. Fine.\n\nNeed decide output exact \"Yes\"/\"No\". Multiple datasets.\n\nPotential subtle: The direction \"N E S W\": y positive N, x positive E. Starting center (10,10). It says coordinates x,y, lower left (0,0), upper right (20,20). Good.\n\nN<=20, M<=30 length positive and guaranteed inside range.\n\nPotential multiple gems? none. All gems guaranteed not center. Could duplicate commands etc. If N gems but some maybe not in range? guaranteed within. Need collect all.\n\nCould optimize with set and while. Code:\n\nimport sys\ndef solve():\n tokens=sys.stdin.read().split()\n i=0; outs=[]\n while i<len(tokens):\n   n=int(tokens[i]); i+=1\n   if n==0: break\n   gems=set()\n   for _ in range(n):\n     x=int(tokens[i]); y=int(tokens[i+1]); i+=2\n     gems.add((x,y))\n   m=int(tokens[i]); i+=1\n   x=y=10\n   dirs={'N':(0,1),'E':(1,0),'S':(0,-1),'W':(-1,0)}\n   for _ in range(m):\n      d=tokens[i]; l=int(tokens[i+1]); i+=2\n      dx,dy=dirs[d]\n      for step in range(l):\n         x+=dx; y+=dy\n         if (x,y) in gems: gems.remove((x,y))\n   outs.append(\"Yes\" if not gems else \"No\")\n sys.stdout.write(\"\\n\".join(outs))\nif __name__==\"__main__\": solve()\n\nNeed handle possible token \"Five\" if sample? Could implement safe parse that maps word? But official input cannot contain. However user's pasted sample has \"Five\" maybe due typo. If code run on that exact input would crash. Could add robust parse function that recognizes \"Five\"/\"five\" as 5. But adding won't hurt if tokens valid. Also maybe token \"Five\" appears in problem statement due markup? It says \"Five\" not \"5\" in sample, but Example has 5. Could support. But then how parse? M=int(tokens[i]); if token \"Five\", map. Could define parse_int. Or preprocess tokens. Simpler: int_tok = ... We need parse N,M,l. N no words. We can robustly define:\n\ndef to_int(s):\n    if s.isdigit() or (s[0]=='-' and s[1:].isdigit()): return int(s)\n    mapping = {'Zero':0,... 'Five':5, ...}\n    return mapping[s.capitalize()?]\nBut direction tokens could include E etc. Only \"Five\". Need not.\n\nHowever if using sys.stdin tokens, \"Five\" before commands is M. Could handle:\ndef parse_int(tok):\n   try: return int(tok)\n   except ValueError:\n      words = {'one':1,...'twenty':20,'five':5...}\n      return words[tok.lower()]\nBut l could be words? no.\n\nShould we? It doesn't harm. But in final code, minimal accepted.\n\nLet's think if there are any tricky interpretations. \"when robot finds jewels on the movement path (including destination), collects all.\" Movement path for each instruction is straight segment. The robot starts at center. It executes commands. If same command path includes gem at start? Already at center only; gems not center. It collects at destinations. If path crosses a gem at a non-integer? Gems integer, path axis-aligned integer endpoints. All integer points along segment. Good.\n\nCould instead check if gem lies on any segment from current to next. Step simulation includes all integer coords. Coordinates range 0..20 and l up to maybe 20, so fine.\n\nNeed final answer likely code only. But perhaps they expect no explanation. We can include code block.\n\nLet's consider if N can be 0 only terminator. M >=1. Input can have blank lines. token parse robust.\n\nLet's test first dataset:\ngems (10,11),(11,12). start (10,10). N2: (10,11),(10,12). remove (10,11). E1: (11,12)? Wait start after N2 is (10,12); E1 => (11,12), remove. Yes.\n\nSecond: N2 to (10,12) removes (10,11). W1 => (9,12), not (11,12). No. good.\n\nThird: gems (0,15),(5,10),(5,15). commands W10: from (10,10) to (0,10), passes (5,10) remove. S10 -> (0,0), N20 -> (0,20), passes (0,15) remove. E10 -> (10,20). S10 -> (10,10). (5,15) not visited. No. good.\n\nPotential issue: if all gems collected early but command path leaves range? guaranteed not. Fine.\n\nNow final. Should code be Python 3. Use sys.\n\nNeed maybe use list of uncollected rather than set? set remove.\n\nLet's provide final code. ",
+ "latency_s": 12.3,
+ "time_to_first_token_s": 1.2
+}

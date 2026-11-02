@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_code-prime_rl_code_25195",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_code",
+ "attempt": 1,
+ "completed_at": 1792751020.5338652,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000329,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 334,
+  "completion_tokens": 464,
+  "total_tokens": 798,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 324
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 334
+ },
+ "id": "b7149db2-4424-455b-a865-2fcde4c613e2",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    t = data[0]\n    idx = 1\n    answers = []\n\n    for _ in range(t):\n        n = data[idx]\n        x = data[idx + 1]\n        idx += 2\n\n        candies = data[idx:idx + n]\n        idx += n\n\n        if max(candies) - min(candies) < x:\n            answers.append(\"YES\")\n        else:\n            answers.append(\"NO\")\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer with code likely explanation? Need solve. Need be careful condition: difference between highest and lowest < X. If diff < X happy YES else NO. Note sample first: diff 7, X6 -> NO. If diff equals X? statement less than X, so strictly less. Need code reading T. Input format sample has blank lines but split handles. Constraints. T up to 100, N up to 1e5 maybe sum unspecified; simple O(N). Python.\n\nNeed present code in triple backticks. Maybe concise. Need consider edge N=1 diff=0. X>=1 => 0<X yes always. Good.\n\nWe should maybe include main.\n\nPotential subtle: T first. Could input be lines? Use sys.stdin.buffer.read().split().\n\nPseudo:\nimport sys\ndata=list(map(int, sys.stdin.buffer.read().split()))\nt=data[0]; idx=1; out=[]\nfor _ in range(t):\n n=data[idx]; x=data[idx+1]; idx+=2\n arr=data[idx:idx+n]; idx+=n\n if max(arr)-min(arr) < x: out.append(\"YES\")\n else: out.append(\"NO\")\nsys.stdout.write(\"\\n\".join(out))\n\nNeed perhaps \"highest and lowest number ... difference less than X\". Yes.\n\nCould optimize avoid arr? Need min/max slice. n up to 1e5, fine. Sum maybe up to 1e7? Memory okay. Could parse. Use min max.\n\nFinal with code only perhaps. They requested code. Use triple. ",
+ "latency_s": 3.1,
+ "time_to_first_token_s": 1.0
+}

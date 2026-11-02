@@ -1,0 +1,20 @@
+{
+  "at": 1789701350.780086,
+  "state": "SFT_PREPARATION_PIPELINE_LOCAL_TESTS_PASSED",
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/prepare_and_setup.py",
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/prepare_and_setup.py --run-id EXISTING_SFT_CLAIM",
+  "required": "Existing exclusive compatible claim; approved trust, sealed current payload and existing adapters gates",
+  "phases": [
+    "prepare attempt",
+    "stage sealed payload",
+    "install payload",
+    "stage bootstrap inputs",
+    "dispatch bounded setup"
+  ],
+  "tests_passed": 3,
+  "tpu_smoke_passed": false,
+  "production_enabled": false,
+  "automatic_launch": false,
+  "timer_role": "Management wakeup, not a TPU launcher",
+  "next_after_setup": "Verify setup completion, then validate_and_dispatch.py --run-id EXISTING_SFT_CLAIM"
+}

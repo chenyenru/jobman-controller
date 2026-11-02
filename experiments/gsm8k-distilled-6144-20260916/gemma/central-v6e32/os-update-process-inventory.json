@@ -1,0 +1,117 @@
+[
+  {
+    "worker": 2,
+    "processes": [
+      {
+        "exe": "/usr/bin/dash",
+        "args": [
+          "/bin/sh",
+          "/usr/lib/apt/apt.systemd.daily",
+          "install"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/dash",
+        "args": [
+          "/bin/sh",
+          "/usr/lib/apt/apt.systemd.daily",
+          "lock_is_held",
+          "install"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/python3.10 (deleted)",
+        "args": [
+          "/usr/bin/python3",
+          "/usr/bin/unattended-upgrade"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/python3.10 (deleted)",
+        "args": [
+          "/usr/bin/python3",
+          "/usr/bin/unattended-upgrade"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/python3.10 (deleted)",
+        "args": [
+          "/usr/bin/python3",
+          "/usr/bin/unattended-upgrade"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/dash",
+        "args": [
+          "sh",
+          "-c",
+          "if [ -d /var/lib/update-notifier ]; then touch /var/lib/update-notifier/dpkg-run-stamp; fi; /usr/lib/update-notifier/update-motd-updates-available 2>/dev/null || true"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/dash",
+        "args": [
+          "/bin/sh",
+          "-e",
+          "/usr/lib/update-notifier/update-motd-updates-available"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/python3.10",
+        "args": [
+          "/usr/bin/python3",
+          "/usr/lib/update-notifier/apt-check",
+          "--human-readable"
+        ],
+        "uid": 0
+      }
+    ]
+  },
+  {
+    "worker": 5,
+    "processes": [
+      {
+        "exe": "/usr/bin/dash",
+        "args": [
+          "/bin/sh",
+          "/usr/lib/apt/apt.systemd.daily",
+          "install"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/dash",
+        "args": [
+          "/bin/sh",
+          "/usr/lib/apt/apt.systemd.daily",
+          "lock_is_held",
+          "install"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/python3.10 (deleted)",
+        "args": [
+          "/usr/bin/python3",
+          "/usr/bin/unattended-upgrade"
+        ],
+        "uid": 0
+      },
+      {
+        "exe": "/usr/bin/python3.10 (deleted)",
+        "args": [
+          "/usr/bin/python3",
+          "/usr/bin/unattended-upgrade"
+        ],
+        "uid": 0
+      }
+    ]
+  }
+]

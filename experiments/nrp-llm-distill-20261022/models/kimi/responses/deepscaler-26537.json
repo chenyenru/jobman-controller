@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-26537",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792690646.9484308,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 89,
+  "total_tokens": 455,
+  "completion_tokens": 366
+ },
+ "id": "chatcmpl-71523867-7dd8-969c-92e4-028947c2e5f7",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "55"
+ },
+ "content": " Let  \n- \\(A\\) be the event that a light bulb is from Factory A.  \n- \\(Q\\) be the event that a light bulb is qualified.\n\nWe are given:  \n\\[\nP(A)=70\\%=0.70\n\\]\n\\[\nP(Q\\mid A)=95\\%=0.95\n\\]\n\nThe probability of purchasing a qualified light bulb that is manufactured by Factory A is:\n\\[\nP(A \\cap Q)=P(A)\\times P(Q\\mid A)\n\\]\n\n\\[\nP(A \\cap Q)=0.70 \\times 0.95 = 0.665\n\\]\n\n\\[\n\\boxed{0.665}\n\\]",
+ "reasoning": " We need solve probability. Problem: market supply of light bulbs, Factory A products account 70%, B 30%. Pass rate for A = 95%, for B = 80%. Ask: probability of purchasing a qualified light bulb manufactured by Factory A. This is P(A and qualified) = P(A) * P(qualified|A) = 0.70 * 0.95 = 0.665 = 66.5%. Need step by step, final answer boxed.\n\nNeed ensure no misinterpretation: The probability of purchasing a qualified bulb that is manufactured by Factory A = joint probability of selecting an A bulb and it being qualified. Since A products are 70% of market, and of those 95% pass, yes 0.665.\n\nLet's produce concise step-by-step.\n\nWe can also use conditional probability: P(A|qualified) = P(A∩Q)/P(Q) would be different question. But question asks \"probability of purchasing a qualified light bulb manufactured by Factory A\" = P(A and pass). So 0.665.\n\nOutput final answer within \\boxed{}.",
+ "n_stream_chunks": 366,
+ "started_at": 1792690625.252331,
+ "latency_s": 21.7,
+ "time_to_first_token_s": 0.38
+}

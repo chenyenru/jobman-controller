@@ -1,0 +1,8 @@
+[Unit]
+Description=Fresh process/log observations for four requested Jobman experiments
+
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/controller/four-experiments-20260905/observe_workloads.py
+TimeoutStartSec=90
+

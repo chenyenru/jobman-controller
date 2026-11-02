@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-39078",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677598.7841113,
+ "manifest_sha256": "d284e3ab9f0d7a003eb9b51d2541cf9ea3d78b07b29fe9409b24c20e3b95bd79",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 150,
+  "total_tokens": 388,
+  "completion_tokens": 238,
+  "completion_tokens_details": {
+   "reasoning_tokens": 88
+  }
+ },
+ "id": "chatcmpl-f38b06c0-ce17-95d0-aeae-c8ba70a9013b",
+ "model": "Qwen/Qwen3.8-27B",
+ "system_fingerprint": "vllm-0.30.0-94b4d640",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199996",
+  "x-ratelimit-reset": "4"
+ },
+ "content": "\n\nWe compute each least common multiple:\n\n- \\(\\operatorname{lcm}[12,2] = 12\\)\n- \\(\\operatorname{lcm}[12,4] = 12\\)\n- \\(\\operatorname{lcm}[12,6] = 12\\)\n- \\(\\operatorname{lcm}[12,8] = 24\\)\n- \\(\\operatorname{lcm}[12,10] = 60\\)\n- \\(\\operatorname{lcm}[12,12] = 12\\)\n\nThe largest value among these is \\(60\\).\n\n\\[\n\\boxed{60}\n\\]",
+ "reasoning": "We need answer simple math. Need compute LCMs: lcm(12,2)=12, (12,4)=12, (12,6)=12, (12,8)=24, (12,10)=60, (12,12)=12. Largest 60. Need final boxed. User asks step by step. Provide concise.\n",
+ "n_stream_chunks": 121,
+ "started_at": 1792677596.1215274,
+ "latency_s": 2.66,
+ "time_to_first_token_s": 0.5
+}

@@ -1,0 +1,79 @@
+{
+ "experiment": "nrp-llm-distill-20261022",
+ "purpose": "Teacher trial: 1 reasoning trace per question from an NRP-hosted model on the same 200 prompts as the gpt-oss-120b (OpenRouter) and DeepSeek V4.1 Flash (DeepSeek API) pilots of 2026-10-07",
+ "model": {
+  "nrp_id": "gemma",
+  "catalog_status": "main",
+  "hf_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+  "hf_revision": "52f3f65bc7a02d555763bc923bd1d9094898219d",
+  "hf_revision_note": "HF main at 2026-10-22; NRP does not publish the revision it serves",
+  "provider": "NRP managed LLM service (ellm.nrp-nautilus.io), free; served weights as named in the NRP catalog"
+ },
+ "api": {
+  "base_url": "https://ellm.nrp-nautilus.io/v1",
+  "path": "/chat/completions",
+  "key_env": "NRP_API_KEY",
+  "reasoning_fields": [
+   "reasoning",
+   "reasoning_content"
+  ],
+  "retry_finish_reasons": [
+   "error",
+   "abort"
+  ]
+ },
+ "request": {
+  "model": "gemma",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "thinking": "server default: reasoning on (NRP card); not sent",
+ "sampling_source": "HF generation_config.json",
+ "serving_limits": {
+  "context": 262144,
+  "context_source": "probe: backend validation error for an oversized max_tokens",
+  "policy_concurrency": 8,
+  "workers": 1,
+  "rule": "max_tokens = min(131072, floor(context/3) rounded down to 1024) (api-access page: max_tokens about 1/4-1/3 of the context window, never the full context); workers = max(1, min(policy concurrency, floor(0.35*context / (max_tokens + 1024)))) so the reserved context of all in-flight requests stays within 35%.",
+  "rate_limit": "200,000 output tokens per minute per API token and model (HTTP 429 beyond; x-ratelimit-remaining / x-ratelimit-reset headers)."
+ },
+ "messages": "single user turn = prompt; no system message; zero-shot",
+ "samples_per_question": 1,
+ "comparison_with_pilots": {
+  "same_prompts_sha256": "7d884df6eb73db734a161cba11dc118445c4e5ef88e13597d00b540903e23624",
+  "same_grader_sha256": "e0970dbc1dc43b1949ea09f7ac3e33171bd2d30c2108ce4519fadac8ef45d4c3",
+  "pilots": [
+   "/home/rebecca/gptoss-120b-distill-20261007",
+   "/home/rebecca/deepseek-v41-flash-distill-20261007"
+  ],
+  "differs": [
+   "model and serving stack",
+   "max_tokens bounded by NRP fair use (pilots: 117,964 and 262,144)",
+   "each model's own recommended sampling"
+  ]
+ },
+ "prompts": {
+  "file": "prompts.jsonl",
+  "sha256": "7d884df6eb73db734a161cba11dc118445c4e5ef88e13597d00b540903e23624",
+  "n": 200,
+  "copied_from": "/home/rebecca/gptoss-120b-distill-20261007/prompts.jsonl (same build as the DeepSeek pilot)"
+ },
+ "grading": "grade.py from the pilots, unchanged: DeepScaleR RewardMathFn grader on the last \\boxed{} of the message content; Sim2Reason numeric within 5% relative error. Reasoning text is not graded.",
+ "caveats": [
+  "Sim2Reason prompts include 33 synthetic_test and 2 IPhO validation rows: fine for comparing models, but those traces must not be used for training."
+ ],
+ "code_sha256": {
+  "run.py": "385248ac7c805450821664cef000f9a4c071ede35d7b4957bb4dee9a873a4554",
+  "grade.py": "e0970dbc1dc43b1949ea09f7ac3e33171bd2d30c2108ce4519fadac8ef45d4c3",
+  "build_manifests.py": "78e4b3f675378d22b23e1c9d59f09168ad867c1a6f269972cfde6b242928e48d",
+  "probe.py": "87870cfc1a70f83e8430a551cbfb93e57a32762bbf9f34d5de53cc48c7a76f57",
+  "models.json": "ae88c53165e83db22de4209626cc2fbc0282eb50b64dc0d94c334a7f3a75a855"
+ }
+}

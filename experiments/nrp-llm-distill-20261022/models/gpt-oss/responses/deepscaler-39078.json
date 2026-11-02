@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-39078",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792678172.8310137,
+ "manifest_sha256": "b69191f4051d02729596e1b831c58416d6cd37b1b19e7920b8c9be8130d22b88",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gpt-oss",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 43008,
+  "seed": 0,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 167,
+  "total_tokens": 774,
+  "completion_tokens": 607,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "id": "chatcmpl-a7df0cdb-4222-9e7c-9260-c32b6cb1b7c9",
+ "model": "openai/gpt-oss-120b",
+ "system_fingerprint": "vllm-0.30.0-tp2-ep-91b56d86",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199996",
+  "x-ratelimit-reset": "32"
+ },
+ "content": "The least common multiples are  \n\n\\[\n\\begin{aligned}\n\\operatorname{lcm}(12,2) &= \\frac{12\\cdot2}{\\gcd(12,2)} = \\frac{24}{2}=12,\\\\[2pt]\n\\operatorname{lcm}(12,4) &= \\frac{12\\cdot4}{\\gcd(12,4)} = \\frac{48}{4}=12,\\\\[2pt]\n\\operatorname{lcm}(12,6) &= \\frac{12\\cdot6}{\\gcd(12,6)} = \\frac{72}{6}=12,\\\\[2pt]\n\\operatorname{lcm}(12,8) &= \\frac{12\\cdot8}{\\gcd(12,8)} = \\frac{96}{4}=24,\\\\[2pt]\n\\operatorname{lcm}(12,10) &= \\frac{12\\cdot10}{\\gcd(12,10)} = \\frac{120}{2}=60,\\\\[2pt]\n\\operatorname{lcm}(12,12) &= \\frac{12\\cdot12}{\\gcd(12,12)} = \\frac{144}{12}=12.\n\\end{aligned}\n\\]\n\nThe largest value among these is \\(60\\).\n\n\\[\n\\boxed{60}\n\\]",
+ "reasoning": "We need to find the largest LCM among pairs (12,2), (12,4), (12,6), (12,8), (12,10), (12,12). Let's compute LCM for each.\n\nLCM of two numbers a,b = a*b/gcd(a,b). For 12 and each:\n\n- LCM(12,2): GCD(12,2)=2, LCM=12*2/2=12.\n- LCM(12,4): GCD(12,4)=4, LCM=12*4/4=12.\n- LCM(12,6): GCD(12,6)=6, LCM=12*6/6=12.\n- LCM(12,8): GCD(12,8)=4, LCM=12*8/4=96/4? Wait compute: 12*8=96; /4=24.\n- LCM(12,10): GCD(12,10)=2, LCM=12*10/2=120/2? Actually 12*10 = 120, /2 = 60.\n- LCM(12,12): GCD(12,12)=12, LCM=12*12/12 =12.\n\nThus values: 12,12,12,24,60,12. Largest is 60.\n\nThus answer: \\boxed{60}.",
+ "n_stream_chunks": 599,
+ "started_at": 1792678167.9791012,
+ "latency_s": 4.85,
+ "time_to_first_token_s": 0.38
+}

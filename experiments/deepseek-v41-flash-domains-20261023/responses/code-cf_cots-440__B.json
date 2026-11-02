@@ -1,0 +1,45 @@
+{
+ "uid": "code-cf_cots-440/B",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "cf_cots",
+ "attempt": 1,
+ "completed_at": 1792751091.8804874,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.001083,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 370,
+  "completion_tokens": 1713,
+  "total_tokens": 2083,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1588
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 370
+ },
+ "id": "81e1f287-dc87-4c52-8257-fc145e6c5700",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef main() -> None:\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data:\n        return\n\n    n = data[0]\n    boxes = data[1:1 + n]\n\n    average = sum(boxes) // n\n\n    prefix_balance = 0\n    answer = 0\n\n    for i in range(n - 1):\n        prefix_balance += boxes[i] - average\n        answer += abs(prefix_balance)\n\n    print(answer)\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "reasoning": "We need answer final code and explanation? User asks reason then final within single code block. Need provide solution. Need solve problem.\n\nWe need identify algorithm. Classic distribute matches equally along line, adjacent moves. Given a_i, n up to 50000, values up to 1e9, total maybe 5e13, moves up to? Need 64-bit Python int.\n\nFind minimum moves to equalize with unit adjacent transfers. On line, minimum total moves equals sum over prefix |prefix imbalance|? Let's derive.\n\nLet avg = sum/n. Define b_i = a_i - avg. Need move surplus/deficit. Adjacent transfers across edge between i and i+1. Let x_i be net matches moved from i to i+1 (positive right). Balance at box i: initial b_i + incoming from left? Let's formulate. Let x_i across edge i (between i and i+1), positive flow right. For box i after: b_i + x_{i-1} - x_i = 0? Incoming from left x_{i-1} if positive to right enters i. Outgoing x_i. So x_i = b_i + x_{i-1}. With x_0=0. Thus x_i = prefix sum b_1..b_i. Cost sum |x_i|? Any transfer amount across edge, unit cost per match, so cost sum |x_i| over edges i=1..n-1. x_n must 0 due total. So answer sum abs(prefix imbalance excluding final). Or use original prefix sums: prefix a_i - i*avg.\n\nAlternatively known for \"matchboxes\" maybe from Codeforces? Problem maybe \"Little Elephant and Array\"? There's Codeforces 135? Actually known \"Petya and ... matches\" maybe answer sum abs(prefix sum - avg*i). We should implement.\n\nNeed carefully parse input. n up to 50000, input has second line n numbers but can use sys.stdin.buffer.read. Compute total. avg integer because total divisible. Then iterate. Need memory efficient. Could parse all. n small enough. Need compute sum and then prefix. Need array? We can read all tokens; calculate sum; need second pass. Data is in tokens, can store list. n 50k fine. Or if read all tokens, tokens list. Simplicity. But final code optimized.\n\nPotential issue n=1 output 0.\n\nLet's verify sample: a=[1,6,2,5,3,7], sum=24 avg=4. b=[-3,2,-2,1,-1,3]. prefix: -3,-1,-3,-2,-3,0. abs sum excluding final=3+1+3+2+3=12. Good.\n\nNeed answer final code. They ask reason step by step then provide code. But final code within single code block. Maybe include concise explanation and then code. However final answer should be code only? User says \"Put your final solution within a single code block\". We can include explanation? They might expect final answer code only. The instruction: \"Please reason step by step about your solution approach, then provide a complete implementation ... Put your final solution within a single code block.\" Usually final can include explanation but code block only. Desired answer likely code only. We need be safe: Provide brief explanation and code? \"within a single code block\" means final code in codeblock. The grading may extract? In these tasks, final answer should be just code block. We can provide code only to avoid extra.\n\nLet's ensure implementation reads from stdin with input or sys.stdin. They said use input()/print, but sys.stdin okay? They explicitly says read input from standard input (input()), write to stdout (print()). In code can use sys.stdin.buffer.read. Should be accepted. But maybe they insist? Use sys.stdin.buffer.read for speed. Python 3.\n\nCode:\nimport sys\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data: return\n    n = data[0]\n    a = data[1:1+n]\n    total = sum(a)\n    avg = total // n\n    pref=0\n    ans=0\n    # for i from 0 to n-2\n    for i, x in enumerate(a[:-1]):\n        pref += x - avg\n        if pref < 0: ans -= pref\n        else: ans += pref\n    print(ans)\nif __name__==\"__main__\": main()\n\nCould optimize memory: Need total then average then second pass. Since data already all tokens, a slice duplicates memory but small. Use data list. Or compute total while parsing. n=50000 only. Values up to 1e9. Fine.\n\nBut wait: if using data includes n, can compute total from data[1:n+1]. Then iterate same. No need slice:\nvals = data[1:n+1]\n...\nMaybe.\n\nPotential huge answer max: n=50000, values <=1e9, total <=5e13, avg <=1e9. Prefix imbalance up to i*1e9? Actually differences can accumulate up to n*1e9 =5e13 per edge, sum up to n^2*1e9/2 ~1.25e18? Let's compute worst if all matches in first box? n=50000, a1=1e9, others 0? total must divisible n. Could have a1 maybe 5e13? But each ai <=1e9, total max 5e13, n=50000. If all at one end, total matches <=? all boxes max 1e9, to create large deficits need some boxes zero and others max. Max total abs prefix maybe n * total? Let's bound: avg up to 1e9. Prefix imbalance sum across edges. Worst a1=1e9 etc. Since a_i up to 1e9 and avg maybe lower. Max prefix sum absolute perhaps n*1e9 =5e13, sum over n ~2.5e18 (actually n*(n*1e9)/2=1.25e18), fits signed 64? 1.25e18 <9e18. Python safe. If values all nonnegative, max b_i <1e9. Sum over edges worst arrangement all max in first half? n^2*1e9 ~2.5e18? Let's exact n=50000, n^2=2.5e9 *1e9=2.5e18. /2=1.25e18. Fits. Good.\n\nNeed consider average may be fractional? Guaranteed divisible.\n\nNeed maybe alternate formula. Good.\n\nLet's think if cost sum abs(prefix sum) always minimum. Suppose matches can be moved in parallel? Moves counted one match one edge per move. Total movement equals earth mover distance between distribution and uniform; on line, optimal transport cost sum abs(prefix difference). Yes.\n\nLet's produce final code. But they requested \"Please reason step by step about your solution approach, then provide a complete implementation...\" Maybe include a short explanation before code? The final answer must have code block. In contest answer, only code.\n\nLet's decide final: concise explanation plus code? The meta says \"Put your final solution within a single code block\". Could have code block only. I'll output code only.\n\nNeed ensure no debug prints. Code reads input. Use print.\n\nPotential issue if n line can be empty? Not.\n\nLet's final. ",
+ "latency_s": 9.7,
+ "time_to_first_token_s": 0.7
+}

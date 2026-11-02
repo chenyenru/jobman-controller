@@ -1,0 +1,9 @@
+include: cv_bench_qwen3_thinking_zs.yaml
+
+task: "cv_bench_qwen3_thinking_zs_direct_number"
+doc_to_text: !function utils.cv_bench_doc_to_text_direct_number
+process_results: !function utils.cv_bench_process_results_direct_number
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "Please answer with the option value from the options above."

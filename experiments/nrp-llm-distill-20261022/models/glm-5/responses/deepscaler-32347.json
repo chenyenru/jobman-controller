@@ -1,0 +1,41 @@
+{
+ "uid": "deepscaler-32347",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792688201.5951161,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "gateway_timeout",
+ "stop_reason": null,
+ "usage": null,
+ "id": "chatcmpl-72724625-f487-94e1-9791-ffaf48c5c92f",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "20"
+ },
+ "stream_error": "ChunkedEncodingError: (\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))",
+ "content": "## Setting Up the Problem\n\nLet me denote the digits:\n- 数字花园 = 1000·数 + 100·字 + 10·花 + 园\n- 探秘 = 10·探 + 秘\n- 花园 = 10·花 + 园\n\n**Equation 2:** Since 1 + 2 + ... + 10 = 55:\n$$探秘 + 55 = 花园$$\n\n**Equation 1:**\n$$数字花园 + 探秘 = 2015$$\n\n## Analyzing Equation 1\n\nSince 数字花园 is a 4-digit number and 探秘 is a 2-digit number:\n$$1000 \\le 数字花园 \\le 2015 - 10 = 2005$$\n\nSo **数 = 1** (if 数 = 2, we'd need 字 = 0 and the rest to sum to only 15, but 花 ≥ 1 and 探 ≥ 1 force the last two terms to exceed 15 — impossible).\n\nWith 数 = 1:\n$$1000 + 100·字 + (花园) + (探秘) = 2015 \\implies 100·字 + 花园 + 探秘 = 1015$$\n\nSince 花园 + 探秘 ≤ 99 + 99 = 198, we need 100·字 ≥ 817, so **字 = 9** (字 = 8 would require 花园 + 探秘 = 215 > 198, impossible).\n\nTherefore:\n$$花园 + 探秘 = 1015 - 900 = 115$$\n\n## Solving the System\n\nFrom Equation 2: 花园 = 探秘 + 55\n\nSubstituting into 花园 + 探秘 = 115:\n$$(探秘 + 55) + 探秘 = 115 \\implies 2·探秘 = 60 \\implies 探秘 = 30$$\n\nSo:\n- 探 = 3, 秘 = 0\n- 花园 = 30 + 55 = 85, so 花 = 8, 园 = 5\n\n## Verification\n\nAll digits: 数=1, 字=9, 花=8, 园=5, 探=3, 秘=0 — all distinct. ✓\n\n**Equation 1:** ",
+ "reasoning": "We have a cryptarithm with Chinese characters. Let me parse:\n\n\"数字花园\" is a 4-digit number with digits: 数, 字, 花, 园\n\"探秘\" is a 2-digit number with digits: 探, 秘\n\nEquations:\n1) 数字花园 + 探秘 = 2015\n2) 探秘 + 1 + 2 + 3 + ... + 10 = 花园\n\nWait, equation 2: 探秘 + (1+2+...+10) = 花园, where 花园 is a 2-digit number (digits 花 and 园).\n\n1+2+...+10 = 55.\n\nSo 探秘 + 55 = 花园.\n\nLet 探秘 = 10*探 + 秘, 花园 = 10*花 + 园.\n\nEquation 1: 1000*数 + 100*字 + 10*花 + 园 + 10*探 + 秘 = 2015.\n\nSince 数字花园 is a 4-digit number equal to 2015 minus a 2-digit number... Actually 2015 - 探秘 = 数字花园. Since 探秘 is at least 10 (2-digit), 数字花园 ≤ 2005. Also 数字花园 ≥ 1000, so 探秘 ≤ 1015. But 探秘 is 2-digit, so 探秘 ≤ 99... wait, but then 数字花园 ≥ 2015 - 99 = 1916.\n\nHmm, but 数 can't equal... all characters represent different digits. 数 ≠ 字 ≠ 花 ≠ 园 ≠ 探 ≠ 秘 (all distinct).\n\nFrom equation 2: 花园 = 探秘 + 55.\n\nLet me denote 探秘 = 10a + b where a = 探, b = 秘. 花园 = 10c + d where c = 花, d = 园.\n\n10c + d = 10a + b + 55.\n\nSince 10a + b + 55, with a ≥ 1: minimum 10 + 55 = 65, maximum 99 + 55 = 154. But 花园 must be 2-digit (since 数字花园 is 4-digit, 花 could be... hmm, actually is 花园 necessarily 2-digit? In the equation 探秘 + 55 = 花园, the result must be a 2-digit number for the notation to make sense, so 花园 ≤ 99, thus 探秘 ≤ 44, so a = 探 ∈ {1,2,3,4}.\n\nAlso, 花园 ≥ 55 + 10 = 65... let's think: if there's a carry, then d = b + 5 - 10, c = a + 5 + 1 = a + 6. If no carry: d = b + 5, c = a + 5.\n\nCase 1: No carry. Then c = a + 5, d = b + 5. So a ∈ {1,2,3,4} (c ≤ 9), b ∈ {0,1,2,3,4} (d ≤ 9). But b + 5 = d and a + 5 = c; need all distinct digits: a, b, c, d distinct. c = a+5, d = b+5. If a = b then c = d, but a ≠ b required. Hmm, need a ≠ b, and also a ≠ d, b ≠ c, c ≠ d.\n\nCase 2: Carry. Then d = b + 5 - 10 = b - 5, c = a + 6. So b ≥ 5, a ≤ 3. d = b - 5.\n\nNow equation 1: 数字花园 + 探秘 = 2015.\n\n数字花园 = 1000*数 + 100*字 + 10c + d.\n\n1000*数 + 100*字 + 10c + d + 10a + b = 2015.\n\nSince 数字花园 ≥ 1000 and 探秘 ≥ 10, we have 数字花园 ≤ 2005, so 数 ∈ {1, 2}. If 数 = 2, then 数字花园 = 2000 + 100*字 + 10c + d, and 2000 + ... + 探秘 = 2015 means 100*字 + 10c + d + 10a + b = 15, impossible since 100*字 ≥ 0 but 字... if 字 = 0, then 10c + d + 10a + b = 15. But c ≥ 1 (花 is leading digit of 2-digit number... wait 花园 is 2-digit so c ≥ 1). Then 10c ≥ 10, 10a ≥ 10, so sum ≥ 20 > 15. Contradiction. So 数 = 1.\n\nThen 数字花园 = 1000 + 100*字 + 10c + d, and 1000 + 100*字 + 10c + d + 10a + b = 2015, so 100*字 + 10c + d + 10a + b = 1015.\n\nSince 10c + d + 10a + b ≤ 99 + 99 = 198 (actually c ≤ 9, etc.), we need 100*字 ≥ 1015 - 198 = 817, so 字 ∈ {9, 8}. If 字 = 9: 100*字 = 900, then 10c + d + 10a + b = 115. If 字 = 8: 800, then 10c + d + 10a + b = 215, but max is 99 + 99 = 198 < 215. Contradiction. So 字 = 9.\n\nSo 10c + d + 10a + b = 115, i.e., 花园 + 探秘 = 115.\n\nBut also 花园 = 探秘 + 55, so 2*探秘 + 55 = 115, 2*探秘 = 60, 探秘 = 30. So a = 3, b = 0. Then 花园 = 30 + 55 = 85, so c = 8, d = 5.\n\nCheck distinct digits: 数=1, 字=9, 花=8, 园=5, 探=3, 秘=0. All distinct: 1, 9, 8, 5, 3, 0. Yes all different.\n\nCheck equation 1: 1985 + 30 = 2015. ✓\nCheck equation 2: 30 + 1+2+...+10 = 30 + 55 = 85 = 花园. ✓\n\nSo 数字花园 = 1985.\n\nWait, but I should double check the possibility that 探秘 could make 花园 three digits... In cryptarithm conventions, 花园 is written as a 2-character number so it should be 2-digit, 花 ≠ 0. Similarly 探 ≠ 0, 数 ≠ 0. Our solution satisfies all.\n\nAlso check that there might be other solutions with carry cases etc. We derived uniquely: 数 = 1, 字 = 9, and 花园 + 探秘 = 115 with 花园 - 探秘 = 55, giving unique solution. Great.\n\nSo answer: 1985.",
+ "n_stream_chunks": 1827,
+ "started_at": 1792687000.3417194,
+ "latency_s": 1201.25,
+ "time_to_first_token_s": 7.78
+}

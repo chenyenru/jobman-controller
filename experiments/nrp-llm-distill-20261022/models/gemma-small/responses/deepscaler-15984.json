@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-15984",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673195.5011296,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 114,
+  "total_tokens": 1644,
+  "completion_tokens": 1530
+ },
+ "id": "chatcmpl-876aa7e7-1244-9b81-b7ba-4c5928fa5fd3",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-962d768c",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "48"
+ },
+ "content": "To determine the maximum constant $k$ for the inequality $a^2(b+c) + b^2(c+a) + c^2(a+b) \\ge kabc$, we start by using the properties of a right triangle with side lengths $a, b, c$ where $a \\le b < c$.\nSince $c$ is the hypotenuse, we have $c^2 = a^2 + b^2$.\nThe left-hand side (LHS) of the inequality is:\n$L = a^2b + a^2c + b^2c + b^2a + c^2a + c^2b$\nSubstitute $c^2 = a^2 + b^2$:\n$L = a^2b + a^2c + b^2c + b^2a + (a^2+b^2)a + (a^2+b^2)b$\n$L = a^2b + a^2c + b^2c + b^2a + a^3 + ab^2 + a^2b + b^3$\n$L = a^3 + b^3 + a^2c + b^2c + 2a^2b + 2ab^2$\n$L = (a+b)(a^2 - ab + b^2) + c(a^2+b^2) + 2ab(a+b)$\nSince $a^2+b^2 = c^2$, we can also write $L$ by grouping terms differently.\n$L = a^2(b+c) + b^2(c+a) + c^2(a+b) = a^2b + a^2c + b^2c + b^2a + c^2a + c^2b$\n$L = ab(a+b) + c(a^2+b^2) + a^2c + b^2c$\n$L = ab(a+b) + c(c^2) + c(a^2+b^2) = ab(a+b) + c^3 + c^3 = 2c^3 + ab(a+b)$\n\nWe want to find $k$ such that $2c^3 + ab(a+b) \\ge kabc$.\nDividing by $abc$, we get: $\\frac{2c^2}{ab} + \\frac{a+b}{c} \\ge k$.\nSince $c^2 = a^2+b^2$, we have $\\frac{2(a^2+b^2)}{ab} + \\frac{a+b}{\\sqrt{a^2+b^2}} \\ge k$.\nLet $x = \\frac{a}{b}$. Since $a \\le b$, we have $0 < x \\le 1$.\nThe expression becomes $f(x) = \\frac{2(x^2+1)}{x} + \\frac{x+1}{\\sqrt{x^2+1}}$.\nWe want to find the minimum value of $f(x)$ for $x \\in (0, 1]$.\n$f(x) = 2x + \\frac{2}{x} + \\frac{x+1}{\\sqrt{x^2+1}}$.\nAs $x \\to 0^+$, $f(x) \\to \\infty$.\nAt $x = 1$ (the isosceles right triangle case where $a=b$):\n$f(1) = \\frac{2(1+1)}{1} + \\frac{1+1}{\\sqrt{1+1}} = 4 + \\frac{2}{\\sqrt{2}} = 4 + \\sqrt{2}$.\nTo check for a minimum in $(0, 1)$, we look at $f'(x) = 2 - \\frac{2}{x^2} + \\frac{\\sqrt{x^2+1} - (x+1)\\frac{x}{\\sqrt{x^2+1}}}{x^2+1} = 2 - \\frac{2}{x^2} + \\frac{x^2+1 - x^2 - x}{(x^2+1)^{3/2}} = 2 - \\frac{2}{x^2} + \\frac{1-x}{(x^2+1)^{3/2}}$.\nFor $x \\in (0, 1)$, $\\frac{1-x}{(x^2+1)^{3/2}} > 0$ and $2 - \\frac{2}{x^2}$ is negative for $x < 1$.\nAt $x=1$, $f'(1) = 2 - 2 + 0 = 0$.\nFor $x$ slightly less than 1, say $x=1-\\epsilon$, $f'(x) \\approx 2 - 2(1-2\\epsilon) + \\dots > 0$.\nWait, if $f'(x) > 0$ near $x=1$, the minimum would be at the left. However, $f(x) \\to \\infty$ as $x \\to 0$.\nLet's re-evaluate $f(x) = 2x + \\frac{2}{x} + \\frac{x+1}{\\sqrt{x^2+1}}$.\n$f'(x) = 2 - \\frac{2}{x^2} + \\frac{1-x}{(x^2+1)^{3/2}}$.\nIf $x < 1$, then $1-x > 0$. $f'(x) = 0 \\implies \\frac{2}{x^2} - 2 = \\frac{1-x}{(x^2+1)^{3/2}}$.\nSince the RHS is positive for $x < 1$, we must have $\\frac{2}{x^2} - 2 > 0$, which means $x < 1$.\nTesting $x \\approx 0.8$: $f'(0.8) = 2 - 3.125 + \\frac{0.2}{(1.64)^{3/2}} = -1.125 + \\frac{0.2}{2.1} < 0$.\nTesting $x \\approx 0.9$: $f'(0.9) = 2 - 2.469 + \\frac{0.1}{(1.81)^{3/2}} = -0.469 + 0.13 < 0$.\nSince $f'(x) < 0$ for $x$ close to 1, the minimum occurs at $x=1$.\nThe value at $x=1$ is $f(1) = 4 + \\sqrt{2}$.\n\n$\\boxed{4+\\sqrt{2}}$ when $a=b$ (isosceles right triangle).",
+ "reasoning": "",
+ "n_stream_chunks": 1506,
+ "started_at": 1792673172.3954422,
+ "latency_s": 23.11,
+ "time_to_first_token_s": 0.45
+}

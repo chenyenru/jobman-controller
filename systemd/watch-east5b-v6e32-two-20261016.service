@@ -1,0 +1,15 @@
+[Unit]
+Description=Enroll two us-east5-b v6e-32 requests (us-east5-b-v6e32-two-20261016) once a suspended v6e request is deleted; runs once
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/queue-recovery-20260914
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/queue-recovery-20260914/watch_then_enroll_east5b_v6e32_two_20261016.py
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/home/rebecca/queue-recovery-20260914/watch-east5b-v6e32-two-20261016.log
+StandardError=append:/home/rebecca/queue-recovery-20260914/watch-east5b-v6e32-two-20261016.log
+
+[Install]
+WantedBy=default.target

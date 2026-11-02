@@ -1,0 +1,77 @@
+{
+ "created_at": "2026-10-04T06:42Z",
+ "reason": "User 2026-10-04: save the fp32 GRPO rollout cache and audit files before cleaning zhuangl-v5p-64",
+ "contents": "per-host intermediate-cache (rollout tokens, raw sampler logprobs, prepared batches with old/reference logprobs and advantages) + worker-N.audit (worker 0: completions.jsonl, rewards.jsonl, resolved configs, provenance)",
+ "region": "us-central1 (same-region, no egress)",
+ "archives": [
+  {
+   "worker": 0,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-0.tar",
+   "bytes": 6881556480,
+   "sha256": "fb07629785a8ccda479cc869f4bf685a9aa57685fba75bdf012c4754541fee07",
+   "gcs_size": 6881556480,
+   "generation": "1791096089860976"
+  },
+  {
+   "worker": 1,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-1.tar",
+   "bytes": 6879549440,
+   "sha256": "fe9ab41f7e1c8906e5d05b2648798022a3902556e9db99d159a2e2d45eca4f23",
+   "gcs_size": 6879549440,
+   "generation": "1791096089720158"
+  },
+  {
+   "worker": 2,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-2.tar",
+   "bytes": 6879549440,
+   "sha256": "9f4b96397e19a13ab717aad8c48b4dfe156f199fefb5f87ad3461964a4ddbccf",
+   "gcs_size": 6879549440,
+   "generation": "1791096089251089"
+  },
+  {
+   "worker": 3,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-3.tar",
+   "bytes": 6879549440,
+   "sha256": "d6cafef165b0b297b7c78498b8dc1a1bb60b2a53d5b7320b4b742832c3f82926",
+   "gcs_size": 6879549440,
+   "generation": "1791096126834448"
+  },
+  {
+   "worker": 4,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-4.tar",
+   "bytes": 6879549440,
+   "sha256": "2b807758dcbb3d24a75e1925d8859c9c3de16056d66a14670bba8a1960aa8889",
+   "gcs_size": 6879549440,
+   "generation": "1791096090324570"
+  },
+  {
+   "worker": 5,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-5.tar",
+   "bytes": 6879549440,
+   "sha256": "6597dbb7216d996b255071027a23f49448fa24158c51a2135fec011a30f1d0e9",
+   "gcs_size": 6879549440,
+   "generation": "1791096088993703"
+  },
+  {
+   "worker": 6,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-6.tar",
+   "bytes": 6879549440,
+   "sha256": "30a38b3cfa70bcd19fb6248087748c2eaced2330a8bb8d22d486dfbf21a04ace",
+   "gcs_size": 6879549440,
+   "generation": "1791096089103970"
+  },
+  {
+   "worker": 7,
+   "uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/node-archive-20261004/worker-7.tar",
+   "bytes": 6879549440,
+   "sha256": "00fbc02b8c23f29e114a0099f48b73d46878282039a4c138d2f4deeaa9ac4cfd",
+   "gcs_size": 6879549440,
+   "generation": "1791096090494614"
+  }
+ ],
+ "superseded": {
+  "at": "2026-10-04T08:15Z",
+  "by": "node-archive-20261004-zst.json",
+  "note": "Plain tars deleted after the deduped zstd archive was verified (sizes vs bucket; workers 0 and 5 fully decompressed: file count and bytes match disk)."
+ }
+}

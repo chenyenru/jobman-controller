@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh assigned TPU availability every two minutes
+[Timer]
+OnBootSec=30
+OnUnitInactiveSec=120
+Persistent=true
+[Install]
+WantedBy=timers.target

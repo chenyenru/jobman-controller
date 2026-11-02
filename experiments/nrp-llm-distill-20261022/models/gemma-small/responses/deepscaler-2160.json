@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-2160",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792670429.1060214,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 105,
+  "total_tokens": 1150,
+  "completion_tokens": 1045
+ },
+ "id": "chatcmpl-5bf7d56c-bcd0-9b1b-8f7f-d8d15d2348b7",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-962d768c",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "58"
+ },
+ "content": "To find the length of $AB$, let's define the segments and points on the line.\n\nLet the positions of $A, B, C, D$ on the line be $x_A, x_B, x_C, x_D$.\nSince they are in that order, let $x_B = 0$ and $x_C = 12$ (since $BC = 12$).\nLet $AB = x$. Since $AB = CD$, $x_D = x_C + 12 + x = 12 + x$ is incorrect because $A$ is to the left of $B$.\nLet $x_B = 0$. Then $x_C = 12$. Since $AB = x$, $x_A = -x$.\nSince $CD = x$, $x_D = 12 + x$.\nSo the coordinates are $A(-x), B(0), C(12), D(12+x)$.\n\nNext, we look at $\\triangle BEC$.\n$BE = 10$ and $CE = 10$. $BC = 12$.\nThe perimeter of $\\triangle BEC = BE + CE + BC = 10 + 10 + 12 = 32$.\n\nWe are given that the perimeter of $\\triangle AED$ is twice the perimeter of $\\triangle BEC$.\nPerimeter$(\\triangle AED) = 2 \\times 32 = 64$.\nThe sides of $\\triangle AED$ are $AE, ED,$ and $AD$.\n$AD = x_D - x_A = (12 + x) - (-x) = 12 + 2x$.\n\nTo find $AE$ and $ED$, we use the coordinates of $E(x_E, y_E)$.\nFrom $BE = 10$ and $B(0,0)$ (relative to $B$ as origin), $x_E^2 + y_E^2 = 10^2 = 100$.\nFrom $CE = 10$ and $C(12,0)$, $(x_E - 12)^2 + y_E^2 = 100$.\nSubtracting the equations: $x_E^2 - (x_E - 12)^2 = 0 \\implies x_E^2 - (x_E^2 - 24x_E + 144) = 0 \\implies 24x_E = 144 \\implies x_E = 6$.\nSubstituting $x_E = 6$ into $x_E^2 + y_E^2 = 100$: $36 + y_E^2 = 100 \\implies y_E^2 = 64 \\implies y_E = 8$ (since $E$ is not on the line).\nSo $E = (6, 8)$ relative to $B$ as $(0,0)$.\nRelative to the original line, $E = (6, 8)$ because $x_B=0$ and $x_C=12$.\nThe coordinates are $A(-x, 0)$, $E(6, 8)$, $D(12+x, 0)$.\n\nCalculate $AE$ and $ED$:\n$AE = \\sqrt{(6 - (-x))^2 + (8 - 0)^2} = \\sqrt{(6+x)^2 + 64}$\n$ED = \\sqrt{(12+x - 6)^2 + (0 - 8)^2} = \\sqrt{(6+x)^2 + 64}$\nSince $AE = ED$, the perimeter of $\\triangle AED$ is:\n$P = AE + ED + AD = 2\\sqrt{(6+x)^2 + 64} + (12 + 2x) = 64$.\n\nDivide by 2:\n$\\sqrt{(x+6)^2 + 64} + (x+6) = 32$\nLet $u = x+6$:\n$\\sqrt{u^2 + 64} = 32 - u$\nSquare both sides:\n$u^2 + 64 = (32 - u)^2$\n$u^2 + 64 = 1024 - 64u + u^2$\n$64u = 960$\n$u = \\frac{960}{64} = 15$\nSince $u = x+6$, we have:\n$x + 6 = 15 \\implies x = 9$.\n\nThus, $AB = 9$.\n\n\\boxed{9}",
+ "reasoning": "",
+ "n_stream_chunks": 1046,
+ "started_at": 1792670401.9981797,
+ "latency_s": 27.11,
+ "time_to_first_token_s": 1.22
+}

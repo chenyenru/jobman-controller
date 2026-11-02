@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-35585",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792689354.504321,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 93,
+  "total_tokens": 484,
+  "completion_tokens": 391,
+  "completion_tokens_details": {
+   "reasoning_tokens": 134
+  }
+ },
+ "id": "chatcmpl-97c06b42-334d-9eaa-847d-72f6bbd63fd1",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "37"
+ },
+ "content": "## Setting Up the Problem\n\n**Triangle ABC (sides 5, 12, 13):**\n\nCheck if it's a right triangle: $5^2 + 12^2 = 25 + 144 = 169 = 13^2$ ✓\n\nSince this is a right triangle with legs 5 and 12, its area is:\n$$\\text{Area}_{ABC} = \\frac{1}{2} \\cdot 5 \\cdot 12 = 30$$\n\n**Triangle DEF (sides 8, 15, 17):**\n\nCheck if it's a right triangle: $8^2 + 15^2 = 64 + 225 = 289 = 17^2$ ✓\n\nSince this is a right triangle with legs 8 and 15, its area is:\n$$\\text{Area}_{DEF} = \\frac{1}{2} \\cdot 8 \\cdot 15 = 60$$\n\n## Computing the Ratio\n\n$$\\frac{\\text{Area}_{ABC}}{\\text{Area}_{DEF}} = \\frac{30}{60} = \\frac{1}{2}$$\n\nThe answer is $\\boxed{\\dfrac{1}{2}}$",
+ "reasoning": "We have triangle ABC with sides 5, 12, 13 — this is a right triangle (5² + 12² = 25 + 144 = 169 = 13²).\n\nArea of ABC = (1/2)(5)(12) = 30.\n\nTriangle DEF has sides 8, 15, 17 — also a right triangle (8² + 15² = 64 + 225 = 289 = 17²).\n\nArea of DEF = (1/2)(8)(15) = 60.\n\nRatio of area of ABC to area of DEF = 30/60 = 1/2.",
+ "n_stream_chunks": 359,
+ "started_at": 1792689203.7649093,
+ "latency_s": 150.74,
+ "time_to_first_token_s": 0.85
+}

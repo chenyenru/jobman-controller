@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-36127",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792680656.2223756,
+ "manifest_sha256": "08e1b7b835cd4ff4a57682a34cf02e531f9cd9728c81a3a064c54cf27b8ad529",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 150,
+  "total_tokens": 430,
+  "completion_tokens": 280,
+  "completion_tokens_details": {
+   "reasoning_tokens": 140
+  }
+ },
+ "id": "chatcmpl-2c0da019-3632-927f-b401-fa2b89b80420",
+ "model": "Qwen/Qwen3.8-Flash-Next-FP8",
+ "system_fingerprint": "vllm-0.30.0-tp4-ep-193e1c38",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "10"
+ },
+ "content": "\n\nThe volume of the frustum is the difference between the volume of the original pyramid and the smaller pyramid.\n\nOriginal pyramid:\n\n\\[\nV=\\frac{1}{3}(12^2)(8)=\\frac{1}{3}(144)(8)=384\n\\]\n\nSmaller pyramid:\n\n\\[\nV=\\frac{1}{3}(6^2)(4)=\\frac{1}{3}(36)(4)=48\n\\]\n\nSo the frustum volume is\n\n\\[\n384-48=336\n\\]\n\n\\[\n\\boxed{336}\n\\]",
+ "reasoning": "We need answer math problem. Need solve step by step. Simple: volume frustum = volume original pyramid - volume smaller pyramid. Original square pyramid base edge 12 altitude 8. Volume = 1/3 * base area * height = 1/3 *144*8=384 cm^3. Smaller: base edge 6 alt 4. Volume=1/3*36*4=48 cm^3. Frustum=336. Need output boxed. Check if any trick? Similar pyramid scaling 1/2 linear => volume 1/8 of original 48 yes. final. Need maybe explain.\n",
+ "n_stream_chunks": 278,
+ "started_at": 1792680649.8485532,
+ "latency_s": 6.37,
+ "time_to_first_token_s": 0.54
+}

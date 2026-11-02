@@ -1,0 +1,8 @@
+{
+  "at": 1789740920.1384072,
+  "resource_id": "gemma4-cot6144-test-east5-v6e8-20260918:0",
+  "tpu_name": "rebecca-us-east5-v6e-8-machine-15",
+  "training_started": false,
+  "state": "CAPACITY_REQUEST_FAILED",
+  "error": "ERROR: (gcloud.compute.tpus.queued-resources.create) HttpError accessing <https://tpu.googleapis.com/v2/projects/vision-mix/locations/us-east5-b/queuedResources?alt=json&queuedResourceId=rebecca-us-east5-v6e-8-machine-15>: response: <{'vary': 'Origin, X-Origin, Referer', 'content-type': 'application/json; charset=UTF-8', 'content-encoding': 'gzip', 'date': 'Fri, 18 Sep 2026 14:17:39 GMT', 'server': 'ESF', 'x-xss-protection': '0', 'x-frame-options': 'SAMEORIGIN', 'x-content-type-options': 'nosniff', 'transfer-encoding': 'chunked', 'status': 429}>, content <{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota limit 'QueuedResourcePerProjectPerZone' has been exceeded. Limit: 40 in zone us-east5-b.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"subject\": \"project:289186856710\",\n            \"description\": \"Quota 'QueuedResourcePerProjectPerZone' exhausted. Limit 40 in zone us-east5-b\"\n          }\n        ]\n      }\n    ]\n  }\n}\n>\nThis may be due to network connectivity issues. Please check your network settings, and the status of the service you are trying to reach."
+}

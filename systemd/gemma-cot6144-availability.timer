@@ -1,0 +1,8 @@
+[Unit]
+Description=Bounded Gemma synthetic-CoT capacity verification
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=5min
+Unit=gemma-cot6144-availability.service
+[Install]
+WantedBy=timers.target

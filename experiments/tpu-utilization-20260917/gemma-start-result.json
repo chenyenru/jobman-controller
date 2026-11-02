@@ -1,0 +1,35 @@
+{
+  "at": 1789704154.842681,
+  "linger": "Explicit approval applied; verified Linger=yes all eight workers",
+  "first_retry": "Dispatched; dependency bootstrap failed because partial venv caused base-dependency installation to be skipped",
+  "repair": "run_nonpathways.sh uses completion marker written only after successful base dependency installation; bash syntax validation passed",
+  "corrected_retry": "Not dispatched; fresh dispatch ownership checks still encountered unclassified platform subprocesses",
+  "worker_blockers": [
+    {
+      "worker": 5,
+      "processes": [
+        {
+          "ancestors": [
+            {
+              "executable": "/runtime_monitor_files/bin/runtime_monitor"
+            },
+            {
+              "executable": "/usr/bin/containerd-shim-runc-v2",
+              "systemd_units": [
+                "containerd.service"
+              ]
+            }
+          ],
+          "executable": "/usr/bin/docker",
+          "pid": 34699
+        }
+      ],
+      "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter."
+    }
+  ],
+  "claim_preserved": true,
+  "next_command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/tpu-utilization-20260917/setup_central_grpo_retry2.py",
+  "next_gate": "Classify exact process ownership or verify all workers idle immediately before dispatch; do not relax gate",
+  "sft": "No compatible READY east5-b v6e8; pending provisioning",
+  "optimizer_progress": null
+}

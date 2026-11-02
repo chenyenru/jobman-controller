@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-23-320",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792750931.0646782,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000481,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 80,
+  "completion_tokens": 781,
+  "total_tokens": 861,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 761
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 80
+ },
+ "id": "514d3616-6cda-4749-84fe-8bd431d0b9d3",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\boxed{\\text{No shunt; left-to-right shunt; right-to-left shunt}}",
+ "reasoning": "We need answer only inside boxed{}. Need solve. Question: \"What are the three categories of congenital heart disease (CHD) based on the presence or direction of underlying shunts within the cardiovascular system?\" Need categories. Likely: cyanotic, acyanotic? Based on shunt direction: left-to-right shunt, right-to-left shunt, and no shunt? Congenital heart disease classifications by shunt: (1) left-to-right shunts (acyanotic, e.g., VSD, ASD, PDA), (2) right-to-left shunts (cyanotic, e.g., Tetralogy of Fallot, transposition, truncus), (3) no shunt (obstructive or mixing? Hmm).\n\nLet's recall medical classification. Congenital heart defects can be classified as:\n- left-to-right shunts (acyanotic): ASD, VSD, PDA\n- right-to-left shunts (cyanotic): Tetralogy of Fallot, Eisenmenger etc.\n- obstructive lesions (no shunts): coarctation, aortic stenosis, pulmonary stenosis.\nBut question wording: \"based on the presence or direction of underlying shunts within the cardiovascular system\" = three categories: no shunt, left-to-right shunt, right-to-left shunt. Or \"cyanotic CHD, acyanotic CHD with left-to-right shunt, and acyanotic CHD without shunt\"? Let's parse.\n\nMaybe from a source: Congenital heart disease can be categorized based on the presence or direction of shunts into three types:\n1. Left-to-right shunt (acyanotic, increased pulmonary blood flow)\n2. Right-to-left shunt (cyanotic, decreased pulmonary blood flow)\n3. No shunt (obstructive or regurgitant?).\n\nThe exact phrase \"presence or direction of underlying shunts within the cardiovascular system\" perhaps from an exam asking \"what are three categories?\" Need maybe \"acyanotic (left-to-right shunt), cyanotic (right-to-left shunt), and obstructive (no shunt).\" Let's search memory.\n\nI recall classification of congenital heart diseases:\n- Acyanotic: left-to-right shunt: ASD, VSD, PDA, endocardial cushion defect.\n- Cyanotic: right-to-left shunt: TOF, TGA, TAPVR, tricuspid atresia, truncus.\n- Obstructive: no shunt: pulmonary stenosis, aortic stenosis, coarctation.\n\nBut \"presence or direction of shunts\" suggests categories by shunt:\n- No shunt\n- Left-to-right shunt\n- Right-to-left shunt.\n\nNeed answer in box only. Could include names plus examples? User asks \"What are the three categories...\" Answer should be concise. Ensure only answer inside \\boxed{}; no surrounding text.\n\nLet's formulate: \\boxed{\\text{No shunt; left-to-right shunt; right-to-left shunt.}} Maybe include parentheses: (no shunt/obstructive; left-to-right/acyanotic; right-to-left/cyanotic). Need not include examples.\n\nBut let's be precise: There are also bidirectional shunts. But three categories based on presence/direction: \"left-to-right shunt, right-to-left shunt, and bidirectional shunt\"? Hmm.\n\nLet's examine wording: \"based on the presence or direction of underlying shunts within the cardiovascular system\" Could be from \"three categories: left-to-right shunt, right-to-left shunt, and no shunt.\" Yes.\n\nNeed only answer inside \\boxed{}. Since answer is text, box with \\begin{gathered}? But simple. Use \\boxed{\\text{No shunt; left-to-right shunt; right-to-left shunt}}.\n\nLet's ensure no markdown outside. ",
+ "latency_s": 4.5,
+ "time_to_first_token_s": 0.8
+}

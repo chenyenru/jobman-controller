@@ -1,0 +1,62 @@
+include: mmmu_pro_standard_qwen3_zs.yaml
+
+task: "mmmu_pro_standard_qwen3_zs_pass@128"
+
+repeats: 128
+
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 128
+
+process_results: !function utils_passk.pass_at_k
+metric_list:
+  - metric: mmmu_acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@1
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@2
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@3
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@6
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@7
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@8
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@9
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@10
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@16
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@32
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@45
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@64
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@100
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@128
+    aggregation: mean
+    higher_is_better: true

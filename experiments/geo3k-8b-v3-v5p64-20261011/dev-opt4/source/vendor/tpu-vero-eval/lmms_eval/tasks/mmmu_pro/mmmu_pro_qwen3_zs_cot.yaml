@@ -1,0 +1,11 @@
+group: mmmu_pro_qwen3_zs_cot
+task:
+  - mmmu_pro_vision_qwen3_zs_cot
+  - mmmu_pro_standard_qwen3_zs_cot
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nThink step by step before answering."
+generation_kwargs:
+  max_new_tokens: 16384

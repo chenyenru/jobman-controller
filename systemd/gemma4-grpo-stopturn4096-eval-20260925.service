@@ -1,0 +1,17 @@
+[Unit]
+Description=gemma4-grpo-stopturn4096-eval-20260925
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-grpo-stopturn4096-eval-20260925
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/gemma4-grpo-stopturn4096-eval-20260925/controller.py
+Restart=on-failure
+RestartSec=20
+StandardOutput=append:/home/rebecca/gemma4-grpo-stopturn4096-eval-20260925/controller.log
+StandardError=append:/home/rebecca/gemma4-grpo-stopturn4096-eval-20260925/controller.log
+
+[Install]
+WantedBy=default.target

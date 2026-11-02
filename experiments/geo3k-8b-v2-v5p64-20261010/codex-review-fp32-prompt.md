@@ -1,0 +1,10 @@
+Review for correctness bugs only (read-only; do not modify files). Report concrete defects with file:line, failure scenario, fix; say explicitly if none.
+
+Change: fp32 master weights for Qwen3-VL-8B GRPO on TPU v5p-64 (8 hosts, FSDP actor mesh 8x4, Flax nnx, optax AdamW, Orbax checkpoints).
+Diff: fp32-master.diff (source vs the previous experiment). New config training.master_weights_dtype='float32' (config-train.yaml):
+- runtime.load_model_stack loads the actor with dtype float32 (reference model unused: kl_coefficient 0).
+- training.compute_view(model) casts float32 nnx.Param leaves to bfloat16 via nnx.split/merge; used inside the value_and_grad loss closures (_train_step_impl, _completion_grad_step_impl) and in _logps_step_impl/_entropy_step_impl. Gradients should be float32 w.r.t. the fp32 params.
+- runtime.rollout_param_view casts the actor Param state to bf16 before rollout.sync_from_actor (runner.py two call sites).
+- Tests: source/tests/master_weights_test.py.
+
+Check: (1) gradients really flow to the fp32 params through nnx.split/merge inside nnx.value_and_grad and nnx.jit (no silent stop-gradient, no tracer leak, no mutation of the outer model); (2) remat (RematConfig.BLOCK on the actor), sharding annotations (shard()/with_sharding_constraint) and the vision path still behave with the bf16 view; (3) optimizer state dtype (AdamW moments) and gradient accumulator (donated buffers in completion_grad_accumulate_step) are fp32 and shapes/shardings match; (4) Orbax save/restore (tracking.save_full_state/restore_full_state) and resume with fp32 params; checkpoint validation code that might assume bf16; (5) rollout sync: update_params/reshard with bf16 input; release_parameter_buffers; HBM implications (fp32 params+moments+fp32 grad accumulator per chip) given ~40 GiB/95 GiB currently used; (6) anything else in source/ that assumes actor params are bf16 (e.g. dtype checks, param counting, vision cast to config.param_dtype, entropy/logps steps, eval which uses the rollout model).

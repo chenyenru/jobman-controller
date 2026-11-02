@@ -1,0 +1,138 @@
+{
+  "repo": "dureduck/gemma4-26b-a4b-gsm8k-grpo-base-start-20260912-r1",
+  "receipts": [],
+  "phase": "WAITING_FOR_REPLACEMENT_WORKER",
+  "at": 1791774003.234334,
+  "upload": {
+    "node": {
+      "acceleratorConfig": {
+        "topology": "4x4",
+        "type": "V6E"
+      },
+      "acceleratorType": "v6e-16",
+      "apiVersion": "V2_ALPHA1",
+      "cidrBlock": "10.164.0.0/20",
+      "createTime": "2026-09-19T18:31:14.040029118Z",
+      "health": "HEALTHY",
+      "id": "4918829417708297375",
+      "labels": {
+        "jobman-recovery": "adf32df3e90530fd93eb"
+      },
+      "name": "projects/vision-mix/locations/europe-west4-a/nodes/rebecca-jobman-europe-west4-v6e16-extra-radf32df3e90530fd93eb",
+      "networkConfig": {
+        "enableExternalIps": true,
+        "network": "projects/vision-mix/global/networks/default",
+        "subnetwork": "projects/vision-mix/regions/europe-west4/subnetworks/default"
+      },
+      "networkEndpoints": [
+        {
+          "accessConfig": {
+            "externalIp": "34.90.129.129"
+          },
+          "ipAddress": "10.164.0.74",
+          "port": 8470
+        },
+        {
+          "accessConfig": {
+            "externalIp": "34.6.192.164"
+          },
+          "ipAddress": "10.164.0.55",
+          "port": 8470
+        },
+        {
+          "accessConfig": {
+            "externalIp": "34.6.193.221"
+          },
+          "ipAddress": "10.164.0.75",
+          "port": 8470
+        },
+        {
+          "accessConfig": {
+            "externalIp": "34.6.155.10"
+          },
+          "ipAddress": "10.164.0.70",
+          "port": 8470
+        }
+      ],
+      "queuedResource": "projects/289186856710/locations/europe-west4-a/queuedResources/rebecca-jobman-europe-west4-v6e16-extra-radf32df3e90530fd93eb",
+      "runtimeVersion": "v2-alpha-tpuv6e",
+      "schedulingConfig": {
+        "spot": true
+      },
+      "serviceAccount": {
+        "email": "289186856710-compute@developer.gserviceaccount.com",
+        "scope": [
+          "https://www.googleapis.com/auth/devstorage.read_write",
+          "https://www.googleapis.com/auth/logging.write",
+          "https://www.googleapis.com/auth/service.management",
+          "https://www.googleapis.com/auth/servicecontrol",
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/pubsub"
+        ]
+      },
+      "shieldedInstanceConfig": {},
+      "state": "READY"
+    },
+    "step": 1,
+    "root": "/home/rebecca/grpo-gsm8k-20260912/v6e16-production-20260919/publications/1",
+    "unit": "gemma-rlvr-hf-gemma4-base-grpo-v6e16-production-20260919-r1-1",
+    "configuration": {
+      "step": 1,
+      "repo": "dureduck/gemma4-26b-a4b-gsm8k-grpo-base-start-20260912-r1",
+      "checkpoint_dir": "gs://rebecca_europe_west4/afterpretraining/grpo-gsm8k/gemma4-base-grpo-v6e16-production-20260919-r1/gemma4-base-grpo-v6e16-production-20260919-r1/checkpoints/actor",
+      "resume_configuration": {
+        "resolved_training": {
+          "model_name": "gemma4-26b",
+          "batch_size": 32,
+          "train_micro_batch_size": 1,
+          "rollout_micro_batch_size": 16,
+          "num_batches": 233,
+          "learning_rate_schedule_steps": 233,
+          "learning_rate": 5e-07,
+          "rl": {
+            "num_generations": 8,
+            "num_iterations": 1,
+            "grpo_beta": 0.05,
+            "grpo_epsilon": 0.2,
+            "loss_algo": "grpo",
+            "loss_agg_mode": "sequence-mean-token-mean",
+            "use_agentic_rollout": false,
+            "max_concurrency": 256,
+            "off_policy_steps": 0,
+            "system_prompt": "",
+            "epsilon_high": null,
+            "reshard_chunk_size": 420
+          },
+          "weight_dtype": "bfloat16",
+          "dtype": "bfloat16",
+          "mu_dtype": "bfloat16",
+          "grad_dtype": "bfloat16",
+          "max_prefill_predict_length": 256,
+          "max_target_length": 1280,
+          "decode_sampling_temperature": 0.9,
+          "decode_sampling_top_k": 50,
+          "decode_sampling_nucleus_p": 0.95,
+          "reward_exact_answer": 1.0,
+          "reward_white_space_format_match": 1.0,
+          "reward_exact_format_match": 0.1,
+          "reward_partial_format_match": 0.0,
+          "load_parameters_path": "gs://rebecca_europe_west4/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-west4-v1/0/items",
+          "checkpoint_dir": "gs://rebecca_europe_west4/afterpretraining/grpo-gsm8k/gemma4-base-grpo-v6e16-production-20260919-r1/gemma4-base-grpo-v6e16-production-20260919-r1/checkpoints/"
+        },
+        "completed_optimizer_updates": 1,
+        "consumed_training_prompts": 32,
+        "maxtext_revision": "cc79eb8b0172849875f9dd767946113dc9c40d28",
+        "restore_verified": false
+      }
+    },
+    "started_at": 1789857452.3438187
+  },
+  "upload_status": {
+    "phase": "FAILED",
+    "step": 1,
+    "updated_at": 1789857453.1065648,
+    "error": ""
+  },
+  "error": "",
+  "observation_error": "Command '['gcloud', 'compute', 'tpus', 'tpu-vm', 'describe', 'rebecca-jobman-europe-west4-v6e16-extra-radf32df3e90530fd93eb', '--project=vision-mix', '--zone=europe-west4-a', '--format=json']' timed out after 45 seconds"
+}

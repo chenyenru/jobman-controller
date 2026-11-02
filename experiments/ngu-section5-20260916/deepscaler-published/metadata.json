@@ -1,0 +1,127 @@
+{
+  "_id": "6a3dba816b3b06c79b3e46ce",
+  "id": "mnoukhov/deepscaler-10k-qwen3-4b-base-32samples",
+  "author": "mnoukhov",
+  "sha": "20d86f4cf7d17b6b49c122693b2400e997d5198f",
+  "lastModified": "2026-06-25T23:32:34.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:tabular",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "downloads": 5,
+  "likes": 0,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "messages",
+          "list": [
+            {
+              "name": "content",
+              "dtype": "string"
+            },
+            {
+              "name": "role",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "ground_truth",
+          "dtype": "string"
+        },
+        {
+          "name": "dataset",
+          "dtype": "string"
+        },
+        {
+          "name": "completions",
+          "list": "string"
+        },
+        {
+          "name": "pass_count",
+          "dtype": "int64"
+        },
+        {
+          "name": "pass_rate",
+          "dtype": "string"
+        },
+        {
+          "name": "num_samples",
+          "dtype": "int64"
+        },
+        {
+          "name": "generator_model",
+          "dtype": "string"
+        },
+        {
+          "name": "generator_chat_template",
+          "dtype": "string"
+        },
+        {
+          "name": "generator_temperature",
+          "dtype": "float64"
+        },
+        {
+          "name": "generator_top_p",
+          "dtype": "float64"
+        },
+        {
+          "name": "generator_max_tokens",
+          "dtype": "int64"
+        },
+        {
+          "name": "source_split",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 964224211,
+          "num_examples": 10000
+        }
+      ],
+      "download_size": 386547113,
+      "dataset_size": 964224211
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "data/train-00000-of-00002.parquet"
+    },
+    {
+      "rfilename": "data/train-00001-of-00002.parquet"
+    }
+  ],
+  "createdAt": "2026-06-25T23:32:17.000Z",
+  "usedStorage": 386547113
+}

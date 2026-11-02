@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the external Geo3K workload status fresh without restarting workers
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Unit=jobman-geo3k-east5-observe.service
+
+[Install]
+WantedBy=timers.target

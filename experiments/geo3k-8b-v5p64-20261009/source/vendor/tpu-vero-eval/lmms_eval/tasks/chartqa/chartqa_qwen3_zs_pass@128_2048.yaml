@@ -1,0 +1,11 @@
+include: chartqa_qwen3_zs_pass@128.yaml
+
+task: "chartqa_qwen3vl_zs_pass@128_2048"
+
+generation_kwargs:
+  max_new_tokens: 2048
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 40
+  presence_penalty: 2.0
+  do_sample: True

@@ -1,0 +1,17 @@
+version: 4
+name: gemma4-26b-a4b-sft-start-gsm8k-grpo
+retry_for: 7d
+source:
+  repo: https://github.com/AI-Hypercomputer/maxtext.git
+  ref: cc79eb8b0172849875f9dd767946113dc9c40d28
+environment: {}
+run:
+  script: run_nonpathways.sh
+  args:
+    - rl_gsm8k_gemma4_26b_a4b_sft_start.yml
+    - gemma4-26b-a4b-sft-start-gsm8k-grpo-smoke
+    - gs://rebecca_east5/afterpretraining/grpo-gsm8k/smoke/gemma4-sft-selected-v6e32-r1
+    - auto
+    - auto
+    - auto
+  workers: all

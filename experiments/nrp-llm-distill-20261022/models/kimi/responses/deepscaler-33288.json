@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-33288",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792696362.9883943,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 47,
+  "total_tokens": 190,
+  "completion_tokens": 143
+ },
+ "id": "chatcmpl-c36dde1d-47cc-9593-b907-21c2fe6afe9a",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "27"
+ },
+ "content": " The horizontal change is\n\n\\[\n7-1 = 6\n\\]\n\nand the vertical change is\n\n\\[\n7-(-1) = 8.\n\\]\n\nUsing the distance formula:\n\n\\[\nd = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10.\n\\]\n\n\\[\n\\boxed{10}\n\\]",
+ "reasoning": " We need answer math question. Need think step by step. We can explain. Distance between (1,-1) and (7,7): dx=6, dy=8, distance sqrt(36+64)=sqrt(100)=10. Final answer boxed 10.",
+ "n_stream_chunks": 142,
+ "started_at": 1792696353.6270826,
+ "latency_s": 9.36,
+ "time_to_first_token_s": 0.39
+}

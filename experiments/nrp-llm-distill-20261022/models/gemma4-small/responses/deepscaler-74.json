@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-74",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792670380.2536442,
+ "manifest_sha256": "3a0ee5ad3522f859badc4b2659ce60a4994bc7cd5d2016a0ce9a728680f5bcfa",
+ "request": {
+  "model": "gemma4-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 80,
+  "total_tokens": 3040,
+  "completion_tokens": 2960
+ },
+ "id": "chatcmpl-c86333e1-9336-9476-a853-e627299cc8f2",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-794736ac",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "27"
+ },
+ "content": "To find the measure of $\\angle BAD$ in quadrilateral $ABCD$, let's analyze the given properties:\n\n1.  **Identify the geometry:** We are given a quadrilateral $ABCD$ with $AB = BC = CD$.\n2.  **Analyze $\\triangle ABC$:**\n    *   Since $AB = BC$, $\\triangle ABC$ is an isosceles triangle.\n    *   The vertex angle $\\angle ABC = 70^\\circ$.\n    *   The base angles $\\angle BAC$ and $\\angle BCA$ are equal.\n    *   $\\angle BAC = \\angle BCA = \\frac{180^\\circ - 70^\\circ}{2} = \\frac{110^\\circ}{2} = 55^\\circ$.\n3.  **Analyze $\\triangle BCD$:**\n    *   Since $BC = CD$, $\\triangle BCD$ is an isosceles triangle.\n    *   The vertex angle $\\angle BCD = 170^\\circ$.\n    *   The base angles $\\angle CBD$ and $\\angle CDB$ are equal.\n    *   $\\angle CBD = \\angle CDB = \\frac{180^\\circ - 170^\\circ}{2} = \\frac{10^\\circ}{2} = 5^\\circ$.\n4.  **Determine $\\angle ACD$:**\n    *   We know $\\angle BCD = 170^\\circ$.\n    *   We found $\\angle BCA = 55^\\circ$.\n    *   Therefore, $\\angle ACD = \\angle BCD - \\angle BCA = 170^\\circ - 55^\\circ = 115^\\circ$.\n5.  **Analyze $\\triangle ACD$:**\n    *   We know $BC = CD$ and $AB = BC$, so $AB = BC = CD$.\n    *   However, to find $\\angle BAD$, we need to look at the relationship between $\\triangle ABC$ and $\\triangle ACD$.\n    *   Let $BC = x$. Then $AB = x$ and $CD = x$.\n    *   In $\\triangle ABC$, using the Law of Cosines: $AC^2 = x^2 + x^2 - 2x^2 \\cos(70^\\circ) = 2x^2(1 - \\cos 70^\\circ)$.\n    *   In $\\triangle ACD$, we have sides $CD = x$ and $AC = \\sqrt{2x^2(1 - \\cos 70^\\circ)}$.\n    *   We also know $\\angle ACD = 115^\\circ$. Using the Law of Cosines again:\n        $AD^2 = AC^2 + CD^2 - 2(AC)(CD) \\cos(115^\\circ)$.\n6.  **Alternatively, use the property of the vertices:**\n    *   Let's look at the angles around point $C$. We have $\\angle BCA = 55^\\circ$ and $\\angle ACD = 115^\\circ$.\n    *   $\\angle BCD = \\angle BCA + \\angle ACD = 55^\\circ + 115^\\circ = 170^\\circ$ (Correct).\n    *   Since $AB = BC$ and $BC = CD$, $B$ is the circumcenter of a circle where $A$ and $C$ are points? No, that's not right.\n    *   Since $AB=BC$ and $BC=CD$, the points $A, B, C, D$ are vertices of a shape where $B$ and $C$ are centers of circles.\n    *   Actually, since $AB=BC=CD$, let $BC=1$. Then $\\triangle ABC$ is isosceles with $AB=BC=1$. $AC = 2 \\sin(35^\\circ)$.\n    *   $\\triangle ACD$ has $CD=1$ and $AC = 2 \\sin(35^\\circ)$.\n    *   In $\\triangle ACD$, we use the Law of Sines: $\\frac{AC}{\\sin \\angle ADC} = \\frac{CD}{\\sin \\angle CAD}$.\n    *   $\\frac{2 \\sin 35^\\circ}{\\sin \\angle ADC} = \\frac{1}{\\sin \\angle CAD}$.\n    *   Also, $\\angle ACD = 115^\\circ$. Thus $\\angle CAD + \\angle ADC = 180^\\circ - 115^\\circ = 65^\\circ$.\n    *   Let $\\angle CAD = \\alpha$. Then $\\angle ADC = 65^\\circ - \\alpha$.\n    *   $2 \\sin 35^\\circ \\sin(65^\\circ - \\alpha) = \\sin \\alpha$.\n    *   $2 \\sin 35^\\circ (\\sin 65^\\circ \\cos \\alpha - \\cos 65^\\circ \\sin \\alpha) = \\sin \\alpha$.\n    *   Divide by $\\cos \\alpha$: $2 \\sin 35^\\circ \\sin 65^\\circ - 2 \\sin 35^\\circ \\cos 65^\\circ \\tan \\alpha = \\tan \\alpha$.\n    *   Using $\\sin 65^\\circ = \\cos 25^\\circ$: $2 \\sin 35^\\circ \\cos 25^\\circ - \\tan \\alpha (2 \\sin 35^\\circ \\sin 25^\\circ) = \\tan \\alpha$.\n    *   $2 \\sin 35^\\circ \\cos 25^\\circ = \\tan \\alpha (1 + 2 \\sin 35^\\circ \\sin 25^\\circ)$.\n    *   $\\sin 35^\\circ \\cos 25^\\circ = \\frac{1}{2}(\\sin(35+25) + \\sin(35-25)) = \\frac{1}{2}(\\sin 60^\\circ + \\sin 10^\\circ)$.\n    *   $2 \\sin 35^\\circ \\cos 25^\\circ = \\sin 60^\\circ + \\sin 10^\\circ$.\n    *   $2 \\sin 35^\\circ \\sin 25^\\circ = \\cos 10^\\circ - \\cos 60^\\circ = \\cos 10^\\circ - 0.5$.\n    *   $\\tan \\alpha = \\frac{\\sin 60^\\circ + \\sin 10^\\circ}{1 + \\cos 10^\\circ - 0.5} = \\frac{\\sin 60^\\circ + \\sin 10^\\circ}{0.5 + \\cos 10^\\circ}$.\n    *   Note $\\sin 60^\\circ + \\sin 10^\\circ = 2 \\sin 35^\\circ \\cos 25^\\circ$.\n    *   Wait, $\\alpha$ is $\\angle CAD$. $\\angle BAD = \\angle BAC + \\angle CAD = 55^\\circ + \\alpha$.\n    *   In $\\triangle ACD$, sides are $AC = 2 \\sin 35^\\circ$ and $CD = 1$.\n    *   $\\frac{CD}{\\sin \\alpha} = \\frac{AC}{\\sin(180 - 115 - \\alpha)} \\Rightarrow \\frac{1}{\\sin \\alpha} = \\frac{2 \\sin 35^\\circ}{\\sin(65 - \\alpha)}$.\n    *   $\\sin(65 - \\alpha) = 2 \\sin 35^\\circ \\sin \\alpha = \\cos(35 - \\alpha) - \\cos(35 + \\alpha)$.\n    *   $\\sin 65^\\circ \\cos \\alpha - \\cos 65^\\circ \\sin \\alpha = \\cos(35 - \\alpha) - \\cos(35 + \\alpha)$.\n    *   $\\sin 65^\\circ \\cos \\alpha - \\cos 65^\\circ \\sin \\alpha = (\\cos 35^\\circ \\cos \\alpha + \\sin 35^\\circ \\sin \\alpha) - (\\cos 35^\\circ \\cos \\alpha - \\sin 35^\\circ \\sin \\alpha) = 2 \\sin 35^\\circ \\sin \\alpha$.\n    *   $\\sin 65^\\circ \\cos \\alpha - \\cos 65^\\circ \\sin \\alpha = 2 \\sin 35^\\circ \\sin \\alpha$.\n    *   $\\sin 65^\\circ \\cos \\alpha = (2 \\sin 35^\\circ + \\cos 65^\\circ) \\sin \\alpha$.\n    *   $\\tan \\alpha = \\frac{\\sin 65^\\circ}{2 \\sin 35^\\circ + \\cos 65^\\circ} = \\frac{\\cos 25^\\circ}{2 \\sin 35^\\circ + \\sin 25^\\circ}$.\n    *   Since $\\cos 25^\\circ = \\sin 65^\\circ$ and $\\sin 65^\\circ + \\sin 25^\\circ = 2 \\sin 45^\\circ \\cos 20^\\circ$? No.\n    *   Let's check $\\alpha = 10^\\circ$: $\\tan 10^\\circ = \\frac{\\cos 25^\\circ}{2 \\sin 35^\\circ + \\sin 25^\\circ}$.\n    *   $\\sin 25^\\circ + 2 \\sin 35^\\circ = \\sin 25^\\circ + \\sin 35^\\circ + \\sin 35^\\circ = 2 \\sin 30^\\circ \\cos 5^\\circ + \\sin 35^\\circ = \\cos 5^\\circ + \\sin 35^\\circ$.\n    *   $\\frac{\\cos 25^\\circ}{\\cos 5^\\circ + \\sin 35^\\circ}$. This is not $10^\\circ$.\n    *   Let's re-evaluate $\\sin(65 - \\alpha) = 2 \\sin 35 \\sin \\alpha$.\n    *   $\\sin 65 \\cos \\alpha - \\cos 65 \\sin \\alpha = 2 \\sin 35 \\sin \\alpha$.\n    *   $\\sin 65 \\cos \\alpha = (2 \\sin 35 + \\cos 65) \\sin \\alpha$.\n    *   $\\tan \\alpha = \\frac{\\sin 65}{2 \\sin 35 + \\cos 65}$.\n    *   $\\sin 65 = \\cos 25$. $2 \\sin 35 + \\cos 65 = 2 \\sin 35 + \\sin 25 = 2 \\sin 35 + 2 \\sin 12.5 \\cos 12.5$.\n    *   Using $\\sin 35 = \\sin(25 + 10) = \\sin 25 \\cos 10 + \\cos 25 \\sin 10$.\n    *   $2 \\sin 35 + \\cos 65 = 2 \\sin 35 + \\sin 25$.\n    *   Try $\\alpha = 25^\\circ$: $\\tan 25 = \\frac{\\cos 25}{2 \\sin 35 + \\sin 25}$. No.\n    *   Try $\\alpha = 30^\\circ$: $\\sin(35) = 2 \\sin 35 \\sin 30$. No.\n    *   Wait: $\\sin(65-\\alpha) = 2 \\sin 35 \\sin \\alpha$.\n    *   $\\sin 65 \\cos \\alpha - \\cos 65 \\sin \\alpha = 2 \\sin 35 \\sin \\alpha$.\n    *   $\\sin 65 \\cos \\alpha = (2 \\sin 35 + \\cos 65) \\sin \\alpha$.\n    *   $\\tan \\alpha = \\frac{\\sin 65}{2 \\sin 35 + \\cos 65}$.\n    *   $\\sin 65 = \\cos 25$. $\\cos 65 = \\sin 25$.\n    *   $\\tan \\alpha = \\frac{\\cos 25}{2 \\sin 35 + \\sin 25}$.\n    *   Using $\\sin 35 = \\sin(60-25) = \\sin 60 \\cos 25 - \\cos 60 \\sin 25 = \\frac{\\sqrt{3}}{2} \\cos 25 - \\frac{1}{2} \\sin 25$.\n    *   $2 \\sin 35 + \\sin 25 = \\sqrt{3} \\cos 25 - \\sin 25 + \\sin 25 = \\sqrt{3} \\cos 25$.\n    *   $\\tan \\alpha = \\frac{\\cos 25}{\\sqrt{3} \\cos 25} = \\frac{1}{\\sqrt{3}}$.\n    *   $\\alpha = 30^\\circ$.\n    *   $\\angle BAD = \\angle BAC + \\angle CAD = 55^\\circ + 30^\\circ = 85^\\circ$.\n\n\\boxed{85^\\circ}",
+ "reasoning": "",
+ "n_stream_chunks": 2961,
+ "started_at": 1792670313.3776088,
+ "latency_s": 66.88,
+ "time_to_first_token_s": 0.57
+}

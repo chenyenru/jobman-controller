@@ -1,0 +1,99 @@
+{
+ "at": 1793078968.314616,
+ "experiment": "gemma4-26b-a4b-base-math500-minerva4-20261027",
+ "phase": "COMPLETED",
+ "lifecycle": "COMPLETED",
+ "manifest_sha256": "f5ebb84c7d9584fd0dda23192545c767aab680de7e46f54ec67d2670a78c128f",
+ "controller": {
+  "code_sha": "274153b97a64ea7c",
+  "pid": 3728701
+ },
+ "progress": {
+  "jobs_done": 32,
+  "jobs_total": 32,
+  "problems_done": 500,
+  "problems_total": 1000,
+  "samples": 500,
+  "unit": "scored MATH-500 completions (500 per model)",
+  "exact_match": 0.342,
+  "math_verify": 0.352,
+  "truncation_rate": 0.152,
+  "tokens_per_sample": 758.264,
+  "agg": {
+   "problems": 500,
+   "samples": 500,
+   "tokens": 379132,
+   "exact_match": 171,
+   "math_verify": 176,
+   "truncated": 76,
+   "invalid": 76
+  }
+ },
+ "paused_for_this_run": null,
+ "upload_pending": 0,
+ "last_collect_age_s": 396.7470645904541,
+ "inspection": {
+  "inspect-pt": {
+   "passed": true,
+   "at": 1793078177.6945977,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  }
+ },
+ "pool": "placed on 2 pool slot(s); not asking for more: no pending jobs",
+ "verdicts": {},
+ "wandb": "https://wandb.ai/yec01764/gemma4-math500-minerva4/runs/35d2c9bf",
+ "node_failures": {
+  "3631704545494206134": {
+   "count": 1,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-rae3206f279101f1b2d7a",
+   "last": {
+    "at": 1793076007.0418198,
+    "session": "f0d52965b337",
+    "reason": "host setup stopped: gingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.\n  warnings.warn(\n\nFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 10 files:  20%|██        | 2/10 [00:00<00:00,"
+   }
+  },
+  "8442392861555564824": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026102-r31ea95dc832064495735",
+   "last": {
+    "at": 1793076367.6257024,
+    "session": "3bb4a6834018",
+    "reason": "host setup stopped: gingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.\n  warnings.warn(\n\nFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 10 files:  10%|█         | 1/10 [00:00<00:02,"
+   }
+  },
+  "3085443447196222443": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-r8ed99c52b9e8d83cd8a0",
+   "last": {
+    "at": 1793077250.7619073,
+    "session": "8911aa9e1e46",
+    "reason": "host setup stopped: gingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.\n  warnings.warn(\n\nFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 10 files:  10%|█         | 1/10 [00:00<00:01,"
+   }
+  }
+ },
+ "placements": [],
+ "final": {
+  "manifest_sha256": "f5ebb84c7d9584fd0dda23192545c767aab680de7e46f54ec67d2670a78c128f",
+  "manifest": "/home/rebecca/gemma4-26b-a4b-base-math500-minerva4-20261027/code/manifest.json",
+  "jobs": 32,
+  "index": "/home/rebecca/gemma4-26b-a4b-base-math500-minerva4-20261027/results/index.json",
+  "upload_pending": 0,
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-26b-a4b-base-math500-minerva4-20261027/f5ebb84c7d95/jobs/",
+  "wandb": "https://wandb.ai/yec01764/gemma4-math500-minerva4/runs/35d2c9bf",
+  "completed_at": 1793078573.2288766
+ }
+}

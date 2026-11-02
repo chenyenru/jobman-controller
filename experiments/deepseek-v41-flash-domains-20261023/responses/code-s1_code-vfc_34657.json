@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_code-vfc_34657",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_code",
+ "attempt": 1,
+ "completed_at": 1792751069.5292196,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000767,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 439,
+  "completion_tokens": 1168,
+  "total_tokens": 1607,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 929
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 439
+ },
+ "id": "afdb426b-0ebe-4573-ac0c-ffff0fc6346a",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\nMOD = 998244353\n\ndef main():\n    n, m, k = map(int, sys.stdin.readline().split())\n    N = n - 1\n\n    if k > N:\n        print(0)\n        return\n\n    fact = [1] * (N + 1)\n    for i in range(1, N + 1):\n        fact[i] = fact[i - 1] * i % MOD\n\n    inv_fact = [1] * (N + 1)\n    inv_fact[N] = pow(fact[N], MOD - 2, MOD)\n\n    for i in range(N, 0, -1):\n        inv_fact[i - 1] = inv_fact[i] * i % MOD\n\n    combinations = fact[N] * inv_fact[k] % MOD * inv_fact[N - k] % MOD\n\n    answer = m % MOD\n    answer = answer * combinations % MOD\n    answer = answer * pow(m - 1, k, MOD) % MOD\n\n    print(answer)\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "reasoning": "We need answer likely provide code with explanation maybe. Need solve. Need be careful. Problem known CF? \"Chouti and ...\" Actually count colorings n bricks m colors, exactly k adjacent differences (including first? \"with color different from left\" for bricks positions 2..n; first not counted). Count modulo 998244353. Constraints n,m<=2000. Need code Python.\n\nWe need derive formula. Number sequences length n over m colors with exactly k adjacent changes. First color m choices. For each of n-1 transitions, choose change or same. To have exactly k changes: choose positions of k changes among n-1: C(n-1,k). For each change position, next color differs from previous: m-1 choices independently; same transitions have 1 choice. So count = m * C(n-1,k) * (m-1)^k modulo mod. Is it that simple? Let's verify examples: n=3,m=3,k=0 =>3*C2,0*1=3. n=3,m=2,k=1 =>2*C2,1*(1)^1=4. yes.\n\nBut hold on m up to 2000, n up to 2000. Easy.\n\nCould solve with DP also. Need provide code. Potential edge cases: m=1, k=0 => 1*C(n-1,0)*0^0. Need define 0^0 as 1. In Python pow(0,0,mod)=1. k>0 => pow(0,k)=0. Formula works if k > n-1? constraints k<=n-1. If k>0 and m=1 returns 0. For n=1 k=0 => m. formula m*C(0,0)*...=m. good.\n\nNeed compute binomial C(n-1,k) mod 998244353. n<=2000, can precompute factorial or multiplicative. We can use math.comb? mod. But code simple factorial. Could also DP. Need output code.\n\nNeed consider statement says \"k bricks with a color different from color of brick on its left\". The first not counted. Exactly k among positions 2..n. yes.\n\nPotential alternative if problem had known CF 1102E? Actually known Codeforces 1081C \"Colorful Bricks\": There are n bricks, m colors, exactly k bricks whose color differs from previous. Answer = m * (m-1)^k * C(n-1,k). Constraints n,m<=2000. Yes CF 1081C. Good.\n\nNeed final answer code only? User says \"Now solve by providing code.\" We can include concise explanation plus code? Desired answer likely code. final can be code block. We should produce Python code using stdin stdout. Maybe include only code.\n\nLet's ensure modulo. Use sys.stdin. Factorial.\n\nCould compute combination using factorial and inverse mod. n small. Or dynamic combination.\n\nImplementation:\n\nimport sys\nMOD=998244353\nn,m,k=map(int,sys.stdin.readline().split())\n\n# compute C(n-1,k)\nN=n-1\n# factorial\nfact=[1]*(N+1)\nfor i in range(1,N+1): fact[i]=fact[i-1]*i%MOD\ninvfact=[1]*(N+1)\ninvfact[N]=pow(fact[N], MOD-2, MOD)\nfor i in range(N,0,-1): invfact[i-1]=invfact[i]*i%MOD\ncomb=fact[N]*invfact[k]%MOD*invfact[N-k]%MOD\n\nans=m%MOD * comb%MOD * pow(m-1,k,MOD)%MOD\nprint(ans)\n\nNeed m possibly >= mod? m<=2000 no. But m % mod okay.\n\nPotential if k>N? constraints no. Could robust if k>N print 0.\n\nAlternative DP could be simpler? Formula is enough.\n\nWe need be mindful m-1 could be negative? m>=1. For m=1 base 0. pow(0,k,MOD) works k=0 =>1.\n\nLet's think if \"different from color of the brick on its left\" counted for every brick except first. Yes.\n\nReturn final with code. No need explanation. However user asks \"using programming language python\". Final code.\n\nLet's consider if mod prime and n < mod yes. good.\n\nLet's produce final. ",
+ "latency_s": 5.9,
+ "time_to_first_token_s": 0.7
+}

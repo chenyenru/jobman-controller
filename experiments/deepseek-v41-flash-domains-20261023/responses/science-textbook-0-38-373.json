@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-38-373",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792749698.372864,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000137,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 58,
+  "completion_tokens": 214,
+  "total_tokens": 272,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 180
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 58
+ },
+ "id": "1a157585-90e2-431c-aac3-826c29e7d497",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\boxed{\\text{A zygote is the diploid cell formed when a sperm fertilizes an egg; it is the first cell of a new organism.}}",
+ "reasoning": "We need answer problem. Need answer only inside \\boxed{}. Need solve. \"What is a zygote?\" Likely biology definition. Need concise. They ask \"What is a zygote?\" Could answer: A diploid cell resulting from fusion of two haploid gametes (sperm and egg), the first cell of a new organism. Need only answer in box. Since problem simple maybe from exam? Need perhaps \"a fertilized egg\" etc. Need ensure answer only answer inside \\boxed{}. Since user says answer (and only answer) inside \\boxed{}. So final should be \\boxed{...}. No explanation outside. Use text inside box. Could include \"A zygote is the diploid cell formed by the fusion of a sperm and an egg (fertilized egg), which develops into an embryo.\" That is answer. Ensure only box.",
+ "latency_s": 2.5,
+ "time_to_first_token_s": 1.2
+}

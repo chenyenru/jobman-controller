@@ -1,0 +1,8 @@
+version: 4
+name: qwen3vl-2b-geo3k-grpo-vanilla-jax-v6e8
+retry_for: 7d
+source: {mode: preinstalled}
+environment: {}
+run:
+  script: run_geo3k_production.sh
+  workers: [0]

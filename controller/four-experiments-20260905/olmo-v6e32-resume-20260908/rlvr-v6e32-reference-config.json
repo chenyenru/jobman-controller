@@ -1,0 +1,32 @@
+{
+  "reference": "https://www.datocms-assets.com/64837/1765558567-olmo_3_technical_report-4.pdf#page=108",
+  "launch_reference": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/7b_rlzero_math.sh",
+  "name": "olmo3-7b-rlzero-math-reference",
+  "learning_rate": 1e-06,
+  "lr_schedule": "constant",
+  "kl_beta": 0.0,
+  "global_prompt_batch": 32,
+  "rollouts_per_prompt": 8,
+  "optimizer_updates": 2000,
+  "prompt_cap": 2048,
+  "completion_tokens": 16384,
+  "temperature": 1.0,
+  "clip_lower": 0.2,
+  "clip_upper": 0.272,
+  "tis_cap": 2.0,
+  "minibatches": 1,
+  "mask_truncated_completions": false,
+  "seed": 1,
+  "active_sampling": true,
+  "no_resampling_pass_rate": 0.875,
+  "checkpoint_interval_updates": 25,
+  "dataset_repo": "dureduck/PostTraining9.8k",
+  "dataset_revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+  "dataset_adaptation": "Keep requested PostTraining9.8k data; training duration uses the 2000-update RL-Zero column in the technical report.",
+  "implementation_status": "BLOCKED_UNSUPPORTED_RECIPE",
+  "implementation_blockers": [
+    "Existing full-mixture schedule is fixed to 8 prompts, 4 responses and 1236 updates.",
+    "Existing generation and diagnostic alignment are fixed to 1792-token responses and groups of four.",
+    "Active sampling, TIS cap 2.0, asymmetric clipping and RL-Zero prompting are not implemented by the current adapter."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-9800",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792677836.373186,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 41,
+  "total_tokens": 694,
+  "completion_tokens": 653
+ },
+ "id": "chatcmpl-1812f285-481b-9ef4-8363-c510bae5f855",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "40"
+ },
+ "content": " For an \\(m \\times n\\) rectangular grid, a diagonal from one corner to the opposite corner passes through\n\n\\[\nm+n-\\gcd(m,n)\n\\]\n\nunit squares.\n\nHere the board is \\(1983 \\times 999\\).\n\n1. **Find \\(\\gcd(1983,999)\\):**\n\n\\[\n\\begin{aligned}\n1983 &= 1\\cdot 999 + 984 \\\\\n999 &= 1\\cdot 984 + 15 \\\\\n984 &= 65\\cdot 15 + 9 \\\\\n15 &= 1\\cdot 9 + 6 \\\\\n9 &= 1\\cdot 6 + 3 \\\\\n6 &= 2\\cdot 3 + 0\n\\end{aligned}\n\\]\n\nSo \\(\\gcd(1983,999)=3\\).\n\n2. **Apply the formula:**\n\n\\[\n1983 + 999 - 3 = 2982 - 3 = 2979\n\\]\n\n\\[\n\\boxed{2979}\n\\]",
+ "reasoning": " We need solve math problem: Through how many squares does the diagonal of a 1983 × 999 chessboard pass? Need step by step. Need answer boxed.\n\nWe have rectangular grid m x n. A diagonal from one corner to opposite. Number of unit squares it passes through formula: m + n - gcd(m,n). For 1983 and 999. Need compute gcd.\n\nCompute gcd(1983,999). 1983 mod 999 = 1983 - 999*1 = 984. Then 999 mod 984 = 15. 984 mod 15 = 984 - 15*65=984-975=9. 15 mod 9 = 6. 9 mod 6 = 3. 6 mod 3 =0. gcd=3.\n\nThen squares = 1983 + 999 - 3 = 2982 - 3? Wait 1983+999=2982. minus 3 = 2979.\n\nNeed be careful orientation: 1983 by 999 chessboard, diagonal passes through 2979 squares.\n\nNeed provide reasoning step by step. Let's consider derivation: Each time diagonal crosses a vertical or horizontal grid line, it enters new square. Total vertical lines crossed: n-1? If board width 1983 units and height 999? Need define. Usually m×n board has m rows and n columns. Formula independent m+n-gcd. Provide explanation.\n\nCould also count crossing vertical/horizontal internal lines: 1982 + 998 = 2980 internal lines. But at lattice points where it crosses both a vertical and horizontal line simultaneously, counted twice; those occur gcd-1 = 2 times. So distinct crossings = 2980 - 2 = 2978; number of squares = crossings +1 = 2979.\n\nNeed make sure gcd is 3. Check: 1983/3 = 661, 999/3=333. gcd? 661 prime? 661/3 no, 333=3^2*37. gcd=3. Yes.\n\nNeed output final answer boxed. Need step-by-step. Final answer \\boxed{2979}. Ensure not too verbose but step by step.",
+ "n_stream_chunks": 653,
+ "started_at": 1792677800.058768,
+ "latency_s": 36.31,
+ "time_to_first_token_s": 0.46
+}

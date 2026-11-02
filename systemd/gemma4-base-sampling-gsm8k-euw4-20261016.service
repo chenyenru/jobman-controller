@@ -1,0 +1,15 @@
+[Unit]
+Description=Gemma4 base behavior sampling, remaining 1,119 GSM8K questions, europe-west4-a v6e-8 (gemma4-base-sampling-gsm8k-euw4-20261016)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-base-sampling-gsm8k-euw4-20261016
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/gemma4-base-sampling-gsm8k-euw4-20261016/controller.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-base-sampling-gsm8k-euw4-20261016/controller.log
+StandardError=append:/home/rebecca/gemma4-base-sampling-gsm8k-euw4-20261016/controller.log
+
+[Install]
+WantedBy=default.target

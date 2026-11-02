@@ -1,0 +1,106 @@
+{
+  "_id": "69a60067ac0e472c2b17dfab",
+  "id": "mnoukhov/aime_2025_openinstruct",
+  "author": "mnoukhov",
+  "sha": "c968739ed3b8d0f1f35c1612525ef1484f08b267",
+  "lastModified": "2026-03-03T19:37:42.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:n<1K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "downloads": 154,
+  "likes": 0,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "messages",
+          "list": [
+            {
+              "name": "content",
+              "dtype": "string"
+            },
+            {
+              "name": "role",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "ground_truth",
+          "dtype": "string"
+        },
+        {
+          "name": "dataset",
+          "dtype": "string"
+        },
+        {
+          "name": "source_dataset",
+          "dtype": "string"
+        },
+        {
+          "name": "problem_idx",
+          "dtype": "int64"
+        },
+        {
+          "name": "problem",
+          "dtype": "string"
+        },
+        {
+          "name": "answer",
+          "dtype": "string"
+        },
+        {
+          "name": "problem_type",
+          "list": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 34682,
+          "num_examples": 30
+        }
+      ],
+      "download_size": 29116,
+      "dataset_size": 34682
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "create_dataset.py"
+    },
+    {
+      "rfilename": "data/train-00000-of-00001.parquet"
+    }
+  ],
+  "createdAt": "2026-03-02T21:25:59.000Z",
+  "usedStorage": 87354
+}

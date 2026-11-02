@@ -1,0 +1,15 @@
+[Unit]
+Description=Gemma4 behavior scoring (tier 2): teacher-forced log-probs of the T=1 behavior samples under 7 checkpoints (us-east5 v5p)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-behavior-scoring-east5-20261016
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/gemma4-behavior-scoring-east5-20261016/controller.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-behavior-scoring-east5-20261016/controller.log
+StandardError=append:/home/rebecca/gemma4-behavior-scoring-east5-20261016/controller.log
+
+[Install]
+WantedBy=default.target

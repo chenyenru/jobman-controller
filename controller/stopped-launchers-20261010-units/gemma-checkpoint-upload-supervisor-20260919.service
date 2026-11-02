@@ -1,0 +1,17 @@
+[Unit]
+Description=gemma-checkpoint-upload-supervisor-20260919
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/gemma4-eval-minishards-20260919
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/gemma4-eval-minishards-20260919/upload_supervisor.py
+Restart=on-failure
+RestartSec=20
+StandardOutput=append:/home/rebecca/gemma4-eval-minishards-20260919/upload-supervisor.log
+StandardError=append:/home/rebecca/gemma4-eval-minishards-20260919/upload-supervisor.log
+
+[Install]
+WantedBy=default.target

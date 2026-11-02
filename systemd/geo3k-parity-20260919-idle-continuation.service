@@ -1,0 +1,10 @@
+[Unit]
+Description=Qwen3-VL adapter supervised by central recovery
+After=network-online.target
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/geo3k-parity-20260919
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/geo3k-parity-20260919/idle_resume.py
+Restart=on-failure
+RestartSec=30
+UMask=0077

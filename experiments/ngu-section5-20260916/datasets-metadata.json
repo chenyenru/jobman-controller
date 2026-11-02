@@ -1,0 +1,86 @@
+{
+  "_id": "6a3d94cae994e54f9406df62",
+  "id": "mnoukhov/deepscaler-10k-rlvr",
+  "author": "mnoukhov",
+  "sha": "15ed42da39102688b5191028d2b9602e68bddb34",
+  "lastModified": "2026-06-25T20:52:29.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+  ],
+  "downloads": 12,
+  "likes": 0,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "messages",
+          "list": [
+            {
+              "name": "content",
+              "dtype": "string"
+            },
+            {
+              "name": "role",
+              "dtype": "string"
+            }
+          ]
+        },
+        {
+          "name": "ground_truth",
+          "dtype": "string"
+        },
+        {
+          "name": "dataset",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 2914439,
+          "num_examples": 10000
+        }
+      ],
+      "download_size": 1465765,
+      "dataset_size": 2914439
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "create_dataset.py"
+    },
+    {
+      "rfilename": "data/train-00000-of-00001.parquet"
+    }
+  ],
+  "createdAt": "2026-06-25T20:51:22.000Z",
+  "usedStorage": 1465765
+}

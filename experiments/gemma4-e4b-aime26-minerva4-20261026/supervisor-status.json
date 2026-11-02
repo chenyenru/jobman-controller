@@ -1,0 +1,157 @@
+{
+ "at": 1792986611.801725,
+ "experiment": "gemma4-e4b-aime26-minerva4-20261026",
+ "phase": "COMPLETED",
+ "lifecycle": "COMPLETED",
+ "manifest_sha256": "c9a4d2de5ad386edb637b1639ed8acfa7000dce2af8a6de9534d80b420a4c3d0",
+ "controller": {
+  "code_sha": "35f34d121d08cc1c",
+  "pid": 3492899
+ },
+ "progress": {
+  "jobs_done": 16,
+  "jobs_total": 16,
+  "problems_done": 60,
+  "problems_total": 30,
+  "samples": 960,
+  "unit": "scored AIME samples",
+  "avg_accuracy": 0.005208333333333333,
+  "truncation_rate": 0.007291666666666667,
+  "tokens_per_sample": 1067.5208333333333,
+  "agg": {
+   "problems": 60,
+   "samples": 960,
+   "tokens": 1024820,
+   "correct": 5,
+   "correct_anywhere": 5,
+   "truncated": 7,
+   "parse_failures": 717,
+   "think_closed": 3,
+   "think_opened": 0,
+   "minerva_correct": 92,
+   "harness_correct": 92,
+   "harness_parse_failures": 502,
+   "boxed_correct": 5
+  }
+ },
+ "paused_for_this_run": null,
+ "upload_pending": 0,
+ "last_collect_age_s": 112.35782289505005,
+ "inspection": {
+  "inspect-it": {
+   "passed": true,
+   "at": 1792984691.4995744,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "think_closed_75": false,
+    "parsed_50": false,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  },
+  "inspect-pt": {
+   "passed": true,
+   "at": 1792984927.9731815,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "think_closed_75": false,
+    "parsed_50": true,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  }
+ },
+ "pool": "placed on 1 pool slot(s); not asking for more: no pending jobs",
+ "verdicts": {},
+ "wandb": "https://wandb.ai/yec01764/gemma4-aime26-repro/runs/2ab64a33",
+ "node_failures": {
+  "6385710118129931432": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5-v5p32-extra-202609-r9f11cdd09277682b90bd",
+   "last": {
+    "at": 1792984793.8661964,
+    "session": "45cbe28d5522",
+    "host": 2,
+    "reason": "collection failed: 'harness_correct'",
+    "logs": "/home/rebecca/gemma4-e4b-aime26-minerva4-20261026/failures/45cbe28d5522-p2-1792984782"
+   }
+  }
+ },
+ "placements": [
+  {
+   "session": "45cbe28d5522",
+   "tpu": "rebecca-jobman-east5-v5p32-extra-202609-r9f11cdd09277682b90bd",
+   "accelerator": "v5p-32",
+   "pool": true,
+   "phase": "CLOSING",
+   "setup": [
+    "READY",
+    "READY",
+    "READY",
+    "READY"
+   ],
+   "progress_age_s": 112.3566415309906,
+   "hosts": {
+    "0": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 71.431236743927,
+     "error": "collection failed: 'harness_correct'"
+    },
+    "1": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 71.65304803848267,
+     "error": null
+    },
+    "2": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 79.21545886993408,
+     "error": "collection failed: 'harness_correct'"
+    },
+    "3": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 60.560115337371826,
+     "error": null
+    }
+   }
+  }
+ ],
+ "final": {
+  "manifest_sha256": "c9a4d2de5ad386edb637b1639ed8acfa7000dce2af8a6de9534d80b420a4c3d0",
+  "manifest": "/home/rebecca/gemma4-e4b-aime26-minerva4-20261026/code/manifest.json",
+  "jobs": 16,
+  "index": "/home/rebecca/gemma4-e4b-aime26-minerva4-20261026/results/index.json",
+  "baselines": "zero-shot runs: it avg@16 0.485 (gemma4-e4b-it-aime26-repro-20261025, MathArena prompt + chat template + thinking); pt 0.000 (IT chat template) / 0.002 (zero-shot completion) (gemma4-e4b-base-aime26-20261026)",
+  "upload_pending": 0,
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-e4b-aime26-minerva4-20261026/c9a4d2de5ad3/jobs/",
+  "wandb": "https://wandb.ai/yec01764/gemma4-aime26-repro/runs/2ab64a33",
+  "completed_at": 1792986499.4974809
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "uid": "deepscaler-2160",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792670803.2237043,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 93,
+  "total_tokens": 1334,
+  "completion_tokens": 1241
+ },
+ "id": "chatcmpl-1945bdd3-85cd-9016-b87e-005797afffbd",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "26"
+ },
+ "content": " Let \\(AB = CD = x\\). Place the line as the \\(x\\)-axis with  \n\\(B = (0,0)\\) and \\(C = (12,0)\\). Then\n\n\\[\nA = (-x,0), \\qquad D = (12+x,0).\n\\]\n\nSince \\(BE = CE = 10\\), point \\(E\\) lies on the perpendicular bisector of \\(BC\\). The midpoint of \\(BC\\) is \\((6,0)\\), and the height is\n\n\\[\n\\sqrt{10^2 - 6^2} = 8,\n\\]\n\nso we can take \\(E = (6,8)\\).\n\nNow compute the side lengths of \\(\\triangle AED\\):\n\n\\[\nAD = (12+x) - (-x) = 12 + 2x,\n\\]\n\n\\[\nAE = ED = \\sqrt{(6+x)^2 + 8^2}.\n\\]\n\nThe perimeter of \\(\\triangle BEC\\) is\n\n\\[\nBE + EC + BC = 10 + 10 + 12 = 32,\n\\]\n\nso the perimeter of \\(\\triangle AED\\) is \\(2 \\cdot 32 = 64\\). Thus\n\n\\[\n2\\sqrt{(x+6)^2 + 64} + (12+2x) = 64.\n\\]\n\nSubtract \\(12+2x\\):\n\n\\[\n2\\sqrt{(x+6)^2 + 64} = 52 - 2x,\n\\]\n\n\\[\n\\sqrt{(x+6)^2 + 64} = 26 - x.\n\\]\n\nSquare both sides:\n\n\\[\n(x+6)^2 + 64 = (26-x)^2.\n\\]\n\nExpanding:\n\n\\[\nx^2 + 12x + 36 + 64 = x^2 - 52x + 676,\n\\]\n\n\\[\n12x + 100 = -52x + 676,\n\\]\n\n\\[\n64x = 576,\n\\]\n\n\\[\nx = 9.\n\\]\n\nChecking: \\(AE = ED = \\sqrt{15^2 + 8^2} = 17\\) and \\(AD = 30\\), giving perimeter \\(17+17+30 = 64\\), which matches.\n\n\\[\n\\boxed{9}\n\\]",
+ "reasoning": " We need solve geometry problem. Need produce step-by-step reasoning, final answer boxed. Let's solve carefully.\n\nWe have points A,B,C,D on a line in that order. AB = CD, BC = 12. E not on line, BE=CE=10. So E is on perpendicular bisector of BC. Since BE=CE=10, triangle BEC is isosceles with base BC=12, equal sides 10. Height from E to midpoint of BC = sqrt(10^2 - 6^2)=8.\n\nWe set coordinate system. Let line be x-axis, B at x=0, C at x=12. Then midpoint M at x=6. E at (6,8) (or y=-8, doesn't matter). A lies left of B (since A,B,C,D in order). AB = a (unknown). So A = (-a, 0). D lies right of C, CD = a, so D = (12+a, 0).\n\nWe have perimeters:\nP_BEC = BE + EC + BC = 10+10+12 = 32.\nP_AED = AE + ED + AD.\nGiven P_AED = 2 * 32 = 64.\n\nAD = distance from A to D = (12+a) - (-a) = 12 + 2a.\n\nAE = distance from (-a,0) to (6,8) = sqrt((6+a)^2 + 8^2).\nED = distance from (6,8) to (12+a,0) = sqrt((12+a-6)^2 + 8^2) = sqrt((6+a)^2 + 8^2). Wait both equal? Let's compute: AE: x diff = 6 - (-a) = a+6. ED: x diff = (12+a) - 6 = a+6. So AE=ED due to symmetry about x=6. Nice. So triangle AED is isosceles with apex E above midpoint of AD? Midpoint of AD is ((-a + 12+a)/2) = 6. yes.\n\nSo P_AED = 2 sqrt((a+6)^2 + 64) + (12+2a) = 64.\nSolve: 2 sqrt((a+6)^2+64) = 64 - (12+2a) = 52 - 2a.\nDivide by 2: sqrt((a+6)^2+64) = 26 - a.\nNeed RHS >=0 => a <= 26. Square: (a+6)^2 + 64 = (26-a)^2.\nExpand: a^2 +12a +36 +64 = a^2 -52a +676.\nSimplify: 12a +100 = -52a +676. 64a = 576. a = 9.\nCheck RHS=17>0. Good.\n\nThus AB = 9.\n\nNeed output final answer within boxed. Also think step by step. We can present concise solution. But user asked \"Let's think step by step and output the final answer within \\boxed{}.\" We should include reasoning. We can also verify no extraneous sign. If a=9, AE=ED = sqrt((15)^2+64)=sqrt(289)=17. AD=12+18=30. Perimeter=64. Yes.\n\nNeed ensure no other geometric configuration: A,B,C,D order with AB=CD, maybe A to left of B and D to right of C. Yes. Could E below line, same distances. Answer same.\n\nWe need final answer in boxed: \\boxed{9}. Include step-by-step.",
+ "n_stream_chunks": 1241,
+ "started_at": 1792670734.1587965,
+ "latency_s": 69.06,
+ "time_to_first_token_s": 0.38
+}

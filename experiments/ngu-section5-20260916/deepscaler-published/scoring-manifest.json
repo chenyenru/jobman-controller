@@ -1,0 +1,29 @@
+{
+  "dataset": "mnoukhov/deepscaler-10k-qwen3-4b-base-32samples",
+  "revision": "20d86f4cf7d17b6b49c122693b2400e997d5198f",
+  "problems": 10000,
+  "total_responses": 320000,
+  "settings": {
+    "generator_model": [
+      "Qwen/Qwen3-4B-Base"
+    ],
+    "generator_chat_template": [
+      "qwen_instruct_user_boxed_math"
+    ],
+    "generator_temperature": [
+      "1.0"
+    ],
+    "generator_top_p": [
+      "1.0"
+    ],
+    "generator_max_tokens": [
+      "8192"
+    ]
+  },
+  "scorer": "Original upstream MathVerifier class and math_utils; see score_upstream_class.py",
+  "scorer_sha256": "1c3c788c653b1aa27f69eda76b813cee9e624b436a5d6b0cbfee17b13566e55e",
+  "dataset_files": {
+    "train-00000-of-00002.parquet": "8d3230b16ed753a11f89728ba7c1a1a4aec9f09342159c1f2495ec9a1059104a",
+    "train-00001-of-00002.parquet": "407ad593f80d419f8f89b6035aa4b635cedefa102ce7eff6956d9ad586994637"
+  }
+}

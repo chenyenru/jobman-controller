@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-36210",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792697824.959674,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 388,
+  "total_tokens": 1926,
+  "completion_tokens": 1538
+ },
+ "id": "chatcmpl-8b34144e-b7db-9f7e-ae6a-7a401ca5e863",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "26"
+ },
+ "content": " Since \\(PQ=PR\\), triangle \\(PQR\\) is isosceles with\n\n\\[\n\\angle PRQ=\\angle PQR.\n\\]\n\nLet \\(\\angle PQR=x^\\circ\\). Because \\(QP\\) bisects \\(\\angle SQR\\),\n\n\\[\n\\angle PQS=\\angle PQR=x^\\circ,\n\\]\nso \\(\\angle RQS=2x^\\circ\\).\n\nIn \\(\\triangle PQR\\),\n\n\\[\n\\angle RPQ+\\angle PQR+\\angle PRQ=180^\\circ.\n\\]\n\nWe are given \\(\\angle RPQ=3y^\\circ\\) and \\(\\angle PQR=\\angle PRQ=x^\\circ\\), so\n\n\\[\n3y+2x=180. \\tag{1}\n\\]\n\nSince \\(R, P, S\\) are collinear, \\(\\angle QRS=\\angle PRQ=x^\\circ\\).  \nIn \\(\\triangle QRS\\),\n\n\\[\n\\angle RQS+\\angle QRS+\\angle RSQ=180^\\circ.\n\\]\n\nWe have \\(\\angle RQS=2x^\\circ\\), \\(\\angle QRS=x^\\circ\\), and \\(\\angle RSQ=2y^\\circ\\), so\n\n\\[\n2x+x+2y=180 \\quad\\Rightarrow\\quad 3x+2y=180. \\tag{2}\n\\]\n\nSubtract equation \\((1)\\) from equation \\((2)\\):\n\n\\[\n(3x+2y)-(2x+3y)=0 \\quad\\Rightarrow\\quad x-y=0,\n\\]\n\nso \\(x=y\\). Substituting into \\((1)\\),\n\n\\[\n3x+2x=180 \\quad\\Rightarrow\\quad 5x=180 \\quad\\Rightarrow\\quad x=36.\n\\]\n\nThus \\(y=36\\), and\n\n\\[\n\\angle RPQ=3y^\\circ=3(36)^\\circ=108^\\circ.\n\\]\n\n\\[\n\\boxed{108}\n\\]",
+ "reasoning": " We need solve geometry problem. Need provide reasoning and answer.\n\nLet's parse. Diagram: points R,Q baseline? Asymptote: q=(1,0), r=(0,0). p intersection of ray from r at angle x? Actually pair p = intersectionpoints((10*dir(x))--r, q--(shift(q)*10*dir(180-x)))[0]; That is intersection of line from (10 cosx,10 sinx) to r (0,0), i.e., line through r with angle x from x-axis, and line through q direction 180-x (angle above left). So P is apex of triangle RPQ with base RQ. Then s = intersectionpoints(r--(r+10*(p-r)), 10*dir(180-2x)--q)[0]; So line RS is extension of RP beyond P (since r + 10*(p-r) beyond p). S lies on extension of RP and on line from direction 180-2x to q. So S is on ray from R through P, beyond P, such that QS line forms angle. Then QP bisects angle SQR: labels x at q on both sides of QP. So angle RQP = x, angle PQS = x, total RQS=2x. Good. Triangle RPQ has PR=PQ. Angle RPQ = 3y. We need find angle RPQ = 3y.\n\nGiven P on RS, QP bisects angle SQR, PR=PQ, angle RSQ = 2y, angle RPQ=3y. Need measure.\n\nLet's derive constraints. Since PR=PQ, triangle RPQ is isosceles with base RQ. Base angles at R and Q equal. Angle RPQ=3y, so angle PRQ = angle PQR = (180-3y)/2. But angle PQR = x (because QP bisects angle SQR and angle RQP = x). So x = (180-3y)/2.\n\nAlso R, P, S are collinear with P between R and S? P on RS. The Asy uses extension beyond P: r--(r+10*(p-r)) includes P and S beyond P. So angle at S in triangle QPS or QRS is angle RSQ = 2y, which is angle QSR (same line RS). In triangle QRS, angle at R = angle QRS = angle PRQ? Since R,P,S collinear, line RS same as RP. Angle QRS = angle QRP = base angle = x = (180-3y)/2. Actually angle PRQ is interior of triangle RPQ at R. Since S lies on extension of RP beyond P, the ray RQ and ray RS? Wait angle QRS uses rays RQ and RS. Since S is on ray from R through P, ray RS = ray RP. So angle QRS = angle QRP = x.\n\nNow triangle QRS has angles: at R = x, at S = 2y, at Q = angle RQS = 2x (because bisected into two x). Sum: x + 2y + 2x = 180 => 3x + 2y = 180.\n\nCombine with x = (180-3y)/2.\n\nSubstitute: 3*(180-3y)/2 + 2y = 180 => (540 - 9y)/2 + 2y = 180 => 270 - 4.5y + 2y = 180 => 270 - 2.5y = 180 => 2.5y = 90 => y = 36. Then angle RPQ = 3y = 108 degrees. Check x = (180-108)/2 = 36. Then triangle QRS angles: R=36, Q=72, S=72 (2y=72). Sum 180. Good. So RPQ=108.\n\nNeed ensure no other configuration. Could P be between R and S? Diagram shows yes. We found y=36. Angles positive. Answer 108.\n\nLet's write step by step solution.\n\nNeed final answer in boxed. Provide reasoning. Also maybe mention PR=PQ implies base angles equal. Since QP bisects angle SQR, angle PQR = angle PQS = x. Then angle QRS equals angle QRP equals x (because R,P,S collinear). In triangle PQR, angles sum: 3y + x + x =180, so x=(180-3y)/2. In triangle QRS, angles sum: angle RQS=2x, angle QRS=x, angle RSQ=2y, so 2x+x+2y=180. Substitute and solve. Actually from triangle PQR: 3y+2x=180. From triangle QRS: 3x+2y=180. Solve. Multiply first? Let's solve directly: 2x+3y=180; 3x+2y=180. Subtract: (3x+2y)-(2x+3y)=0 => x-y=0 => x=y. Then 2x+3x=180 => x=36 => y=36, so angle RPQ=108. Nice.\n\nWe should include Asymptote info maybe not. final boxed{108}. Ensure final answer only with explanation.",
+ "n_stream_chunks": 1530,
+ "started_at": 1792697734.6851082,
+ "latency_s": 90.27,
+ "time_to_first_token_s": 0.48
+}

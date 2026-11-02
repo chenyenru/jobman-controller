@@ -1,0 +1,256 @@
+{
+  "verdict": "Cannot certify that this dataset contains only correct complete solutions. Confirmed incomplete appended answers and invalid or incomplete reasoning exist.",
+  "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+  "coverage": "All 9888 rows checked for format and automatic answer equivalence. Targeted manual review of flagged rows; not a full stepwise mathematical audit of every row.",
+  "automatic_summary": {
+    "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+    "rows": 9888,
+    "unique_ids": 9888,
+    "sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469",
+    "manifest_hash_matches": true,
+    "counts": {
+      "target_matches_gold": 9885,
+      "reasoning_matches_gold": 9870,
+      "reasoning_matches_target": 9864,
+      "format_valid": 9888,
+      "messages_match": 9888,
+      "reasoning_nonempty": 9888,
+      "gold_nonempty": 9888,
+      "reference_solution_present": 9751
+    },
+    "exception_rows": 27,
+    "verifier_source_sha256": "fe6cb885ce4857bd5c5b91dd404319bba1f33b9c8e7aa585f03143dd39555909",
+    "scope": "Answer equivalence only; not stepwise proof checking. Nonmatches require review."
+  },
+  "root_cause": "Checking appended answers against incomplete gold, and accepting one member of an OR/list as equivalent, can hide missing solutions. Gold is not always authoritative.",
+  "findings": [
+    {
+      "row": 321,
+      "id": "math:train_algebra_1771",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Question asks for both intersection points. Correct complete answer: (-2,23); (0,1). Appended answer and gold omit the first."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=321"
+    },
+    {
+      "row": 1918,
+      "id": "math:train_intermediate_algebra_1113",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Both g(x)=2x+1 and g(x)=-2x-1 square to 4x^2+4x+1. Appended answer and gold omit the positive branch."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=1918"
+    },
+    {
+      "row": 2090,
+      "id": "math:train_intermediate_algebra_1486",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "6t^2+13t-5=(3t-1)(2t+5). Correct roots: 1/3 and -5/2. Appended answer and gold omit 1/3."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=2090"
+    },
+    {
+      "row": 2316,
+      "id": "math:train_intermediate_algebra_1964",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Circle has center (-5,0) and radius 4. Tangencies with origin-centered circles occur at radii 1 and 9. Appended answer and gold omit 1."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=2316"
+    },
+    {
+      "row": 4128,
+      "id": "math:train_precalculus_1040",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Two smallest positive k are 12 and 18. Appended answer and gold omit 12."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4128"
+    },
+    {
+      "row": 4152,
+      "id": "math:train_precalculus_1089",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Characteristic polynomial is (1-k)^2-16. Eigenvalues are 5 and -3. Appended answer and gold omit 5."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4152"
+    },
+    {
+      "row": 4171,
+      "id": "math:train_precalculus_1149",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "The perpendicular component of c has norm 1 and c has norm 2, so sin(theta)=1/2. Both 30 and 150 degrees are required; appended answer and gold omit 30."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4171"
+    },
+    {
+      "row": 4554,
+      "id": "numina_olympiads_ref:194651",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4554"
+    },
+    {
+      "row": 4577,
+      "id": "numina_olympiads_ref:194887",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4577"
+    },
+    {
+      "row": 4594,
+      "id": "numina_olympiads_ref:195005",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "x=0 directly satisfies the equation, but is omitted from appended answer and gold."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4594"
+    },
+    {
+      "row": 4617,
+      "id": "numina_olympiads_ref:195137",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4617"
+    },
+    {
+      "row": 4628,
+      "id": "numina_olympiads_ref:195249",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4628"
+    },
+    {
+      "row": 4647,
+      "id": "numina_olympiads_ref:195313",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4647"
+    },
+    {
+      "row": 4650,
+      "id": "numina_olympiads_ref:195322",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4650"
+    },
+    {
+      "row": 4656,
+      "id": "numina_olympiads_ref:195362",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4656"
+    },
+    {
+      "row": 4686,
+      "id": "numina_olympiads_ref:195620",
+      "status": "requires_further_review",
+      "notes": [],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4686"
+    },
+    {
+      "row": 4688,
+      "id": "numina_olympiads_ref:195628",
+      "status": "confirmed_reasoning_defect_and_incomplete_final_answer",
+      "notes": [
+        "Step 4 states a=4 is 2^2+1 (false). More substantively, testing several values does not prove impossibility for all a>3; the necessary exclusion proof is missing."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4688"
+    },
+    {
+      "row": 4704,
+      "id": "numina_olympiads_ref:195746",
+      "status": "confirmed_reasoning_defect_and_incomplete_final_answer",
+      "notes": [
+        "Checks examples of composite n, then concludes no composite n works without a general exclusion argument."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4704"
+    },
+    {
+      "row": 4729,
+      "id": "numina_olympiads_ref:196382",
+      "status": "confirmed_reasoning_defect_and_incomplete_final_answer",
+      "notes": [
+        "Claims 2ma+c=2(ma+c)-c forces m=0 or 2. This identity holds for every m and c; the claimed deduction is invalid."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4729"
+    },
+    {
+      "row": 4852,
+      "id": "numina_olympiads_ref:197600",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "All six permutations satisfy the symmetric system. Appended answer omits the permutations qualifier."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4852"
+    },
+    {
+      "row": 4862,
+      "id": "numina_olympiads_ref:197635",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Both slopes +5 and -5 give three intersections; appended answer retains only -5."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4862"
+    },
+    {
+      "row": 4887,
+      "id": "numina_olympiads_ref:197736",
+      "status": "confirmed_incomplete_final_answer",
+      "notes": [
+        "Both n=1 and n=8 give squares (9 and 121); appended answer retains only 8."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4887"
+    },
+    {
+      "row": 4911,
+      "id": "numina_olympiads_ref:197906",
+      "status": "confirmed_reasoning_defect_and_incomplete_final_answer",
+      "notes": [
+        "Claims integrality of f(x)^2/x^2 forces f(x) proportional to x. This does not follow; f(x)=x^2 itself contradicts a constant-proportionality interpretation. Exhaustiveness is asserted without proof."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=4911"
+    },
+    {
+      "row": 6563,
+      "id": "omni_math:2329",
+      "status": "reviewed_acceptable_answer",
+      "notes": [
+        "Worked solution correctly proves p=3; extraction selected an earlier prose sentence."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=6563"
+    },
+    {
+      "row": 8812,
+      "id": "math_easy_reference:prealgebra:189",
+      "status": "reviewed_acceptable_answer",
+      "notes": [
+        "840 square inches is correct; unit appears immediately after box."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=8812"
+    },
+    {
+      "row": 8814,
+      "id": "math_easy_reference:precalculus:567",
+      "status": "reviewed_acceptable_answer",
+      "notes": [
+        "30,75,75 is correct; gold omits 30."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=8814"
+    },
+    {
+      "row": 8917,
+      "id": "math_easy_reference:precalculus:739",
+      "status": "reviewed_acceptable_answer",
+      "notes": [
+        "Positive pi/3 shift is correct and explicitly accepted by reference; negative pi/3 differs by one period."
+      ],
+      "viewer_url": "https://huggingface.co/datasets/dureduck/PostTraining9.8k/viewer/default/train?row=8917"
+    }
+  ],
+  "recommended_next_step": "Quarantine flagged rows pending correction; preserve all solutions, labels and permutations; check complete answer sets and independently audit mathematical reasoning. No dataset publication or modification performed."
+}

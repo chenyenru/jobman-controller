@@ -1,0 +1,4 @@
+{
+  "at": 1792666005.7956357,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/rebecca/grpo-gsm8k-20260912/pt98k-sft309-rlvr-beta0-20261020/controller.py\", line 671, in main\n    try:pause=tick()\n              ^^^^^^\n  File \"/home/rebecca/grpo-gsm8k-20260912/pt98k-sft309-rlvr-beta0-20261020/controller.py\", line 639, in tick\n    with pool_lock():write_intent(placed=True,target=a['resource_id'],run_id=a['claim']['run_id'])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rebecca/grpo-gsm8k-20260912/pt98k-sft309-rlvr-beta0-20261020/controller.py\", line 137, in write_intent\n    rec=dict(run=RUN,experiment=E,at=time.time(),waiting=False,placed=False,target=None,usable=[],**kw)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: dict() got multiple values for keyword argument 'placed'\n"
+}

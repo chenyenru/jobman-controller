@@ -1,0 +1,10 @@
+[Unit]
+Description=Observe all eight workers of the assigned East5 Geo3K JAX run
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/controller/four-experiments-20260905/geo3k-east5-v6e32/observe.py
+TimeoutStartSec=300
+UMask=0077
+

@@ -1,0 +1,26 @@
+dataset_path: lmms-lab/MIA-Bench
+dataset_kwargs:
+  token: true
+task: mia_bench_qwen25vl_zs_cot
+test_split: test
+output_type: generate_until
+doc_to_visual: !function utils.mia_bench_doc_to_visual
+doc_to_text: !function utils.mia_bench_doc_to_text
+doc_to_target: ""
+generation_kwargs:
+  max_new_tokens: 16384
+  temperature: 0
+  do_sample: false
+process_results: !function utils.mia_bench_process_results
+metric_list:
+  - metric: gpt_eval_score
+    aggregation: !function utils.mia_bench_aggregate_results
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nThink step by step before answering."
+metadata:
+  version: 0.0
+  task_type: image
+  gpt_eval_model_name: "gpt-4o-2024-11-20"

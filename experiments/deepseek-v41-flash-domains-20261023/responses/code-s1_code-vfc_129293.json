@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_code-vfc_129293",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_code",
+ "attempt": 1,
+ "completed_at": 1792751158.3220963,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.0007,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 808,
+  "completion_tokens": 965,
+  "total_tokens": 1773,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 742
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 808
+ },
+ "id": "f5f9c867-3e78-4996-851d-5e28460bf1a3",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef weightedUniformStrings(s, queries):\n    possible_weights = set()\n\n    i = 0\n    n = len(s)\n\n    while i < n:\n        ch = s[i]\n        weight = ord(ch) - ord('a') + 1\n\n        j = i\n        while j < n and s[j] == ch:\n            j += 1\n\n        run_length = j - i\n\n        for count in range(1, run_length + 1):\n            possible_weights.add(weight * count)\n\n        i = j\n\n    return [\"Yes\" if q in possible_weights else \"No\" for q in queries]\n\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    s = data[0]\n    n = int(data[1])\n    queries = list(map(int, data[2:2 + n]))\n\n    result = weightedUniformStrings(s, queries)\n    sys.stdout.write(\"\\n\".join(result))\n\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "reasoning": "We need answer likely provide code solution. Need parse. Need solve. We need produce final with code perhaps explanation? User asks \"return the code\". Need likely output Python code. We can give concise explanation plus code maybe. Need ensure correct.\n\nProblem classic Weighted Uniform Strings. Need function or stdin stdout. Given s, n, queries lines. We need answer Yes if query is weight of some uniform contiguous substring. For each run of same char length k and weight w=ord(c)-96, possible weights: w,2w,...,k*w. Add to set. Then for query check membership.\n\nConstraints up to 1e5 and queries up to 1e7. Sum lengths? n <= 1e5. We can build set of all possible run prefix weights. Worst-case all same char length 1e5, sum of lengths in runs = n total length. Number of distinct possible weights across all runs <= sum run length? Actually if same char run length k, k possible; across chars at most total length of s (number positions) maybe n. If disjoint runs total lengths <= |s|. If different letters maybe possible. O(|s| + n). Good.\n\nImplementation:\nimport sys\ndata=sys.stdin.read().split()\nif not data: return\ns=data[0]\nn=int(data[1])\nqueries=list(map(int,data[2:2+n]))\nweights=set()\ni=0\nwhile i < len(s):\n    c=s[i]\n    base=ord(c)-ord('a')+1\n    j=i\n    while j<len(s) and s[j]==c:\n       j+=1\n    length=j-i\n    # Add base*1..base*length\n    for k in range(1,length+1):\n        weights.add(base*k)\n    i=j\n# answer\nprint('\\n'.join('Yes' if q in weights else 'No' for q in queries))\n\nAlternative more efficient: For each run, can add using loop. Worst case sum length <= len(s). Good.\n\nNeed note n can be missing? fine. If n provided and queries maybe. If n equals len? use.\n\nPotential optimization if base*length > max(queries) then only need up to max_query/base; but not needed. But s,n up to 1e5. Fine.\n\nNeed final code. Could include function. Since asks return code. Use main.\n\nLet's consider sample: \"abbcccddd\": runs a1,b2,c3,d3? Actually ddd not dddd? Example says dddd? string 'abbcccddd' length 9: a bb ccc ddd; they list dddd 16 errone? Wait example maybe typo. Our logic standard.\n\nNeed final maybe code only. But \"solve coding problem ... return code\". Provide Python code fenced.\n\nDouble-check input format: first s, second n, next n lines. Using split robust.\n\nEdge cases:\n- n line but queries count. Use data[2:2+n].\n- If query up to 1e7 and n maybe 1e5. Use set.\n- Uniform contiguous substring repeated zero or more times? They say zero or more but examples not include empty. Queries >=1 so irrelevant.\n- Single char runs.\n\nLet's craft final.\n\nPotential performance issue if s length 1e5 and all same char, loop adds 1e5. okay.\nMemory set max 1e5. okay.\n\nReturn strings \"Yes\" and \"No\" exact case.\n\nLet's final with code only maybe. ",
+ "latency_s": 5.9,
+ "time_to_first_token_s": 1.0
+}

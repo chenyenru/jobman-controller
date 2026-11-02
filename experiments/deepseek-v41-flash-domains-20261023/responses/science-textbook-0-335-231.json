@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-335-231",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792751315.0766816,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000194,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 89,
+  "completion_tokens": 301,
+  "total_tokens": 390,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 280
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 89
+ },
+ "id": "a640a237-1f20-405e-b564-87a261495c1a",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\boxed{1.89\\times10^{-3}\\ ^\\circ\\mathrm{C}^{-1}}",
+ "reasoning": "We need answer only inside boxed. Need solve. Need interpret. Temperature coefficient of resistance likely alpha at 0°C? Given R0=24.9, R100=29.6. Formula R_t = R_0(1 + α t). At 100: 29.6=24.9(1+100 α). α=(29.6/24.9 -1)/100. Difference 4.7/24.9=0.188755? divided 100=0.00188755 per °C. Or coefficient based on average at 0? Maybe temperature coefficient α = (R2-R1)/(R1*(t2-t1)) = 4.7/(24.9*100)=0.00188755 /°C ≈ 0.00189 °C^-1. Could be per °C or Ω/Ω/°C. Need answer only inside boxed. Maybe percent? Let's calculate precise. 4.7/(2490)=? 47/24900=0.0018875502. In scientific: 1.89×10^-3 °C^-1. Since \"answer (and only answer) inside boxed{}\". Maybe include unit. \\boxed{1.89\\times10^{-3}\\,^\\circ\\mathrm{C}^{-1}}. Need no other text.",
+ "latency_s": 2.1,
+ "time_to_first_token_s": 0.6
+}

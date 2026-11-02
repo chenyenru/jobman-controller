@@ -1,0 +1,27 @@
+include: infovqa_val_reasoning.yaml
+task: "infovqa_val_reasoning_pass@10"
+test_split: validation
+output_type: generate_until
+process_results: !function utils_passk.pass_at_k
+metric_list:
+  - metric: anls
+    aggregation: mean
+    higher_is_better: true
+  - metric: anls_pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: anls_pass@10
+    aggregation: mean
+    higher_is_better: true
+generation_kwargs:
+  max_new_tokens: 8096
+  temperature: 0.5
+  do_sample: True
+
+repeats: 10
+
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 10

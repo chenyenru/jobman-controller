@@ -1,0 +1,123 @@
+{
+  "checked_at": 1789586035.4722006,
+  "board_identity": {
+    "tpu_name": "rebecca-jobman-us-central1-b-v6e32-two--r4d922b7d176b33add095",
+    "generation": 4,
+    "queue_name": "us-central1-b-v6e32-two-20260914",
+    "config_hash": "23a31e543d5ab8a54d1958630316bd16afa580cd8c36edb1b60c6175de121e65",
+    "project": "vision-mix",
+    "zone": "us-central1-b",
+    "accelerator": "v6e-32"
+  },
+  "requested_name": "rebecca-jobman-us-central1-b-v6e32-two--rdf4bf1671fc697aa5545",
+  "node": {
+    "name": "projects/vision-mix/locations/us-central1-b/nodes/rebecca-jobman-us-central1-b-v6e32-two--rdf4bf1671fc697aa5545",
+    "acceleratorType": "v6e-32",
+    "state": "PREEMPTED",
+    "healthDescription": "The TPU had a maintenance event at 2026-09-16T19:08:28.501604417Z",
+    "runtimeVersion": "v2-alpha-tpuv6e",
+    "cidrBlock": "10.128.0.0/20",
+    "createTime": "2026-09-16T18:58:43.297996773Z",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "networkEndpoints": [
+      {
+        "ipAddress": "10.128.0.90",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.31.197.225"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.95",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.57.226.193"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.91",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.45.151.123"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.88",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.69.0.66"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.89",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.65.22.70"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.94",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.59.94.197"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.92",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.30.33.228"
+        }
+      },
+      {
+        "ipAddress": "10.128.0.93",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.41.113.238"
+        }
+      }
+    ],
+    "labels": {
+      "jobman-recovery": "df4bf1671fc697aa5545"
+    },
+    "id": "8584493553127594373",
+    "networkConfig": {
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-central1/subnetworks/default",
+      "enableExternalIps": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "apiVersion": "V2_ALPHA1",
+    "shieldedInstanceConfig": {},
+    "acceleratorConfig": {
+      "type": "V6E",
+      "topology": "4x8"
+    },
+    "queuedResource": "projects/289186856710/locations/us-central1-b/queuedResources/rebecca-jobman-us-central1-b-v6e32-two--rdf4bf1671fc697aa5545"
+  },
+  "requested_resource_id": "us-central1-b-v6e32-two-20260914:1",
+  "requested_resource_identity": {
+    "tpu_name": "rebecca-jobman-us-central1-b-v6e32-two--rdf4bf1671fc697aa5545",
+    "generation": 5,
+    "queue_name": "us-central1-b-v6e32-two-20260914",
+    "config_hash": "23a31e543d5ab8a54d1958630316bd16afa580cd8c36edb1b60c6175de121e65",
+    "project": "vision-mix",
+    "zone": "us-central1-b",
+    "accelerator": "v6e-32"
+  },
+  "launch_blocker": "Exact requested cloud TPU is PREEMPTED; all eight worker SSH ports timed out. No launch or claim attempted.",
+  "automatic_retry": "Existing r6 launcher remains enabled on slot 0; this preempted candidate is slot 1 and has not been substituted for the current target.",
+  "recorded_at": 1789586125.8194492
+}

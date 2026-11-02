@@ -1,0 +1,30 @@
+{
+  "checkpoint_dir": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/checkpoints/actor/",
+  "checkpoint_step": 233,
+  "region": "us-east5",
+  "branch": "stopturn4096-fp32-v5p64-20261001",
+  "label": "gemma4 GRPO from base, end-of-turn stopping, 4096 context, fp32 master weights (final step 233)",
+  "experiment_id": "gemma4-26b-a4b-gsm8k-grpo-stopturn4096-fp32-20261001",
+  "training_job_id": "gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1",
+  "checkpoint_tree_prefix": "base",
+  "checkpointables": [
+    "model_params"
+  ],
+  "precision_note": "fp32 master-weight checkpoint, evaluated in bf16 (weight_dtype=bfloat16), same as every prior eval",
+  "verified": {
+    "_CHECKPOINT_METADATA": "verified by the training controller completion.json before launch",
+    "read": "region-local (us-central1 TPU reads rebecca_central1)"
+  },
+  "load_parameters_path": "gs://rebecca_east5/afterpretraining/cross-region-copies/rl0-233-from-central1-20261015/model_params",
+  "copy": {
+    "approved_by": "user 2026-10-15: one-off cross-region copy of RL-Zero actor/233/model_params (explicit exception to AGENTS.md no-cross-region-copy rule)",
+    "source": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/checkpoints/actor/233/model_params",
+    "source_bucket_location": "US-CENTRAL1",
+    "destination_bucket_location": "US-EAST5",
+    "method": "gcloud storage cp -r --no-clobber (server-side), 2026-10-15 07:2x-07:40 UTC",
+    "verified": "239 objects (237 data + 2 zero-byte markers), 90,243,884,833 bytes; names, sizes and crc32c identical on both sides (one listing each)",
+    "retention": "copy kept until RL-Zero sampling completes; deletion only with the user's confirmation (source in rebecca_central1 is untouched)"
+  },
+  "original_checkpoint_dir": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/gemma4-grpo-stopturn4096-fp32-v5p64-20261001-r1/checkpoints/actor/",
+  "note": "2026-10-16: RL-Zero std-prompt greedy eval in us-east5 from the user-approved verified copy (see copy)"
+}

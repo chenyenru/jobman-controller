@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_code-prime_rl_code_3073",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_code",
+ "attempt": 1,
+ "completed_at": 1792749617.9158518,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000157,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 181,
+  "completion_tokens": 217,
+  "total_tokens": 398,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 110
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 181
+ },
+ "id": "187be6cd-0f6b-4b7e-a081-3a0c39c36b65",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Maximum number of integers that can be chosen without any two differing by 1 is `(N + 1) // 2` (choose 1, 3, 5, ...). Thus, the answer is `YES` if `K <= (N + 1) // 2`, otherwise `NO`.\n\n```python\nN, K = map(int, input().split())\n\nif K <= (N + 1) // 2:\n    print(\"YES\")\nelse:\n    print(\"NO\")\n```",
+ "reasoning": "We need answer with code and perhaps brief explanation. Need solve. Need determine if choose K distinct integers from 1..N no consecutive. Maximum size of subset with no adjacent in path length N = ceil(N/2). Need K <= (N+1)//2. If yes YES else NO. Constraints trivial.\n\nNeed provide final with code in markdown. The prompt says write Python code solve. Need maybe include explanation concise. Need final code at end. We can answer final. Need ensure code exactly. \n\nLet's craft final. ",
+ "latency_s": 2.7,
+ "time_to_first_token_s": 1.4
+}

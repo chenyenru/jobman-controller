@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-36210",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792690718.082074,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 387,
+  "total_tokens": 1460,
+  "completion_tokens": 1073,
+  "completion_tokens_details": {
+   "reasoning_tokens": 627
+  }
+ },
+ "id": "chatcmpl-fbbcb6df-4014-9b82-9ab2-6e7a5dcf0940",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp8-b559b409",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "14"
+ },
+ "content": "## Setting Up\n\nSince $PQ = PR$, triangle $PQR$ is isosceles with base $QR$, so:\n$$\\angle PQR = \\angle QRP$$\n\nSince $QP$ bisects $\\angle SQR$, let $\\angle SQP = \\angle PQR = x^\\circ$ (so $\\angle QRP = x^\\circ$ too).\n\n## Equation 1: Triangle $PQR$\n\nThe angles of triangle $PQR$ sum to $180^\\circ$:\n$$\\angle RPQ + \\angle PQR + \\angle QRP = 180^\\circ$$\n$$3y + x + x = 180 \\implies 3y + 2x = 180$$\n\n## Equation 2: Triangle $SPQ$\n\nSince $P$ lies on $RS$:\n- $\\angle PSQ = \\angle RSQ = 2y^\\circ$\n- $\\angle QPS = 180^\\circ - \\angle RPQ = 180^\\circ - 3y^\\circ$ (supplementary angles at $P$)\n- $\\angle SQP = x^\\circ$\n\nSumming angles in triangle $SPQ$:\n$$2y + x + (180 - 3y) = 180 \\implies x = y$$\n\n## Solving\n\nSubstituting $x = y$ into $3y + 2x = 180$:\n$$3y + 2y = 180 \\implies 5y = 180 \\implies y = 36$$\n\nTherefore:\n$$\\angle RPQ = 3y = 3(36) = 108^\\circ$$\n\n**Check:** With $y = 36$: $\\angle RPQ = 108^\\circ$, $\\angle PQR = \\angle QRP = 36^\\circ$ (sum: $180^\\circ$ ✓), $\\angle PSQ = 72^\\circ$, $\\angle SQP = 36^\\circ$, $\\angle QPS = 72^\\circ$ (sum: $180^\\circ$ ✓).\n\n$$\\angle RPQ = \\boxed{108}$$",
+ "reasoning": "Let me set up the problem.\n\n$P$ is on $RS$, $QP$ bisects $\\angle SQR$, $PQ = PR$, $\\angle RSQ = 2y°$, $\\angle RPQ = 3y°$. Find $\\angle RPQ$.\n\nSince $PQ = PR$, triangle $PQR$ is isosceles with base $QR$, so $\\angle PQR = \\angle QRP$.\n\nAngle at $Q$: $\\angle SQR = 2x°$ where $x$ is each half (bisected by $QP$). So $\\angle SQP = \\angle PQR = x°$.\n\nTriangle $PQR$: angles sum to 180: $\\angle QPR + \\angle PQR + \\angle QRP = 180$.\n\n$\\angle QPR = 180 - \\angle RPQ = 180 - 3y$ (since $P$ is on $RS$, angles $\\angle RPQ$ and $\\angle QPS$... wait, $\\angle QPR$ is the angle at $P$ in triangle $PQR$, which is $\\angle RPQ = 3y$ itself. Actually $\\angle RPQ$ is angle at $P$ with rays $PR$ and $PQ$. So in triangle $PQR$, angle at $P$ is $3y$.\n\nSo $3y + x + x = 180$ where $x = \\angle PQR = \\angle QRP$... wait, $\\angle PQR = x$ (half of $\\angle SQR = 2x$), and $\\angle QRP = \\angle PQR = x$ by isosceles. So $3y + 2x = 180$.\n\nTriangle $SPQ$: angles: at $S$: $\\angle RSQ = 2y$; since $P$ is on $RS$, $\\angle PSQ = 2y$. At $Q$: $\\angle SQP = x$. At $P$: $\\angle QPS = 180 - 3y$ (supplementary to $\\angle RPQ$).\n\nSum: $2y + x + (180 - 3y) = 180 \\Rightarrow x = y$.\n\nThen $3y + 2y = 180 \\Rightarrow 5y = 180 \\Rightarrow y = 36$. So $\\angle RPQ = 3y = 108°$.\n\nWait, but check: $x = 36$, so $\\angle SQR = 72$, $\\angle RSQ = 72$, triangle $SQR$ has angles $72 + 72 + \\angle SRQ = 180$, so $\\angle SRQ = 36$. $\\angle PRQ$: $R$, $P$, angle at $R$ in triangle $PQR$ is $\\angle QRP = x = 36$. Consistent since $\\angle SRQ = \\angle QRP$ as $P$ is on $RS$. Yes.\n\nAnswer: 108.",
+ "n_stream_chunks": 1039,
+ "started_at": 1792690666.1151147,
+ "latency_s": 51.97,
+ "time_to_first_token_s": 0.68
+}

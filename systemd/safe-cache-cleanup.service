@@ -1,0 +1,9 @@
+[Unit]
+Description=Prune disposable package cache
+
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.local/bin/uv cache prune --ci --offline --no-config --cache-dir /home/rebecca/.cache/uv
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=15min

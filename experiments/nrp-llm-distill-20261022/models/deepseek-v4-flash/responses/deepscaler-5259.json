@@ -1,0 +1,46 @@
+{
+ "uid": "deepscaler-5259",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671651.1112745,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 133,
+  "total_tokens": 251,
+  "completion_tokens": 118,
+  "completion_tokens_details": {
+   "reasoning_tokens": 75
+  }
+ },
+ "id": "chatcmpl-590966be-98eb-9361-b756-a8ea33be881d",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "11"
+ },
+ "content": "\\[\n3n = 9+9+9 = 27\n\\]\n\n\\[\nn = \\frac{27}{3} = 9\n\\]\n\n\\[\n\\boxed{9}\n\\]",
+ "reasoning": "We need answer simple. Need think step by step but final in boxed. Need solve 3n=9+9+9 =27, n=9. But maybe carefully: 9+9+9=27, so 3n=27, divide 3 n=9. final \\boxed{9}. Need ensure maybe not over explain.",
+ "n_stream_chunks": 114,
+ "started_at": 1792671649.320324,
+ "latency_s": 1.79,
+ "time_to_first_token_s": 0.35
+}

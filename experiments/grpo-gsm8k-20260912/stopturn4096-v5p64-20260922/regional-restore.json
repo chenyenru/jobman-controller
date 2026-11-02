@@ -1,0 +1,2683 @@
+{
+  "step": 27,
+  "source_output_uri": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1",
+  "repo": "dureduck/gemma4-26b-a4b-gsm8k-grpo-stopturn4096-20260922",
+  "revision": "29f97db916221e48937c87beb3e771e59420c21e",
+  "prefix": "checkpoints/v6e-32/27",
+  "manifest": {
+    "schema": 1,
+    "experiment": "gemma4-26b-a4b-gsm8k-grpo-stopturn4096-20260922",
+    "checkpoint_step": 27,
+    "checkpoint": "gs://rebecca_central1/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27",
+    "metadata": {
+      "item_handlers": {
+        "model_params": "orbax.checkpoint.experimental.v1._src.handlers.pytree_handler.PyTreeHandler",
+        "optimizer_state": "orbax.checkpoint.experimental.v1._src.handlers.pytree_handler.PyTreeHandler"
+      },
+      "metrics": {},
+      "performance_metrics": {},
+      "init_timestamp_nsecs": 1790176666103589503,
+      "commit_timestamp_nsecs": 1790176693707566247,
+      "custom_metadata": {
+        "global_step": 27,
+        "role": "actor"
+      }
+    },
+    "metadata_generation": 1790176693934926,
+    "files": [
+      {
+        "path": "checkpoints/v6e-32/27/_CHECKPOINT_METADATA",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/_CHECKPOINT_METADATA",
+        "generation": 1790176693934926,
+        "bytes": 403,
+        "crc32c": "aLYu1w==",
+        "sha256": "2b27017d1e642d86f0385c9764388c99187f706e94123a7ec8b1d36b951dcb1b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/commit_success.txt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/commit_success.txt",
+        "generation": 1790176694128499,
+        "bytes": 192,
+        "crc32c": "297PPw==",
+        "sha256": "b7a62c40315924c719ae72fd7bf0c8f0b36d81d5ba270dcd286f10f15f043741"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/_METADATA",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/_METADATA",
+        "generation": 1790176678394268,
+        "bytes": 430897,
+        "crc32c": "vwA+mw==",
+        "sha256": "7864e022861b854936145ad8e5194055687d76057ed63070c6785e71d358a7e5"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/_sharding",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/_sharding",
+        "generation": 1790176668119862,
+        "bytes": 1294885,
+        "crc32c": "TPV+6Q==",
+        "sha256": "bc6894a40b69b783df43bb88ac08799ade5e1b0069da9929bdf6cb2c22ce4715"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_0",
+        "generation": 1790176668343980,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_1",
+        "generation": 1790176668834411,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_2",
+        "generation": 1790176669470405,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_3",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_3",
+        "generation": 1790176668851951,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_4",
+        "generation": 1790176669261887,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_5",
+        "generation": 1790176669106633,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_6",
+        "generation": 1790176668904283,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/array_metadatas/process_7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/array_metadatas/process_7",
+        "generation": 1790176669389600,
+        "bytes": 154702,
+        "crc32c": "GaCGGw==",
+        "sha256": "6540ccc0ff1a64d1f9f3a100cb93ffe6ec844fa3bb08f611787f6e9f1aade362"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/commit_success.txt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/commit_success.txt",
+        "generation": 1790176693411155,
+        "bytes": 205,
+        "crc32c": "YBmCHw==",
+        "sha256": "d2bdea7369032d9e84daa6798a8498ba9fedf00562fdc624abc8015c66632105"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/d/1f94c72f258e3c5489e06975ed065e1b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/d/1f94c72f258e3c5489e06975ed065e1b",
+        "generation": 1790176683980883,
+        "bytes": 1187483,
+        "crc32c": "SGdLxw==",
+        "sha256": "f0b3d7c5238121c28e9f07795b82c753e2a3a5263f3cfe1da0895524837bcffa"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/manifest.ocdbt",
+        "generation": 1790176684057168,
+        "bytes": 122,
+        "crc32c": "SGdLxw==",
+        "sha256": "70825964a1877e62eda8c15c722eb936f2e183e69c3fceb9d492d2869395b7bf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/0a04daeb806d5e9312ce97685799b62d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/0a04daeb806d5e9312ce97685799b62d",
+        "generation": 1790176673481287,
+        "bytes": 419713024,
+        "crc32c": "XsRoAA==",
+        "sha256": "28d86b951b82a7278b0819435b0ab0c4ddfd0438ff33baf5349efd7063f41c2e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/2071eeaea565d6fbf06254b590a9154f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/2071eeaea565d6fbf06254b590a9154f",
+        "generation": 1790176673623570,
+        "bytes": 430235648,
+        "crc32c": "ZKB7sw==",
+        "sha256": "c46a569b52216389e70e9882e1f8b1764e37f6de43fc03ad8361fed6c4bb1b68"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/2d2132d7c16e102a407f51723471ff6b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/2d2132d7c16e102a407f51723471ff6b",
+        "generation": 1790176675018294,
+        "bytes": 427556864,
+        "crc32c": "0Jp+tw==",
+        "sha256": "1362660c6dc225d81fb3389e72878220d01c7c1cddd99b6409f36181648c5120"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/2eb44518cc191609749ba0f8cb5e0d5c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/2eb44518cc191609749ba0f8cb5e0d5c",
+        "generation": 1790176673136266,
+        "bytes": 427311104,
+        "crc32c": "vGuzvg==",
+        "sha256": "6ce7c8d09d302eceed9a5219d5867ace9ceb6139f19ae73d26cee3aa9b90cd11"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/3a27605d1ff3abd5dc684a8cb34b2dba",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/3a27605d1ff3abd5dc684a8cb34b2dba",
+        "generation": 1790176671768579,
+        "bytes": 427057152,
+        "crc32c": "uJ8Ypw==",
+        "sha256": "fc9d65ef6130b6a93035190c44eace438059ec2dba9a29dd3879b03e43c0ddc6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/7ea3f37b089cd781a7ab8eb97b43c080",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/7ea3f37b089cd781a7ab8eb97b43c080",
+        "generation": 1790176673553254,
+        "bytes": 430075904,
+        "crc32c": "jR7TaQ==",
+        "sha256": "a706aaa267485a78c49cf3189dd707bc7753a21c39b443a5081e51a037aa1cc0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/87e6515743a49dea688ceb33df79e325",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/87e6515743a49dea688ceb33df79e325",
+        "generation": 1790176672938312,
+        "bytes": 429203456,
+        "crc32c": "XgiRlA==",
+        "sha256": "a4c5f027a548e71544d28a45ba8d10a21b5e70f26c1245e40376a09de79a3f8a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/8b3efcb80eb7698607cd54b8a9ef7cc4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/8b3efcb80eb7698607cd54b8a9ef7cc4",
+        "generation": 1790176674423428,
+        "bytes": 419717120,
+        "crc32c": "5z8ADg==",
+        "sha256": "26fbf09d3d3e223a8cf8610ce23eef80e01903f227729795d772635d42be6f08"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/b89fc5f701f98aa398448a386396a917",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/b89fc5f701f98aa398448a386396a917",
+        "generation": 1790176673751207,
+        "bytes": 420032512,
+        "crc32c": "uZeRUQ==",
+        "sha256": "955977fcc81f3c892ae0cf53718c0041c17587caea40a49afdcb629d5d492e65"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/d8b3b6d3859251fa7a250ddf1e484353",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/d8b3b6d3859251fa7a250ddf1e484353",
+        "generation": 1790176677850758,
+        "bytes": 237801472,
+        "crc32c": "jx1Hiw==",
+        "sha256": "99a0e23ddcebf0b214b4a7ded05cf59cb128c42fb25a165169b1ef9fd234b37e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/dca6343c3825f9d69e4d82a30fa0ead6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/dca6343c3825f9d69e4d82a30fa0ead6",
+        "generation": 1790176673854888,
+        "bytes": 427384832,
+        "crc32c": "o6fhLA==",
+        "sha256": "e118a3493b124c956ebcc7b2bbc05e2188849c67d7c1f91e52a0b22f17c60646"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/d/edf60f92bb5424d60c6c0bd612fa9b2d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/d/edf60f92bb5424d60c6c0bd612fa9b2d",
+        "generation": 1790176673723513,
+        "bytes": 427274240,
+        "crc32c": "M+teaw==",
+        "sha256": "8bdb4128703ee8dba6b1e9164045d2d66a0b67667c7cabb30d61c7c09daf1181"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_0/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_0/manifest.ocdbt",
+        "generation": 1790176677913937,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "f8365adf9dd824a299cadea67f1eb0c7336296a164719808361d4d5a5cdbdb80"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/0934c3f9cb3845d6764e10b88165932b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/0934c3f9cb3845d6764e10b88165932b",
+        "generation": 1790176676554672,
+        "bytes": 420024320,
+        "crc32c": "f/2EsA==",
+        "sha256": "576bad5d467cf0009298ae6831ad3f779922e3209ed371dc15505c0fac4d983c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/0f65490791d58f19013a21628da28288",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/0f65490791d58f19013a21628da28288",
+        "generation": 1790176675972777,
+        "bytes": 427044864,
+        "crc32c": "qyELCA==",
+        "sha256": "8fdabf58873ee3daf891e7b2072b35b536a279602c2627413ded46f50a05324a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/1875d07f2b6527229ca11e820a56c4e6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/1875d07f2b6527229ca11e820a56c4e6",
+        "generation": 1790176672454255,
+        "bytes": 419774464,
+        "crc32c": "1PEvAw==",
+        "sha256": "4cfef7d5aec0762a4c70c55b13bfd1edead39f0cfeae15a67c5965c8e3fa6405"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/2f17c18ce0d0598ef9686abff055436c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/2f17c18ce0d0598ef9686abff055436c",
+        "generation": 1790176672250759,
+        "bytes": 427577344,
+        "crc32c": "ABaBlA==",
+        "sha256": "642a585504aa395c36accca4c3ba57b74b2b812338b4081fa46c4a8669d519c1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/3b60604fb6f6de5adf5c1e8844b45f4c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/3b60604fb6f6de5adf5c1e8844b45f4c",
+        "generation": 1790176679542280,
+        "bytes": 237826048,
+        "crc32c": "p7haIg==",
+        "sha256": "9f59e1bb527f3ab7e3434bd1796db96c9d764dbae47b829c964a8a8c87928d18"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/59d6e381de6f2ec42007dbf7725e5677",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/59d6e381de6f2ec42007dbf7725e5677",
+        "generation": 1790176673123240,
+        "bytes": 419717120,
+        "crc32c": "ep/9kg==",
+        "sha256": "d3f84e225384a87bccf398a7db36b09ae2c37fe054c066138dd307f23666497f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/7a2119194e9787cb61b099bf4ee555d2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/7a2119194e9787cb61b099bf4ee555d2",
+        "generation": 1790176672724605,
+        "bytes": 427466752,
+        "crc32c": "xILiZg==",
+        "sha256": "12576a7d479fa7c72c2d5e325a93985e8b9f703b2f930ff60778c3641e896104"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/8ef16024f1ee48b444b10096f2e8d9cc",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/8ef16024f1ee48b444b10096f2e8d9cc",
+        "generation": 1790176672153480,
+        "bytes": 430239744,
+        "crc32c": "q/rivQ==",
+        "sha256": "0b641890598aaf48fd1b22e679cabaceaa6e450e6ed778ea2ffda24c45928205"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/ae30840de15216625f226b74c834ca09",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/ae30840de15216625f226b74c834ca09",
+        "generation": 1790176674835310,
+        "bytes": 427249664,
+        "crc32c": "WDwQIg==",
+        "sha256": "08009c27d9cb0d264f57c2bfbcf4e31c639f6e6efd8e866fc7385308a4a84831"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/b28695cb4d45d933547d671bde852030",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/b28695cb4d45d933547d671bde852030",
+        "generation": 1790176672633492,
+        "bytes": 427298816,
+        "crc32c": "kWtkUw==",
+        "sha256": "3c43c7088a23ebb8485bada6b12faa633655fc893a80880bf0d83bc98c0ecd8f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/e5b6e207fedf18995a2fb5a4c876a216",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/e5b6e207fedf18995a2fb5a4c876a216",
+        "generation": 1790176674799268,
+        "bytes": 429232128,
+        "crc32c": "9o+KMA==",
+        "sha256": "06ed971820e9c2d4db7517a2a16580847cf6b1e37d838b7cf04fb3ac65f3faa9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/d/fb311d1a904dc3beff20de5b11c5ca32",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/d/fb311d1a904dc3beff20de5b11c5ca32",
+        "generation": 1790176674398596,
+        "bytes": 430088192,
+        "crc32c": "MfZ/7Q==",
+        "sha256": "aefd1ad514178c3d44c1c5c60f9eb4e8a38aa076710556063068cc01d7deb4dc"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_1/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_1/manifest.ocdbt",
+        "generation": 1790176679608101,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "2b764127c32dcc9cbb46af9cdc07dbdd4e05aa523cda0c94a29c991b472499b0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/26a64b8639698325bc2ef88fefe70281",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/26a64b8639698325bc2ef88fefe70281",
+        "generation": 1790176674784841,
+        "bytes": 420028416,
+        "crc32c": "jEps4w==",
+        "sha256": "36e610e4fde26aaa4edf0c1ce8bbc46374cf02414a04009dc55aea99276ab071"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/2dffa67d1439457ccbd0fc8919f171f7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/2dffa67d1439457ccbd0fc8919f171f7",
+        "generation": 1790176681578926,
+        "bytes": 237834240,
+        "crc32c": "niZ9AQ==",
+        "sha256": "76a0b5738dadf2da470d929bbce50f59190d2452e17050f2c130d6c213a91a06"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/3072a0444edce168008fc3002d6efa84",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/3072a0444edce168008fc3002d6efa84",
+        "generation": 1790176673138499,
+        "bytes": 419753984,
+        "crc32c": "LI055A==",
+        "sha256": "f90c8c73537880f47b9f542fcbbb664e7f38418738f601f83026b60ed4238d58"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/623ff1114e7e4eb6266b77876982dc2a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/623ff1114e7e4eb6266b77876982dc2a",
+        "generation": 1790176674384483,
+        "bytes": 419680256,
+        "crc32c": "AT+HAA==",
+        "sha256": "4a68a4047b649e47757fcbc84d2d592d442608c3a3ffb61097df102915a5d83c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/6745f082a00d1e13c7828d930dc50a5e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/6745f082a00d1e13c7828d930dc50a5e",
+        "generation": 1790176678323037,
+        "bytes": 427282432,
+        "crc32c": "AQGK/A==",
+        "sha256": "55ac143f441e6e25eae43433e1c0b2c0e289b3f039babfcdd7d0b9be7b98713d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/706742406c84c4197ff5faeb3baf2b8e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/706742406c84c4197ff5faeb3baf2b8e",
+        "generation": 1790176673070477,
+        "bytes": 429223936,
+        "crc32c": "Pb8KlQ==",
+        "sha256": "120e9f441fb6e468084aa11738c1238c20e12270337d326aeb883c2fe9aadefa"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/7859bcad1c5caa5ca1a428c6b5efd4e7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/7859bcad1c5caa5ca1a428c6b5efd4e7",
+        "generation": 1790176676147522,
+        "bytes": 427302912,
+        "crc32c": "+uXEPg==",
+        "sha256": "a72cde7a7e7b9ddf4d125e121ca859e8ee335a9792de8b32e9e77e6ef93588d8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/7fef783f1abcfb9690ba8482d76b38f2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/7fef783f1abcfb9690ba8482d76b38f2",
+        "generation": 1790176673522922,
+        "bytes": 430198784,
+        "crc32c": "6bGHlQ==",
+        "sha256": "d26cecd9b44588f707d0e5deed3da6dd6633b8ee38b751605c31df7753b1f40e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/89d6daee4914f37e3ded58f3c6124dc9",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/89d6daee4914f37e3ded58f3c6124dc9",
+        "generation": 1790176674491830,
+        "bytes": 427417600,
+        "crc32c": "ppiYVA==",
+        "sha256": "a2a8c89ebd044e77557017976f2e2cc7e5a9bffada866a40f525d835ce20b16a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/9487938c140c7cee9c3f51cfc4cc5320",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/9487938c140c7cee9c3f51cfc4cc5320",
+        "generation": 1790176673189433,
+        "bytes": 430100480,
+        "crc32c": "9B1XKA==",
+        "sha256": "92139d6696fa87b626ca4872041e1d2a6b0167f75c16fd6777633e465719a961"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/e7490321bef0395dff1424707e0efe8f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/e7490321bef0395dff1424707e0efe8f",
+        "generation": 1790176673497357,
+        "bytes": 427560960,
+        "crc32c": "hVBY1w==",
+        "sha256": "7eeaa755ff75c8beb2f3a06112e0818197d169815cb3b8c63c371df8aa566000"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/d/fdae24330d251f8b4b978ff8e4ce339c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/d/fdae24330d251f8b4b978ff8e4ce339c",
+        "generation": 1790176674185539,
+        "bytes": 427020288,
+        "crc32c": "FcGtfw==",
+        "sha256": "7ae5ce4100c835e9d68e9b27ec2892ec0e2c32140c9fd7bf90bb666ac58b5e38"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_2/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_2/manifest.ocdbt",
+        "generation": 1790176681660302,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "50bfd2af52417bfdd951c021b039327f71d580726ef018e298b2b834b55a671c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/0083059dcd8376085de7c44024286c05",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/0083059dcd8376085de7c44024286c05",
+        "generation": 1790176672869647,
+        "bytes": 430264320,
+        "crc32c": "z6Su1A==",
+        "sha256": "767521a7721f884317ffb8768a0a31d1a35cc39119635c9d6e91f385bf8905eb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/171c5226a605784ff5083155531ce66a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/171c5226a605784ff5083155531ce66a",
+        "generation": 1790176673655726,
+        "bytes": 419790848,
+        "crc32c": "2lnw7Q==",
+        "sha256": "b6095c549aa72ac6326f9a83afd79ac49ff969c89ef3bdab848a813c6f0c10d7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/1e771d4612d390e61d0b3107d01eb8d8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/1e771d4612d390e61d0b3107d01eb8d8",
+        "generation": 1790176671958613,
+        "bytes": 427573248,
+        "crc32c": "nV70IQ==",
+        "sha256": "d4bc9fc00b51b4d532b7acb2260d0298d665366b57fbf5fd39c772aff9bf2ca1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/22ac0f3e6ce497ad0011725ab244bb4f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/22ac0f3e6ce497ad0011725ab244bb4f",
+        "generation": 1790176674149786,
+        "bytes": 429248512,
+        "crc32c": "ZfCbhw==",
+        "sha256": "da774818753020977f983f10a76eccc2dc885aeadb9636e376533b296c543591"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/29b54815f50f9b1a2ca5aa2c869108ed",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/29b54815f50f9b1a2ca5aa2c869108ed",
+        "generation": 1790176674713095,
+        "bytes": 427433984,
+        "crc32c": "/84afw==",
+        "sha256": "07d3804a65969d31754393163b6d401d05c8157a114b6195e72f00f3d0492c60"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/2da6fc4c2a400e4dd88f409c496c2d73",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/2da6fc4c2a400e4dd88f409c496c2d73",
+        "generation": 1790176673762191,
+        "bytes": 427323392,
+        "crc32c": "FKNljw==",
+        "sha256": "d336097f74f30521592827bcaf4b18f0a64c89871e15cd55978c2630a855417d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/529adffaaea2ee92dbfb07131d83193b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/529adffaaea2ee92dbfb07131d83193b",
+        "generation": 1790176677487022,
+        "bytes": 420020224,
+        "crc32c": "tbdSpw==",
+        "sha256": "4580a802459c1e8a5413f884028c5e23f24b7c1168a2d9d0adff9d6a20e59351"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/6e7ffd07f3eeddb6cd2a2dd0933040ed",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/6e7ffd07f3eeddb6cd2a2dd0933040ed",
+        "generation": 1790176674852233,
+        "bytes": 427311104,
+        "crc32c": "YPB31A==",
+        "sha256": "223d67dd058acfaf2bad0a396c86664c53d07e99c04d9ed3ddfda634ce7e8699"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/7607dfd93b602105eb04e5b4164da8e8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/7607dfd93b602105eb04e5b4164da8e8",
+        "generation": 1790176680476782,
+        "bytes": 237826048,
+        "crc32c": "0XzhDQ==",
+        "sha256": "803a4bf7a6b643e28c7fb5db80e63ebdeae1e9fedd7a0906f7f9e8726166e8bb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/771ee6f88787942ebf4e4ca45889b250",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/771ee6f88787942ebf4e4ca45889b250",
+        "generation": 1790176675858503,
+        "bytes": 427057152,
+        "crc32c": "FLubOA==",
+        "sha256": "378e7d3ad29f6a5409bb82d863a29f83d42d1e310e30a455f0285988c586cb67"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/7963882eed334e03bf92ddb3739bd6aa",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/7963882eed334e03bf92ddb3739bd6aa",
+        "generation": 1790176674286683,
+        "bytes": 430161920,
+        "crc32c": "yGYGew==",
+        "sha256": "2bb82c0110429e79de4c4b78e532635bfcee79afc88137edb6f3190ee9e22b60"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/d/a3ee0a0f47ddebad0096bdb3ee5cb7ec",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/d/a3ee0a0f47ddebad0096bdb3ee5cb7ec",
+        "generation": 1790176672748071,
+        "bytes": 419696640,
+        "crc32c": "CvM93A==",
+        "sha256": "30b9ffe310d27a306b6add0e97fc76ff01a147af52d0e7db64ec2208ab1ae46e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_3/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_3/manifest.ocdbt",
+        "generation": 1790176680547316,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "1aaeddb7996462d0611b4e55878b183832931d95d5040b5639d65467cf0dbddb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/0bf2762ee59ac2840f6ba6e077977823",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/0bf2762ee59ac2840f6ba6e077977823",
+        "generation": 1790176672446386,
+        "bytes": 419799040,
+        "crc32c": "bvtZ8Q==",
+        "sha256": "1b77988541d4ecb665200d688a195828d5dd3e108aecbfe0307027eba4d84761"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/118622f3b614d9b674c45f73f89f4c0a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/118622f3b614d9b674c45f73f89f4c0a",
+        "generation": 1790176674409625,
+        "bytes": 427044864,
+        "crc32c": "qigfsw==",
+        "sha256": "de72316de5757d0fb77fe2c2dc37844391ce0ab2df654431c3e21e1ef1548734"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/1a481bc2c683ef34a678284ae2491e06",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/1a481bc2c683ef34a678284ae2491e06",
+        "generation": 1790176674121175,
+        "bytes": 419708928,
+        "crc32c": "UB5ReA==",
+        "sha256": "6fa773625482a531d16ed095df46c76e8be581a65fb7c2651b8586a3cfc2ddd0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/1cec1fa82b35e4681b8bf263e3dd44f7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/1cec1fa82b35e4681b8bf263e3dd44f7",
+        "generation": 1790176673955161,
+        "bytes": 430309376,
+        "crc32c": "LGVlbA==",
+        "sha256": "dd1edb5a6c45f4ddd0677ae76c6ad3f3941c708c559511429a0306e442da1ff1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/465cb141602dce92e800fb458fba6862",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/465cb141602dce92e800fb458fba6862",
+        "generation": 1790176678803639,
+        "bytes": 237830144,
+        "crc32c": "vCFZOA==",
+        "sha256": "33273ccde629982ea7c72d708035b3d716b8e5283560b35477d13c0846049e0d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/84324143a75239e84bf033d94b8535e2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/84324143a75239e84bf033d94b8535e2",
+        "generation": 1790176673207503,
+        "bytes": 429236224,
+        "crc32c": "z7Bd5g==",
+        "sha256": "fc915eb04ab56edd805dfb3cb55f93c43f281bb4691cf8fe253e53646aa04d7c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/968c9b3637d554988aae0f6776b4503d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/968c9b3637d554988aae0f6776b4503d",
+        "generation": 1790176674803955,
+        "bytes": 427409408,
+        "crc32c": "CViWiw==",
+        "sha256": "502641b991fab0fa329d9ea0b6ff03d7e91593470e34df07545469a11ad4f6cd"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/b5865d13b5595763164afe52dece65de",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/b5865d13b5595763164afe52dece65de",
+        "generation": 1790176675305310,
+        "bytes": 420184064,
+        "crc32c": "Xnc2ug==",
+        "sha256": "6326dc22a313bb1957fb4a2eb4a03336b3bc3546936b38ca5cc44ab463f17124"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/df2659d6dcb601aade2de10bca2728b6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/df2659d6dcb601aade2de10bca2728b6",
+        "generation": 1790176672711107,
+        "bytes": 430088192,
+        "crc32c": "/rV0Cg==",
+        "sha256": "0691a0a842bf925dca9ada0cdb3960ae822f9a1266363f2b413fc73f1ba00fdf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/e30c19ee4df6654b5ff58d193afac393",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/e30c19ee4df6654b5ff58d193afac393",
+        "generation": 1790176675128274,
+        "bytes": 427384832,
+        "crc32c": "XH7Qww==",
+        "sha256": "4278d7ce9f22137357d3d508d314d36044baeca9eb0791983487bbf8b9ae9e9f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/e5689939e0e2f9878feeed2452545eb5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/e5689939e0e2f9878feeed2452545eb5",
+        "generation": 1790176675215852,
+        "bytes": 427528192,
+        "crc32c": "2Oln1g==",
+        "sha256": "4ac79e1650175cf8de9e4622f27b66c0570e3d91f4bf09069e96e62ce61d6dc6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/d/f368b93639ccde51bda50ab64f068e6c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/d/f368b93639ccde51bda50ab64f068e6c",
+        "generation": 1790176674132398,
+        "bytes": 427606016,
+        "crc32c": "Wxj34w==",
+        "sha256": "f48fd92464f96fe8f182e091a492a177bbf6195b2dfd38f6e04d1e9ab790610d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_4/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_4/manifest.ocdbt",
+        "generation": 1790176678878544,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "cb06b3bd2c630f118617448d5f9f6235f4517d8988746f97361366bcf7943858"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/2087ea756f7ff0f1a3b1898c62f43f49",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/2087ea756f7ff0f1a3b1898c62f43f49",
+        "generation": 1790176679298012,
+        "bytes": 237772800,
+        "crc32c": "yi9vtA==",
+        "sha256": "a48d77234542179e2b18e60cf9cababc3b236339635ab5ca4fce88d707f0bf2d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/26bdae06ed7959460437b9d5deb2fc40",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/26bdae06ed7959460437b9d5deb2fc40",
+        "generation": 1790176676134987,
+        "bytes": 427016192,
+        "crc32c": "yMR77A==",
+        "sha256": "a6d417243a1aae582856b588fc5f33389f3bbcced02498c4adf02e8fe75971b9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/3107a89e1508035b9f57fd2129d75fed",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/3107a89e1508035b9f57fd2129d75fed",
+        "generation": 1790176676733631,
+        "bytes": 419983360,
+        "crc32c": "20JNNQ==",
+        "sha256": "c64e974e920f6f9bb69b9b3cd85b68c1dcaceade2c6697458dd3c20e0468ab35"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/67c7a45a3ffb8a853be1ae662367e9f7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/67c7a45a3ffb8a853be1ae662367e9f7",
+        "generation": 1790176674043478,
+        "bytes": 427487232,
+        "crc32c": "0dg/GA==",
+        "sha256": "a235fd0a34b131bbd64425b0223876f898926cd90ffd4668538938df8613def5"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/6d149d1d60504245ef35d7d22a1d1694",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/6d149d1d60504245ef35d7d22a1d1694",
+        "generation": 1790176672619642,
+        "bytes": 419737600,
+        "crc32c": "RA5WIA==",
+        "sha256": "dc905ed1a5a8c74ab9d5e9741f1197f97f24a80a5e055b64998bbb3ab8da4043"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/6d43d944288a1a85d74ecc78853d53b9",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/6d43d944288a1a85d74ecc78853d53b9",
+        "generation": 1790176675959068,
+        "bytes": 429211648,
+        "crc32c": "Cbxk5g==",
+        "sha256": "eea75da05bec735a54ca16332918462c1319f56e6e4af69547af63976f5da98b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/8389975e001c524342f54f9226339d47",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/8389975e001c524342f54f9226339d47",
+        "generation": 1790176676636357,
+        "bytes": 427290624,
+        "crc32c": "z/HQ3A==",
+        "sha256": "a533c9b939afeb5a31a259014b90cf31f047c6a5e5079a62d2a421098ba23965"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/9e1786eff3624db58c2169e43c7ae491",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/9e1786eff3624db58c2169e43c7ae491",
+        "generation": 1790176673197044,
+        "bytes": 419680256,
+        "crc32c": "e+/IRg==",
+        "sha256": "713e065c15dcef1169de5323175e584c0a2f7c8ed99263cf0820b8cba647e232"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/a695ef989b8e8585ac1024b9eb13a22b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/a695ef989b8e8585ac1024b9eb13a22b",
+        "generation": 1790176673588280,
+        "bytes": 427397120,
+        "crc32c": "LlMWTw==",
+        "sha256": "d90cda51c71f0a10766f98962bcf6fcb2ea592c310bbc473ffe871937fe6b52f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/ad03f12144c1a98cdf22df8b333ea921",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/ad03f12144c1a98cdf22df8b333ea921",
+        "generation": 1790176672458769,
+        "bytes": 430166016,
+        "crc32c": "qUT5oQ==",
+        "sha256": "67940276f8ea15b6ddae1df4bdd81e504e23b1d4aa1231f005e1a23b38b0bcc3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/e964491cc0574bd182bd0bcafcb3f244",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/e964491cc0574bd182bd0bcafcb3f244",
+        "generation": 1790176672951419,
+        "bytes": 427241472,
+        "crc32c": "wvmtwA==",
+        "sha256": "cb91d4299641cb24fc777f89152e8a2a32f3a28c91a5c69cca0864c45be5b6ab"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/d/fc081c494e259a18ecf23921e03188af",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/d/fc081c494e259a18ecf23921e03188af",
+        "generation": 1790176674606162,
+        "bytes": 430100480,
+        "crc32c": "OfS5zg==",
+        "sha256": "132d2d40cf4503320240e1dd22a5b7426d77eb3addddec51a7121219a0d6701f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_5/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_5/manifest.ocdbt",
+        "generation": 1790176679369618,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "e99af78385872e70fe2d437a019c1c9256ac9207a192e66753b72b5c90e7c26d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/00dad58438a65738164a5dcb91e61d7d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/00dad58438a65738164a5dcb91e61d7d",
+        "generation": 1790176673973155,
+        "bytes": 427315200,
+        "crc32c": "cy70Jg==",
+        "sha256": "f7200edd9f31afcf5626555661962700f3ba1031e0cd6bd2b29fda972f5e7d7c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/05c3d9b1f17aae51c477a36fb79f14e1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/05c3d9b1f17aae51c477a36fb79f14e1",
+        "generation": 1790176674428091,
+        "bytes": 427458560,
+        "crc32c": "ywK4fg==",
+        "sha256": "7662a3035bddc647e523ca628c146922b2ddfa9694a03713410edd9de0522f40"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/0ad52eea268ddfe7be4bad780f1aacc8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/0ad52eea268ddfe7be4bad780f1aacc8",
+        "generation": 1790176673378028,
+        "bytes": 429273088,
+        "crc32c": "qblkBw==",
+        "sha256": "1c2b6638a234e1eba26e502e31c411e30caf562fbd7533aa4dd38e3e3b898053"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/147ffdeead9f4736a23dc2fd5e29e839",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/147ffdeead9f4736a23dc2fd5e29e839",
+        "generation": 1790176672800964,
+        "bytes": 419713024,
+        "crc32c": "/R7L1g==",
+        "sha256": "54e3e0ca47215a2f836d098984fd2a23c7590ba5ad55a42e37f3de77725d61e0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/2006dd75c9f2f4365ee6c84bcc49cce6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/2006dd75c9f2f4365ee6c84bcc49cce6",
+        "generation": 1790176672507168,
+        "bytes": 427601920,
+        "crc32c": "NKpPuw==",
+        "sha256": "02b133e66d696b3df6fc4f1ff0f872e82fa1c0ad61e06ccf56d6ed53f140b458"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/5afcccfc3e19dfb3d00a51f0c98edf10",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/5afcccfc3e19dfb3d00a51f0c98edf10",
+        "generation": 1790176672857888,
+        "bytes": 430133248,
+        "crc32c": "iZJOlQ==",
+        "sha256": "adadcaf8c6f635e83849bba266477aa6ef21b355cd557ffebb2729a34378064f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/795278c23b99c8db0b5d47aa4bb5ec2e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/795278c23b99c8db0b5d47aa4bb5ec2e",
+        "generation": 1790176674721119,
+        "bytes": 420065280,
+        "crc32c": "JauKfw==",
+        "sha256": "ef7dfe875cd7b558c4d4231e2f339dcb73c874731c4c1a23dbf7efde89feb0d8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/9999af4b651a7de4a6338f0dff0169ae",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/9999af4b651a7de4a6338f0dff0169ae",
+        "generation": 1790176674132894,
+        "bytes": 427073536,
+        "crc32c": "AmUhGQ==",
+        "sha256": "68995e6e8a7182fd101f5e436128a4792239804d57a07924ef6ed8d8cf7f3968"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/b54368bb69d4ffdb0223488533cf7936",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/b54368bb69d4ffdb0223488533cf7936",
+        "generation": 1790176673898398,
+        "bytes": 427380736,
+        "crc32c": "ZnIXXw==",
+        "sha256": "9924754f123061f08cd5ef3731862f8899cf4780b9da3aec4eb1a70fa6aa869f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/d640f0b77059c7acc1070b88e375ad84",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/d640f0b77059c7acc1070b88e375ad84",
+        "generation": 1790176678979132,
+        "bytes": 237916160,
+        "crc32c": "cbZ8MQ==",
+        "sha256": "b87277ff5b7ff17bccf1fdcb342c048ef0345fef45033522439487ee3d75dace"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/ed341fee5d2ce2173d4d419e2ca9b422",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/ed341fee5d2ce2173d4d419e2ca9b422",
+        "generation": 1790176672717493,
+        "bytes": 419778560,
+        "crc32c": "fxt1dQ==",
+        "sha256": "d37a1a11dda19918fec7511c5abe5bb1dca968fb3f32ca83ac82497d0dda8439"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/d/fa69dfd9e494609fbb36468af1751a1b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/d/fa69dfd9e494609fbb36468af1751a1b",
+        "generation": 1790176672566167,
+        "bytes": 430284800,
+        "crc32c": "7RyVag==",
+        "sha256": "6526c1034c16653f2e2fbed417c8651861cc615c64b13950e213e0cdfcf1a789"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_6/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_6/manifest.ocdbt",
+        "generation": 1790176679059185,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "fd8ee8bc9350e79146b2ad55aa7c23be41a161a8fb08484158fdbecaa3198a3a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/2fd449f7c70858a114ac1dc7f2dcf2be",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/2fd449f7c70858a114ac1dc7f2dcf2be",
+        "generation": 1790176674029022,
+        "bytes": 419786752,
+        "crc32c": "ffLz6w==",
+        "sha256": "86928b352d37fc9eb700fee955b08e031df564b6e5dfe82e9b123474afa7d683"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/39b37b727cdb2e21b69ae13a93b24d1e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/39b37b727cdb2e21b69ae13a93b24d1e",
+        "generation": 1790176673397709,
+        "bytes": 430059520,
+        "crc32c": "XgOVKw==",
+        "sha256": "85958420e9a1fa44dcb0f49e50da64266bcf3880026abbf93f311ce60a78b8de"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/3c18c314be6ced5989cb57175c0c911a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/3c18c314be6ced5989cb57175c0c911a",
+        "generation": 1790176674923893,
+        "bytes": 427302912,
+        "crc32c": "oIsqPA==",
+        "sha256": "fdb8e4bf13f0d3a581752d3f86085ea3d490287f35fb0c164f59ca1df1eab49e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/52e325095991b34b56b6621453dcb286",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/52e325095991b34b56b6621453dcb286",
+        "generation": 1790176677586969,
+        "bytes": 429236224,
+        "crc32c": "zyFtvg==",
+        "sha256": "a90ac22d392051566810c553936b626494d08887aea7698f62577faa6d637b15"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/573f54636aaa67097780a46e2dc769f9",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/573f54636aaa67097780a46e2dc769f9",
+        "generation": 1790176682265806,
+        "bytes": 237846528,
+        "crc32c": "GjwZcQ==",
+        "sha256": "f882e664e1ed6963d93fa26086f614ae37e34a0a3cd042b9c8ef4e26f9d9fcc4"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/836dea39a9b5be197417dfb1ee770d3c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/836dea39a9b5be197417dfb1ee770d3c",
+        "generation": 1790176676341451,
+        "bytes": 427286528,
+        "crc32c": "v1sUwA==",
+        "sha256": "dcea199874c07c0d696a740c49a8c7e832db7a37c0e4d91547a883dff77e62ba"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/a2f43249e311043af13184fd2ae3705a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/a2f43249e311043af13184fd2ae3705a",
+        "generation": 1790176673521964,
+        "bytes": 430272512,
+        "crc32c": "1pwDUg==",
+        "sha256": "566fa967efc63aca25701e209a2aadd1aaf5a818cfaa97f74f931034b748953a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/a91e8a9f8416818ac50ab96da2e71b85",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/a91e8a9f8416818ac50ab96da2e71b85",
+        "generation": 1790176672386553,
+        "bytes": 419680256,
+        "crc32c": "HXivzw==",
+        "sha256": "2e86ecf5dcbaeb20c6d1c0137ca11b8bb9600e5e839ea8730bbfdf22ddce59e9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/b0434a56b1012e3cb7cdfd05b8368b35",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/b0434a56b1012e3cb7cdfd05b8368b35",
+        "generation": 1790176679997972,
+        "bytes": 420036608,
+        "crc32c": "seQ9CQ==",
+        "sha256": "e381a3492c5336e6817e4503507228a53c4b3c785a4ca1e644a90a6d17623a6b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/c1445d3d12c63be697798f72d17e5986",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/c1445d3d12c63be697798f72d17e5986",
+        "generation": 1790176673145621,
+        "bytes": 427552768,
+        "crc32c": "apyg1Q==",
+        "sha256": "4f13f7113560b8f6671c2aef423e7b3958674e4c7beb8b1c3f3e27eff3928f47"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/df514402117850185b66e5ac912e15c8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/df514402117850185b66e5ac912e15c8",
+        "generation": 1790176679161539,
+        "bytes": 427008000,
+        "crc32c": "CfpUZQ==",
+        "sha256": "a60d01ad415efdfe4ce6ac8231dcc8ff6b439ee56cefc2a19c658b1d54b94162"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/d/fcf9acd5e4ce84d23a9a61e5b209e70d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/d/fcf9acd5e4ce84d23a9a61e5b209e70d",
+        "generation": 1790176674034295,
+        "bytes": 427466752,
+        "crc32c": "AGXeQg==",
+        "sha256": "e4c15035abc0dd032240ba5cc61cd7592bc5872ff5f687177f3357c076d58865"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/model_params/ocdbt.process_7/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/model_params/ocdbt.process_7/manifest.ocdbt",
+        "generation": 1790176682359486,
+        "bytes": 123,
+        "crc32c": "SGdLxw==",
+        "sha256": "e669d7577c67579f0aaf36906373b317dce3fbadebcd67c47d01140dc90a41c9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/_METADATA",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/_METADATA",
+        "generation": 1790176688248330,
+        "bytes": 917195,
+        "crc32c": "VIu9zg==",
+        "sha256": "4d84426dab3c2314e182cca3e59e5ceefc4e38aee67a1f5870313252ac5a9fd0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/_sharding",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/_sharding",
+        "generation": 1790176671625960,
+        "bytes": 2081875,
+        "crc32c": "7eqB4Q==",
+        "sha256": "1172b383a0f4ddba0a647af3386e05591f91cbd6e31aee360669d4d6b5ea22f3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_0",
+        "generation": 1790176673882933,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_1",
+        "generation": 1790176672944945,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_2",
+        "generation": 1790176673378884,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_3",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_3",
+        "generation": 1790176673028297,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_4",
+        "generation": 1790176672843909,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_5",
+        "generation": 1790176672834318,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_6",
+        "generation": 1790176672840692,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/array_metadatas/process_7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/array_metadatas/process_7",
+        "generation": 1790176672941332,
+        "bytes": 274668,
+        "crc32c": "yNRMQQ==",
+        "sha256": "1b0a4936345dd72a1a49aa17d56f446d5ad70febaf8fc17fcb3ba6a3da28301e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/commit_success.txt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/commit_success.txt",
+        "generation": 1790176693620071,
+        "bytes": 208,
+        "crc32c": "ViA0gQ==",
+        "sha256": "6504253cd8680db9ad4e41da3401e35e0c5bf256f0f69d640c4f7086dadb85f3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/d/3a914cd0806e8555662d9ab7843f79fa",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/d/3a914cd0806e8555662d9ab7843f79fa",
+        "generation": 1790176692873089,
+        "bytes": 2682415,
+        "crc32c": "SGdLxw==",
+        "sha256": "656b9d4c53454798c571ca59a7c672ca23fa4acabb30b847fd4a204b68dcbceb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/manifest.ocdbt",
+        "generation": 1790176692942336,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "7733f58c1d5c3976dcd464af09146c27c22134f08062e1dafbbba3a4c9635921"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/174dc8043e5916277dec0ca99a9d02c0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/174dc8043e5916277dec0ca99a9d02c0",
+        "generation": 1790176682514579,
+        "bytes": 421044224,
+        "crc32c": "iyvNjQ==",
+        "sha256": "f9aed7cb9b014a45756a429021e358a1dc5175464f639c7987618211c2262dd7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/18984c3c4d9e125285fd522739e8ae59",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/18984c3c4d9e125285fd522739e8ae59",
+        "generation": 1790176678221523,
+        "bytes": 425504768,
+        "crc32c": "4m1ubw==",
+        "sha256": "9ac84c6fb8688d3a2d9ef5fe3f13c072c7b217ad96b6104f2f2b7226be5b4dbc"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/1ad8610dad06c6e3bc194448ff7e55cc",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/1ad8610dad06c6e3bc194448ff7e55cc",
+        "generation": 1790176681259437,
+        "bytes": 422477824,
+        "crc32c": "DdQs9w==",
+        "sha256": "de4425f16f8a06716f7b1aeb2e5b2c9dea4d2eaaa29b57c0e499d1ad93d73f82"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/23232d90f36acb96c0b6198da4ee745b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/23232d90f36acb96c0b6198da4ee745b",
+        "generation": 1790176682715087,
+        "bytes": 424755200,
+        "crc32c": "wMtu7A==",
+        "sha256": "0b61e89ed8443f19b79c99dceaa8f1c1347a20d78dc9fac44ad39467926c9861"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/2710357f4dd5e05912818b98ddd46483",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/2710357f4dd5e05912818b98ddd46483",
+        "generation": 1790176681849885,
+        "bytes": 428146688,
+        "crc32c": "ORuuvA==",
+        "sha256": "536fad57061bdb8db3a665919d662679558f19f5c201db1fc4dc7e6210688c6f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/395fe0aa6efb739a7e787e1ab6d96224",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/395fe0aa6efb739a7e787e1ab6d96224",
+        "generation": 1790176680492944,
+        "bytes": 423538688,
+        "crc32c": "37g8Bw==",
+        "sha256": "be537b8fcdc2bec6b9628d3dfc827cc05cc34725282454f6b646727ae3e26657"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/53808fd738df016f6976167de00c2b2e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/53808fd738df016f6976167de00c2b2e",
+        "generation": 1790176680439340,
+        "bytes": 427388928,
+        "crc32c": "0QtSjA==",
+        "sha256": "b490bb07b6d314e15ff13852b8ae7534bc25a2289dfff9ed0d534fc64f386822"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/5bc6ae0d060ea531e0b9731b94bc2f66",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/5bc6ae0d060ea531e0b9731b94bc2f66",
+        "generation": 1790176683693415,
+        "bytes": 425934848,
+        "crc32c": "ZK4etA==",
+        "sha256": "d7c3a4cd11c0b0cec6f30b7fb56d1a1a5293c847841570cb2f66547344717583"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/5dd7dd375005ebef901fffd68fba3b54",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/5dd7dd375005ebef901fffd68fba3b54",
+        "generation": 1790176678055389,
+        "bytes": 426483712,
+        "crc32c": "Ok9Njw==",
+        "sha256": "c97b20b5e56d784c403e6601b9ef89c7236196c59f0616cdb1d377fc81ac81d2"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/6fd66b3985908846056ea51382a3e910",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/6fd66b3985908846056ea51382a3e910",
+        "generation": 1790176681860836,
+        "bytes": 424656896,
+        "crc32c": "O+tfAw==",
+        "sha256": "528c43ff6ac166271d796fa5931713cb0f0be7a646722df3cf1cd24e37ccb5f4"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/74795cf8f7c60dc898d5a1da6364038f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/74795cf8f7c60dc898d5a1da6364038f",
+        "generation": 1790176681514933,
+        "bytes": 426504192,
+        "crc32c": "KyloTg==",
+        "sha256": "5ecb4c6836e3cc94ebe0824cc0cef66f6347e973bd248cbbe486d6db16df7007"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/8f106dc9fa0636e6e75d2821b603b591",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/8f106dc9fa0636e6e75d2821b603b591",
+        "generation": 1790176682642841,
+        "bytes": 423718912,
+        "crc32c": "2/WREw==",
+        "sha256": "0e9d324677e4bc94877de6d89efb6678d38f32fe87fe446f4ef0f2c4fcef17c3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/a5b0ce5b6c956c0f49377f2add53cdcd",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/a5b0ce5b6c956c0f49377f2add53cdcd",
+        "generation": 1790176679589966,
+        "bytes": 420798464,
+        "crc32c": "Yije6g==",
+        "sha256": "cb734ad81df2a29c6261164bc9b661f2432105b6d07ad9ac340bd62aa8247540"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/b7f03a40db89d74467e2195d3b8bf21e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/b7f03a40db89d74467e2195d3b8bf21e",
+        "generation": 1790176681321452,
+        "bytes": 425705472,
+        "crc32c": "nsuw/Q==",
+        "sha256": "53a4240d0c6df0bdb5c82d27a751f043834de688fa88c54c4fb4ccecb41a86fa"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/cf6506f6f729401b4596f4e2cd958cf6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/cf6506f6f729401b4596f4e2cd958cf6",
+        "generation": 1790176679267868,
+        "bytes": 430776320,
+        "crc32c": "tjWC9Q==",
+        "sha256": "cf90200f51c8a7f7a94537296efc44c4470521698c00861dd92d477e8a06dfa7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/dac4fb6ef92e340e1fbed7be5924792d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/dac4fb6ef92e340e1fbed7be5924792d",
+        "generation": 1790176680929031,
+        "bytes": 428294144,
+        "crc32c": "fMK7Ww==",
+        "sha256": "9578ed98b0ad583709ca6373e5d4446e8dce2e2490e3958c6ac1f61417bddf4d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/e1cde11c046191658763376cabb06a2b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/e1cde11c046191658763376cabb06a2b",
+        "generation": 1790176682269531,
+        "bytes": 430903296,
+        "crc32c": "t8sV4g==",
+        "sha256": "531d09a7d60bf56ab2153adedabff762a7ffd811e3ea3698b56a8c52ce612cbc"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/e2a4ac6379748dfe3cffdddb28276f29",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/e2a4ac6379748dfe3cffdddb28276f29",
+        "generation": 1790176682061975,
+        "bytes": 419483648,
+        "crc32c": "GD5m9Q==",
+        "sha256": "227687cae3c1cfe229f8f8025b81174a3e0635bc4e6100acf2f58176be93bd28"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/e95882f4a0e5d7a6085fef04f4936e5b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/e95882f4a0e5d7a6085fef04f4936e5b",
+        "generation": 1790176687490348,
+        "bytes": 384864256,
+        "crc32c": "VlSlLw==",
+        "sha256": "234e16c8c3154a02ff612ca0298345f7d44a72f0bed469b9868f5ca2918fbc19"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/ee7dc911b0199208419f94307b569bf3",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/ee7dc911b0199208419f94307b569bf3",
+        "generation": 1790176678416313,
+        "bytes": 423104512,
+        "crc32c": "ZCdALA==",
+        "sha256": "89711fdc61397d0090a3e0c915b19243d42f36bff4ae210f4f08c4c4d0e026e2"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/f1d8481dde11a1740344bc5f9ac8fd22",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/f1d8481dde11a1740344bc5f9ac8fd22",
+        "generation": 1790176681283083,
+        "bytes": 430923776,
+        "crc32c": "Bel9hg==",
+        "sha256": "11fe06862fa9c6558dbb636e10403ce0ae28dbf8a2b134da20e52b10d9e8100b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/f919f4c243141e83ee3ba53be1955c24",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/f919f4c243141e83ee3ba53be1955c24",
+        "generation": 1790176681835958,
+        "bytes": 427495424,
+        "crc32c": "yxnWLQ==",
+        "sha256": "f46001e19e56bb732aa59cbd7e8a5cd74e717819bf2203469f2cb58c24474fee"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/d/fbb96cd96f43262a8cd916753232cba6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/d/fbb96cd96f43262a8cd916753232cba6",
+        "generation": 1790176680194898,
+        "bytes": 430440448,
+        "crc32c": "w5f5kA==",
+        "sha256": "4f103321a5ffcb912dde4c39d9a76da793f7214eb53e609f66cf5629802b1985"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_0/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_0/manifest.ocdbt",
+        "generation": 1790176687547128,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "5c86204fa74d60bce829dcad47988b1a60ce2fbd420227e9b472ef9d62449978"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/118fc181f739b42c7e3305140d47f891",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/118fc181f739b42c7e3305140d47f891",
+        "generation": 1790176679336651,
+        "bytes": 426000384,
+        "crc32c": "7Zr5Lg==",
+        "sha256": "66faed7f1d3bbd41579d8291d2a6d61263bb726203735f69c39f81d3ea38cfb9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/222f6f6bb96fb707484739dee1341f01",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/222f6f6bb96fb707484739dee1341f01",
+        "generation": 1790176678969186,
+        "bytes": 427716608,
+        "crc32c": "NdabHg==",
+        "sha256": "216f8c9c36a263b7b2f7b7170674a60b91d957d763e4423cdb74efd31a668b99"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/34d3f370be77bc83152c884d885fd0a2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/34d3f370be77bc83152c884d885fd0a2",
+        "generation": 1790176688442781,
+        "bytes": 385327104,
+        "crc32c": "qg1hkQ==",
+        "sha256": "c62febafa88a94104cfd2c5ce8afb40941e6c2b114db5444a818ffa6855936c8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/3741bccb4c367e090ad684fed2299236",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/3741bccb4c367e090ad684fed2299236",
+        "generation": 1790176680815780,
+        "bytes": 422694912,
+        "crc32c": "vzEmow==",
+        "sha256": "3d3dcfd3c8c27c1b0ebcb370670d9012eba93f13e38ae260afc5f5cf93f3e23c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/376b77d7282a5b6f5f72fc1d4bb56ca7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/376b77d7282a5b6f5f72fc1d4bb56ca7",
+        "generation": 1790176679662707,
+        "bytes": 420990976,
+        "crc32c": "t5ppQA==",
+        "sha256": "2aecc1497535e2d1f717d6497d5272c65ba67f99ce1ed43eb94f4791ff693e52"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/42b037d62d9cd29043d951a62e3b8559",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/42b037d62d9cd29043d951a62e3b8559",
+        "generation": 1790176682128824,
+        "bytes": 419549184,
+        "crc32c": "L/M2wg==",
+        "sha256": "144ebfd8cd8a5b15f420e83c04d264e5c3c4627437d2fbd905ad4c12396ef5cf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/4c7a1495eace6563f36202a1b3fbc0dd",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/4c7a1495eace6563f36202a1b3fbc0dd",
+        "generation": 1790176682116090,
+        "bytes": 424792064,
+        "crc32c": "Ewu7ew==",
+        "sha256": "a9e3c2453ceb41138e0e7eae6cbca8e7b0deb4b989870cf924a098f7213075b1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/5a2fd62223e854d70334fc32cfd9b3e2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/5a2fd62223e854d70334fc32cfd9b3e2",
+        "generation": 1790176683356300,
+        "bytes": 424407040,
+        "crc32c": "VVx+NQ==",
+        "sha256": "a63540bfef5ab53b352b958cd13507dd29fbcd9d36809aee3f741c2f5f213bd5"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/624974b62a6b91ba6046d517b88867dd",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/624974b62a6b91ba6046d517b88867dd",
+        "generation": 1790176678374797,
+        "bytes": 427659264,
+        "crc32c": "MI+VWA==",
+        "sha256": "b131338478fa63ebb3db1a2ce65c681e4e0bb69f0ac42c450ba6034a4074f7a1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/7a1265250820f8d4afaba3b503da513b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/7a1265250820f8d4afaba3b503da513b",
+        "generation": 1790176681063659,
+        "bytes": 430538752,
+        "crc32c": "9D4X0w==",
+        "sha256": "e49661086511eb18235c04bc2c82e078c79f77a5863b4d7322cfa3a690e4aa7e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/7b5a0c4eb22221033b7849ed1cd97adb",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/7b5a0c4eb22221033b7849ed1cd97adb",
+        "generation": 1790176679186491,
+        "bytes": 427929600,
+        "crc32c": "cTDJ/Q==",
+        "sha256": "4a03b8ac188c469c235d4f3f9969447ce50b525ae473b9291d34d9913fb3f187"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/886ede1defc3350f6534267bd3c2868b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/886ede1defc3350f6534267bd3c2868b",
+        "generation": 1790176680060782,
+        "bytes": 431149056,
+        "crc32c": "bBfbLA==",
+        "sha256": "a3e2e59ea6a9d7a274d7bba44616f53669291d6296eddd956cb54e99e686776c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/993181f7df63bcad8c6883f792cd0737",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/993181f7df63bcad8c6883f792cd0737",
+        "generation": 1790176677755523,
+        "bytes": 424955904,
+        "crc32c": "aln+Rg==",
+        "sha256": "a606d22706373e65c909137e88c1dbaf1dace085cc94fca7926d187a600997a4"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/a0c7326ebc8c94a101a6a6d76bde44ec",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/a0c7326ebc8c94a101a6a6d76bde44ec",
+        "generation": 1790176680253561,
+        "bytes": 423821312,
+        "crc32c": "7nXwIw==",
+        "sha256": "4b9a93f1d6b321f5f7d92e0769318aed052a121f27cdbb6a21fa6241d0280fef"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/a1bba1cc19376d49ab5e250d6eab0396",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/a1bba1cc19376d49ab5e250d6eab0396",
+        "generation": 1790176679119463,
+        "bytes": 420524032,
+        "crc32c": "8Arqxg==",
+        "sha256": "9d584b6611bf72aa23f4707dcd42fcff8da80621df266aa59ae2a42d9293936c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/a5a0aad727ea748016d734405080cfe5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/a5a0aad727ea748016d734405080cfe5",
+        "generation": 1790176679542363,
+        "bytes": 431325184,
+        "crc32c": "ndI4KQ==",
+        "sha256": "50b005e52d2b65f1dcacf1586a1f0999b3a6ab040ab2e2a8acbb4a5751094288"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/b4b03ca62f1610eafb0d7cd77dc2600f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/b4b03ca62f1610eafb0d7cd77dc2600f",
+        "generation": 1790176684993505,
+        "bytes": 426110976,
+        "crc32c": "haZlEg==",
+        "sha256": "cacbf070779f8473c4a024312411cb676e863fce546234c34a4b901b21056ceb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/b7346d13d7b5fc8075d06575f802eefe",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/b7346d13d7b5fc8075d06575f802eefe",
+        "generation": 1790176677127003,
+        "bytes": 425570304,
+        "crc32c": "76qIpw==",
+        "sha256": "3caf82e37ee38f8b0305b9aeb92fea0be20279b97500ca4b0736c3a350ad1895"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/cd3fde2e7b5d86737f139471e5ab3657",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/cd3fde2e7b5d86737f139471e5ab3657",
+        "generation": 1790176678625742,
+        "bytes": 429047808,
+        "crc32c": "7oi26A==",
+        "sha256": "14044b25dc175e1d868ffe68fca830274ae16b008d6e423236f6af02b7f28b6a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/eda96e44740d806c5392c25e77aaf225",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/eda96e44740d806c5392c25e77aaf225",
+        "generation": 1790176678889093,
+        "bytes": 430899200,
+        "crc32c": "j9J0rQ==",
+        "sha256": "3051dc26f2b9433b2e32a0f4f0618cc3cbfcfe879b5981b25453dcc2191d920e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/f35453e83c423404084039fc5c06972e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/f35453e83c423404084039fc5c06972e",
+        "generation": 1790176678173437,
+        "bytes": 426074112,
+        "crc32c": "vI41Aw==",
+        "sha256": "d9b1cfaffc07f3b28e6331ba9cd1c517a3416111f619c7846ae7a996fe52a443"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/f90acabff4a897234e9ae42e5558bbeb",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/f90acabff4a897234e9ae42e5558bbeb",
+        "generation": 1790176678842578,
+        "bytes": 426397696,
+        "crc32c": "N2GRHw==",
+        "sha256": "248bdf38ce3e548049d12598cbe9195bbd376ef0f849cd0e8addc18ef6e3820f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/d/fc86ff74f4202bd22d01eadaf3409e80",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/d/fc86ff74f4202bd22d01eadaf3409e80",
+        "generation": 1790176679272382,
+        "bytes": 423415808,
+        "crc32c": "FvGQlw==",
+        "sha256": "8df1cbe6f76ae0edfa9c228fd48182a776db058b21102f3f3270384e3ca91078"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_1/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_1/manifest.ocdbt",
+        "generation": 1790176688491774,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "689b85fcfcd8a3a89644d3c41b490e98bfca2e96cf314f4bcc6ed8cd3dba9582"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/01cbd0c5aec1c6975e88800708bb50c1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/01cbd0c5aec1c6975e88800708bb50c1",
+        "generation": 1790176679427500,
+        "bytes": 425365504,
+        "crc32c": "/DunLQ==",
+        "sha256": "b764ed647a4c12898435a9080cb901c744b64463419903257d0c19f55e2cc851"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/03ff199f4165c67b90098b47b1893ea6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/03ff199f4165c67b90098b47b1893ea6",
+        "generation": 1790176680843211,
+        "bytes": 427225088,
+        "crc32c": "45QJ3Q==",
+        "sha256": "0166c9d1c5bb37a969217d074cadb0ab5f679719d8957706d5699255c069127f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/0d16548f8784cf97ee663ea2d4bd73e5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/0d16548f8784cf97ee663ea2d4bd73e5",
+        "generation": 1790176678808590,
+        "bytes": 421871616,
+        "crc32c": "sCTIyA==",
+        "sha256": "59eff6bbe541532c6872e66436111836b81e767b73f53d5f1f918273ed8cf49d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/111cb23cbed0bda46c8617b3995dff8b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/111cb23cbed0bda46c8617b3995dff8b",
+        "generation": 1790176681607836,
+        "bytes": 422141952,
+        "crc32c": "bqUCcg==",
+        "sha256": "4d720d4dab2051019bc491f5d83976d212cb97d2587e6db644722abd320d2a4c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/2d3f59210f9865d9952283a8dea1844f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/2d3f59210f9865d9952283a8dea1844f",
+        "generation": 1790176677666454,
+        "bytes": 423768064,
+        "crc32c": "OHZe1Q==",
+        "sha256": "fe65aeba8fbeca0e37a6133b45318aae78e6ff494ab3dedef40fcffe7170733a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/330f24b840b5db2e1eb7ddc9e5fd29d8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/330f24b840b5db2e1eb7ddc9e5fd29d8",
+        "generation": 1790176678157631,
+        "bytes": 427921408,
+        "crc32c": "okiOig==",
+        "sha256": "8f7085328d131aaeffecacd8dbf22bec2c209be1eff6e7ecdc897a826482be59"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/36741efeda25c2ceba96784d2940e48c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/36741efeda25c2ceba96784d2940e48c",
+        "generation": 1790176679281871,
+        "bytes": 425926656,
+        "crc32c": "wlxx9w==",
+        "sha256": "bce0459d6ef9ff4124e5221400f1f4224f1d61ee673c8adb41b27cbdb758b6ec"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/38f1cc5abb0203e854c1153bbd27d509",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/38f1cc5abb0203e854c1153bbd27d509",
+        "generation": 1790176679003725,
+        "bytes": 425897984,
+        "crc32c": "6stOzw==",
+        "sha256": "1a984939b1dd4cdb8038729a6c13fff778e34ffe553209dfb4aa800c0fd69a79"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/57334b5939f9f635404993c5d0037fb2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/57334b5939f9f635404993c5d0037fb2",
+        "generation": 1790176681173811,
+        "bytes": 424640512,
+        "crc32c": "JPA8xw==",
+        "sha256": "72cc944b20367a11f5eac4c5b2d61d434cda933c1483ddce460119df752e851d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/6b7edf0bdabb484e2c680a041a875349",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/6b7edf0bdabb484e2c680a041a875349",
+        "generation": 1790176688846353,
+        "bytes": 425529344,
+        "crc32c": "86C51g==",
+        "sha256": "3cea5c2780e07ca12d4f74de80e5b5ee49d68cbb464721e614561f088dd92265"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/7e3e9ed6d276024ddc4a86525fbfdcfa",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/7e3e9ed6d276024ddc4a86525fbfdcfa",
+        "generation": 1790176684309127,
+        "bytes": 430211072,
+        "crc32c": "EuWPAg==",
+        "sha256": "20e881611f2841ca436eadb4dbf750f0d23ffb7c7c407a145aff607d749c39b1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/936d90fa8473ab1f7f1bb64d36ac747f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/936d90fa8473ab1f7f1bb64d36ac747f",
+        "generation": 1790176683705322,
+        "bytes": 430579712,
+        "crc32c": "gRfWzQ==",
+        "sha256": "1ab41725d71751074cdb7bfd8cda94fb4c7b0f389c2c06a35b430cfe0c050be9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/ac1c13249214bf62013e8ebec35e3436",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/ac1c13249214bf62013e8ebec35e3436",
+        "generation": 1790176680559412,
+        "bytes": 429965312,
+        "crc32c": "muBlng==",
+        "sha256": "1b4bab46f8dc43af79802513980fd651636bdc9176b05519d32a9be51a24648e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/b048fe7bee0662fe5c5a33a688790c95",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/b048fe7bee0662fe5c5a33a688790c95",
+        "generation": 1790176687685580,
+        "bytes": 425316352,
+        "crc32c": "SdekSQ==",
+        "sha256": "b5a1cbf558a198275510af89f2c8c7ff4860e65350c7315e5242151901273270"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/ba11d3c38dc2636946f285d95cf5b52b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/ba11d3c38dc2636946f285d95cf5b52b",
+        "generation": 1790176692162965,
+        "bytes": 384819200,
+        "crc32c": "UYtzCw==",
+        "sha256": "d1f6a8851a2a0c86af99ef023845a70a65f4418720f6f334d1e4e228521ffdb1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/c35c6dfb1fb9e3cd512d7b8324802ad9",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/c35c6dfb1fb9e3cd512d7b8324802ad9",
+        "generation": 1790176679846236,
+        "bytes": 429748224,
+        "crc32c": "qhUnGQ==",
+        "sha256": "a4cf3524c1303529ecac076a76da1eb495eb8e54eda7e113ff75cc5a07b28f77"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/c5a9c6d765393463efe76df24e913719",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/c5a9c6d765393463efe76df24e913719",
+        "generation": 1790176678756857,
+        "bytes": 427442176,
+        "crc32c": "GTHZhg==",
+        "sha256": "5ecda6022ef7fe4a6044589f5fc6062e5f0545cc84b8a8db8ae8588aebab0a22"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/ce95a60cd602ca120f314293adaf9365",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/ce95a60cd602ca120f314293adaf9365",
+        "generation": 1790176682639032,
+        "bytes": 419569664,
+        "crc32c": "p6YQ6Q==",
+        "sha256": "ff58b67e8c2775d83f08ba9d4d2a5a48c3fc42fff2f7ba8f13e2ca4b48b4778e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/d587d78e948071956a6b2d806c5861a0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/d587d78e948071956a6b2d806c5861a0",
+        "generation": 1790176681748162,
+        "bytes": 425390080,
+        "crc32c": "Mqh8KA==",
+        "sha256": "bc002f1b5f8481495fdd040faf555a1f8dfe24664c3837bc46800a1c74ba08f5"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/e13926026e77c4d7c7077d34a9070f18",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/e13926026e77c4d7c7077d34a9070f18",
+        "generation": 1790176680753458,
+        "bytes": 424439808,
+        "crc32c": "N6NNLg==",
+        "sha256": "612f02739e69129db7dd9c337489a307710dc8ff0c98bb59af5c55bdd94d3ba6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/e341a5e17f49102ece1bc1a35baf3793",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/e341a5e17f49102ece1bc1a35baf3793",
+        "generation": 1790176683154858,
+        "bytes": 420057088,
+        "crc32c": "gPtDhg==",
+        "sha256": "6d7bea70d5fe4d8f61a77082e8d8bdb7bffb1bb5a65bf7209871266ff506a00b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/e733d67345f07792f398c60d05c76935",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/e733d67345f07792f398c60d05c76935",
+        "generation": 1790176680553452,
+        "bytes": 422682624,
+        "crc32c": "/NJkQQ==",
+        "sha256": "2dab46a291c009548058c0c48dcad1bc4bdd1e2a97dd37ad374e9bddc17bec67"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/d/fe75f1ee73e744fc90b742a0d4fb02a7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/d/fe75f1ee73e744fc90b742a0d4fb02a7",
+        "generation": 1790176679888575,
+        "bytes": 420954112,
+        "crc32c": "yTTwjA==",
+        "sha256": "983d05b0f386d9cbb924e28134281270b1364ca08ecb844fbd91ca1ab1a5660d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_2/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_2/manifest.ocdbt",
+        "generation": 1790176692273303,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "fff77e38a3deaf80137d48562af5730739cf334f841221018c9ed3a9826b42ec"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/188821eb95a7c054ed428ada4723c6db",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/188821eb95a7c054ed428ada4723c6db",
+        "generation": 1790176679408458,
+        "bytes": 421322752,
+        "crc32c": "ZfRttQ==",
+        "sha256": "ffb7bd505806d2f1190fd2b980e5ee3d76259001f99e877bfab8e0246969e508"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/1963a7c5e397b9a375b53e35dd749da6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/1963a7c5e397b9a375b53e35dd749da6",
+        "generation": 1790176679351621,
+        "bytes": 428417024,
+        "crc32c": "NrRZaw==",
+        "sha256": "d51577a1d6c355d8e6c4229b237b2ef59ece1ed64f0d6a0a2d3230366465624e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/1e40cf2c12cd25c683acdc09747168e8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/1e40cf2c12cd25c683acdc09747168e8",
+        "generation": 1790176680467409,
+        "bytes": 422887424,
+        "crc32c": "i6n7jA==",
+        "sha256": "8bd57300796aff26ba30e8d812839da30aaa6b7c37da19f90841409506971acb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/237ffb9acfab8e8959007c9f7eb782ea",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/237ffb9acfab8e8959007c9f7eb782ea",
+        "generation": 1790176682026012,
+        "bytes": 426541056,
+        "crc32c": "qi4VTw==",
+        "sha256": "0566afdded674e330f0ef62e3a40f55264e5a0b0713c63cb6b4928495cce1a30"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/59fde9b8e7ce6419a8efa63b21fc73e2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/59fde9b8e7ce6419a8efa63b21fc73e2",
+        "generation": 1790176679941439,
+        "bytes": 430383104,
+        "crc32c": "mfNw+Q==",
+        "sha256": "3bea0fa3ead5f13ed9a618a147e07c209564aa6ee16e063b58d441235ea39db9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/5af9ea7719240c419a17cc391ae85997",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/5af9ea7719240c419a17cc391ae85997",
+        "generation": 1790176679972943,
+        "bytes": 431030272,
+        "crc32c": "qDypHw==",
+        "sha256": "c7aea211927dc6db1ed3f6682eb72ba29fec197582364c57e5e909cbb570fd99"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/5b49237bb8aa27c7881b5c70d52bfe79",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/5b49237bb8aa27c7881b5c70d52bfe79",
+        "generation": 1790176679371655,
+        "bytes": 427905024,
+        "crc32c": "kYt82Q==",
+        "sha256": "ec6573839d4878d985bcf6a6f2304855ef7d956abe5a70d277af43b71922f058"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/646140ce99a04710846b7c714ecb8b7b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/646140ce99a04710846b7c714ecb8b7b",
+        "generation": 1790176685323315,
+        "bytes": 384966656,
+        "crc32c": "6m4gmQ==",
+        "sha256": "3feb36627d61d5ecfb0fd44303fd6f8fdb420f7ad71acb5f5d4955e48ebf3985"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/8b6ed1d4e878c259645fd80699102a5c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/8b6ed1d4e878c259645fd80699102a5c",
+        "generation": 1790176679020364,
+        "bytes": 424505344,
+        "crc32c": "1yW+IQ==",
+        "sha256": "7a5fa3398bb4c815d627939ac0e3f0f1b9a091ef23b0bbb3647fdd83212cadcc"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/8be26259c6bc3cf43da765072799f4ea",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/8be26259c6bc3cf43da765072799f4ea",
+        "generation": 1790176678602783,
+        "bytes": 428273664,
+        "crc32c": "mpiDaw==",
+        "sha256": "ab53c8eb0daa2ae84497f91de74aa3435da32397ee8f0e4fd861b5bb6a8832b6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/93c5982dbcf0abfc39f2014c2adb79b1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/93c5982dbcf0abfc39f2014c2adb79b1",
+        "generation": 1790176677581628,
+        "bytes": 425955328,
+        "crc32c": "e6GxWA==",
+        "sha256": "99cf818301242beb512bf4b009afa0b6a576abfd9424c73fb65230ed2b6bd91f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/9e026e3f1195bab8e5c5669f93710897",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/9e026e3f1195bab8e5c5669f93710897",
+        "generation": 1790176679832369,
+        "bytes": 431005696,
+        "crc32c": "uTiuKg==",
+        "sha256": "a261e603851611bca93a93f8990530d382897965463599436fb8bf2012a120fd"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/a48e63a8d9ce2a93b501f1515daa247b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/a48e63a8d9ce2a93b501f1515daa247b",
+        "generation": 1790176680422138,
+        "bytes": 423874560,
+        "crc32c": "kcacEQ==",
+        "sha256": "dda6972ad7878fda87d95df1d5e39de935e9b99287ae06adc3b467a62c8076fc"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/a48f9ec7dea00074f38f92bac5964aa6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/a48f9ec7dea00074f38f92bac5964aa6",
+        "generation": 1790176679017737,
+        "bytes": 426467328,
+        "crc32c": "FNcYxg==",
+        "sha256": "37d6dab1b9d92c287241486cd51b062b6c1d1cdb76d469b37234aa5e58c7ecf6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/ab7ba9db8c5867b676abb4b68cb2f9cc",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/ab7ba9db8c5867b676abb4b68cb2f9cc",
+        "generation": 1790176679986414,
+        "bytes": 425431040,
+        "crc32c": "ub6kQQ==",
+        "sha256": "e9f935abc1b854e5c9a9185d658c8423ebe10d03beadfcd805ba26a76dc5c1eb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/b0664e72488f4abe5468cedc46966567",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/b0664e72488f4abe5468cedc46966567",
+        "generation": 1790176678021834,
+        "bytes": 425672704,
+        "crc32c": "fa8XWw==",
+        "sha256": "032d20a03cef519b523bfd18f960696d706bce01911089c9b8aa2b4564abb488"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/b51906e76fed3a5af231f9486f764276",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/b51906e76fed3a5af231f9486f764276",
+        "generation": 1790176680432904,
+        "bytes": 421359616,
+        "crc32c": "sSk/5g==",
+        "sha256": "6b33c8dcac7e6d833f10a44c213fc7674c73ddee54e50973d20931c9413a7334"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/bd017faa0757e8821882b5e5bfe4a110",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/bd017faa0757e8821882b5e5bfe4a110",
+        "generation": 1790176678387509,
+        "bytes": 419676160,
+        "crc32c": "Xhj4zw==",
+        "sha256": "a0b82961c15c5d7751aeae5a2a7e80dc24543e6c57ec461b0b3c37f104c79a23"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/c09be82bf45cdd56dd693d2c0eaa015a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/c09be82bf45cdd56dd693d2c0eaa015a",
+        "generation": 1790176679347271,
+        "bytes": 423342080,
+        "crc32c": "ILw2fw==",
+        "sha256": "a9273afc858c920dfcc750ffc5f6b00dd3413369c82cd6f04b7353ce7b6bdfcf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/c7e849a203a5cec133cbdaf0cc0bf3a0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/c7e849a203a5cec133cbdaf0cc0bf3a0",
+        "generation": 1790176679578322,
+        "bytes": 427892736,
+        "crc32c": "Vv0RSA==",
+        "sha256": "7b52b4d6a159985ae98cfcced523bbf1c52a962a2f51f8a21e17fc76b57c11da"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/e47ccb980a85789ff4b43b0afe7c9ad1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/e47ccb980a85789ff4b43b0afe7c9ad1",
+        "generation": 1790176682104620,
+        "bytes": 429903872,
+        "crc32c": "4cvOuQ==",
+        "sha256": "070b4d56429f0210dc55b7a91a1392ab490ac81433065e64791b501e55d685c3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/e74c0138fbc73ff56c0ee2e427c0911a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/e74c0138fbc73ff56c0ee2e427c0911a",
+        "generation": 1790176680096627,
+        "bytes": 422391808,
+        "crc32c": "oY6hOw==",
+        "sha256": "9bde3966e50b24f07f89ca8fc3d5b4152cb29be87ff421ca18585f523287d0a0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/d/ecb55e788dbe8f407068498f3f453596",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/d/ecb55e788dbe8f407068498f3f453596",
+        "generation": 1790176679388209,
+        "bytes": 425091072,
+        "crc32c": "4Cyx5w==",
+        "sha256": "c7e5837419c8deaebe06b7d86dfe0e9d7252aff8f51f477d069e5325c2c85f4b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_3/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_3/manifest.ocdbt",
+        "generation": 1790176685389528,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "016cb531d76392b965f680f3a790a4cd7f5d01110b0b71cd4126ecc74baa1dcf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/0933c929af7bee377e25b3374c997a9c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/0933c929af7bee377e25b3374c997a9c",
+        "generation": 1790176679409171,
+        "bytes": 423759872,
+        "crc32c": "Ncj8rw==",
+        "sha256": "7f4e1ca4f47f647a1f9898dbdb3b01e848a35b2e11685ae96ee751617336360e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/215031f945e2bdd5ae0d537ff608f603",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/215031f945e2bdd5ae0d537ff608f603",
+        "generation": 1790176678801888,
+        "bytes": 422354944,
+        "crc32c": "5tYsxg==",
+        "sha256": "a1d6b9f0347416984cc3059dcd8e1519456739070103cb4895f798c64cf2e918"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/2a6323f4dafad0f6d0dd77be7ededa18",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/2a6323f4dafad0f6d0dd77be7ededa18",
+        "generation": 1790176679562331,
+        "bytes": 427704320,
+        "crc32c": "hnro1A==",
+        "sha256": "41d317848951db2feb8a7d6a05671bf6615e47f635d0791ba653c6c9d3af6243"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/2dc48fec341f31e796dcef17633a61fe",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/2dc48fec341f31e796dcef17633a61fe",
+        "generation": 1790176680182196,
+        "bytes": 428732416,
+        "crc32c": "ZTD29g==",
+        "sha256": "b8bdd40ec17102dd7d2c1bef52f838af60be02de58c22f915878d7dee2d8a642"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/3790f9ea2f55d6f0adb8e82716387da0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/3790f9ea2f55d6f0adb8e82716387da0",
+        "generation": 1790176678431078,
+        "bytes": 424632320,
+        "crc32c": "ljwzlw==",
+        "sha256": "14a42c3b750a656fbec2665ffbdc36af6c3a6c4fd5decc9844fe26b8fa26006a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/3fb2c8dc41972fc43c5709d72d817c9a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/3fb2c8dc41972fc43c5709d72d817c9a",
+        "generation": 1790176678846958,
+        "bytes": 425500672,
+        "crc32c": "bZj7jA==",
+        "sha256": "4f2bd9b1a4ec4d69b50606de4bca7f2d4b6b0c9c22e4d95984674484ed519355"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/5a9e9d08cf5a263974e24b3d3e9612d1",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/5a9e9d08cf5a263974e24b3d3e9612d1",
+        "generation": 1790176680560355,
+        "bytes": 423624704,
+        "crc32c": "Sejq3A==",
+        "sha256": "e56365abb7e445e07531fe167efed537677bfc1c762e1912f603f173889669e4"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/5cb1bffc5ca926baa4b7b8e0e6513e29",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/5cb1bffc5ca926baa4b7b8e0e6513e29",
+        "generation": 1790176682259975,
+        "bytes": 420933632,
+        "crc32c": "zO6U+g==",
+        "sha256": "258d4ae5b47cbc9d8066cd44381c7c753fdfb021cb1937e422266e323dd164d8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/6346025e61c3dc83a37646c3531418e8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/6346025e61c3dc83a37646c3531418e8",
+        "generation": 1790176689477685,
+        "bytes": 408883200,
+        "crc32c": "gFCZpA==",
+        "sha256": "59bd9c5b794e5909102f3b58f66ba4fe9a2d108d275334f315176763cf343885"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/674dc881b963d636bd17e49a71208439",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/674dc881b963d636bd17e49a71208439",
+        "generation": 1790176681664165,
+        "bytes": 419446784,
+        "crc32c": "G0L2QQ==",
+        "sha256": "8c8eb36ddd2ba35770ec7b7c74c4fe5429b04e54437fb8122578880bc3ee17d2"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/91580bca8dd046130935cf14fd04d071",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/91580bca8dd046130935cf14fd04d071",
+        "generation": 1790176678713959,
+        "bytes": 429711360,
+        "crc32c": "m8ByEA==",
+        "sha256": "382dfbc330902d5a1788468d44dd2df8ead57ddacb587da7b31b4ba3e935b4fd"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/949fc8f13608192c554124aa7821e365",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/949fc8f13608192c554124aa7821e365",
+        "generation": 1790176685690041,
+        "bytes": 423727104,
+        "crc32c": "8uifYQ==",
+        "sha256": "dcee32f63bfe3f4af274b7526fc48a9bce6a5ddc5e58cc06683ad00e19ed8fa9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/987ed339a1987829ea7e50544f8157aa",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/987ed339a1987829ea7e50544f8157aa",
+        "generation": 1790176679858818,
+        "bytes": 419454976,
+        "crc32c": "5ab/0A==",
+        "sha256": "826924701a091142442c36a958ea524977340dafd2367849675a7f2028a01faf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/a1e2e10fd807c537219b4f04cc92c66c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/a1e2e10fd807c537219b4f04cc92c66c",
+        "generation": 1790176681416016,
+        "bytes": 424800256,
+        "crc32c": "RUI/DA==",
+        "sha256": "93082c7e9f9bfcb634365f9915f971413856f0b97121db988ebb0b6ea6369173"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/a22c9e3f8cb56237a9b6af8b9351f1e4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/a22c9e3f8cb56237a9b6af8b9351f1e4",
+        "generation": 1790176680320580,
+        "bytes": 420225024,
+        "crc32c": "0gKJGA==",
+        "sha256": "1243983c44d011246286333ae08a2e0bb85063ba2cc7019055915d8eadc313f3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/a9f023524d32f21236fa0345293507c0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/a9f023524d32f21236fa0345293507c0",
+        "generation": 1790176684123787,
+        "bytes": 430751744,
+        "crc32c": "luUS6Q==",
+        "sha256": "eaf47751c696bcc04e8bd4aafa01dc380295e0b522b0e901e250af951123d12f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/b262ef1510c5140a0eae5c40b5db83ba",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/b262ef1510c5140a0eae5c40b5db83ba",
+        "generation": 1790176679092805,
+        "bytes": 427700224,
+        "crc32c": "joc8Gg==",
+        "sha256": "4005917920ae9a6c2e5b1fb9b3826589f4cc6bea04bc068b95ab0cd9a9158a83"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/baad25455ce38c7fe2bcfa83a758935c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/baad25455ce38c7fe2bcfa83a758935c",
+        "generation": 1790176677428918,
+        "bytes": 428093440,
+        "crc32c": "duONPA==",
+        "sha256": "19e2823bd859a8a4a82fc766ef4a8c8e3a47ee05f10f849ddcfd2146aba2e514"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/db96fc76dcdb18647aef07c22212e65d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/db96fc76dcdb18647aef07c22212e65d",
+        "generation": 1790176678488160,
+        "bytes": 426205184,
+        "crc32c": "6ck0kQ==",
+        "sha256": "e7848eb5e7e0b0cfbbe3913e45a2c82204e5215e3c55cd62765252e9be2f1d3d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/e0e13c30416395d2c5347cfd87f648b5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/e0e13c30416395d2c5347cfd87f648b5",
+        "generation": 1790176682935133,
+        "bytes": 425926656,
+        "crc32c": "S34rCA==",
+        "sha256": "fe2b4f41dcfcc87f07131a831cf88d3f155b740b05c6cbdf4973e18dd2f68941"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/ec11c41f6a896703334ed6f3d4162f7f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/ec11c41f6a896703334ed6f3d4162f7f",
+        "generation": 1790176677954333,
+        "bytes": 426254336,
+        "crc32c": "ZtJ4+g==",
+        "sha256": "d95cd37609edc9fe40412c4c286fb5e2a0ad396c3a14da6b1a975dcb8214ac21"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/f4394b2aeec026269f3c2d4d77ca2044",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/f4394b2aeec026269f3c2d4d77ca2044",
+        "generation": 1790176679749898,
+        "bytes": 419934208,
+        "crc32c": "Arj6gA==",
+        "sha256": "9722f16f5ce9f9d5333882dfbc41b5c13d1115e070b7b7bbaa2d4e7c76f3e19e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/d/f74de1a8dc34ec559ce34ff76caac986",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/d/f74de1a8dc34ec559ce34ff76caac986",
+        "generation": 1790176681176472,
+        "bytes": 426266624,
+        "crc32c": "RaNXjg==",
+        "sha256": "9df2ed9cf4f39af0c9ce64288bd89be6a93da1afe57cbf3e2d1d925cad9e3406"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_4/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_4/manifest.ocdbt",
+        "generation": 1790176689553968,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "68071fc44b04cfb2af95951291330ee9c4a237488a10d594595688c23f1f8d43"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/135307d3877a4a53ca60780c881a8ce4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/135307d3877a4a53ca60780c881a8ce4",
+        "generation": 1790176676846066,
+        "bytes": 430563328,
+        "crc32c": "bV0/5w==",
+        "sha256": "9ecc02d9a39d2edaa78485ef8b30e9bd4c4e9821b50a50f28b7a7da5c54894f5"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/19a2b4305c22e8daa4dc5522dcb5010b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/19a2b4305c22e8daa4dc5522dcb5010b",
+        "generation": 1790176679134838,
+        "bytes": 430088192,
+        "crc32c": "NwYs+w==",
+        "sha256": "f2a35971025ac02cc092dd4330cfa31dba4eb638c0270e62640c3ca8ec62eaaf"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/1ca5c42bb55d44918624e89f31061a45",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/1ca5c42bb55d44918624e89f31061a45",
+        "generation": 1790176678665594,
+        "bytes": 425652224,
+        "crc32c": "IJH43w==",
+        "sha256": "69e361decacadd73c6fc378f8089b360a929b356d7831c77a674db71749625af"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/1ff87058ad5f4bc904d19aecdb364ff2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/1ff87058ad5f4bc904d19aecdb364ff2",
+        "generation": 1790176679210520,
+        "bytes": 424243200,
+        "crc32c": "d6LWLg==",
+        "sha256": "ea07be98b2f78c01079df041a94fec59009c79d0e989d61c8c7d882a4ca11009"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/212aa8bc0e41cd8e3f18a3707ace26ee",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/212aa8bc0e41cd8e3f18a3707ace26ee",
+        "generation": 1790176687143313,
+        "bytes": 427499520,
+        "crc32c": "51mYwg==",
+        "sha256": "eef0ea54289b056a90dece0e4f7983a7ae43253b247f52dacdb055ab695c9764"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/26e908b72baefb4bfeb1f8d86e395da3",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/26e908b72baefb4bfeb1f8d86e395da3",
+        "generation": 1790176680462446,
+        "bytes": 429703168,
+        "crc32c": "MnPvRA==",
+        "sha256": "d2a9349a57383773545f33568f89222b5d7d9789eee1081e78d937d27cc97231"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/318f6f6f3421171458eb3a09d74d34d4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/318f6f6f3421171458eb3a09d74d34d4",
+        "generation": 1790176678738536,
+        "bytes": 425463808,
+        "crc32c": "1OmZgg==",
+        "sha256": "e51a26f5f96a24d299bc9e37dce8eaf482c8f6ac7c0d98fcd02f7ba183d5f22d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/3c618dcb1e1d7a86bedbfdea5ae7fb37",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/3c618dcb1e1d7a86bedbfdea5ae7fb37",
+        "generation": 1790176678471371,
+        "bytes": 427884544,
+        "crc32c": "lejw5A==",
+        "sha256": "fef847366983fb7fef71a8be549c5d4e7bda5475148ebf7497a202cda56f4c59"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/409be170d3344544b4878abee8d93949",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/409be170d3344544b4878abee8d93949",
+        "generation": 1790176677340063,
+        "bytes": 425861120,
+        "crc32c": "yvVWDg==",
+        "sha256": "6dfe91862aa2f020c39eee789d6efee05281b69b7166ad1c9e2718f130d629a8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/446e8444ee7df905b3ce500b99eaf765",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/446e8444ee7df905b3ce500b99eaf765",
+        "generation": 1790176679022234,
+        "bytes": 420130816,
+        "crc32c": "16WwJA==",
+        "sha256": "4e1c7f4b714a15b733c9ce912fc3388550e605bb64192642fc008ad4b8d03780"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/6315b11614a01614eb4af5793a5fdb63",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/6315b11614a01614eb4af5793a5fdb63",
+        "generation": 1790176684334140,
+        "bytes": 420745216,
+        "crc32c": "Xf0Ipw==",
+        "sha256": "67f2b1c3c5c35ff372782b872dafc45580b697ef85dfc77b6591e73c0c8cc6b8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/738218c70e0e6c9a7967b214b4f0570b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/738218c70e0e6c9a7967b214b4f0570b",
+        "generation": 1790176678642195,
+        "bytes": 426016768,
+        "crc32c": "bk2dHg==",
+        "sha256": "e4ae8caf42eb987c69675fc7d57a5488795c145b7dccafd84a4f30cf68b599b7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/74cb1bcea8490a1688f2da8c40057613",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/74cb1bcea8490a1688f2da8c40057613",
+        "generation": 1790176679596025,
+        "bytes": 422682624,
+        "crc32c": "Xy22Bw==",
+        "sha256": "c8684823d80a3aa2f72e9d96d2eeaffcb48acba1fc17e58eb089dab5f9708b85"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/75b475aa52564a3c872de1cb70dc242a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/75b475aa52564a3c872de1cb70dc242a",
+        "generation": 1790176681268040,
+        "bytes": 425357312,
+        "crc32c": "5hHJuA==",
+        "sha256": "277ecf105be5088a5e6416e6ecc1f5993022ec2f737ee91b488fe1306daa8ca1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/838d17a1841d9cdd69a7f8f52c44dc41",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/838d17a1841d9cdd69a7f8f52c44dc41",
+        "generation": 1790176689378836,
+        "bytes": 384778240,
+        "crc32c": "TauOjA==",
+        "sha256": "4c0f55913395d0485f032974ea99cfab64fed94957991cc1c6dd7c7ad68f758e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/8d39412f7cde73675b318ca887c347db",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/8d39412f7cde73675b318ca887c347db",
+        "generation": 1790176685818008,
+        "bytes": 429166592,
+        "crc32c": "Qc2PRw==",
+        "sha256": "614832cac26979e865b202ea29a081334ce890efc16f0529ae8205f345f8d300"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/96b3ae0d9f1a24befebbf7f7b595a816",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/96b3ae0d9f1a24befebbf7f7b595a816",
+        "generation": 1790176679468924,
+        "bytes": 424681472,
+        "crc32c": "swFN4A==",
+        "sha256": "6f6fc349ca96c7452e3ceea1ddb5aa7b1afbea57c836ac078b65efde206b7338"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/9c28ba34324d978072de01c59774685c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/9c28ba34324d978072de01c59774685c",
+        "generation": 1790176679673902,
+        "bytes": 427323392,
+        "crc32c": "Bwzklg==",
+        "sha256": "5370a3e9987c793a71bcfdb57469a1a9ff400436a67d606be28f090454c3a8f0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/af4c80f6c54d0cd4d9fa78aff6e1283a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/af4c80f6c54d0cd4d9fa78aff6e1283a",
+        "generation": 1790176679034905,
+        "bytes": 419569664,
+        "crc32c": "Dj3dBA==",
+        "sha256": "22ee2e78da3c26a8400723b2d549664fdeb69380b528822fa4c447a3a37d72ce"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/cc3bb8fe891537045d39988210c70514",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/cc3bb8fe891537045d39988210c70514",
+        "generation": 1790176677763461,
+        "bytes": 423686144,
+        "crc32c": "mqRoRg==",
+        "sha256": "2a970abe569564c211f9b49a9348615b9e2600c6db840bb1b4b7e647469546e8"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/d478dcb9af968cb0d0038736100a30ac",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/d478dcb9af968cb0d0038736100a30ac",
+        "generation": 1790176680567160,
+        "bytes": 425213952,
+        "crc32c": "4/gI8Q==",
+        "sha256": "a1f965f2e35311e8c2d6e47a05e62fad96ee522a09036575d4f895a8a2fdacda"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/e958fac5502125148bb976d6e771589f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/e958fac5502125148bb976d6e771589f",
+        "generation": 1790176679049433,
+        "bytes": 422629376,
+        "crc32c": "DzTsQw==",
+        "sha256": "5c3c8bd8044bd45a852f14d4a78d77025daa768b228adfaf2599733aceb879e4"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/d/f4993e2459e1a0916c0650538f18184e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/d/f4993e2459e1a0916c0650538f18184e",
+        "generation": 1790176677845713,
+        "bytes": 421998592,
+        "crc32c": "iNJ4DA==",
+        "sha256": "0349253af97515db2b0ce4aede76d5ebfba706c8970c64a34e020667d2041d12"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_5/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_5/manifest.ocdbt",
+        "generation": 1790176689451411,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "fabbc479182b509d0774fd232bd30bd20fe09aa3747b0f54e74d968eb4676926"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/0bdd32fe3d7c0ee02b2577194c5bb377",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/0bdd32fe3d7c0ee02b2577194c5bb377",
+        "generation": 1790176679983443,
+        "bytes": 431472640,
+        "crc32c": "wzNBVw==",
+        "sha256": "9f427814edb4a93585da3d66054c87f6cb16fb39847a2f267189303900e7e3e0"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/0fa42d184e8c5b8dbcf214c056b712e6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/0fa42d184e8c5b8dbcf214c056b712e6",
+        "generation": 1790176681008957,
+        "bytes": 428453888,
+        "crc32c": "iySpow==",
+        "sha256": "4aa4f98f5e4d469696830254e650af1b0c0f76e273c07e0522595d3d278899c3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/22400d7cdc335d04534fc36ca4233937",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/22400d7cdc335d04534fc36ca4233937",
+        "generation": 1790176677790445,
+        "bytes": 426438656,
+        "crc32c": "4okv+g==",
+        "sha256": "af6b662029fb917dbeaae3e8348cfd224d94128f1984d6b698b09a2b06ac0e67"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/25b95c94ea3d68d8dbba966a4c2b3bc0",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/25b95c94ea3d68d8dbba966a4c2b3bc0",
+        "generation": 1790176680535022,
+        "bytes": 420208640,
+        "crc32c": "HjYZoA==",
+        "sha256": "f87e0e990413115c728486e63eb6723190ec7aae2bfb3660fcb5825a386dc445"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/2cf04efbade8a6bc565c4aecdb5b7d29",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/2cf04efbade8a6bc565c4aecdb5b7d29",
+        "generation": 1790176679974604,
+        "bytes": 420827136,
+        "crc32c": "fCD2+w==",
+        "sha256": "0ed2f68751c00af0937b996aed6872c56d57450bfd46c027e6d5788c6c80688e"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/2cf56babfd1d7ce7b6dec8b44bf17af8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/2cf56babfd1d7ce7b6dec8b44bf17af8",
+        "generation": 1790176678936897,
+        "bytes": 424562688,
+        "crc32c": "tBzTyw==",
+        "sha256": "715a8b29f0b85adc1c9f912ef73077cbbc92994ee07e476ccf9b32dc242523ee"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/328230719a7d79639fb0769b04719a99",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/328230719a7d79639fb0769b04719a99",
+        "generation": 1790176678764142,
+        "bytes": 419467264,
+        "crc32c": "NEXOvg==",
+        "sha256": "6368bda93768e34367ec28d4ba5171791a499f02f12c4c5946296ef1cc3991f6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/500482332b43f20a775c4c6d4a0af2dc",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/500482332b43f20a775c4c6d4a0af2dc",
+        "generation": 1790176678016141,
+        "bytes": 429297664,
+        "crc32c": "Y6N5Xw==",
+        "sha256": "b9d2ae7d1a7146e8511f3a9cbd4ddb067c1ef598e80d4b4eceb05052a0583b7b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/63d97f2d616cff567e11b946646bf43d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/63d97f2d616cff567e11b946646bf43d",
+        "generation": 1790176678206725,
+        "bytes": 424955904,
+        "crc32c": "3+Wr5A==",
+        "sha256": "ddea4eac13a470eadfcacc6695af1f565756d6db6159a84789d90287e2dd4fdd"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/69d0fac28a5362f9c1dad53cfda2e94f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/69d0fac28a5362f9c1dad53cfda2e94f",
+        "generation": 1790176678282247,
+        "bytes": 423895040,
+        "crc32c": "lhbE5g==",
+        "sha256": "07bd0727c0804355a796d955a2751064d0a384d9326b9e5981d4d1888f71175f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/6a52ffb1133eb013e5c003afc2972af5",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/6a52ffb1133eb013e5c003afc2972af5",
+        "generation": 1790176679428286,
+        "bytes": 429383680,
+        "crc32c": "N2/VrQ==",
+        "sha256": "2307b64486bd1e287f8489a21ed7bed456e17f4265cad4155b5c2ecd28c4e4d2"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/7531fd27c52f17f73541b2a6cacace72",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/7531fd27c52f17f73541b2a6cacace72",
+        "generation": 1790176680075553,
+        "bytes": 426553344,
+        "crc32c": "BXL7Fw==",
+        "sha256": "0f79e641565861dd9f2b72e6c7d82d0a57130cc35747f08c828300b1f142af95"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/7bb0359d1eda1f474bda349ceac6fd0d",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/7bb0359d1eda1f474bda349ceac6fd0d",
+        "generation": 1790176679876911,
+        "bytes": 425955328,
+        "crc32c": "4PuUzA==",
+        "sha256": "dd429f29f55a65dad64c28d90c9f0572e02ad9e1001a5c18c30d19fdc191c911"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/9dcf1f6bbb209e208f564bf37184963a",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/9dcf1f6bbb209e208f564bf37184963a",
+        "generation": 1790176678385281,
+        "bytes": 425578496,
+        "crc32c": "vvn68w==",
+        "sha256": "89039c439f0e7b4a65ad309d42893d19f32f0630250134134c195114434f647b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/a52fcdea0bd94dd04df68095de62543b",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/a52fcdea0bd94dd04df68095de62543b",
+        "generation": 1790176679211289,
+        "bytes": 419467264,
+        "crc32c": "ac9ZcA==",
+        "sha256": "a6561c7b55a4e5dd05672166cff5c53d082b306a5cb06f30654adf6073881c86"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/af347bf3b547fe9aff833d562d6a842e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/af347bf3b547fe9aff833d562d6a842e",
+        "generation": 1790176679164138,
+        "bytes": 421212160,
+        "crc32c": "fh2j4g==",
+        "sha256": "cc523c4d0d3371fa9eaecbd224f8effa1b4b2fd8013882893c6de231f89b80e7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/cc063b392a4bc30c9c05d5b85f0ee1ff",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/cc063b392a4bc30c9c05d5b85f0ee1ff",
+        "generation": 1790176677504972,
+        "bytes": 428056576,
+        "crc32c": "QEGdNw==",
+        "sha256": "a167a3c2b5b6cad8314f5e33cbd0e4206440f384ea38734947f4727161c67d2c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/d44e2ace9ad1b5f3bfccad85eae78554",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/d44e2ace9ad1b5f3bfccad85eae78554",
+        "generation": 1790176681442728,
+        "bytes": 424763392,
+        "crc32c": "p6cIqg==",
+        "sha256": "9109c0cb0add49e4e22363883297e18c8f6661df43dea129d56897ae9d5fdfab"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/e0b63a6429475f7e769a3383cfbd446f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/e0b63a6429475f7e769a3383cfbd446f",
+        "generation": 1790176685913001,
+        "bytes": 408891392,
+        "crc32c": "N9+VRg==",
+        "sha256": "2ddbcaa038b9784fffb3583f20d531849507804f7985944b2a4aa74e44188ea3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/e4e4001549a14d63a464d837945444e6",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/e4e4001549a14d63a464d837945444e6",
+        "generation": 1790176678636892,
+        "bytes": 422883328,
+        "crc32c": "fnR5vA==",
+        "sha256": "d7bab6412f032e582bb353454256d04decf938b0978bff7288e2792e2c5f409b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/f1ddfed586803361463af25739a849dc",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/f1ddfed586803361463af25739a849dc",
+        "generation": 1790176680574850,
+        "bytes": 431116288,
+        "crc32c": "j1s5IQ==",
+        "sha256": "431e90da177fe4e64125bd14092b934241349395a8551d372ef784d0c41d8553"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/fb3af1cdd627d56fed7399e8db10e6d2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/fb3af1cdd627d56fed7399e8db10e6d2",
+        "generation": 1790176678811605,
+        "bytes": 424845312,
+        "crc32c": "eR7H8A==",
+        "sha256": "37273569ce3876e12d1c38593245efd772e67bbc22f3e7090cef3980ddd3e2ad"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/d/fcbad3a5645205787c6b565091c6f5b4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/d/fcbad3a5645205787c6b565091c6f5b4",
+        "generation": 1790176681815828,
+        "bytes": 426823680,
+        "crc32c": "SpPmhg==",
+        "sha256": "53d3c12318d252443b7e9dc14308d00fc4abffeb44c28f63ad20721845676cb1"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_6/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_6/manifest.ocdbt",
+        "generation": 1790176685981508,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "3601fdef5914d5f4db74e0b2f0957e1f1131cc17d7476e5ed6b4293ff4dca1d6"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/03dc7670045fa666240bfab8457cb057",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/03dc7670045fa666240bfab8457cb057",
+        "generation": 1790176680196432,
+        "bytes": 424644608,
+        "crc32c": "n7ZywQ==",
+        "sha256": "3bee3a0a4080f49a18a8e237af207baead1d00823dff2f82511b7f46021812b9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/0977d0f27bdfd8b3c7f83e2b72abf3d9",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/0977d0f27bdfd8b3c7f83e2b72abf3d9",
+        "generation": 1790176680508259,
+        "bytes": 427147264,
+        "crc32c": "lHjrrA==",
+        "sha256": "8dc292e54fae5ddaf47580c8b6ae34469a82850f01ce05fcda1258648d22fd42"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/130521f4c63ed5067e2ee309a7732e0e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/130521f4c63ed5067e2ee309a7732e0e",
+        "generation": 1790176680152861,
+        "bytes": 425832448,
+        "crc32c": "qVVqbw==",
+        "sha256": "83557bc8c3f254b6b0795f89578aeea68f0972060d74ad0cf461f406d212a7a3"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/22dcb8a8c07fc3a4a37916c9cd4d01ab",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/22dcb8a8c07fc3a4a37916c9cd4d01ab",
+        "generation": 1790176679158782,
+        "bytes": 430657536,
+        "crc32c": "jfnm+g==",
+        "sha256": "5200d9b038f39a776fc890d4a3ca2aa8353042baf74e3de27445d50495ba1c16"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/2b8b0458c1c6b11eb80e72855c7b4699",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/2b8b0458c1c6b11eb80e72855c7b4699",
+        "generation": 1790176678340982,
+        "bytes": 419667968,
+        "crc32c": "LIiyug==",
+        "sha256": "d3056a5c4d44e5fbb27ac07130423483ada07388bccc1d496a790636219ffac7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/2c6a236e6005b4887764bb53f306229f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/2c6a236e6005b4887764bb53f306229f",
+        "generation": 1790176679525184,
+        "bytes": 424050688,
+        "crc32c": "ITXJ/g==",
+        "sha256": "52127b653dbc66db520c4257faeec8d80821907f8a0df3529e06fe9bf5efed7a"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/317318e7956169dda7575cbdb99f626f",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/317318e7956169dda7575cbdb99f626f",
+        "generation": 1790176681281780,
+        "bytes": 428097536,
+        "crc32c": "AtO+ew==",
+        "sha256": "c87a5f7c56bfc88de1cc3ab4533b0a410f630023814a149d1175c68671a08714"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/34da237afcb3ac2e7be5b7b6fcc5e446",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/34da237afcb3ac2e7be5b7b6fcc5e446",
+        "generation": 1790176678733747,
+        "bytes": 423706624,
+        "crc32c": "KNK4+A==",
+        "sha256": "3dc5a8cf1236f916fd47d7ef48738cab8591b19f4d4d9290e475d37d02036f52"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/37102f7df5712bbe1fce2e399e834cc2",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/37102f7df5712bbe1fce2e399e834cc2",
+        "generation": 1790176679328521,
+        "bytes": 425467904,
+        "crc32c": "dRRaeQ==",
+        "sha256": "406939ef8757165fb2e640ac2d9e0a16e28142f9f4d42154ad3867a361932c45"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/376f284ef57c35bf6c65d7884277accd",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/376f284ef57c35bf6c65d7884277accd",
+        "generation": 1790176678134947,
+        "bytes": 426160128,
+        "crc32c": "hjthOg==",
+        "sha256": "830646495a800130b8e5353905979f24e0bdaf35e2b01c31123b9df110172e68"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/40df313ba75a11d75f79b1ee981a7603",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/40df313ba75a11d75f79b1ee981a7603",
+        "generation": 1790176681606107,
+        "bytes": 431202304,
+        "crc32c": "Qs4Wdw==",
+        "sha256": "dbac00eac387440196bc70264062584f9aab01d455b0ec5abb8588f8151d1e0c"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/5c682e5bff3ee1048ba7394ac54057ee",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/5c682e5bff3ee1048ba7394ac54057ee",
+        "generation": 1790176678537341,
+        "bytes": 424660992,
+        "crc32c": "9xx1Tg==",
+        "sha256": "bdab71ca8d437695237215cf4a64ff2a5816a8974ee77196a62c880eb8bd4e01"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/633d58944d56d7c0c5142d69d505639e",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/633d58944d56d7c0c5142d69d505639e",
+        "generation": 1790176686996813,
+        "bytes": 385716224,
+        "crc32c": "tZcgdg==",
+        "sha256": "d1863ac21891a590360466cb46545fc7828d2fcda0007d29540c6cabc46d0c45"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/67fa0353b5866546fd4f8d8101b5af47",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/67fa0353b5866546fd4f8d8101b5af47",
+        "generation": 1790176680772938,
+        "bytes": 430669824,
+        "crc32c": "EPbA3w==",
+        "sha256": "db84059232bade4c7fcf30ae59b9b68cd347ccb69b6b3a8f6734e7f347632650"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/6d50ef29d2210970edd3088d178d8a16",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/6d50ef29d2210970edd3088d178d8a16",
+        "generation": 1790176681351038,
+        "bytes": 430813184,
+        "crc32c": "NiugBQ==",
+        "sha256": "817da3fe1a57decf295e1692061c2da956a38c0e1ab347dff6fed8ed5eb667e7"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/80acd96d3f35bb1a3cf1a03cce2cc42c",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/80acd96d3f35bb1a3cf1a03cce2cc42c",
+        "generation": 1790176678977013,
+        "bytes": 427175936,
+        "crc32c": "pAuosQ==",
+        "sha256": "ba83c370911181ef39250b1e82d30c86acfc81134b125c6fee74f5941654f989"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/8bb494ed9943a32eaa6baeaad435f3f7",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/8bb494ed9943a32eaa6baeaad435f3f7",
+        "generation": 1790176679835079,
+        "bytes": 423845888,
+        "crc32c": "zfNSBg==",
+        "sha256": "af111969d518e6faee5515d2b6ca269c0111a525f7e2eee11c3ddf062d5557ec"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/9a2f700d7f1a8ad1a9b87c711d81f0a8",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/9a2f700d7f1a8ad1a9b87c711d81f0a8",
+        "generation": 1790176681250978,
+        "bytes": 420233216,
+        "crc32c": "8C7+Ww==",
+        "sha256": "53526b7d9a7239b010b88b7c66964e1be9f2a65c3ffbd65bf3e5fafbffc534b9"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/a5f2dc80dc0185ce26d45023e9f29133",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/a5f2dc80dc0185ce26d45023e9f29133",
+        "generation": 1790176680483449,
+        "bytes": 426291200,
+        "crc32c": "3Je0Cg==",
+        "sha256": "88d117d6df9976e34ff71f2662ea9db921a1c7ad786a97f3b75c87ed5b50286f"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/b91cc0fd3cb544cbab1892464198ae25",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/b91cc0fd3cb544cbab1892464198ae25",
+        "generation": 1790176678587227,
+        "bytes": 426254336,
+        "crc32c": "dQxqDw==",
+        "sha256": "65f6dde1d8d9c4900dd91337e52e3de69f33100b72410c71b8ccec29c8c0515b"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/d12ebad65ef58a93d9eb3ae70a2ecea4",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/d12ebad65ef58a93d9eb3ae70a2ecea4",
+        "generation": 1790176679999725,
+        "bytes": 420814848,
+        "crc32c": "gSK2VQ==",
+        "sha256": "ee59f31eaa1147d0273e8b104dfb86d695eaeabb7661e7d4a9c05e858415a3cb"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/dbc880ca76a0a4b152f23899d0c15c66",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/dbc880ca76a0a4b152f23899d0c15c66",
+        "generation": 1790176678266483,
+        "bytes": 428711936,
+        "crc32c": "ouyWzg==",
+        "sha256": "f62cb238e1e39d2c12903eeac27eca86607821d28d1074064970e4ee3683bb8d"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/d/f1dcd4594649cd791ce0c5acee7737dd",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/d/f1dcd4594649cd791ce0c5acee7737dd",
+        "generation": 1790176677365438,
+        "bytes": 422481920,
+        "crc32c": "3VghpA==",
+        "sha256": "93da9b4c537d7197b8e24f96021dadebf701f4023272ecd2a4b586123533a518"
+      },
+      {
+        "path": "checkpoints/v6e-32/27/optimizer_state/ocdbt.process_7/manifest.ocdbt",
+        "gcs_name": "afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1/gemma4-grpo-stopturn4096-v5p64-20260922-r1/checkpoints/actor/27/optimizer_state/ocdbt.process_7/manifest.ocdbt",
+        "generation": 1790176687085098,
+        "bytes": 124,
+        "crc32c": "SGdLxw==",
+        "sha256": "cdddcb7f93fddb5813a11d30585e5970f9164d2a9eba200a271d605ec19d049c"
+      }
+    ],
+    "restore_verified": false,
+    "format": "Native Orbax model and optimizer state",
+    "resume_configuration": {
+      "job_id": "gemma4-grpo-stopturn4096-v5p64-20260922-r1",
+      "command": [
+        "/home/rebecca/grpo-gsm8k-runtime/venv/bin/python",
+        "-u",
+        "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-v5p64-20260922/gemma_production_entry_20260919.py",
+        "src/maxtext/configs/post_train/rl_gsm8k_gemma4_26b_a4b_base_start.yml",
+        "run_name=gemma4-grpo-stopturn4096-v5p64-20260922-r1",
+        "base_output_directory=gs://rebecca_east5/afterpretraining/grpo-gsm8k/gemma4-grpo-stopturn4096-v5p64-20260922-r1",
+        "num_batches=233",
+        "batch_size=32",
+        "train_micro_batch_size=8",
+        "rollout_micro_batch_size=16",
+        "num_test_batches=0",
+        "rl.num_generations=8",
+        "learning_rate_schedule_steps=233",
+        "checkpoint_period=1",
+        "max_num_checkpoints_to_keep=null",
+        "enable_tunix_perf_metrics=false",
+        "wandb_project_name=gsm8k-grpo-maxtext-tunix",
+        "wandb_run_name=gemma4-grpo-stopturn4096-v5p64-20260922-r1",
+        "log_period=1",
+        "async_scheduling=false",
+        "ici_fsdp_parallelism=16",
+        "ici_tensor_parallelism=2",
+        "ici_expert_parallelism=1",
+        "rollout_data_parallelism=1",
+        "rollout_tensor_parallelism=2",
+        "rollout_expert_parallelism=16",
+        "enable_expert_parallel=true",
+        "enable_dp_attention=true",
+        "max_num_seqs=16",
+        "max_prefill_predict_length=256",
+        "max_target_length=4096",
+        "hbm_utilization_vllm=0.75",
+        "rl_offload_to_cpu=false",
+        "vllm_num_gpu_blocks_override=640",
+        "use_weight_converter=false",
+        "sa_block_q=256",
+        "sa_block_kv=256",
+        "sa_block_kv_compute=256",
+        "sa_block_q_dkv=256",
+        "sa_block_kv_dkv=256",
+        "sa_block_kv_dkv_compute=256",
+        "sa_block_q_dq=256",
+        "sa_block_kv_dq=256",
+        "local_sa_block_q=256",
+        "local_sa_block_kv=256",
+        "local_sa_block_kv_compute=256",
+        "local_sa_block_q_dkv=256",
+        "local_sa_block_kv_dkv=256",
+        "local_sa_block_kv_dkv_compute=256",
+        "local_sa_block_q_dq=256",
+        "local_sa_block_kv_dq=256",
+        "save_checkpoint_on_completion=true",
+        "load_parameters_path=gs://rebecca_east5/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-v5p16-a2/0/items",
+        "skip_jax_distributed_system=true"
+      ]
+    }
+  }
+}

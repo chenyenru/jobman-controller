@@ -1,0 +1,33 @@
+{
+  "dataset": "camel-ai/gsm8k_distilled",
+  "dataset_revision": "8bcb2469f88500aa997f70624aad7db76c2a1021",
+  "dataset_file": "records/records.json",
+  "dataset_sha256": "d6acf6f44960ddad44a12db0f4c99dd8e1b436862ff2ec5c0787a7027bce3e7f",
+  "rows": 7455,
+  "selection": "all rows (train records), including 529 boxed_answer_success=false",
+  "tokenizer": "google/gemma-4-26B-A4B@24548b62aa021d562695c04aaf7758a1ea47990b",
+  "tokenizer_json_sha256": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6",
+  "chat_template_sha256": "6dff0dcba45508c2be660c519b9560b61be368ea84ac426279f717b189c1ccc4",
+  "rendering": "<bos><|turn>user\\n{problem}<turn|>\\n<|turn>model\\n{completion}<turn|>",
+  "scored_span": "all completion tokens plus closing <turn|>; prompt tokens conditioned on, not scored",
+  "prepare_data_sha256": "bc7a5a8ed2d58d3d33e03bd0b1cad61b408bd388b2413939fef9258c43dc6015",
+  "ids_sha256": "ff39f4c66b2390e25a572f33c5dfdd6d2b7fc3a98e49c0714ec7c2383b62447a",
+  "stats": {
+    "human_reference": {
+      "source_column": "groud_truth_solution",
+      "sequences": 7455,
+      "max_len": 843,
+      "p99_len": 408,
+      "scored_tokens": 943633,
+      "missing_think_close": 0
+    },
+    "r1_synthetic_cot": {
+      "source_column": "reasoning_solution",
+      "sequences": 7455,
+      "max_len": 5390,
+      "p99_len": 4402,
+      "scored_tokens": 9478448,
+      "missing_think_close": 134
+    }
+  }
+}

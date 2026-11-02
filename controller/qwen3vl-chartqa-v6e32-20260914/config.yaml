@@ -1,0 +1,72 @@
+model:
+  path: /home/rebecca/bucket/models/Qwen3-VL-8B-Instruct
+  size: 8b
+  decoder_attention: xla
+data:
+  id: /home/rebecca/qwen3vl-chartqa-v6e32-20260914/dataset
+  split: train
+  task: chartqa
+  train_epochs: 1
+  shuffle_seed: 0
+  replicate_prompts: false
+rollout:
+  engine: vanilla
+  prompts_per_process: 32
+  generations_per_prompt: 8
+  max_new_tokens: 2048
+  prompt_length: 768
+  cache_size: 2816
+  batch_size: 1
+  fsdp: false
+  temperature: 1.0
+  top_p: 0.95
+  top_k: null
+training:
+  iterations: 1
+  max_sequence_length: 2816
+  sequence_buckets: auto
+  learning_rate: 1.0e-6
+  weight_decay: 1.0e-4
+  grad_clip: 0.0
+  lr_warmup_steps: 40
+  lr_schedule_updates_per_step: 1
+  clip_epsilon_low: 0.0003
+  clip_epsilon_high: 0.0004
+  clip_ratio_c: null
+  advantage_epsilon: 1.0e-4
+  kl_coefficient: 0.0
+  loss_aggregation: sequence-mean-token-mean
+  reward_alpha: 0.0
+  dapo_overlong_buffer_length: 0
+  dapo_overlong_buffer_penalty: 1.0
+  dapo_overlong_max_response_length: 2048
+  prompt_micro_batch_size: 128
+  completion_micro_batch_size: 1
+  max_steps: 222
+vision:
+  max_image_size: 512
+  max_image_pixels: 262144
+  forced_length: 1024
+  forced_windows: 2
+  forced_hw: 1024
+checkpoint:
+  directory: /home/rebecca/bucket/tunix_runs/qwen3vl8b_chartqa_rlvr_v6e32_20260914T155000Z/checkpoints
+  every_n_steps: 20
+  disabled: false
+  max_to_keep: 3
+  resume_from: null
+  resume_step: null
+logging:
+  sample_dump_directory: /home/rebecca/qwen3vl-chartqa-v6e32-20260914/samples/qwen3vl8b_chartqa_rlvr_v6e32_20260914T155000Z
+  wandb_enabled: true
+  wandb_entropy_every_n_rollouts: 10
+  wandb_resume: allow
+  wandb_project: qwen3vl-8b-chartqa-rlvr
+  wandb_entity: yec01764
+  wandb_mode: online
+  wandb_run_name: qwen3vl8b_chartqa_rlvr_v6e32_20260914T155000Z
+  wandb_run_id: qwen3vl8b_chartqa_rlvr_v6e32_20260914T155000Z
+runtime:
+  run_id: qwen3vl8b_chartqa_rlvr_v6e32_20260914T155000Z
+  mesh_shape: [8, 4]
+  overfit: false

@@ -1,0 +1,260 @@
+{
+  "paired": {
+    "old_pt_sft50_vs_new": {
+      "both_correct": 1,
+      "both_wrong": 426,
+      "mcnemar_exact_two_sided_p": 0.00014495849609375,
+      "new_only": 17,
+      "reference_only": 1,
+      "same_prompt_token_count": 445
+    },
+    "pt_base_vs_new": {
+      "both_correct": 1,
+      "both_wrong": 427,
+      "mcnemar_exact_two_sided_p": 1.52587890625e-05,
+      "new_only": 17,
+      "reference_only": 0,
+      "same_prompt_token_count": 445
+    }
+  },
+  "runs": {
+    "new_it_sft609": {
+      "boxed_count": 439,
+      "finish_reasons": {
+        "finished": 438,
+        "length": 7
+      },
+      "metrics": {
+        "accuracy": 0.04044943820224719,
+        "by_dataset": {
+          "math": {
+            "accuracy": 0.04918032786885246,
+            "correct": 12,
+            "parse_rate": 1.0,
+            "parsed": 244,
+            "total": 244
+          },
+          "numina_olympiads_ref": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 1.0,
+            "parsed": 26,
+            "total": 26
+          },
+          "olymmath": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 1.0,
+            "parsed": 7,
+            "total": 7
+          },
+          "olympiadbench": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 1.0,
+            "parsed": 34,
+            "total": 34
+          },
+          "omni_math": {
+            "accuracy": 0.04477611940298507,
+            "correct": 6,
+            "parse_rate": 1.0,
+            "parsed": 134,
+            "total": 134
+          }
+        },
+        "correct": 18,
+        "dataset_filter": null,
+        "finish_reason_counts": {
+          "finished": 438,
+          "length": 7
+        },
+        "generations_sha256": "f3d4178544b3ad1a3d15eb0c310fae28ee36d0ddd5c3b5a8dead75886e6e0aa3",
+        "manifest_sha256": "2b13e4c16aab4ce66b2d31bdd1239198fc4d77f30c285e06fb9742b8a9722415",
+        "parse_rate": 1.0,
+        "parsed": 445,
+        "scoring_version": "posttraining8k-answer-equivalence-v1",
+        "total": 445,
+        "validation_logical_sha256": "0c7e3bba2e196aaad637d963f547a03522d0ada18bb85118f74bb9905a2ba41c",
+        "validation_parquet_sha256": "be5dfae05b69d056c857add6fa3a416e15e7bbe90f7a8a15699fb29466d9e8e1",
+        "version": 1
+      },
+      "provenance": {
+        "evaluator_sha256": "fe6cb885ce4857bd5c5b91dd404319bba1f33b9c8e7aa585f03143dd39555909",
+        "expected_rows": 445,
+        "k": 1,
+        "legacy_generator_sha256": "c1f195d94dab11ef0eb71357159f691264728d41f64eeed43ac7474367517426",
+        "model": "dureduck/gemma-3-1b-it-PostTraining9.8K-SFT-SmallBatch",
+        "revision": "603b80626940eeaebfcffb4c755a75367cb14548",
+        "step": 609
+      },
+      "think_tag_count": 444,
+      "tokens": {
+        "max": 16384,
+        "mean": 1672.6719101123595,
+        "median": 767,
+        "p90": 3888,
+        "p95": 6767,
+        "total": 744339
+      }
+    },
+    "old_pt_sft50": {
+      "boxed_count": 192,
+      "finish_reasons": {
+        "finished": 425,
+        "length": 20
+      },
+      "metrics": {
+        "accuracy": 0.0044943820224719105,
+        "by_dataset": {
+          "math": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.7377049180327869,
+            "parsed": 180,
+            "total": 244
+          },
+          "numina_olympiads_ref": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.7307692307692307,
+            "parsed": 19,
+            "total": 26
+          },
+          "olymmath": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.5714285714285714,
+            "parsed": 4,
+            "total": 7
+          },
+          "olympiadbench": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.7941176470588235,
+            "parsed": 27,
+            "total": 34
+          },
+          "omni_math": {
+            "accuracy": 0.014925373134328358,
+            "correct": 2,
+            "parse_rate": 0.7014925373134329,
+            "parsed": 94,
+            "total": 134
+          }
+        },
+        "correct": 2,
+        "dataset_filter": null,
+        "finish_reason_counts": {
+          "finished": 425,
+          "length": 20
+        },
+        "generations_sha256": "9eb43a42efc05c59d87d48e6f032a86acec47e3b05ce9a0520adccc98cba5e51",
+        "manifest_sha256": "4e4b218a7b239ca13727fdcbc94860d11aefd9724bb5394423a1f02afad6f94c",
+        "parse_rate": 0.7280898876404495,
+        "parsed": 324,
+        "scoring_version": "posttraining8k-answer-equivalence-v1",
+        "total": 445,
+        "validation_logical_sha256": "0c7e3bba2e196aaad637d963f547a03522d0ada18bb85118f74bb9905a2ba41c",
+        "validation_parquet_sha256": "be5dfae05b69d056c857add6fa3a416e15e7bbe90f7a8a15699fb29466d9e8e1",
+        "version": 1
+      },
+      "provenance": {
+        "evaluator_sha256": "fe6cb885ce4857bd5c5b91dd404319bba1f33b9c8e7aa585f03143dd39555909",
+        "expected_rows": 445,
+        "k": 1,
+        "legacy_generator_sha256": "c1f195d94dab11ef0eb71357159f691264728d41f64eeed43ac7474367517426",
+        "model": "dureduck/gemma-3-1b-pt-PostTraining9.8K-SFT",
+        "revision": "13b2989cfe25464d0117d45b6980a166c69d2560",
+        "step": 50
+      },
+      "think_tag_count": 439,
+      "tokens": {
+        "max": 16384,
+        "mean": 2745.4247191011236,
+        "median": 875,
+        "p90": 8757,
+        "p95": 14096,
+        "total": 1221714
+      }
+    },
+    "pt_base": {
+      "boxed_count": 3,
+      "finish_reasons": {
+        "finished": 445
+      },
+      "metrics": {
+        "accuracy": 0.0022471910112359553,
+        "by_dataset": {
+          "math": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.46311475409836067,
+            "parsed": 113,
+            "total": 244
+          },
+          "numina_olympiads_ref": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.6538461538461539,
+            "parsed": 17,
+            "total": 26
+          },
+          "olymmath": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.8571428571428571,
+            "parsed": 6,
+            "total": 7
+          },
+          "olympiadbench": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "parse_rate": 0.4411764705882353,
+            "parsed": 15,
+            "total": 34
+          },
+          "omni_math": {
+            "accuracy": 0.007462686567164179,
+            "correct": 1,
+            "parse_rate": 0.5373134328358209,
+            "parsed": 72,
+            "total": 134
+          }
+        },
+        "correct": 1,
+        "dataset_filter": null,
+        "finish_reason_counts": {
+          "finished": 445
+        },
+        "generations_sha256": "b82152fbb167bbf20fb28768cc8c34c13c704b573847feb4894f3fdf68903f30",
+        "manifest_sha256": "c146ebe533f3f6966f01e5194eefbef473ca2b0f50b70dae6f993f2df590f21a",
+        "parse_rate": 0.501123595505618,
+        "parsed": 223,
+        "scoring_version": "posttraining8k-answer-equivalence-v1",
+        "total": 445,
+        "validation_logical_sha256": "0c7e3bba2e196aaad637d963f547a03522d0ada18bb85118f74bb9905a2ba41c",
+        "validation_parquet_sha256": "be5dfae05b69d056c857add6fa3a416e15e7bbe90f7a8a15699fb29466d9e8e1",
+        "version": 1
+      },
+      "provenance": {
+        "evaluator_sha256": "fe6cb885ce4857bd5c5b91dd404319bba1f33b9c8e7aa585f03143dd39555909",
+        "expected_rows": 445,
+        "k": 1,
+        "legacy_generator_sha256": "c1f195d94dab11ef0eb71357159f691264728d41f64eeed43ac7474367517426",
+        "model": "google/gemma-3-1b-pt",
+        "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+        "step": 0
+      },
+      "think_tag_count": 0,
+      "tokens": {
+        "max": 6581,
+        "mean": 376.2898876404494,
+        "median": 147,
+        "p90": 828,
+        "p95": 1410,
+        "total": 167449
+      }
+    }
+  }
+}

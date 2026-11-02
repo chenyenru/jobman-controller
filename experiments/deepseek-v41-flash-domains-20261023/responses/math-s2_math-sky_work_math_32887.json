@@ -1,0 +1,45 @@
+{
+ "uid": "math-s2_math-sky_work_math_32887",
+ "status": "ok",
+ "domain": "math",
+ "dataset": "s2_math",
+ "attempt": 1,
+ "completed_at": 1792751203.5183334,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 9.9e-05,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 71,
+  "completion_tokens": 147,
+  "total_tokens": 218,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 99
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 71
+ },
+ "id": "5f93b898-f0b9-49de-b425-469772dde3d2",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Calculate according to the order of operations: multiplication before subtraction.\n\n\\[\n22 \\times 28 = 616\n\\]\n\nThen,\n\n\\[\n2015-616=1399\n\\]\n\n\\[\n\\boxed{1399}\n\\]",
+ "reasoning": "We need answer simple arithmetic. Need reason step by step. Expression 2015 - 22 × 28. Order operations multiplication first. 22×28 = 22×(30-2)=660-44=616. 2015-616=1399. Need final boxed. Could mention. Ensure perhaps Chinese problem. final. \nNeed be careful: 2015-616 = 1399 yes. final answer within \\boxed{}. \nUse concise. ",
+ "latency_s": 1.7,
+ "time_to_first_token_s": 1.0
+}

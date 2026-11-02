@@ -1,0 +1,29 @@
+version: 4
+name: grpo-gsm8k-gemma4-v6e32-west4-20260912
+capacity: 2
+prepare_retries: 3
+idle_timeout: 30m
+tpu:
+  project: vision-mix
+  zone: europe-west4-a
+  accelerator: v6e-32
+  runtime_version: v2-alpha-tpuv6e
+  spot: true
+storage:
+  bucket: rebecca_europe_west4
+  mount: /home/rebecca/bucket
+remote:
+  user: rebecca
+  ssh_key: /home/rebecca/.ssh/google_compute_engine
+  files:
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl_gsm8k_gemma4_26b_a4b_common.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl_gsm8k_gemma4_26b_a4b_common.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl_gsm8k_gemma4_26b_a4b_base_start.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl_gsm8k_gemma4_26b_a4b_base_start.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/configs/post_train/rl_gsm8k_gemma4_26b_a4b_sft_start.yml, destination: /home/rebecca/grpo-gsm8k-20260912/configs/rl_gsm8k_gemma4_26b_a4b_sft_start.yml, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/examples/chat_templates/gsm8k_rl_messages.json, destination: /home/rebecca/grpo-gsm8k-20260912/templates/gsm8k_rl_messages.json, mode: "0600"}
+    - {source: /home/rebecca/maxtext-pinned-cc79eb8/src/maxtext/examples/chat_templates/gemma4_26b_gsm8k_sft_chat_template.json, destination: /home/rebecca/grpo-gsm8k-20260912/templates/gemma4_26b_gsm8k_sft_chat_template.json, mode: "0600"}
+    - {source: /home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/config.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/gemma4/config.json, mode: "0600"}
+    - {source: /home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/tokenizer.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/gemma4/tokenizer.json, mode: "0600"}
+    - {source: /home/rebecca/gemma4-26b-gsm8k-20260911/model-assets/tokenizer_config.json, destination: /home/rebecca/grpo-gsm8k-20260912/tokenizers/gemma4/tokenizer_config.json, mode: "0600"}
+    - {source: /home/rebecca/.cache/huggingface/token, destination: /home/rebecca/grpo-gsm8k-20260912/.hf-token, mode: "0600"}
+environment: {}

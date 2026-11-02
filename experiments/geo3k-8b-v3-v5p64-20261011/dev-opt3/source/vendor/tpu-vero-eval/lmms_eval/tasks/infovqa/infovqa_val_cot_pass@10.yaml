@@ -1,0 +1,32 @@
+include: infovqa_val_cot.yaml
+task: "infovqa_val_cot_pass@10"
+test_split: validation
+output_type: generate_until
+process_results: !function utils_passk.pass_at_k_cot
+metric_list:
+  - metric: anls
+    aggregation: mean
+    higher_is_better: true
+  - metric: anls_pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: anls_pass@10
+    aggregation: mean
+    higher_is_better: true
+generation_kwargs:
+  max_new_tokens: 8096
+  temperature: 0.5
+  do_sample: True
+
+repeats: 10
+
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 10
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nPlease generate a step by step answer, include all your intermediate reasoning process, and provide the single word final answer at the end.\n"

@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-36210",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676350.0220575,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 488,
+  "total_tokens": 1403,
+  "completion_tokens": 915,
+  "completion_tokens_details": {
+   "reasoning_tokens": 591
+  }
+ },
+ "id": "chatcmpl-559e265f-6bf5-9467-a699-143ba77b4b16",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "2"
+ },
+ "content": "Since \\(PQ=PR\\), triangle \\(PQR\\) is isosceles, so\n\\[\n\\angle PQR=\\angle QRP.\n\\]\nLet \\(\\angle PQR=\\angle QRP=x^\\circ\\).\n\nBecause \\(QP\\) bisects \\(\\angle SQR\\), we also have \\(\\angle SQP=x^\\circ\\), so\n\\[\n\\angle SQR=2x^\\circ.\n\\]\n\nSince \\(P\\) lies on \\(RS\\), \\(\\angle QRS=\\angle QRP=x^\\circ\\). Thus in triangle \\(QRS\\):\n\\[\nx^\\circ + 2x^\\circ + 2y^\\circ=180^\\circ\n\\]\n\\[\n3x+2y=180. \\tag{1}\n\\]\n\nIn triangle \\(PQR\\):\n\\[\n\\angle RPQ=180^\\circ-2x^\\circ=3y^\\circ.\n\\]\nSo\n\\[\n180-2x=3y. \\tag{2}\n\\]\n\nFrom (1), \\(x=\\frac{180-2y}{3}\\). Substitute into (2):\n\\[\n180-2\\left(\\frac{180-2y}{3}\\right)=3y\n\\]\n\\[\n180-\\frac{360-4y}{3}=3y\n\\]\n\\[\n\\frac{540-360+4y}{3}=3y\n\\]\n\\[\n180+4y=9y\n\\]\n\\[\ny=36.\n\\]\n\nTherefore,\n\\[\n\\angle RPQ=3y=108^\\circ.\n\\]\n\n\\[\n\\boxed{108}\n\\]",
+ "reasoning": "We need answer geometry. Need think step by step. Need solve. Let's restate.\n\nWe have diagram: Points R, Q, S? P on RS so that QP bisects angle SQR. PQ=PR. Angle RSQ = 2y°. Angle RPQ = 3y°. Find measure of angle RPQ = 3y.\n\nNeed determine y. Let's derive.\n\nGiven P lies on RS. So R,P,S collinear with P between R and S? Diagram: R at (0,0), S at upper left? Actually coordinate from asy: q=(1,0), r=(0,0), p intersection of ray from r? They draw p--s--q--p--r--q. P on line RS. PQ=PR, so triangle PQR is isosceles with base QR, equal sides PQ=PR. Thus base angles at Q and R are equal. Let angle PQR = angle QRP = α. Since QP bisects angle SQR, angle SQP = angle PQR = α. So angle SQR = 2α. P lies on RS, so angle QRS is angle QRP = α (since R,P,S collinear; ray RS same as RP? P between R and S, so angle QRS = angle QRP = α). Then triangle QRS has angles: at R α, at S 2y, at Q 2α. Sum: α + 2y + 2α = 180 => 3α + 2y = 180. So α = (180 - 2y)/3 = 60 - 2y/3.\n\nAlso triangle PQR: angles at Q=α, at R=α (because PQ=PR), at P = 180 - 2α. But angle RPQ given = 3y. So 180 - 2α = 3y. Substitute α = 60 - 2y/3: 180 - 2(60 - 2y/3) = 180 -120 +4y/3 = 60 +4y/3 = 3y => 60 = 3y - 4y/3 = (9y -4y)/3 =5y/3 => y=60*3/5=36. Then angle RPQ=3y=108°. Check α=60-24=36°, triangle PQR has angles 36,36,108. Triangle QRS angles: R=36, Q=72, S=72? Wait S=2y=72, Q=72, R=36 sum 180. QP bisects angle SQR=72 into 36 each. Good. Angle RPQ=108. Seems answer 108.\n\nNeed final within boxed. Use step-by-step but concise.",
+ "n_stream_chunks": 879,
+ "started_at": 1792676338.0646152,
+ "latency_s": 11.96,
+ "time_to_first_token_s": 0.5
+}

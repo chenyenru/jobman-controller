@@ -1,0 +1,147 @@
+{
+ "at": 1792982448.869594,
+ "experiment": "gemma4-e4b-base-aime26-20261026",
+ "phase": "COMPLETED",
+ "lifecycle": "COMPLETED",
+ "manifest_sha256": "c6564f6639227d89108c0212a10703ea547f438b4516cb41214b9c151f576007",
+ "controller": {
+  "code_sha": "32cb11c27d688aad",
+  "pid": 3149974
+ },
+ "progress": {
+  "jobs_done": 16,
+  "jobs_total": 16,
+  "problems_done": 60,
+  "problems_total": 30,
+  "samples": 960,
+  "unit": "scored AIME samples",
+  "avg_accuracy": 0.0010416666666666667,
+  "truncation_rate": 0.20625,
+  "tokens_per_sample": 7316.058333333333,
+  "agg": {
+   "problems": 60,
+   "samples": 960,
+   "tokens": 7023416,
+   "correct": 1,
+   "correct_anywhere": 1,
+   "truncated": 198,
+   "parse_failures": 691,
+   "think_closed": 0,
+   "think_opened": 0
+  }
+ },
+ "paused_for_this_run": null,
+ "upload_pending": 0,
+ "last_collect_age_s": 118.73924994468689,
+ "inspection": {
+  "inspect-chat": {
+   "passed": true,
+   "at": 1792979585.8354282,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "think_closed_75": false,
+    "parsed_50": false,
+    "truncated_under_50": false
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  },
+  "inspect-completion": {
+   "passed": true,
+   "at": 1792979926.8744762,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "think_closed_75": false,
+    "parsed_50": false,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  }
+ },
+ "pool": "placed on 1 pool slot(s); not asking for more: no pending jobs",
+ "verdicts": {},
+ "wandb": "https://wandb.ai/yec01764/gemma4-aime26-repro/runs/f7236e7e",
+ "node_failures": {
+  "6385710118129931432": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5-v5p32-extra-202609-r9f11cdd09277682b90bd",
+   "last": null
+  }
+ },
+ "placements": [
+  {
+   "session": "6ba6cafd411a",
+   "tpu": "rebecca-jobman-east5-v5p32-extra-202609-r9f11cdd09277682b90bd",
+   "accelerator": "v5p-32",
+   "pool": true,
+   "phase": "CLOSING",
+   "setup": [
+    "READY",
+    "READY",
+    "READY",
+    "READY"
+   ],
+   "progress_age_s": 118.73908877372742,
+   "hosts": {
+    "0": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 77.2252733707428,
+     "error": null
+    },
+    "1": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 70.98816180229187,
+     "error": null
+    },
+    "2": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 77.71742510795593,
+     "error": null
+    },
+    "3": {
+     "phase": "RUNNING",
+     "host_phase": "IDLE",
+     "jobs": [],
+     "beat_age_s": 66.76553273200989,
+     "error": null
+    }
+   }
+  }
+ ],
+ "final": {
+  "manifest_sha256": "c6564f6639227d89108c0212a10703ea547f438b4516cb41214b9c151f576007",
+  "manifest": "/home/rebecca/gemma4-e4b-base-aime26-20261026/code/manifest.json",
+  "jobs": 16,
+  "index": "/home/rebecca/gemma4-e4b-base-aime26-20261026/results/index.json",
+  "baseline": "gemma4-e4b-it-aime26-repro-20261025 manifest 4abd097f: IT avg@16 0.485 (233/480); model card IT 42.5%. The card publishes no AIME number for the pre-trained model.",
+  "upload_pending": 0,
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-e4b-base-aime26-20261026/c6564f663922/jobs/",
+  "wandb": "https://wandb.ai/yec01764/gemma4-aime26-repro/runs/f7236e7e",
+  "completed_at": 1792982330.2626173
+ }
+}

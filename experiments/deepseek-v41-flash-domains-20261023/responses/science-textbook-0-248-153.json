@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-248-153",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792751122.7734535,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000753,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 70,
+  "completion_tokens": 1237,
+  "total_tokens": 1307,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 972
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 70
+ },
+ "id": "a0bb13ca-8e09-4d2f-9e89-d23a6e6d563e",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\[\n\\boxed{\n\\begin{array}{l}\n\\text{Ictal phase: symptoms depend on seizure type. Generalized tonic–clonic: sudden loss of consciousness, tonic stiffening, clonic jerking, cyanosis, tongue biting, incontinence, noisy breathing. Absence: brief staring/lapse of awareness, eyelid flutter, automatisms. Myoclonic: sudden brief jerks. Atonic: sudden collapse. Tonic: stiffening. Focal seizures: aura (déjà vu, unusual smell/taste, visual or sensory change), autonomic features (sweating, flushing, tachycardia, dilated pupils, nausea), focal motor jerking/Jacksonian march, head or eye deviation, speech arrest, automatisms (lip smacking, chewing, picking), and impaired awareness/confusion; awareness may be preserved in focal aware seizures.} \\\\\n\\text{Post-ictal phase: confusion/disorientation, drowsiness and deep sleep, headache, fatigue and muscle soreness, nausea, memory loss/amnesia, emotional lability/irritability/anxiety/depression, difficulty speaking or understanding, transient focal weakness (Todd's paresis) or sensory/visual deficits, and sometimes agitation; symptoms usually resolve over minutes to hours or days.}\n\\end{array}\n}\n\\]",
+ "reasoning": "We need answer medical. Need solve. \"What are the symptoms of epilepsy during the ictal and post-ictal phases?\" Need likely concise. Must put answer and only answer inside \\boxed{}. Need mention ictal symptoms vary by seizure type. Post-ictal. Need likely educational, no diagnosis. Need answer only inside boxed. Could include semicolon separated.\n\nNeed be accurate. The question maybe from exam? Symptoms of epilepsy during ictal and post-ictal phases. Could be asking in first aid? Let's formulate.\n\nIctal phase:\n- Focal aware: aura, sensory, autonomic, psychic symptoms, focal motor/jacksonian march, automatisms; preserved awareness in aware focal.\n- Focal impaired awareness: confusion, staring, automatisms, memory blackout.\n- Generalized: tonic-clonic (loss of consciousness, tonic stiffening, clonic jerking, cyanosis, tongue biting, incontinence, postural collapse); absence (brief staring, impaired awareness, eyelid flutter); myoclonic (sudden jerks); atonic (drop attacks); tonic (stiffening).\n- Others: aura (déjà vu, smells, visual disturbances), oral automatisms, speech arrest, tachycardia, sweating, pupillary dilation, incontinence.\n- Some seizures have \"pre-ictal\" prodrome but not asked.\n\nPost-ictal:\n- Postictal confusion, disorientation, drowsiness/somnolence, headache, fatigue/muscle aches, nausea, memory impairment, amnesia, emotional lability, aphasia/dysphasia, focal weakness (Todd's paresis), sensory deficits, visual field deficits, automatism amnesia, depressed mood, anxiety, irritability; after generalized tonic-clonic: postictal confusion, deep sleep, headache, sore muscles, tongue injury, incontinence, agitation; can have transient focal neurological deficits; Todd's paralysis; recovery hours to days.\n\nNeed answer only inside \\boxed{}. Could use \\boxed{\\begin{minipage}...} not proper LaTeX? They say answer (and only answer) inside \\boxed{}. We can use \\boxed{\\begin{minipage}{...} ...\\end{minipage}} maybe not accepted. Simpler \\boxed{\\begin{array}{l} ... \\end{array}}. Need include line breaks. Since only answer inside box.\n\nCould mention \"seizure phase not epilepsy symptom\" and \"not all patients have all symptoms.\" Need no extra outside box.\n\nNeed be precise: \"epilepsy\" itself is predisposition; symptoms are seizures and postictal. Use \"Ictal phase: symptoms depend on seizure type...\" Good.\n\nLet's final with boxed content. Need only answer inside \\boxed{}. Use \\boxed{\\begin{array}{l} ... \\end{array}}. Need line breaks in array use \\\\.\n\nLet's craft moderately detailed. Ensure escaped? The final answer in LaTeX may render. We can use \\text{...} inside array. Or just plain text inside \\boxed{\\begin{array}{l}...\\end{array}}.\n\nNeed not use minipage. Long text within \\boxed{} possible.\n\nLet's answer:\n\\boxed{\n\\begin{array}{l}\n\\text{Ictal phase: symptoms vary by seizure type. Generalized tonic-clonic: sudden loss of consciousness, tonic stiffening, clonic jerking, cyanosis, tongue biting, incontinence, noisy breathing; absence: brief staring/lapse of awareness, eyelid flutter/automatisms; myoclonic: sudden brief jerks; atonic: sudden collapse; tonic: stiffening. Focal seizures: aura (déjà vu, unusual smell/taste, visual/sensory change), autonomic features (sweating, flushing, tachycardia, dilated pupils, nausea), focal motor jerking/jacksonain march, head/eye deviation, speech arrest, automatisms (lip smacking, chewing, picking), impaired awareness/confusion; awareness may be preserved in focal aware seizures.}\\\\\n\\text{Post-ictal phase: confusion/disorientation, drowsiness and deep sleep, headache, fatigue/muscle soreness, nausea, memory loss/amnesia, emotional lability/irritability/anxiety/depression, difficulty speaking or understanding, transient focal weakness (Todd's paresis) or sensory/visual deficit, and sometimes agitation; symptoms usually resolve over minutes to hours/days.}\n\\end{array}\n}\nCheck spelling \"jacksonain\" typo. Correct to \"jacksonian\". Also include \"postictal psychosis rare\". Not necessary.\n\nNeed \"only answer inside boxed\" - final only box. No explanation outside. Done. ",
+ "latency_s": 9.0,
+ "time_to_first_token_s": 1.0
+}

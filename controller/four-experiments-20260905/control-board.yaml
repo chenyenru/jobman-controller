@@ -1,0 +1,256 @@
+version: 1
+
+ignored_queues:
+  - europe-west4-v6e-8-machine
+  - olmo3-v6e8-extra8-west4a-20260826
+  - olmo3-v6e8-refresh6-west4a-20260826
+
+# Historical Spot allocator guidance from vision-mix audit logs, 2026-08-24
+# through 2026-09-05 UTC. The board combines these static windows with its
+# continuously reconciled Jobman/cloud state; it never submits automatically.
+availability_profiles:
+  - zone: us-east5-b
+    accelerator_family: v6e
+    mode: windowed
+    recommended_utc_windows:
+      - {start: "19:00", end: "02:00"}
+    avoid_utc_windows:
+      - {start: "04:00", end: "09:00"}
+    historical_probe_success_percent: 6.2
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Scarce capacity; keep accepted requests alive across the full window.
+
+  - zone: asia-northeast1-b
+    accelerator_family: v6e
+    mode: anytime
+    historical_probe_success_percent: 91.4
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Preferred v6e region when artifacts and quota are available.
+
+  - zone: us-central1-b
+    accelerator_family: v6e
+    mode: windowed
+    recommended_utc_windows:
+      - {start: "23:00", end: "01:00"}
+      - {start: "17:00", end: "19:00"}
+    avoid_utc_windows:
+      - {start: "07:00", end: "12:00"}
+      - {start: "20:00", end: "22:00"}
+    historical_probe_success_percent: 45.9
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+
+  - zone: europe-west4-a
+    accelerator_family: v6e
+    mode: avoid
+    historical_probe_success_percent: 9.9
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: No stable favorable UTC window was observed.
+
+  - zone: us-east1-d
+    accelerator_family: v6e
+    mode: anytime
+    historical_probe_success_percent: 94.9
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Provider capacity is usually available after project quota admits the request.
+
+  - zone: us-east5-a
+    accelerator_family: v5p
+    mode: anytime
+    historical_probe_success_percent: 97.8
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Provider capacity is usually available after project quota admits the request.
+
+  - zone: us-central2-b
+    accelerator_family: v4
+    mode: windowed
+    recommended_utc_windows:
+      - {start: "00:00", end: "02:00"}
+      - {start: "10:00", end: "14:00"}
+      - {start: "19:00", end: "21:00"}
+    historical_probe_success_percent: 62.7
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+
+experiments:
+  - id: qwen3vl-2b-grpo-20260904
+    assigned_resource_ids:
+      - olmo3-v6e8-retry4-east5b-20260826:0
+      - refresh-extra-east5b-v6e8-x2-20260905-r1:0
+      - refresh-extra-east5b-v6e8-x2-20260905-r1:1
+      - suspended-refresh-east5b-v6e8-x3-20260905-r1:1
+      - suspended-refresh-east5b-v6e8-x3-20260905-r1:2
+      - qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:0
+      - qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:1
+      - qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:2
+      - qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:3
+      - qwen3vl-chartqa-v4-8-x5-central2-20260905-r1:4
+      - qwen3vl-visualprobe-v4x5-track-20260902:0
+      - qwen3vl-visualprobe-v4x5-track-20260902:3
+      - suspended-refresh-central2-v4-x4-20260905-r1:0
+      - suspended-refresh-central2-v4-x4-20260905-r1:1
+      - suspended-refresh-central2-v4-x4-20260905-r1:2
+      - suspended-refresh-central2-v4-x4-20260905-r1:3
+      - olmo31-aime24-v5p16-x4-20260905-r1:0
+      - olmo31-aime24-v5p16-x4-20260905-r1:1
+      - olmo31-aime24-v5p16-x4-20260905-r1:2
+      - olmo31-aime24-v5p16-x4-20260905-r1:3
+      - refresh-failed-asia-v6e64-x1-20260905-r1:0
+      - suspended-refresh-east5a-v5p128-x2-20260905-r1:0
+      - suspended-refresh-east5a-v5p128-x2-20260905-r1:1
+      - suspended-refresh-east5a-v5p64-x2-20260905-r1:0
+      - suspended-refresh-east5a-v5p64-x2-20260905-r1:1
+      - suspended-refresh-east5b-v6e64-x1-20260905-r1:0
+    title: Qwen3VL 2B GRPO · Geo3K · vanilla JAX
+    # Prepared v6e-8 entry; production approval and wider-topology dispatch remain gated.
+    portable_task: /home/rebecca/controller/four-experiments-20260905/tasks/qwen3vl-geo3k-v6e8.yaml
+    compatible_accelerators: [v4-8, v5p-8, v5p-16, v5p-64, v5p-128, v6e-8, v6e-32, v6e-64]
+    allowed_regions: [asia-northeast1, europe-west4, us-central2, us-east5]
+    artifact_buckets:
+      asia-northeast1: [rebecca_asia_northeast1]
+      europe-west4: [rebecca_europe_west4]
+      us-central2: [rebecca_central2]
+      us-east5: [rebecca_east5]
+    checkpoint_id: Qwen/Qwen3-VL-2B-Instruct
+    priority: high
+
+  - id: olmo3-posttraining8k-step20-aime2022-2025-seed0-20260905
+    assigned_resource_ids: []
+    title: OLMo3 step 20 · AIME 2022–2025 · seed 0
+    # Prepared east5 v6e-8 entry; current SSH evaluator has not been resubmitted.
+    portable_task: /home/rebecca/controller/four-experiments-20260905/tasks/olmo-step20-v6e8.yaml
+    compatible_accelerators: [v4-8, v5p-8, v5p-16, v5p-64, v5p-128, v6e-8, v6e-32, v6e-64]
+    allowed_regions: [asia-northeast1, europe-west4, us-central2, us-east5]
+    artifact_buckets:
+      asia-northeast1: [rebecca_asia_northeast1]
+      europe-west4: [rebecca_europe_west4]
+      us-central2: [rebecca_central2]
+      us-east5: [rebecca_east5]
+    checkpoint_id: dureduck/Olmo-3-7B-PostTraining8K-SFT-step-20
+    priority: high
+
+  - id: olmo3-posttraining8k-step40-aime2022-2025-seed0-20260905
+    assigned_resource_ids: []
+    title: OLMo3 step 40 · AIME 2022–2025 · seed 0
+    # Prepared east5 v6e-8 entry; current SSH evaluator has not been resubmitted.
+    portable_task: /home/rebecca/controller/four-experiments-20260905/tasks/olmo-step40-v6e8.yaml
+    compatible_accelerators: [v4-8, v5p-8, v5p-16, v5p-64, v5p-128, v6e-8, v6e-32, v6e-64]
+    allowed_regions: [asia-northeast1, europe-west4, us-central2, us-east5]
+    artifact_buckets:
+      asia-northeast1: [rebecca_asia_northeast1]
+      europe-west4: [rebecca_europe_west4]
+      us-central2: [rebecca_central2]
+      us-east5: [rebecca_east5]
+    checkpoint_id: dureduck/Olmo-3-7B-PostTraining8K-SFT-step-40
+    priority: high
+
+  - id: olmo3-base-posttraining98k-sft-20260906
+    title: OLMo 3 Base · PostTraining9.8k · SFT
+    task_kind: training
+    assigned_resource_ids:
+      - asia-northeast1-v6e-32-machine:0
+      - asia-northeast1-v6e-32-machine:1
+      - east5-v6e32-manual-holds:0
+      - east5-v6e32-manual-holds:1
+      - europe-west4-v6e-32-machine:0
+      - europe-west4-v6e-32-machine:1
+      - refresh-extra-east5b-v6e32-x2-20260905-r1:0
+      - refresh-extra-east5b-v6e32-x2-20260905-r1:1
+      - refresh-failed-east5b-v6e32-x2-20260905-r1:0
+      - suspended-refresh-asia-v6e32-x6-20260905-r1:0
+      - suspended-refresh-asia-v6e32-x6-20260905-r1:1
+      - suspended-refresh-asia-v6e32-x6-20260905-r1:2
+      - suspended-refresh-asia-v6e32-x6-20260905-r1:3
+      - suspended-refresh-asia-v6e32-x6-20260905-r1:4
+      - suspended-refresh-asia-v6e32-x6-20260905-r1:5
+      - suspended-refresh-east5b-v6e32-x3-20260905-r1:0
+      - suspended-refresh-east5b-v6e32-x3-20260905-r1:1
+      - suspended-refresh-east5b-v6e32-x3-20260905-r1:2
+      - us-east5-v6e-32-machine:0
+      - us-east5-v6e-32-machine:1
+      - v6e32-extra3-us-east5b-20260904:0
+      - v6e32-extra3-us-east5b-20260904:1
+      - v6e32-extra3-us-east5b-20260904:2
+      - v6e32-extra4-asia-northeast1b-20260904:0
+      - v6e32-extra4-asia-northeast1b-20260904:1
+      - v6e32-extra4-asia-northeast1b-20260904:2
+      - v6e32-extra4-asia-northeast1b-20260904:3
+    portable_task: /home/rebecca/controller/four-experiments-20260905/sft-posttraining98k-plan.json
+    compatible_accelerators: [v6e-32]
+    allowed_regions: [asia-northeast1, europe-west4, us-east5]
+    checkpoint_id: dureduck/Olmo-3-1025-7B-PostTraining9.8K-SFT
+    priority: high
+
+  - id: gemma3-1b-pt-posttraining98k-sft-20260906
+    title: Gemma 3 1B PT · PostTraining9.8k · SFT
+    task_kind: training
+    assigned_resource_ids: []
+    portable_task: /home/rebecca/controller/four-experiments-20260905/sft-posttraining98k-plan.json
+    compatible_accelerators: [v6e-8, v5p-8]
+    allowed_regions: [us-east5]
+    checkpoint_id: dureduck/gemma-3-1b-pt-PostTraining9.8K-SFT
+    priority: high
+
+  - id: gemma3-1b-it-posttraining98k-smallbatch-sft-20260907
+    title: Gemma 3 1B IT · PostTraining9.8k · EasyDeL small-batch SFT
+    task_kind: training
+    assigned_resource_ids:
+      - olmo3-v6e8-retry4-east5b-20260826:2
+    portable_task: /home/rebecca/controller/four-experiments-20260905/sft-posttraining98k-plan.json
+    compatible_accelerators: [v6e-8]
+    allowed_regions: [us-east5]
+    checkpoint_id: dureduck/gemma-3-1b-it-PostTraining9.8K-SFT-SmallBatch
+    priority: high
+
+  - id: gemma3-1b-pt-posttraining98k-sft-aime2024-k1-20260906
+    title: Gemma 3 1B PT · PostTraining9.8k SFT · AIME 2024 k=1
+    task_kind: inference
+    assigned_resource_ids: []
+    portable_task: /home/rebecca/controller/four-experiments-20260905/gemma-aime24-k1-task.json
+    compatible_accelerators: [v6e-8]
+    allowed_regions: [us-east5]
+    checkpoint_id: dureduck/gemma-3-1b-pt-PostTraining9.8K-SFT@3db8d76b74604b9b9b6f2035fb57d05ddf25c35e
+    priority: high
+
+
+  - id: olmo3-base-posttraining98k-rlvr-europe-v6e32-20260907
+    title: OLMo 3 Base · PostTraining9.8K RLVR GRPO · v6e-32 East5 replacement
+    task_kind: training
+    assigned_resource_ids:
+      - refresh-failed-east5b-v6e32-x2-20260905-r1:1
+    portable_task: /home/rebecca/controller/four-experiments-20260905/rlvr-posttraining98k-europe-v6e32-plan.json
+    compatible_accelerators: [v6e-32]
+    allowed_regions: [us-east5]
+    artifact_buckets:
+      us-east5: [rebecca_east5]
+    checkpoint_id: allenai/Olmo-3-1025-7B@a81bae42db3975be1671e27b9c9a56da1a9f980f
+    priority: high
+
+  - id: posttraining88k-rlvr-grpo-20260905
+    title: OLMo 3 Base · PostTraining8.8K RLVR GRPO
+    task_kind: training
+    assigned_resource_ids: []
+    portable_task: /home/rebecca/controller/four-experiments-20260905/rlvr-posttraining88k-plan.json
+    compatible_accelerators: [v6e-32]
+    allowed_regions: [us-east5]
+    checkpoint_id: allenai/Olmo-3-1025-7B@a81bae42db3975be1671e27b9c9a56da1a9f980f
+    priority: high
+
+  - id: olmo3-posttraining8k-step80-aime2022-2025-seed0-20260904
+    assigned_resource_ids: []
+    title: OLMo3 step 80 · AIME 2022–2025 · seed 0
+    portable_task: /home/rebecca/controller/four-experiments-20260905/plan.json
+    compatible_accelerators: [v4-8, v5p-8, v5p-16, v5p-64, v5p-128, v6e-8, v6e-32, v6e-64]
+    allowed_regions: [asia-northeast1, europe-west4, us-central2, us-east5]
+    artifact_buckets:
+      asia-northeast1: [rebecca_asia_northeast1]
+      europe-west4: [rebecca_europe_west4]
+      us-central2: [rebecca_central2]
+      us-east5: [rebecca_east5]
+    checkpoint_id: dureduck/Olmo-3-7B-PostTraining8K-SFT-step-80
+    priority: high

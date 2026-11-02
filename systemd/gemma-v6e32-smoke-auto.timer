@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for one safe Gemma v6e-32 smoke placement every five minutes
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=5min
+AccuracySec=5s
+Unit=gemma-v6e32-smoke-auto.service
+
+[Install]
+WantedBy=timers.target

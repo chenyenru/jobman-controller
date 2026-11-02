@@ -1,0 +1,46 @@
+{
+ "uid": "deepscaler-4081",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671414.212822,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 144,
+  "total_tokens": 387,
+  "completion_tokens": 243,
+  "completion_tokens_details": {
+   "reasoning_tokens": 139
+  }
+ },
+ "id": "chatcmpl-a30b4b6f-6205-918f-8ef4-3f2344d8e8b1",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "10"
+ },
+ "content": "\\[\nF=20+12=32\n\\]\n\nCounting edges by faces:\n\\[\n20\\cdot 3 + 12\\cdot 5=60+60=120\n\\]\nEach edge is counted twice, so:\n\\[\nE=\\frac{120}{2}=60\n\\]\n\nUsing Euler’s formula:\n\\[\nV-E+F=2\n\\]\n\\[\nV-60+32=2\n\\]\n\\[\nV=30\n\\]\n\n\\[\n\\boxed{30}\n\\]",
+ "reasoning": "We need answer. Need think step by step but concise. Need compute vertices of icosidodecahedron. polyhedron with 20 triangular faces, 12 pentagonal faces. Use Euler V - E + F = 2. F=32. Need E via counting face-edge incidences: 20*3 + 12*5 = 60+60=120 = 2E => E=60. Then V = E - F + 2 = 60-32+2=30. Need final within boxed. Ensure no issue: Icosidodecahedron has 30 vertices indeed (Archimedean). final \\boxed{30}.",
+ "n_stream_chunks": 232,
+ "started_at": 1792671410.7889667,
+ "latency_s": 3.42,
+ "time_to_first_token_s": 0.34
+}

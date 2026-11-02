@@ -1,0 +1,9 @@
+[Unit]
+Description=Jobman DeepScaleR idle-capacity recovery adapter
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/controller/four-experiments-20260905/deepscaler_recovery.py --launch
+TimeoutStartSec=1200
+UMask=0077

@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-39078",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792685512.322457,
+ "manifest_sha256": "43555506ad0e7ba8963d29340fe9fb70c776673f144be0b0c59594d48067ff6b",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "minimax-m2",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 40,
+  "max_tokens": 67584,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 128,
+  "total_tokens": 754,
+  "completion_tokens": 626,
+  "completion_tokens_details": {
+   "reasoning_tokens": 618
+  }
+ },
+ "id": "chatcmpl-fbd473c8-4097-94d1-982a-8b5b067e7c91",
+ "model": "MiniMaxAI/MiniMax-M2.7",
+ "system_fingerprint": "vllm-0.30.0-tp4-ep-0159b79d",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "16"
+ },
+ "content": "\n\n\\boxed{60}",
+ "reasoning": "The problem: We need the largest among the LCMs: lcm(12,2), lcm(12,4), lcm(12,6), lcm(12,8), lcm(12,10), lcm(12,12). Compute each and compare.\n\nDefine LCM: least common multiple.\n\nCompute:\n\n- lcm(12,2). 12 factors: 2^2 * 3. 2 = 2^1. LCM includes max exponent: 2^2 * 3 = 12. So lcm=12.\n\n- lcm(12,4). 4 = 2^2. LCM's 2 exponent max =2, 3^1 -> lcm = 12 again.\n\n- lcm(12,6). 6=2*3. So exponent: 2^2 vs 2^1 ->2^2, 3^1. So lcm=12.\n\n- lcm(12,8). 8=2^3. Max exponent for 2 =3, 3^1, so lcm = 2^3 *3 = 8*3=24.\n\n- lcm(12,10). 10=2*5. 12 has 2^2 *3, exponent for 2 =2, 3=3^1, 5=5^1. So lcm = 2^2 *3*5 =4*15=60.\n\n- lcm(12,12)=12.\n\nThus largest is 60. So answer: \\boxed{60}.\n\nBut let's double-check that there are no larger ones. Yes 60 > 24 > 12.\n\nThus answer: 60.\n\nWe need to output within \\boxed{}. Provide final answer.\n\nThus answer: \\boxed{60}.\n\nBut we might double-check all LCMs:\n\n12 & 2: multiples of 12: 12,24,... 2: 2,4,... The LCM is 12? Let's verify: common multiple of 12 and 2 is any multiple of 12, smallest is 12. So yes.\n\n12 & 4: multiples of 4: 4,8,12... first common is 12. Yes.\n\n12 & 6: 6's multiples: 6,12,... common: 12. Yes.\n\n12 & 8: 8's multiples: 8,16,24,... first divisible by 12 is 24. So lcm=24.\n\n12 & 10: 10's multiples: 10,20,30,40,50,60,... first divisible by 12: 60. Yes.\n\n12 & 12: 12.\n\nSo largest: 60.\n\nThus answer.\n\nBut let me also consider if there's any trick: maybe they meant lcm of two numbers but could be something else? No.\n\nThus answer: \\boxed{60}.\n\nThus final.",
+ "n_stream_chunks": 560,
+ "started_at": 1792685504.5080109,
+ "latency_s": 7.81,
+ "time_to_first_token_s": 0.64
+}

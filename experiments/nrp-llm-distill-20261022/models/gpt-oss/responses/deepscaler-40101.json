@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-40101",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792678215.9340827,
+ "manifest_sha256": "b69191f4051d02729596e1b831c58416d6cd37b1b19e7920b8c9be8130d22b88",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gpt-oss",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 43008,
+  "seed": 0,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 102,
+  "total_tokens": 457,
+  "completion_tokens": 355,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "id": "chatcmpl-be94a7f9-21ef-9d12-a5b2-1338b3f50c2d",
+ "model": "openai/gpt-oss-120b",
+ "system_fingerprint": "vllm-0.30.0-tp2-ep-91b56d86",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "47"
+ },
+ "content": "\\[\n\\cos\\!\\bigl(\\arcsin\\tfrac{2}{3}\\bigr)=\\sqrt{1-\\sin^2\\!\\bigl(\\arcsin\\tfrac{2}{3}\\bigr)}\n      =\\sqrt{1-\\Bigl(\\tfrac{2}{3}\\Bigr)^2}\n      =\\sqrt{1-\\tfrac{4}{9}}\n      =\\sqrt{\\tfrac{5}{9}}\n      =\\frac{\\sqrt5}{3}.\n\\]\n\n\\[\n\\boxed{\\dfrac{\\sqrt5}{3}}\n\\]",
+ "reasoning": "We need to compute cos(arcsin(2/3)). Standard identity: For an angle θ = arcsin(2/3). Then sin θ = 2/3, and we need cos θ = sqrt(1 - sin^2 θ) assuming angle lies in principal range [-π/2, π/2] where cos is nonnegative. arcsin returns values in [-π/2, π/2] and sin positive => θ in (0, π/2), so cos positive. So cos = sqrt(1 - (2/3)^2) = sqrt(1 - 4/9) = sqrt(5/9) = sqrt(5)/3. So the answer is sqrt(5)/3.\n\nThus final answer within \\boxed{}: \\boxed{\\frac{\\sqrt{5}}{3}}.\n\nBut let's write some step by step reasoning.\n\nWe can also rationalize: cos(arcsin(2/3)) = sqrt(1 - (2/3)^2) = sqrt(5)/3.\n\nThus answer is ... Done.",
+ "n_stream_chunks": 347,
+ "started_at": 1792678213.2343411,
+ "latency_s": 2.7,
+ "time_to_first_token_s": 0.35
+}

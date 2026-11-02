@@ -1,0 +1,36 @@
+dataset_path: JierunChen/Ref-L4
+dataset_name: ref_l4
+task: "ref_l4_bbox"
+process_docs: !function utils.ref_l4_process_docs
+test_split: test
+output_type: generate_until
+doc_to_visual: !function utils.ref_l4_doc_to_visual
+doc_to_text: !function utils.ref_l4_doc_to_text
+doc_to_target: !function utils.ref_l4_doc_to_target
+
+generation_kwargs:
+  max_new_tokens: 64
+  temperature: 0
+  top_p: 1.0
+  num_beams: 1
+  do_sample: false
+
+process_results: !function utils.ref_l4_process_results
+metric_list:
+  - metric: ref_l4_iou
+    aggregation: !function utils.ref_l4_mean
+    higher_is_better: true
+  - metric: ref_l4_acc@0.5
+    aggregation: !function utils.ref_l4_mean
+    higher_is_better: true
+  - metric: ref_l4_acc@0.75
+    aggregation: !function utils.ref_l4_mean
+    higher_is_better: true
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: " Return only one JSON array with a single object: [{\"bbox_2d\": [x_min, y_min, x_max, y_max], \"label\": \"<class name>\"}]. Use absolute pixel coordinates (origin at top-left; x_min,y_min upper-left, x_max,y_max lower-right). Provide exactly one box with no extra text."
+
+metadata:
+  version: 0.0

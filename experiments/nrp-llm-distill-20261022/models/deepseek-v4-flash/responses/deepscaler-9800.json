@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-9800",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673091.562904,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 132,
+  "total_tokens": 1150,
+  "completion_tokens": 1018,
+  "completion_tokens_details": {
+   "reasoning_tokens": 930
+  }
+ },
+ "id": "chatcmpl-276411d3-4a93-93ea-9650-70af6ec7def4",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "22"
+ },
+ "content": "For an \\(m \\times n\\) board, the diagonal passes through  \n\\[\nm+n-\\gcd(m,n)\n\\]\nsquares.\n\nHere \\(m=1983\\), \\(n=999\\).  \n\\[\n\\gcd(1983,999)=3\n\\]\nSo the number of squares is:\n\\[\n1983+999-3=2979\n\\]\n\n\\[\n\\boxed{2979}\n\\]",
+ "reasoning": "We need answer problem. Need think step by step but final answer in boxed. Need solve. Need ensure concise but can explain.\n\nProblem: \"Through how many squares does the diagonal of a 1983 × 999 chessboard pass?\" Classic: rectangle grid m x n, diagonal passes through m+n-gcd(m,n) squares? Need verify if diagonal from one corner to opposite. Number of squares crossed = m + n - gcd(m,n). For 1983 by 999. Need gcd(1983,999). Let's compute. 1983-999=984; 999-984=15; 984 mod 15 = 9? 15*65=975 remainder 9; 15 mod 9=6; 9 mod 6=3; 6 mod 3=0. gcd=3. Thus count =1983+999-3=2979. Need maybe if \"diagonal\" line segment from one corner to opposite corner through squares of chessboard, yes.\n\nNeed provide step by step. Let's craft final with reasoning. But perhaps user explicitly says \"Let's think step by step and output final answer within boxed.\" We can show steps.\n\nNeed pay attention \"Through how many squares does the diagonal of a 1983 × 999 chessboard pass?\" There is potential nuance if board is 1983 × 999 meaning 1983 squares one direction and 999 other. Number of squares crossed by diagonal = m+n-gcd(m,n). This formula counts squares the diagonal line segment \"passes through\" including touching corners maybe? Need confirm. If grid lines coordinates x=0..m, y=0..n. A line from (0,0) to (m,n). Squares indexed i=1..m,j=1..n. It crosses vertical grid lines at x=i for i=1,...,m-1, horizontal at y=j for j=1,...,n-1. Number of distinct grid lines crossed = (m-1)+(n-1) - (# intersections at lattice points inside) = m+n-2 - (gcd(m,n)-1) because line passes through gcd(m,n)-1 interior lattice points. Each crossing enters a new square, starting from one square, so total = 1 + #grid lines crossed = m+n - gcd(m,n). Correct. For m=1983,n=999. gcd? Since 1983=3*661? 661 prime? 999=3^3*37. gcd 3? 999 divisible by3, 1983 digit sum=21 divisible by3, not 9? 1983/3=661; 661 not divisible by3; gcd maybe 3, 37? 661 mod37 = 661-666=-5 no. yes 3.\n\nLet's ensure count: 1983+999-3=2979. Could there be a diagonal of \"a chessboard\" not necessarily from one corner to opposite? In many contest problems, \"diagonal of an m x n chessboard\" means main diagonal, drawn from one corner to opposite. Formula. final \\boxed{2979}. Need maybe include \"the diagonal crosses 2,979 squares.\" Since final answer in boxed. Use not too much. \n\nHowever, need think if \"1983 × 999 chessboard\" perhaps not a rectangle with 1983 rows and 999 columns? Usually dimensions m × n. OK.\n\nLet's formulate in final maybe:\nFor an \\(a\\times b\\) board, the diagonal passes through \\(a+b-\\gcd(a,b)\\) squares. Explanation: it crosses \\(a-1\\) vertical and \\(b-1\\) horizontal grid lines, but whenever it passes through a lattice point, it crosses both at once. Number of interior lattice points on diagonal is \\(\\gcd(a,b)-1\\). Therefore crossed squares \\(=1+(a-1)+(b-1)-(\\gcd(a,b)-1)=a+b-\\gcd(a,b)\\).\n\nCompute gcd: 1983=3*661, 999=3*333=27*37? Actually 999=3^3*37. gcd=3. Then =1983+999-3=2979. Ensure arithmetic: 1983+999=2982, minus3=2979. Yes.\n\nNeed final answer within \\boxed{}. Since requested final answer within boxed. Could put \"Thus ... \\(\\boxed{2979}\\).\" Good.\n\nLet's answer.",
+ "n_stream_chunks": 954,
+ "started_at": 1792673078.3773253,
+ "latency_s": 13.19,
+ "time_to_first_token_s": 0.33
+}

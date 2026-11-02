@@ -1,0 +1,170 @@
+{
+ "controller": {
+  "code_sha": "36ce47083b034c42",
+  "pid": 3639998,
+  "started_at": 1792739374.0271013
+ },
+ "at": 1793087666.0985675,
+ "experiment": "gemma4-rlzero-behavior-scoring-20261023",
+ "lifecycle": "PAUSED",
+ "manifest": "/home/rebecca/repo/sft-rl-code-rlzero-behavior-sampling/experiments/gemma4-26b-a4b/rlzero-behavior-scoring/eval/manifest-v1.json",
+ "manifest_sha256": "402d3a1f37bfae0de491b9391c0dba40711a5df781e3a8b7f232c52d29d82a7b",
+ "bundle_key": "314ae94fe9d93883",
+ "phase": "PAUSED",
+ "progress": {
+  "completed": 9600,
+  "total": 16000,
+  "unit": "scored samples (10 sets x 200 questions x 8 samples)",
+  "by_dataset": {
+   "v6base.gsm8k": {
+    "completed": 1600,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": 0.00232
+   },
+   "rl0b0_233.gsm8k_rl": {
+    "completed": 1600,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": 0.02914
+   },
+   "rl0b0_233.math500_rl": {
+    "completed": 1600,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": 0.01542
+   },
+   "rl0b0_233.gsm8k": {
+    "completed": 1600,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": 0.00705
+   },
+   "rl0b0_233.math500": {
+    "completed": 1600,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": 0.00653
+   },
+   "rl0_233.gsm8k_rl": {
+    "completed": 0,
+    "total": 1600,
+    "available": false,
+    "kl_per_token": null
+   },
+   "rl0_233.math500_rl": {
+    "completed": 0,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": null
+   },
+   "rl0_233.gsm8k": {
+    "completed": 0,
+    "total": 1600,
+    "available": false,
+    "kl_per_token": null
+   },
+   "rl0_233.math500": {
+    "completed": 0,
+    "total": 1600,
+    "available": false,
+    "kl_per_token": null
+   },
+   "v6base.math500": {
+    "completed": 1600,
+    "total": 1600,
+    "available": true,
+    "kl_per_token": 0.00203
+   }
+  }
+ },
+ "wanted": [
+  "base/rl0_233.math500_rl"
+ ],
+ "placements": [],
+ "pool": {
+  "member": true,
+  "note": "not waiting (lifecycle PAUSED, wanted 1)",
+  "skip": {}
+ },
+ "capacity": {},
+ "labels": {
+  "base": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "v6base.gsm8k": {
+     "passed": true,
+     "at": 1792769993.6232164,
+     "check": {
+      "sequences": 8,
+      "tokens": 10531,
+      "mean_abs_diff": 0.031585130924095504,
+      "p99_abs_diff": 0.24738740921020552,
+      "max_abs_diff": 5.467426776885986,
+      "mean_diff": -0.00198469576372983,
+      "corr": 0.9995152359866266,
+      "criteria": "mean |scored - saved| <= 0.05 nats/token and corr >= 0.99",
+      "passed": true,
+      "session": "84a3a122cf3d",
+      "accelerator": "v6e-32",
+      "checked_at": 1792769927.8322983,
+      "job": "v6base.gsm8k-p000-p000",
+      "manifest_sha256": "402d3a1f37bfae0de491b9391c0dba40711a5df781e3a8b7f232c52d29d82a7b"
+     }
+    }
+   },
+   "done_units": 301,
+   "total_units": 501,
+   "final": {
+    "v6base.gsm8k": {
+     "at": 1792776623.8085546,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023/results/base/v6base.gsm8k/summary.json"
+    },
+    "rl0b0_233.gsm8k_rl": {
+     "at": 1792777924.5966842,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023/results/base/rl0b0_233.gsm8k_rl/summary.json"
+    },
+    "v6base.math500": {
+     "at": 1792778912.7660925,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023/results/base/v6base.math500/summary.json"
+    },
+    "rl0b0_233.math500_rl": {
+     "at": 1792848069.807474,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023/results/base/rl0b0_233.math500_rl/summary.json"
+    },
+    "rl0b0_233.gsm8k": {
+     "at": 1792857149.3283296,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023/results/base/rl0b0_233.gsm8k/summary.json"
+    },
+    "rl0b0_233.math500": {
+     "at": 1792864549.1719882,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-scoring-20261023/results/base/rl0b0_233.math500/summary.json"
+    }
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-behavior-scoring/runs/gemma4-rlzero-scoring-base-402d3a1f"
+  }
+ },
+ "disabled_layouts": {},
+ "per_host": {
+  "v6e-32": {
+   "status": "validated",
+   "at": 1792769993.6211824,
+   "session": "84a3a122cf3d",
+   "job": "v6base.gsm8k-p000-p000"
+  },
+  "v5p-64": {
+   "status": "validated",
+   "at": 1792775597.3589256,
+   "session": "6788725f8053",
+   "job": "v6base.gsm8k-p105-p112"
+  }
+ },
+ "failures_without_progress": {
+  "5573399011313409220": 1,
+  "3485653953642541909": 1
+ },
+ "wandb_error": null,
+ "wandb_pending": 0
+}

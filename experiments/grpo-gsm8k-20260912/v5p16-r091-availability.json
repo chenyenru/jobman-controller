@@ -1,0 +1,93 @@
+{
+  "checked_at": 1789586286.7421913,
+  "resources": [
+    {
+      "id": "olmo31-aime24-v5p16-x4-20260905-r1:3",
+      "queue_name": "olmo31-aime24-v5p16-x4-20260905-r1",
+      "slot": 3,
+      "generation": 7,
+      "tpu_name": "rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+      "status": "PROVISIONING",
+      "idle_since": null,
+      "error": null,
+      "updated_at": 1789586149.6890275
+    }
+  ],
+  "identity": {
+    "tpu_name": "rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+    "generation": 7,
+    "queue_name": "olmo31-aime24-v5p16-x4-20260905-r1",
+    "config_hash": "1883a8445cfa469fe3b2bdae93be6975e53bc9263b14d8c05cf57aee1d9cbb10",
+    "project": "vision-mix",
+    "zone": "us-east5-a",
+    "accelerator": "v5p-16"
+  },
+  "node": {
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54",
+    "acceleratorType": "v5p-16",
+    "state": "READY",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-16T19:12:02.538844776Z",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "networkEndpoints": [
+      {
+        "ipAddress": "10.202.0.136",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "136.83.14.54"
+        }
+      },
+      {
+        "ipAddress": "10.202.0.137",
+        "port": 8470,
+        "accessConfig": {
+          "externalIp": "34.186.245.36"
+        }
+      }
+    ],
+    "health": "HEALTHY",
+    "labels": {
+      "jobman-recovery": "6991abcf687075f2cd54"
+    },
+    "id": "3216095373476086574",
+    "networkConfig": {
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default",
+      "enableExternalIps": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "apiVersion": "V2_ALPHA1",
+    "shieldedInstanceConfig": {},
+    "acceleratorConfig": {
+      "type": "V5P",
+      "topology": "2x2x2"
+    },
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/rebecca-us-east5-a-v5p16-machine-1-r091-r6991abcf687075f2cd54"
+  },
+  "runs": [],
+  "ssh_trust": {
+    "exit_code": 0,
+    "output": "SSH key found in project metadata; not updating instance.\nUsing ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 2 workers.\nSSH: Attempting to connect to worker 0...\nSSH: Attempting to connect to worker 1...\nWarning: Permanently added 'tpu.3216095373476086574-0-d2xv14' (ED25519) to the list of known hosts.\nWarning: Permanently added 'tpu.3216095373476086574-1-rwun7q' (ED25519) to the list of known hosts.\n",
+    "checked_at": 1789586438.4607995
+  },
+  "idle_verification": {
+    "resource_id": "olmo31-aime24-v5p16-x4-20260905-r1:3",
+    "observed_at": 1789586523.5452168,
+    "workers_expected": 2,
+    "workers_observed": 2,
+    "error": null
+  }
+}

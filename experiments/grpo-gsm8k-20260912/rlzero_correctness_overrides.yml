@@ -1,0 +1,29 @@
+# Scientific overrides only: NOT a complete or launchable trainer configuration.
+# Merge AFTER inherited configs, then validate the fully resolved configuration.
+dataset_processor_path: /home/rebecca/grpo-gsm8k-20260912/rlzero_correctness.py
+reward_functions_path: /home/rebecca/grpo-gsm8k-20260912/rlzero_correctness.py
+reward_functions: correctness_reward
+reward_exact_answer: 1.0
+reward_white_space_format_match: 0.0
+reward_exact_format_match: 0.0
+reward_partial_format_match: 0.0
+penalty_incorrect_format: 0.0
+penalty_incorrect_answer: 0.0
+chat_template_path: ""
+reasoning_start_token_in_prompt: false
+use_weight_converter: true
+use_pathways: false
+async_scheduling: false
+enable_wandb: true
+wandb_project_name: gsm8k-grpo-maxtext-tunix
+# Pinned trainer computes new-token budget as target minus prefill.
+max_prefill_predict_length: 512
+max_target_length: 2560
+# Holdout sampling is handled by the shared evaluator, not the legacy built-in
+# tag-based/greedy evaluation path. Disable that path until integration is ready.
+num_test_batches: 0
+rl:
+  loss_algo: grpo
+  use_agentic_rollout: false
+  num_generations: 8
+  num_iterations: 1

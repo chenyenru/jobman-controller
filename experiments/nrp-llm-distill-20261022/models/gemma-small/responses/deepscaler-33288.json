@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-33288",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792675808.2381349,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 55,
+  "total_tokens": 382,
+  "completion_tokens": 327
+ },
+ "id": "chatcmpl-26702f48-21a3-94e3-a32a-26dafac6e0ce",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-962d768c",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "57"
+ },
+ "content": "To find the distance between two points $(x_1, y_1)$ and $(x_2, y_2)$ on a Cartesian coordinate plane, we use the distance formula:\n$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$\n\n**Step 1: Identify the coordinates.**\nThe given points are:\n$(x_1, y_1) = (1, -1)$\n$(x_2, y_2) = (7, 7)$\n\n**Step 2: Calculate the difference in the x-coordinates.**\n$$\\Delta x = x_2 - x_1 = 7 - 1 = 6$$\n\n**Step 3: Calculate the difference in the y-coordinates.**\n$$\\Delta y = y_2 - y_1 = 7 - (-1) = 7 + 1 = 8$$\n\n**Step 4: Square the differences.**\n$(\\Delta x)^2 = 6^2 = 36$\n$(\\Delta y)^2 = 8^2 = 64$\n\n**Step 5: Sum the squares.**\nSum $= 36 + 64 = 100$\n\n**Step 6: Take the square root of the sum.**\n$$d = \\sqrt{100} = 10$$\n\nThe distance between the points $(1, -1)$ and $(7, 7)$ is 10.\n\n\\boxed{10}",
+ "reasoning": "",
+ "n_stream_chunks": 328,
+ "started_at": 1792675803.0605688,
+ "latency_s": 5.18,
+ "time_to_first_token_s": 0.43
+}

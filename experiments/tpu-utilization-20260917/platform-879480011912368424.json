@@ -1,0 +1,855 @@
+{
+  "at": 1789712905.752537,
+  "node_id": "879480011912368424",
+  "identity": {
+    "tpu_name": "rebecca-jobman-us-central1-b-v6e32-five-rb46ebdb93e76c692398c",
+    "generation": 8,
+    "queue_name": "us-central1-b-v6e32-five-20260915",
+    "config_hash": "bf02e795f76d32c3dbf83bb98aaf056b542ea1f87a1cda7052270981ef822632",
+    "project": "vision-mix",
+    "zone": "us-central1-b",
+    "accelerator": "v6e-32"
+  },
+  "workers": [
+    {
+      "worker": 0,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.239",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.241",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 2,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.240",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 3,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.235",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 4,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.236",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 5,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.238",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 6,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.234",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    },
+    {
+      "worker": 7,
+      "containers": [
+        {
+          "name": "/google-runtime-monitor",
+          "image": "sha256:b10283db4b2a3971791f516af8b7e4b33d9f49b6933180c6cf656ca52e10333b",
+          "reference": "gcr.io/cloud-tpu-v2-images/runtime_monitor:cl_534554121",
+          "path": "/runtime_monitor_files/bin/runtime_monitor",
+          "args": [
+            "--tensorflow-log=/tmp/tflogs/main.INFO",
+            "--logtostderr"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/monitoringagent",
+          "image": "sha256:cc2d5a5dee8026f77083faddd7f203b5153751f96b20bf4231261301bd7b2fe4",
+          "reference": "gcr.io/cloud-tpu-v2-images/monitoring_agent:cloud_tpu.monitoringagent.1vm_20260501_RC00",
+          "path": "monitoring_agent/bin/monitoringAgent",
+          "args": [
+            "--logtostderr",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/healthagent",
+          "image": "sha256:f787a93bd86d0ada09fe6fd053b4612d87a30be219c09cfc2283c961c95a04a1",
+          "reference": "gcr.io/cloud-tpu-v2-images/tpu_agents:cl_695344571",
+          "path": "tpu_agents/bin/healthAgent",
+          "args": [
+            "--check-runtime-server-health=true",
+            "--logtostderr",
+            "unhealthy-maintenance"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-collectd",
+          "image": "sha256:26bb70d61433a5c3bdc5e2b5472c14eaa132663cc788fced4fc07da29915a21f",
+          "reference": "gcr.io/cloud-tpu-v2-images/collectd-agent:cl_225018473",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "bash /collectd/run.sh"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/google-fluentd",
+          "image": "sha256:5b6be2b88afb8a9b64ad6c6eaf81f2678a69005f1c0de9561bd689b691e6fd61",
+          "reference": "gcr.io/cloud-tpu-v2-images/fluentd-agent:cl_547826204",
+          "path": "/bin/sh",
+          "args": [
+            "-c",
+            "sleep 3600"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/vbarcontrolagent",
+          "image": "sha256:3a3e3fe10c115e242f0279df25ffb50447617b4efbf560981aa143cfcdc4cd4d",
+          "reference": "gcr.io/cloud-tpu-v2-images/vbar_control_agent:cloud_tpu.vbarcontrolagent_20260909_RC00",
+          "path": "vbar_control_agent_files/bin/vbar_control_agent",
+          "args": [
+            "--logtostderr",
+            "--gid=",
+            "--uid=",
+            "--chroot=",
+            "--census_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/tpu-runtime",
+          "image": "sha256:bae13a66af55f1ecb769f2e0bfb6100225fdf75c9128105b2c3346a03667b527",
+          "reference": "gcr.io/cloud-tpu-v2-images/fake_tensorflow:latest",
+          "path": "/fake_tensorflow/main",
+          "args": [
+            "--tpu_hostname_override=10.128.0.237",
+            "--envelope_enabled=false"
+          ],
+          "status": "running"
+        },
+        {
+          "name": "/instance_agent",
+          "image": "sha256:0c1928f14563c6a6dcc7474d087d31bc748e4e6e6135f9aadecf740c93d85ab1",
+          "reference": "gcr.io/cloud-tpu-v2-images/instance_agent:stable",
+          "path": "/agents/bin/service_agent",
+          "args": [
+            "-v=1",
+            "--logtostderr",
+            "--enable_structured_logging",
+            "--control_message_source=metadata",
+            "--reporting_mode=metadata",
+            "--should_aggregate_scope_health",
+            "--image_cleaner_frequency",
+            "0s",
+            "--healthcheck_port",
+            "9230"
+          ],
+          "status": "running"
+        }
+      ]
+    }
+  ]
+}

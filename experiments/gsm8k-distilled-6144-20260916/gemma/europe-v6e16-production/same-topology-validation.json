@@ -1,0 +1,18 @@
+{
+  "source_recipe_sha256": "5cb0afb78619ace9f4bc6a17f0f0e59c5e0bd6bc9948d12a7615f42776c918a2",
+  "recipe_byte_identical": true,
+  "device_count": 16,
+  "process_count": 4,
+  "effective_batch_size": 32,
+  "accumulation": 2,
+  "restore_step": 1,
+  "checks": [
+    "exact source recipe and topology match",
+    "checkpoint metadata/data binding",
+    "reject step-zero",
+    "reject wrong recipe",
+    "reject wrong data",
+    "Python source syntax"
+  ],
+  "live_restore_verified": false
+}

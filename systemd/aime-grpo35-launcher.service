@@ -1,0 +1,14 @@
+[Unit]
+Description=DeepScaleR GRPO step-35 AIME 2025 eval launcher
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/launcher.py
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/launcher.log
+StandardError=append:/home/rebecca/ngu-section5-20260916/aime2025-grpo-step35/launcher.log

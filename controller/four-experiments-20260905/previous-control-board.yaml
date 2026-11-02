@@ -1,0 +1,297 @@
+version: 1
+
+ignored_queues:
+  - europe-west4-v6e-8-machine
+  - olmo3-v6e8-extra8-west4a-20260826
+  - olmo3-v6e8-refresh6-west4a-20260826
+
+# Historical Spot allocator guidance from vision-mix audit logs, 2026-08-24
+# through 2026-09-05 UTC. The board combines these static windows with its
+# continuously reconciled Jobman/cloud state; it never submits automatically.
+availability_profiles:
+  - zone: us-east5-b
+    accelerator_family: v6e
+    mode: windowed
+    recommended_utc_windows:
+      - {start: "19:00", end: "02:00"}
+    avoid_utc_windows:
+      - {start: "04:00", end: "09:00"}
+    historical_probe_success_percent: 6.2
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Scarce capacity; keep accepted requests alive across the full window.
+
+  - zone: asia-northeast1-b
+    accelerator_family: v6e
+    mode: anytime
+    historical_probe_success_percent: 91.4
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Preferred v6e region when artifacts and quota are available.
+
+  - zone: us-central1-b
+    accelerator_family: v6e
+    mode: windowed
+    recommended_utc_windows:
+      - {start: "23:00", end: "01:00"}
+      - {start: "17:00", end: "19:00"}
+    avoid_utc_windows:
+      - {start: "07:00", end: "12:00"}
+      - {start: "20:00", end: "22:00"}
+    historical_probe_success_percent: 45.9
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+
+  - zone: europe-west4-a
+    accelerator_family: v6e
+    mode: avoid
+    historical_probe_success_percent: 9.9
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: No stable favorable UTC window was observed.
+
+  - zone: us-east1-d
+    accelerator_family: v6e
+    mode: anytime
+    historical_probe_success_percent: 94.9
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Provider capacity is usually available after project quota admits the request.
+
+  - zone: us-east5-a
+    accelerator_family: v5p
+    mode: anytime
+    historical_probe_success_percent: 97.8
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+    note: Provider capacity is usually available after project quota admits the request.
+
+  - zone: us-central2-b
+    accelerator_family: v4
+    mode: windowed
+    recommended_utc_windows:
+      - {start: "00:00", end: "02:00"}
+      - {start: "10:00", end: "14:00"}
+      - {start: "19:00", end: "21:00"}
+    historical_probe_success_percent: 62.7
+    history_start: "2026-08-24"
+    history_end: "2026-09-05"
+
+experiments:
+  - id: suspended-refresh-20260905-r1
+    title: Suspended TPU request refresh · 2026-09-05
+    compatible_accelerators:
+      - v4-8
+      - v5p-64
+      - v5p-128
+      - v6e-8
+      - v6e-32
+      - v6e-64
+    allowed_regions:
+      - asia-northeast1
+      - europe-west4
+      - us-central2
+      - us-east5
+    artifact_buckets:
+      asia-northeast1:
+        - rebecca_asia_northeast1
+      europe-west4:
+        - rebecca_europe_west4
+      us-central2:
+        - rebecca_central2
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: suspended-refresh-20260905-r1
+    priority: high
+
+  - id: olmo31-aime24-v5p16-resubmit-20260905
+    title: OLMo 3.1 AIME 2024 v5p-16 capacity resubmission
+    compatible_accelerators:
+      - v5p-16
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: olmo31-aime24-v5p16-resubmit-20260905
+    priority: normal
+
+  - id: olmo3-base-aime24-v5p8-resubmit-20260905
+    title: OLMo 3 Base AIME 2024 v5p-8 shard resubmission
+    compatible_accelerators:
+      - v5p-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: olmo3-base-aime24-v5p8-resubmit-20260905
+    priority: normal
+
+  - id: qwen3vl-chartqa-v4-resubmit-20260905
+    title: Qwen3-VL ChartQA v4-8 shard resubmission
+    compatible_accelerators:
+      - v4-8
+    allowed_regions:
+      - us-central2
+    artifact_buckets:
+      us-central2:
+        - rebecca_central2
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: qwen3vl-chartqa-v4-resubmit-20260905
+    priority: normal
+
+  - id: gemma3-1b-pt-base-posttraining8k-heldout-generation-step0-20260904
+    title: Gemma 3 PT 1B Base - PostTraining8.8K held-out generation accuracy
+    portable_task: /home/rebecca/eval_allocation_20260904/shared_artifact_authorizations.yaml
+    compatible_accelerators:
+      - v6e-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: google-gemma-3-1b-pt-fcf18a2-step0-heldout-generation
+    priority: high
+
+  - id: olmo3-posttraining8k-step80-aime2022-2025-seed0-20260904
+    title: OLMo 3 PostTraining8.8K step 80 - AIME 2022-2025 seed 0
+    portable_task: /home/rebecca/eval_allocation_20260904/shared_artifact_authorizations.yaml
+    compatible_accelerators:
+      - v6e-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: olmo3-posttraining8k-step80-0c0d8c92-seed0
+    priority: high
+
+  - id: olmo3-base-posttraining8k-step100-aime2022-2025-20260903
+    title: OLMo 3 Base PostTraining8.8K step 100 - AIME 2022-2025 TailSFT protocol
+    compatible_accelerators:
+      - v6e-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets: {}
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: olmo3-base7b-posttraining8k-one-epoch-evalcurve-20260901t0535z-r2-run-100
+    priority: normal
+
+  - id: qwen3vl8b-visualprobe-hard-native-v5p64-us-east5a-20260901-r1
+    title: Qwen3-VL 8B Instruct · VisualProbe Hard · native resolution
+    compatible_accelerators:
+      - v5p-64
+      - v5p-128
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: qwen3vl8b-visualprobe-hard-qwen3-zs-native-v5p64-us-east5a-20260901-r1
+    priority: normal
+
+  - id: gemma4-e4b-it-aime2026-maxtext-20260902
+    title: Gemma 4 E4B IT - AIME 2026 no-tools - MaxText
+    compatible_accelerators:
+      - v6e-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: rebecca-j-04f797fecb67
+    owner_task_id: null
+    checkpoint_id: gemma4-e4b-it-aime2026-maxtext-20260902
+    priority: normal
+
+  - id: gemma4-e4b-it-aime2026-maxtext-v4-20260903
+    title: Gemma 4 E4B IT - AIME 2026 no-tools - MaxText v4-8
+    compatible_accelerators:
+      - v4-8
+    allowed_regions:
+      - us-central2
+    artifact_buckets: {}
+    current_job_id: rebecca-j-5addcecb407d
+    owner_task_id: null
+    checkpoint_id: google-gemma-4-e4b-it-ee0ef602-maxtext-v4
+    priority: normal
+
+  - id: gemma4-e4b-it-aime2026-maxtext-v6e32-20260904
+    title: Gemma 4 E4B IT - AIME 2026 no-tools - MaxText v6e-32
+    compatible_accelerators:
+      - v6e-32
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: google-gemma-4-e4b-it-ee0ef602-maxtext-v6e32
+    priority: normal
+
+  - id: gemma4-e4b-it-aime2026-afterpretraining-20260902
+    title: Gemma 4 E4B IT - AIME 2026 no-tools - AfterPretraining
+    compatible_accelerators:
+      - v6e-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets:
+      us-east5:
+        - rebecca_east5
+    current_job_id: rebecca-j-04f797fecb67
+    owner_task_id: null
+    checkpoint_id: gemma4-e4b-it-aime2026-afterpretraining-20260902
+    priority: normal
+
+  - id: olmo3-step118-aime2022-2025-20260904
+    title: OLMo 3 step 118 - AIME 2022-2025 shards 0-4
+    compatible_accelerators:
+      - v4-8
+    allowed_regions:
+      - us-central2
+    artifact_buckets: {}
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: olmo3-step118-aime2022-2025
+    priority: high
+
+  - id: qwen3vl-2b-grpo-20260904
+    title: Qwen3-VL 2B GRPO
+    compatible_accelerators:
+      - v6e-8
+    allowed_regions:
+      - us-east5
+    artifact_buckets: {}
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: qwen3vl-2b-grpo
+    priority: high
+
+  - id: gemma4-e2b-mathvision-20260904
+    title: Gemma 4 E2B - MathVision
+    compatible_accelerators:
+      - v6e-32
+    allowed_regions:
+      - asia-northeast1
+      - europe-west4
+    artifact_buckets: {}
+    current_job_id: null
+    owner_task_id: null
+    checkpoint_id: gemma4-e2b-mathvision
+    priority: normal

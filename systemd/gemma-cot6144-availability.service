@@ -1,0 +1,6 @@
+[Unit]
+Description=Verify availability for authorized Gemma synthetic-CoT SFT (no launch)
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/availability.py
+TimeoutStartSec=90

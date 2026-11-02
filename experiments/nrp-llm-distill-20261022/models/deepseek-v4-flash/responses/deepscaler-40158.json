@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-40158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676745.3177063,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 260,
+  "total_tokens": 906,
+  "completion_tokens": 646,
+  "completion_tokens_details": {
+   "reasoning_tokens": 521
+  }
+ },
+ "id": "chatcmpl-e9d03e85-4290-9a77-a141-2712bab22806",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199994",
+  "x-ratelimit-reset": "23"
+ },
+ "content": "Since \\(P\\) is beyond \\(B\\) on line \\(AB\\), we can write\n\n\\[\nP = B + \\frac{3}{7}(B-A)\n\\]\n\nbecause \\(AP:PB=10:3\\) means \\(PB=\\frac37 AB\\).\n\nThen\n\n\\[\nP = B + \\frac37B - \\frac37A\n= -\\frac37A + \\frac{10}{7}B.\n\\]\n\nThus \\(t=-\\frac37\\) and \\(u=\\frac{10}{7}\\).\n\n\\[\n\\boxed{\\left(-\\frac37,\\frac{10}{7}\\right)}\n\\]",
+ "reasoning": "We need answer problem. Need solve. Need be careful. We need use commentary only. Let's reason fully.\n\nProblem: Line segment AB extended past B to P such that AP:PB = 10:3. Then vector P = t vector A + u vector B for constants t,u. Enter ordered pair (t,u). Need find coordinates/affine combination.\n\nLet's denote position vectors A, B, P. Segment AB extended past B to P. AP:PB = 10:3. Need understand ratio. AP length from A to P, PB length from P to B. Since P beyond B, order A-B-P collinear. AP = AB + BP; PB = BP. Ratio AP:PB = 10:3 means (AB+BP):BP = 10:3 => AB/BP +1 = 10/3 => AB/BP = 7/3, so BP = (3/7) AB. Thus P = B + (3/7)(B-A) = (10/7)B - (3/7)A? Wait P = B + (3/7)(B-A)= B + 3/7 B - 3/7 A = (10/7)B - (3/7)A. Then P = t A + u B: t = -3/7, u=10/7. Need check with Asymptote code: P = interp(A,B,10/7). Interp(A,B,10/7) means A + 10/7 (B-A) = -3/7 A + 10/7 B. Yes.\n\nBut let's verify ratio AP:PB with t = -3/7, u =10/7. Let coordinate along from A=0, B=1 maybe P=10/7. AP length =10/7, PB length = P-B? In code? P=10/7 along line A to B; AP =10/7 AB, PB = (10/7 -1)AB =3/7 AB. Ratio AP:PB =10:3. Good.\n\nNeed final answer maybe \\boxed{\\left(-\\frac37,\\frac{10}{7}\\right)}. They might ask \"Enter ordered pair\". We can include step-by-step but final within boxed. Since user explicitly \"Let's think step by step and output...\" We can provide concise reasoning and final. Ensure no extra outside? final only? We can present.\n\nNeed avoid \"analysis\". Done. final.",
+ "n_stream_chunks": 633,
+ "started_at": 1792676737.0178342,
+ "latency_s": 8.3,
+ "time_to_first_token_s": 0.33
+}

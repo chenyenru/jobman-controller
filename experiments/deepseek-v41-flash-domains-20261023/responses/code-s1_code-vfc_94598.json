@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_code-vfc_94598",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_code",
+ "attempt": 1,
+ "completed_at": 1792751042.1758065,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000792,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 548,
+  "completion_tokens": 1183,
+  "total_tokens": 1731,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1032
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 548
+ },
+ "id": "ee6ddcb4-8c5d-4bb8-a105-203e98894ef4",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    it = iter(data)\n\n    t = int(next(it))\n    answers = []\n\n    for _ in range(t):\n        n = int(next(it))\n        common = (1 << 26) - 1  # all lowercase letters possible\n\n        for _ in range(n):\n            s = next(it)\n            mask = 0\n\n            for ch in s:\n                mask |= 1 << (ch - ord('a'))\n\n            common &= mask\n\n        answers.append(str(bin(common).count('1')))\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer code likely explanation? User asks solve, return code. Need provide Python solution. Need be careful with input format sample has blank lines? Standard. T up to 1000, sum len 3.5e6, N up to 1000. Need count letters present in every string. Approach intersection of character sets across N. Could initialize common set alphabet, for each string set update intersection. Or count presence across dishes with boolean array and count after all. Because N up to 1000, T many. Python efficient.\n\nNeed output code only maybe with explanation? Final can include code. Need ensure stdin robust with blank lines? Use sys.stdin.buffer.read().split(); tokens ignore whitespace. T then N then N strings. Easy.\n\nPotential pitfalls: N can be? constraints 1. For each test case, read N then N strings. With tokens = sys.stdin.buffer.read().split(); iterator. For each string bytes. Could use set(s) for bytes yields ASCII codes. common &= set(s). At end len(common). Initialize all lowercase? Could initialize with set(range(97,123)) or set(first string). Better first string: read n, first = set(next(it)); then for remaining n-1 common &= set(next(it)); answer len(common). This avoids extra. If n maybe 0? no.\n\nAlternative presence bitmask. Since letters 26, use bitmask for each dish, intersect bitwise. Efficient. For each string, mask bits for bytes. Update common &= mask. Need process string bytes. Python bytes loop. For speed sum 3.5m only, easy. Could compute mask = 0; for c in s: mask |= 1 << (c-97). common &= mask. Start common = (1<<26)-1. At end count bits. Or start with first string mask. Simpler common all bits. For each N strings. Good.\n\nNeed parse with iterator. If blank lines, split handles. Code:\n\nimport sys\ndef solve():\n data=sys.stdin.buffer.read().split()\n it=iter(data)\n t=int(next(it))\n out=[]\n for _ in range(t):\n    n=int(next(it))\n    common=(1<<26)-1\n    for _ in range(n):\n       s=next(it)\n       mask=0\n       for c in s:\n          mask |= 1 << (c-97)\n       common &= mask\n    out.append(str(common.bit_count())) # Python 3.8? CodeChef Python maybe 3.8? bit_count introduced 3.8? Actually int.bit_count Python 3.8? It was 3.8? Wait introduced 3.8? PEP 584? int.bit_count in Python 3.8? Let's verify: int.bit_count introduced Python 3.8? I think Python 3.8? Actually PEP 599? It is Python 3.8? Wait int.bit_count added in Python 3.8? Let's recall: Python 3.10 introduced int.bit_count (PEP 618? maybe 3.8?). It might be 3.8? Check: Python 3.8 added int.to_bytes? Hmm. int.bit_count was introduced in Python 3.8? Let's recall LeetCode uses Python 3.10. CodeChef likely Python 3.6? To be safe use bin(common).count('1') or precompute? Since only 26. Or use common.bit_count if accepted. For compatibility use bin(common).count('1').\n\nBut performance T up to 1000, bin small fine. Or precompute popcount for 2^26 impossible. bin count fine.\n\nPotential issue common &= mask after each, but if common becomes 0 can still process strings? Need read all tokens regardless. We can skip mask computation if common==0? But still need read string. We already next. Could optimize: if common !=0 compute; else not. But not necessary. Sum len 3.5e6.\n\nNeed maybe input sample has blank lines; split handles.\n\nLet's think if there are edge cases. For N=1, common equals set in string, answer number distinct letters. Starting all bits & mask = mask. correct. Duplicates. Characters lowercase.\n\nCould even use set intersection, but mask robust.\n\nNeed final maybe code block only. Since prompt: \"return code.\" We can provide code.\n\nBut let's ensure no hidden issue with bytes: iter data tokens are bytes. for c in s yields int in Python3. c-97 okay. int(next(it)) works with bytes. Good.\n\nCould pre-read all tokens. If T absent? no.\n\nNow final. Maybe include `if __name__ == \"__main__\": solve()`. Good.\n\nNeed not explanation. Desired oververbosity 5 maybe include brief? But user asked code. Final code only.\n\nLet's produce. ",
+ "latency_s": 6.6,
+ "time_to_first_token_s": 1.0
+}

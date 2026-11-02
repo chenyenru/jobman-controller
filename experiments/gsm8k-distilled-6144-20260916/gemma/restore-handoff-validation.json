@@ -1,0 +1,19 @@
+{
+  "at": 1789691649.4442399,
+  "state": "STEP_ONE_RESTORE_HANDOFF_IMPLEMENTED",
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_restore_smoke.py",
+  "tests_passed": 4,
+  "live_validated": false,
+  "tpu_smoke_passed": false,
+  "timeout_seconds": 90,
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_restore_smoke.py --run-id EXISTING_SFT_CLAIM",
+  "prerequisites": [
+    "Initial smoke succeeded and exact step-one durable receipt indexed",
+    "prepare_attempt.py --run-id EXISTING_SFT_CLAIM --restore-step 1 completed under same exclusive claim"
+  ],
+  "remaining": [
+    "Step-one prerequisite collector support",
+    "Live full-state restore smoke",
+    "Production cadence"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-35585",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792682023.562794,
+ "manifest_sha256": "a6b3471c3e51a1456ff43b16b25f671328e52b774b23de92b7e34659a1b04d1c",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 102,
+  "total_tokens": 1130,
+  "completion_tokens": 1028
+ },
+ "id": "chatcmpl-f81172a8-f85a-9abb-b325-52eb0a3607c5",
+ "model": "google/gemma-4-31B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-tp2-5f8afb9e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "30"
+ },
+ "content": "To find the ratio of the area of triangle $ABC$ to the area of triangle $DEF$, we first determine the areas of each triangle.\n\n**Step 1: Find the area of triangle $ABC$**\nThe sides of triangle $ABC$ are 5, 12, and 13. We check if this is a right triangle using the Pythagorean theorem:\n$$5^2 + 12^2 = 25 + 144 = 169$$\n$$13^2 = 169$$\nSince $5^2 + 12^2 = 13^2$, triangle $ABC$ is a right triangle with legs 5 and 12. The area is:\n$$\\text{Area}(ABC) = \\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times 5 \\times 12 = 30 \\text{ square units.}$$\n\n**Step 2: Find the area of triangle $DEF$**\nThe sides of triangle $DEF$ are 8, 15, and 17. We check if this is a right triangle using the Pythagorean theorem:\n$$8^2 + 15^2 = 64 + 225 = 289$$\n$$17^2 = 289$$\nSince $8^2 + 15^2 = 17^2$, triangle $DEF$ is a right triangle with legs 8 and 15. The area is:\n$$\\text{Area}(DEF) = \\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times 8 \\times 15 = 60 \\text{ square units.}$$\n\n**Step 3: Calculate the ratio of the areas**\nThe ratio of the area of triangle $ABC$ to the area of triangle $DEF$ is:\n$$\\text{Ratio} = \\frac{\\text{Area}(ABC)}{\\text{Area}(DEF)} = \\frac{30}{60} = \\frac{1}{2}$$\n\nThe ratio of the area of triangle $ABC$ to the area of triangle $DEF$ is $\\frac{1}{2}$.\n\n\\boxed{1/2}",
+ "reasoning": "*   Triangle $ABC$ has sides 5, 12, 13.\n    *   Triangle $DEF$ has sides 8, 15, 17.\n    *   Goal: Find the ratio $\\frac{\\text{Area}(ABC)}{\\text{Area}(DEF)}$.\n\n    *   Sides: 5, 12, 13.\n    *   Check for right triangle: $5^2 + 12^2 = 25 + 144 = 169$.\n    *   $13^2 = 169$.\n    *   Since $5^2 + 12^2 = 13^2$, triangle $ABC$ is a right triangle.\n    *   Area of $ABC = \\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times 5 \\times 12 = 30$ square units.\n\n    *   Sides: 8, 15, 17.\n    *   Check for right triangle: $8^2 + 15^2 = 64 + 225 = 289$.\n    *   $17^2 = 289$.\n    *   Since $8^2 + 15^2 = 17^2$, triangle $DEF$ is a right triangle.\n    *   Area of $DEF = \\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times 8 \\times 15 = 60$ square units.\n\n    *   Ratio = $\\frac{\\text{Area}(ABC)}{\\text{Area}(DEF)} = \\frac{30}{60} = \\frac{1}{2}$.\n\n    *   Are the triangles right triangles? Yes (Pythagorean triples: 5-12-13 and 8-15-17).\n    *   Area of ABC: $0.5 * 5 * 12 = 30$. Correct.\n    *   Area of DEF: $0.5 * 8 * 15 = 60$. Correct.\n    *   Ratio: $30 / 60 = 1/2$. Correct.",
+ "n_stream_chunks": 931,
+ "started_at": 1792682010.486259,
+ "latency_s": 13.08,
+ "time_to_first_token_s": 0.51
+}

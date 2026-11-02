@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-23465",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792679834.0844433,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 90,
+  "total_tokens": 750,
+  "completion_tokens": 660,
+  "completion_tokens_details": {
+   "reasoning_tokens": 307
+  }
+ },
+ "id": "chatcmpl-8c70d8d2-1e2c-916e-ac57-ef914390d3ca",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "27"
+ },
+ "content": "## Setting Up the Problem\n\nThe general term is:\n$$a_n = (-1)^{n+1}(3n-2)$$\n\nWriting out the first few terms:\n- $a_1 = (+1)(1) = 1$\n- $a_2 = (-1)(4) = -4$\n- $a_3 = (+1)(7) = 7$\n- $a_4 = (-1)(10) = -10$\n\nSo the sequence is: $1, -4, 7, -10, 13, -16, \\ldots$\n\n## Grouping into Pairs\n\nPair consecutive terms: $(a_1 + a_2) + (a_3 + a_4) + \\cdots + (a_{19} + a_{20})$\n\nFor each pair with $k = 1, 2, \\ldots, 10$:\n$$a_{2k-1} + a_{2k} = \\big(3(2k-1) - 2\\big) - \\big(3(2k) - 2\\big) = (6k - 5) - (6k - 2) = -3$$\n\n**Check:** $1 + (-4) = -3$, $\\quad 7 + (-10) = -3$, $\\quad 13 + (-16) = -3$ ✓\n\n## Computing the Sum\n\nThere are 10 pairs among the first 20 terms:\n$$a_1 + a_2 + \\cdots + a_{20} = 10 \\times (-3) = -30$$\n\n$$\\boxed{-30}$$",
+ "reasoning": "We have the sequence $a_n = (-1)^{n+1}(3n-2)$.\n\nSo:\n- $a_1 = (-1)^2 \\cdot 1 = 1$\n- $a_2 = (-1)^3 \\cdot 4 = -4$\n- $a_3 = (-1)^4 \\cdot 7 = 7$\n- $a_4 = -10$\n- $a_5 = 13$\n- $a_6 = -16$\n- etc.\n\nThe pattern: $1, -4, 7, -10, 13, -16, \\ldots$\n\nPair them up: $(a_1 + a_2) + (a_3 + a_4) + \\cdots$\n\nEach pair: $a_{2k-1} + a_{2k} = (3(2k-1)-2) - (3(2k)-2) = (6k-5) - (6k-2) = -3$.\n\nSo each pair sums to $-3$. There are 10 pairs in the first 20 terms.\n\nSum = $10 \\times (-3) = -30$.\n\nLet me verify: $1 - 4 = -3$, $7 - 10 = -3$, $13 - 16 = -3$. Yes.\n\nSo $a_1 + a_2 + \\cdots + a_{20} = -30$.",
+ "n_stream_chunks": 647,
+ "started_at": 1792679673.0613928,
+ "latency_s": 161.02,
+ "time_to_first_token_s": 1.41
+}

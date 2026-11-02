@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-9800",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792675631.8532279,
+ "manifest_sha256": "08e1b7b835cd4ff4a57682a34cf02e531f9cd9728c81a3a064c54cf27b8ad529",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "qwen3",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 90,
+  "total_tokens": 2468,
+  "completion_tokens": 2378,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2243
+  }
+ },
+ "id": "chatcmpl-6d90e92f-91b2-9ba2-b765-1ab0867f7366",
+ "model": "Qwen/Qwen3.8-Flash-Next-FP8",
+ "system_fingerprint": "vllm-0.30.0-tp4-ep-193e1c38",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "25"
+ },
+ "content": "\n\nLet the chessboard have \\(m=1983\\) columns and \\(n=999\\) rows.\n\nA diagonal of an \\(m\\times n\\) grid of squares passes through\n\n\\[\nm+n-\\gcd(m,n)\n\\]\n\nsquares, provided we count squares whose interiors are crossed.\n\nHere,\n\n\\[\n\\gcd(1983,999)=3.\n\\]\n\nThus the number of squares is\n\n\\[\n1983+999-3=2979.\n\\]\n\n\\[\n\\boxed{2979}\n\\]",
+ "reasoning": "We need solve problem: Through how many squares does the diagonal of a 1983 × 999 chessboard pass? Step-by-step final boxed.\n\nWe need be careful: A rectangle grid m x n squares, diagonal from one corner to opposite. Number of squares it passes through? Standard formula: m + n - gcd(m,n) if diagonal does not go through interior lattice points? More precisely number of grid squares intersected by segment from (0,0) to (m,n) (including touching corners? \"pass through\" usually squares that diagonal enters interior). Formula m+n-gcd(m,n). But need verify definition: If passes along border? Diagonal of rectangle not along grid lines except maybe? m,n positive. It passes through corners where gcd points; count squares that have nonzero intersection with line segment? Formula counts squares whose interior is intersected. If diagonal goes through lattice point, it transitions from one square to diagonal opposite without crossing adjacent squares; subtract gcd-1? For m,n: m+n - gcd(m,n). Need compute gcd(1983,999). 1983-2*999=-15? 2*999=1998, so 1983-1998=-15; gcd(999,15) = 999 mod 15 = 9? 15*66=990 remainder9; 15 mod9=6;9 mod6=3;6 mod3=0 -> gcd3. Then 1983+999-3=2979. Check: 1983+999=2982 minus 3=2979. But let's not rush. Is it 1983 × 999 chessboard: perhaps 1983 rows and 999 columns? Symmetric. Diagonal passes through how many squares? Formula as above. Need step by step.\n\nBut possible nuance: If line passes exactly through corner, does it \"pass through\" the squares adjacent to corner? Some might count squares touched at a single point? Usually \"squares it passes through\" means interiors. If count squares with any intersection including just touching corners, then more. The standard competition answer: m + n - gcd(m,n). Let's inspect language: \"Through how many squares does the diagonal of a 1983 × 999 chessboard pass?\" It likely from math contest (AIME maybe?). They usually mean the diagonal passes through the interior of squares, not merely touches corner. The formula counts all squares whose interior is crossed. Example 2x2 diagonal passes through 2 squares (not 4 corners). Formula 2+2-2=2. If counting touch corners, 4. Standard is 2. Here answer 2979.\n\nNeed output final answer within \\boxed{}. Include step-by-step. Need perhaps derive formula: each time crosses vertical grid line increments square count, each horizontal increments, but at grid intersection count only once. There are m-1 internal vertical lines, n-1 internal horizontal lines. Start with 1. If no lattice intersections, count =1+(m-1)+(n-1)=m+n-1. At each interior lattice point diagonal crosses a vertical and horizontal simultaneously, causing an overcount of one; subtract (g-1). So m+n-g. For 1983,999 gcd 3, count 2979. Need maybe compute gcd using Euclidean algorithm: 1983=1*999+984? Wait that's less standard. Let's compute correctly: 1983 = 1*999 + 984; 999 = 1*984 +15; 984 =65*15 +9; 15=1*9+6; 9=1*6+3;6=2*3. gcd=3. Or as above. Note diagonal from corner to corner passes through 3 lattice points including endpoints? Interior lattice points count g-1=2 (at (661,333), (1322,666)? since gcd=3, step 661,333). So subtract 2. Total 1+1982+998-2? = 2979. Alternatively formula.\n\nPotential pitfalls: dimensions in squares, grid has 1983 by 999 squares, vertices 1984 x 1000. Diagonal crosses 1982 vertical boundaries and 998 horizontal boundaries. But at 2 internal intersections simultaneous. Count = 1 + (1982+998 -2*? no) Let's derive carefully: Start in first square. Each time it crosses a grid line (vertical/horizontal) enters new square. If crosses a line segment interior, count +1. If crosses at an intersection of a vertical and horizontal grid line (a vertex not corner), it moves diagonally from one square to the opposite, crossing two boundaries but entering only one new square, not two. Number of boundary crossing events total = internal vertical lines crossed + internal horizontal lines crossed = (1983-1)+(999-1)=2980. But of these, at each interior lattice point two crossings happen at same event. Need subtract number of coincident pairs = g-1 =2. Thus new squares entered = 2980-2 =2978, plus starting square =2979. Equivalent 1983+999-3=2979. Wait 1+2980-2=2979. Good.\n\nNeed final with boxed. Could be enough. Ensure no hidden issues: If diagonal passes through lattice points interior? 1983 and 999 share gcd 3. It does. So subtract 3. The answer is 2979. Let's consider if they may define \"chessboard\" squares colored; diagonal passes through squares maybe including endpoints? But no. Need maybe mention standard interpretation. \n\nLet's check formula for examples: 3x2 gcd1 -> 4? Diagonal from (0,0) to (3,2) crosses two vertical, one horizontal = 3 crossings, 4 squares. Draw? Yes passes through squares: (x:0-1 y0-.667) lower-left, (x:1-1.5? maybe same), then after vertical line enters square; at horizontal enters new; at vertical enters new; total 4. Good. For 6x4 gcd2 -> 6+4-2=8. Draw maybe yes. For 1983 x 999 gcd 3 -> 2979.\n\nNeed final output within boxed. The prompt: \"Let's think step by step and output the final answer within \\boxed{}.\" We can provide reasoning and final. Need not be too long. But desired oververbosity 9, so thorough.\n\nPotential alternate formula: If diagonal passes through corner points of squares, does it pass through both squares meeting at that corner? Usually not. If someone counts \"pass through\" as line has nonempty intersection with closed square, at interior lattice point it touches four squares (two already counted before/after, two just corner), adding 2(g-1), total m+n-g+2g-2=m+n+g-2=2981+? 1983+999+3-2=2983? Wait closed intersection count includes diagonal squares just touched at vertices plus start/end? Let's not choose. Standard answer likely 2979. If problem from e.g. \"Through how many squares does a diagonal of a 1983 x 999 chessboard pass?\" It may be AIME? Answer integer <1000? No AIME answer 3 digits? 2979 not 3-digit; not AIME. Could be old contest. Maybe they ask \"a diagonal of an m x n chessboard passes through how many squares?\" Formula. If counting squares whose interiors intersect diagonal. They often don't count just touching corner. Good.\n\nDouble-check if 1983x999, diagonal from corner to opposite; because gcd=3, line passes through 2 internal grid vertices. The diagonal may lie along square corners, so there is ambiguity at vertices. If phrase \"pass through\" might count squares it passes through, including a square it passes through a vertex? Usually if it passes exactly through a vertex, it doesn't pass through the two adjacent squares (only touches corners). They may state \"enters\" etc. Standard.\n\nLet's craft final: Let grid dimensions m=1983, n=999. Consider diagonal segment. It begins in one square. It crosses m-1 vertical grid lines and n-1 horizontal grid lines. Each crossing normally adds one square. But if it crosses at a lattice point (intersection of vertical/horizontal lines), two crossings coincide and only one square is entered, so we subtract one for each interior lattice point on diagonal.\n\nThe line y=(n/m)x passes through an interior lattice point when x and y are integers with 0<x<m,0<y<n. Number of lattice points on the diagonal including endpoints is gcd(m,n). So interior lattice points = gcd(m,n)-1.\n\nTotal = 1+(m-1)+(n-1)-(gcd(m,n)-1) = m+n-gcd(m,n). Compute gcd: use Euclidean algorithm: gcd(1983,999)=gcd(999,984)=gcd(984,15)=gcd(15,9)=gcd(9,6)=gcd(6,3)=3. So answer = 1983+999-3=2979. Or compute 2*999=1998, 1983=2*999-15; 999=66*15+9; 15=1*9+6; 9=1*6+3;6=2*3. gcd3. Then final box.\n\nNeed make sure final answer within \\boxed{} exactly. Could include just answer. But requested step by step. Let's final.\n",
+ "n_stream_chunks": 2377,
+ "started_at": 1792675535.7536771,
+ "latency_s": 96.1,
+ "time_to_first_token_s": 0.51
+}

@@ -1,0 +1,45 @@
+{
+ "uid": "deepscaler-36210",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792676813.1076407,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 422,
+  "total_tokens": 1481,
+  "completion_tokens": 1059
+ },
+ "id": "chatcmpl-d52ed068-e05c-907e-bef7-7dfba0d553b4",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-794736ac",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "32"
+ },
+ "content": "To solve for the measure of $\\angle RPQ$, we first analyze the given geometric properties:\n\n1.  **Triangle $PQR$**: We are given $PQ = PR$. This means $\\triangle PQR$ is an isosceles triangle with $PQ = PR$. In an isosceles triangle, the angles opposite the equal sides are equal. Thus, $\\angle PQR = \\angle PRQ$.\n2.  **Angle Bisector**: $QP$ bisects $\\angle SQR$. Let $\\angle SQR = \\alpha$. Then $\\angle RQP = \\angle SQP = \\frac{\\alpha}{2}$.\n3.  **Angles in $\\triangle PQR$**: Let $\\angle PQR = \\beta$. Since $PQ = PR$, $\\angle PRQ = \\beta$. The sum of angles in $\\triangle PQR$ is $180^\\circ$, so $\\angle RPQ + \\beta + \\beta = 180^\\circ \\implies \\angle RPQ = 180 - 2\\beta$.\n4.  **Given values**: We are given $\\angle RPQ = 3y^\\circ$. Thus, $180 - 2\\beta = 3y \\implies 2\\beta = 180 - 3y \\implies \\beta = \\frac{180 - 3y}{2}$.\n5.  **Angle $SQR$**: From the bisector property, $\\angle RQP = \\frac{1}{2} \\angle SQR$. Since $\\angle RQP = \\beta$, we have $\\angle SQR = 2\\beta = 180 - 3y$.\n6.  **Geometry of $\\triangle SQR$**: Point $P$ lies on $RS$ (this is a slight contradiction to the drawing/standard labeling, but let's look at the triangle $SQR$). If $P$ is on $RS$, then $R, P, S$ are collinear.\n    *   In $\\triangle SQR$, the sum of angles is $\\angle SQR + \\angle QSR + \\angle SRQ = 180^\\circ$.\n    *   $\\angle SQR = 180 - 3y$.\n    *   $\\angle QSR = 2y$ (given as $\\angle RSQ$).\n    *   $\\angle SRQ = \\angle SRQ$. Since $R, P, S$ are collinear, $\\angle SRQ$ is the same as $\\angle SRQ$. However, $P$ is on $RS$, so $R, P, S$ form a line. This means $\\angle SRQ$ is actually $0^\\circ$ or $180^\\circ$ unless $R$ is a vertex.\n7.  **Re-evaluating the points**: $P$ is on $RS$ implies $R, P, S$ are collinear. In $\\triangle SQR$, the angle at $R$ is $\\angle SRQ$. In $\\triangle PQR$, the angle at $R$ is $\\angle PRQ$. Since $P$ is on $RS$, $\\angle PRQ = \\angle SRQ$.\n    *   From $\\triangle PQR$: $\\angle PRQ = \\beta = \\frac{180 - 3y}{2}$.\n    *   From $\\triangle SQR$: $\\angle SQR + \\angle RSQ + \\angle SRQ = 180^\\circ$.\n    *   Substituting the values: $(180 - 3y) + 2y + \\frac{180 - 3y}{2} = 180$.\n    *   $180 - y + \\frac{180 - 3y}{2} = 180 \\implies -y + \\frac{180 - 3y}{2} = 0$.\n    *   $-2y + 180 - 3y = 0 \\implies 180 = 5y \\implies y = 36$.\n8.  **Final Calculation**: $\\angle RPQ = 3y = 3(36) = 108^\\circ$.\n\nVerification:\nIf $y=36$, $\\angle RPQ = 108^\\circ$.\n$\\angle RQP = \\angle PRQ = \\frac{180-108}{2} = 36^\\circ$.\n$\\angle SQR = 2 \\times 36 = 72^\\circ$.\n$\\angle RSQ = 2y = 72^\\circ$.\nIn $\\triangle SQR$, $\\angle SQR + \\angle RSQ + \\angle SRQ = 72 + 72 + 36 = 180^\\circ$. This is consistent.\n\n$\\angle RPQ = 3(36) = 108$.\n\n$\\boxed{108^\\circ}$",
+ "reasoning": "",
+ "n_stream_chunks": 1060,
+ "started_at": 1792676788.3235593,
+ "latency_s": 24.78,
+ "time_to_first_token_s": 0.71
+}

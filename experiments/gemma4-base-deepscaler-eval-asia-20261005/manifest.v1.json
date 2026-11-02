@@ -1,0 +1,119 @@
+{
+ "experiment": "gemma4-base-deepscaler-eval-asia-20261005",
+ "version": 1,
+ "created_at": "2026-10-05",
+ "checkpoint": {
+  "model": "google/gemma-4-26B-A4B",
+  "revision": "24548b62aa021d562695c04aaf7758a1ea47990b",
+  "checkpoint_step": 0,
+  "kind": "HF base weights converted to MaxText (unscanned, eager safetensor load, OCDBT off), recipe of grpo-gsm8k-20260912/central_gemma_convert.sh",
+  "maxtext_checkpoint": "gs://rebecca_asia_northeast1/afterpretraining/gemma4-26b-a4b/base-maxtext-24548b62-eager-asia-v1/0/items",
+  "region": "asia-northeast1",
+  "converted_on": "an asia-northeast1-b TPU host (convert.sh); downloaded from huggingface.co, no Cloud Storage copy between regions"
+ },
+ "datasets": {
+  "aime": {
+   "repo": "https://github.com/agentica-project/rllm",
+   "commit": "0e2e68b99ababd403254e5c88ea6bcba7c0dbd64",
+   "path": "rllm/data/test/math/aime.json",
+   "source_sha256": "03fd341fee10fb71cf906be4eb3042081f314c4d16077489e41f9375085d20d2",
+   "rows": 30,
+   "normalized_sha256": "2d1a4ce3e58ac69b69b157a66d2d10c3168d389924dff5b1e3ea8037013aa036",
+   "selection": "all rows, original order"
+  },
+  "amc": {
+   "repo": "https://github.com/agentica-project/rllm",
+   "commit": "0e2e68b99ababd403254e5c88ea6bcba7c0dbd64",
+   "path": "rllm/data/test/math/amc.json",
+   "source_sha256": "2666a217cb566efb77ebfce61841d5d8855d4b4be89633b29df3a43dcfd942dd",
+   "rows": 83,
+   "normalized_sha256": "657ecc9bc014c9f0f1c732558853567d5ab1838ec468ebf7fdb0336e19b679d9",
+   "selection": "all rows, original order"
+  },
+  "math": {
+   "repo": "https://github.com/agentica-project/rllm",
+   "commit": "0e2e68b99ababd403254e5c88ea6bcba7c0dbd64",
+   "path": "rllm/data/test/math/math.json",
+   "source_sha256": "02e232722dd1f9ab307124bfff40621d32193632b6b84aa9a246e701f0478141",
+   "rows": 500,
+   "normalized_sha256": "6a27290029a5d29148039953a9bc7ba2038261016a3ff6dd1e2667329e21496e",
+   "selection": "all rows, original order"
+  },
+  "minerva": {
+   "repo": "https://github.com/agentica-project/rllm",
+   "commit": "0e2e68b99ababd403254e5c88ea6bcba7c0dbd64",
+   "path": "rllm/data/test/math/minerva.json",
+   "source_sha256": "ba6147602d8b2f9071ecf578e29aa1100c634bdfa982d4c6745c2bd3077554ba",
+   "rows": 272,
+   "normalized_sha256": "5cc742fd49b7a2f6959def3844af3c2af6bc967c3306ed9e0819040d7feeb60d",
+   "selection": "all rows, original order"
+  },
+  "olympiad_bench": {
+   "repo": "https://github.com/agentica-project/rllm",
+   "commit": "0e2e68b99ababd403254e5c88ea6bcba7c0dbd64",
+   "path": "rllm/data/test/math/olympiad_bench.json",
+   "source_sha256": "c1e099f7b5830fb843fa52d48d0af8a296a94745cb5981b4ce539dd18af6f8ee",
+   "rows": 675,
+   "normalized_sha256": "aa612cb7f1463788c21f04c63abfc1ff8695a2b78ece8b8a8221621e6fac4e4c",
+   "selection": "all rows, original order"
+  }
+ },
+ "prompt": {
+  "format": "{problem} Let's think step by step and output the final answer within \\boxed{}.",
+  "source": "agentica-project/rllm@0e2e68b9 scripts/data/deepscaler_dataset.py",
+  "chat_template": "saved Gemma training chat template (bos, <|turn>user ... <turn|>, <|turn>model generation prefix); no system message",
+  "chat_template_sha256": "6dff0dcba45508c2be660c519b9560b61be368ea84ac426279f717b189c1ccc4",
+  "thinking_mode": "off",
+  "shots": 0,
+  "tokenizer_sha256": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6"
+ },
+ "decoding": {
+  "samples_per_problem": 16,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": null,
+  "order": "temperature then top-p (vLLM order)",
+  "max_new_tokens": 6144,
+  "max_prefill_tokens": 2048,
+  "stop_token_ids": [
+   1,
+   106
+  ],
+  "seed": 0,
+  "rng": "fold_in(fold_in(fold_in(PRNGKey(0),dataset_index),shard_first_problem),call_counter)"
+ },
+ "deviations_from_deepscaler": [
+  "max_new_tokens 6144 instead of 32768 (user choice 2026-10-05; matches the other Gemma 4 evals)",
+  "no </think> format gate in grading (Gemma 4 base, thinking off, emits none)",
+  "MaxText OfflineEngine on TPU instead of vLLM"
+ ],
+ "metric": {
+  "name": "pass@1 averaged over 16 samples",
+  "grader": "DeepScaleR rllm/rewards/math_utils: last \\boxed{}, grade_answer_mathd OR grade_answer_sympy over acceptable answers; no LLM ORM; 10 s limit per item",
+  "grader_sha256": "9bdc85ecb9c9255c387c04df5ae2d9a858a44d169418f05c262b78d2c33c963b",
+  "score_py_sha256": "5596932034b17cee3113839619a6be4b5174239866a352f071df857db138ec0c",
+  "scorer_versions": {
+   "sympy": "1.14.0",
+   "mpmath": "1.3.0",
+   "pylatexenc": "2.10"
+  }
+ },
+ "runtime": {
+  "engine": "MaxText OfflineEngine",
+  "maxtext_revision": "cc79eb8b0172849875f9dd767946113dc9c40d28",
+  "attention": "cache-fix attentions.py/attention_op.py (as all Gemma 4 evals)",
+  "precision": "bfloat16 weights/compute/KV",
+  "worker_sha256": "97763cb6f8771540dec1d9eb4e51d8bf8cf9b17c8598715046d59d1cd973b76e"
+ },
+ "placement": {
+  "zone": "asia-northeast1-b",
+  "accelerators": {
+   "v6e-32": "8 hosts, ep8 tp4 fsdp1, decode batch 8",
+   "v6e-64": "16 hosts, ep8 tp4 fsdp2, decode batch 16"
+  },
+  "shard": "4 problems x 16 samples = 64 sequences",
+  "results_bucket": "gs://rebecca_asia_northeast1 (asia-northeast1)"
+ },
+ "report": "correct/total samples and pass@1 per dataset; truncations; extraction failures; grading timeouts; protocol hash per shard",
+ "manifest_sha256": "4e7c219634089c3fcb10937f1c52484757abcf8201f3eaaf63282cc7ca21f5a3"
+}

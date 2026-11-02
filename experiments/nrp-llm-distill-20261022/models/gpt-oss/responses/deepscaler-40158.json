@@ -1,0 +1,48 @@
+{
+ "uid": "deepscaler-40158",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792678229.0918403,
+ "manifest_sha256": "b69191f4051d02729596e1b831c58416d6cd37b1b19e7920b8c9be8130d22b88",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "gpt-oss",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 43008,
+  "seed": 0,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 230,
+  "total_tokens": 2115,
+  "completion_tokens": 1885,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "id": "chatcmpl-4490a8eb-964c-916a-8d8c-acb1ff88c9fb",
+ "model": "openai/gpt-oss-120b",
+ "system_fingerprint": "vllm-0.30.0-tp2-ep-91b56d86",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "44"
+ },
+ "content": "The points \\(A,B,P\\) are collinear with \\(A\\), \\(B\\) between \\(A\\) and \\(P\\).  \nLet \\(\\mathbf a,\\mathbf b,\\mathbf p\\) be their position vectors.\n\nSince \\(AP:PB=10:3\\),\n\n\\[\n\\frac{AP}{AB}= \\frac{10}{10-3}= \\frac{10}{7}.\n\\]\n\nHence \\(P\\) is \\( \\displaystyle \\frac{10}{7}\\) times the vector from \\(A\\) to \\(B\\) beyond \\(A\\):\n\n\\[\n\\mathbf p = \\mathbf a + \\frac{10}{7}(\\mathbf b-\\mathbf a)\n         = \\left(1-\\frac{10}{7}\\right)\\mathbf a + \\frac{10}{7}\\mathbf b\n         = -\\frac{3}{7}\\mathbf a + \\frac{10}{7}\\mathbf b .\n\\]\n\nThus \\(\\overrightarrow{P}=t\\overrightarrow{A}+u\\overrightarrow{B}\\) with  \n\n\\[\nt = -\\frac{3}{7},\\qquad u = \\frac{10}{7}.\n\\]\n\n\\[\n\\boxed{\\left(-\\frac{3}{7},\\frac{10}{7}\\right)}\n\\]",
+ "reasoning": "We have a line segment AB, extended past B to P such that AP:PB = 10:3. They express vector P in terms of vectors A and B: \\overrightarrow{P} = t \\overrightarrow{A} + u \\overrightarrow{B}. Probably they consider position vectors. Let A and B be position vectors \\mathbf{a} and \\mathbf{b} relative to origin. Then P is some linear combination: \\mathbf{p} = t\\mathbf{a} + u \\mathbf{b}. We need t and u. Since P lies on line through A and B beyond B, there is some parameter lambda: \\mathbf{p} = \\mathbf{a} + k(\\mathbf{b} - \\mathbf{a}) where k > 1 (point beyond B). Because AP:PB = 10:3 (meaning total AP=10+3=13 parts, B is at 10/13 of the way from A to P? Let's interpret: We have points A, B, P collinear, with B between A and P? Actually \"Line segment AB is extended past B to P\" means that P is beyond B on same line, with B between A and P. So ordering: A --- B --- P. So AP is whole distance from A to P, while PB is the small segment from P to B? Actually PB = distance from P to B, but PB is from P back to B, but it's length of segment BP. AP:PB = 10:3: So AP is longer than PB, consistent since B lies between A and P: AP includes AB + BP, while PB is just BP. Check: Suppose AB = x. Then AP = AB + BP = x + BP. The ratio (x+BP):BP = 10:3 => (x+BP)/BP = 10/3 => x/BP +1 = 10/3 => x/BP = 10/3 - 1 = 7/3 => x = (7/3)BP => BP = (3/7)x. So B is located beyond A by distance x (AB) and P further beyond B byBP = 3/7 AB. So total AP = AB+BP = x + (3/7)x = (10/7)x. So AP:PB = (10/7)x : (3/7)x = 10:3 indeed.\n\nThus P is at a distance beyond B equal to 3/7 of AB. So the location relative to A: P = A + vector(AP) = A + (AP/AB)* → vector AB = A + (10/7)*(b - a). Since AB vector = b - a. So p = a + (10/7)(b - a) = a + (10/7)b - (10/7)a = a(1 - 10/7) + (10/7) b = a(-3/7) + (10/7) b. So t = -3/7, u = 10/7. The answer likely simplifies as rational numbers. So (t,u) = (-3/7, 10/7). Check if P = tA + uB. Multiply both sides by 7: 7p = -3a + 10b => p = (-3/7)a + (10/7)b. Indeed.\n\nSo answer: (-3/7,10/7). Wait check sign? Another approach using internal division formula for point dividing AB externally or internally? Actually P lies beyond B, so it's an external division of segment AB? The formula for a point dividing internally: if P divides AB in ratio λ:μ (AP:PB) = λ:μ internal, then p = (μ a + λ b) / (λ + μ) when P is between A and B. But here P is beyond B, ratio 10:3 where P is external. However the external division formula yields p = ( -μ a + λ b ) / (λ - μ) etc. Wait we have: If point X divides AB externally in ratio m:n (AX:XB = m:n), then position vector of X = ( - m b + n a ) / (n - m) ??? Let's recall. Let's derive: Let p be external such that A, B, X are collinear and X is beyond B. The ratio AX:XB = m:n, meaning distance from A to X is m part, from X to B is n part, and A is between X and B? Actually for external division, the point lies on extension of segment AB beyond B (or A). Let's think: For external division (A---B---X), the distances: AX = AB + BX = AB + something. Standard external division ratio: We define that point X divides AB externally in ratio m:n if (AX)/(XB) = m/n and X is outside segment AB. So we have AX:XB = m:n. For external division beyond B, we have X beyond B, so XB = positive length considered direction? Usually sign conventions: For vector approach, we can treat that for external division we have p satisfies (p - a) = (m/(m - n))(b - a)? Let's derive.\n\nBut using earlier approach is fine. But the answer may depend on the scalar t and u being t + u = 1? Actually note that any vector can be expressed as linear combination of A and B but not necessarily t+u=1 unless we require barycentric coordinates (affine combination). In our expression t + u could be something else; indeed we found t + u = (-3/7 + 10/7)=7/7=1. So t+u =1, interesting. Actually because we used representation p = a + λ(b - a) = (1-λ)a + λ b. Since λ = 10/7 => (1 -10/7) = -3/7. So t = -3/7, u = 10/7, sum = 1, which matches the typical representation of any point on line AB as convex combination if internal (t, u ∈ [0,1]), but external if one is negative. So answer is (-3/7,10/7). Check if ks correct: As we derived, AP:PB = 10:3 leads to λ = AP/AB = (AP)/AB = (10/7) (since AB = 7/10 AP?). Let's do compute precisely: AB / AP = ? Ratio derived earlier: AB:BP = 7:3. Indeed AB : BP = 7:3. So B divides AP in ratio 7:3 (internal). That suggests that point B on segment AP is internal division of AP with AB:BP = 7:3. So B is interior point dividing AP with ratio 7:3. Then using internal division formula for B: b = (3 a + 7 p) / (3+7) = (3 a + 7 p) / 10 => 10b = 3a + 7p => 7p = 10b -3a => p = (10/7) b - (3/7) a, which matches earlier.\n\nThus answer consistent.\n\nThus answer to fill: $\\boxed{(-\\frac{3}{7}, \\frac{10}{7})}$.\n\nCheck formatting: they'd likely want (t,u) as ordered pair with rational numbers maybe fractions. So $\\boxed{\\left(-\\frac{3}{7},\\frac{10}{7}\\right)}$.\n\nThus final answer.",
+ "n_stream_chunks": 1877,
+ "started_at": 1792678215.935029,
+ "latency_s": 13.16,
+ "time_to_first_token_s": 0.32
+}

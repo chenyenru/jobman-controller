@@ -1,0 +1,14 @@
+task: "infovqa_val_qwen25vl_zs_cot"
+test_split: validation
+output_type: generate_until
+metric_list:
+  - metric: anls
+    aggregation: mean
+    higher_is_better: true
+include: _default_template_infovqa_yaml
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nThink step by step before answering."
+generation_kwargs:
+  max_new_tokens: 16384

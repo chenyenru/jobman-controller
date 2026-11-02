@@ -1,0 +1,11 @@
+[Unit]
+Description=Qwen3.5-4B DeepScaleR GRPO supervisor (qwen35-4b-base-deepscaler-grpo-20261009)
+
+[Service]
+WorkingDirectory=/home/rebecca/repo/sft-rl-code-qwen35/experiments/qwen3.5-4b/deepscaler-grpo
+ExecStart=/usr/bin/python3 -u /home/rebecca/repo/sft-rl-code-qwen35/experiments/qwen3.5-4b/deepscaler-grpo/supervisor.py --tmp /home/rebecca/qwen35-4b-deepscaler-grpo-20261009/tmp
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

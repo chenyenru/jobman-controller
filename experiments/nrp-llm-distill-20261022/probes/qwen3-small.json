@@ -1,0 +1,16 @@
+{
+ "model": "qwen3-small",
+ "at": 1792670282.157284,
+ "http": 400,
+ "elapsed_s": 0.38,
+ "headers": {
+  "server": "uvicorn",
+  "content-type": "application/json",
+  "x-request-id": "9ad35b4e-dfb1-98d6-9232-6666974b555e",
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "58"
+ },
+ "body": "{\"error\":{\"code\":400,\"message\":\"max_tokens=100000000 cannot be greater than max_model_len=max_total_tokens=1000000. Please request fewer output tokens. (parameter=max_tokens, value=100000000)\",\"param\":\"max_tokens\",\"type\":\"BadRequestError\"}}",
+ "served_context": 1000000
+}

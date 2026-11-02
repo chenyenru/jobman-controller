@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-28453",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792690740.63663,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 79,
+  "total_tokens": 654,
+  "completion_tokens": 575
+ },
+ "id": "chatcmpl-5f1ae22b-20ac-9c01-9097-d9aff4d4000e",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "44"
+ },
+ "content": " Let \\(\\theta\\) be the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\).\n\nExpand the given dot product:\n\n\\[\n(\\vec{a}+2\\vec{b})\\cdot(\\vec{a}-\\vec{b})\n= \\vec{a}\\cdot\\vec{a} - \\vec{a}\\cdot\\vec{b} + 2\\vec{b}\\cdot\\vec{a} - 2\\vec{b}\\cdot\\vec{b}\n\\]\n\n\\[\n= |\\vec{a}|^2 + \\vec{a}\\cdot\\vec{b} - 2|\\vec{b}|^2\n\\]\n\nSince \\(|\\vec{a}|=|\\vec{b}|=2\\),\n\n\\[\n|\\vec{a}|^2 = 4,\\quad |\\vec{b}|^2 = 4\n\\]\n\nSo:\n\n\\[\n4 + \\vec{a}\\cdot\\vec{b} - 8 = -2\n\\]\n\n\\[\n\\vec{a}\\cdot\\vec{b} - 4 = -2\n\\]\n\n\\[\n\\vec{a}\\cdot\\vec{b} = 2\n\\]\n\nUsing the definition of the dot product:\n\n\\[\n\\vec{a}\\cdot\\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\theta = 2\\cdot 2\\cos\\theta = 4\\cos\\theta\n\\]\n\nThus:\n\n\\[\n4\\cos\\theta = 2 \\quad\\Rightarrow\\quad \\cos\\theta = \\frac{1}{2}\n\\]\n\nTherefore:\n\n\\[\n\\theta = \\frac{\\pi}{3}\n\\]\n\n\\[\n\\boxed{\\frac{\\pi}{3}}\n\\]",
+ "reasoning": " We need solve vector problem. Need provide step-by-step reasoning, final boxed answer. Compute angle between a and b. Given magnitudes 2. Dot product relation.\n\nLet θ angle. a·a = |a|^2 = 4, b·b=4, a·b=|a||b|cosθ=4 cosθ.\n\nExpand (a+2b)·(a-b)= a·a - a·b + 2b·a -2b·b = |a|^2 + ( -1+2) a·b -2|b|^2 = 4 + a·b -8 = a·b -4. Given = -2, so a·b -4 = -2 => a·b =2.\n\nThen 4 cosθ =2 => cosθ=1/2 => θ=60° or π/3.\n\nNeed output final within boxed. Step by step concise. Ensure units maybe π/3. Include angle in radians or degrees. Usually angle between vectors in [0,π], cosθ=1/2 => θ=π/3 (60°).\n\nNeed no extra. Let's craft.",
+ "n_stream_chunks": 575,
+ "started_at": 1792690695.996647,
+ "latency_s": 44.64,
+ "time_to_first_token_s": 0.39
+}

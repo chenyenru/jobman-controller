@@ -1,0 +1,45 @@
+{
+ "uid": "math-s1_math-vfm_109726",
+ "status": "ok",
+ "domain": "math",
+ "dataset": "s1_math",
+ "attempt": 1,
+ "completed_at": 1792749658.4042664,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000135,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 102,
+  "completion_tokens": 200,
+  "total_tokens": 302,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 190
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 102
+ },
+ "id": "bc3f937d-e890-4544-bc67-2e4fc6f44d1e",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Final Answer: \\boxed{10}",
+ "reasoning": "We need answer. Need be careful: cows 4 legs, chickens 2. Let cows c, chickens h? total animals 12. Heads c+ch=12. Legs =4c+2ch. Given number of legs was 20 more than twice number heads. Twice heads =2(c+ch)=2*12=24. Legs = 20+24=44. But max legs if all cows 48, possible. Equations: c+ch=12; 4c+2ch=44. Solve: 2c+ch=22 subtract c+ch=12 => c=10. So 10 cows, 2 chickens. Legs 40+4=44, heads 12 twice=24+20=44. Answer 10.\n\nNeed final as exact format. Maybe only final. \nFinal Answer: \\boxed{10}. \nEnsure no extra. ",
+ "latency_s": 2.1,
+ "time_to_first_token_s": 1.0
+}

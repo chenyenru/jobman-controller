@@ -1,0 +1,45 @@
+{
+ "uid": "science-textbook-0-535-890",
+ "status": "ok",
+ "domain": "science",
+ "dataset": "textbook",
+ "attempt": 1,
+ "completed_at": 1792749714.042992,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000571,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 69,
+  "completion_tokens": 934,
+  "total_tokens": 1003,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 737
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 69
+ },
+ "id": "e2263857-c7fc-47a2-83be-8c2c771f6b21",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "\\boxed{\n\\begin{array}{l}\n\\text{The two main types are: (1) inactivated poliovirus vaccine (IPV; Salk vaccine), a killed-virus vaccine;} \\\\\n\\text{and (2) oral poliovirus vaccine (OPV; Sabin vaccine), a live attenuated vaccine available as trivalent (tOPV),} \\\\\n\\text{bivalent (bOPV, types 1 and 3), monovalent (mOPV), and novel OPV2 (nOPV2) formulations.} \\\\\n\\text{IPV is administered by injection—usually intramuscularly (0.5 mL; sometimes subcutaneously or, in some programs,} \\\\\n\\text{as fractional intradermal 0.1 mL)—while OPV is administered orally as drops. OPV is no longer used in the U.S.;} \\\\\n\\text{IPV is used there and is often included in combination vaccines.}\n\\end{array}\n}",
+ "reasoning": "We need answer. Need solve. Need final with answer only inside \\boxed{}.\n\nQuestion: \"What are the types of vaccines used for poliomyelitis, and how are they administered?\" Need likely medical. Types: inactivated poliovirus vaccine (IPV) and oral poliovirus vaccine (OPV). Administered: IPV by injection (intramuscular/subcutaneous) in combination with DTaP etc at 2,4,6-18 months, booster at 4-6 years; OPV oral drops. OPV not used in US since 2000, used in global eradication, bivalent OPV. Need address current? Could mention oral trivalent and bivalent. Need concise.\n\nLet's ensure accuracy. Types of polio vaccines:\n- Inactivated poliovirus vaccine (IPV; Salk) contains killed virus of all three serotypes; given by injection (IM/subcutaneous).\n- Oral poliovirus vaccine (OPV; Sabin) live attenuated; contains attenuated strains, usually trivalent (tOPV) or bivalent (bOPV types 1 and 3) and monovalent; administered orally as drops. Rare risk VAPP, and can circulate vaccine-derived. Since 2016, bOPV replacing tOPV globally after type 2 withdrawal; mOPV2 stockpile for outbreaks.\n- Some countries use fractional dose IPV (fIPV) intradermal at 0.1 mL in some settings.\nNeed \"what are types and how administered\" likely exam answer. Maybe mention \"killed (Salk) and live attenuated (Sabin).\" Administration: Salk injected intramuscularly/subcutaneously; Sabin orally. Could mention schedules but not asked.\n\nNeed final only answer in \\boxed{...}. No preamble. Since question asks \"What are the types... and how administered?\" Need maybe include \\text{}. Use \\boxed{\\begin{minipage}... impossible? Plain LaTeX. The final answer must be inside \\boxed{}. Can use \\boxed{\\begin{minipage}... but better \\boxed{\\begin{array}{l} ... \\end{array}}. Need only answer. The content inside box can be text with line breaks.\n\nLet's craft not too oververbose. Include both. \nPotential issue: \"poliomyelitis\" vaccine types include \"inactivated poliovirus vaccine (IPV), oral poliovirus vaccine (OPV; trivalent/bivalent/monovalent), and combination vaccines\". Admin:\n- IPV: injected (IM in deltoid/anterolateral thigh; some regimens SC), standard 0.5 mL; can be given as fractional intradermal 0.1 mL in some settings.\n- OPV: oral drops (2 drops) usually, may be monovalent, bivalent, trivalent. Not injected.\n- Rare: newer OPV2? nOPV2 oral.\n\nNeed include \"live attenuated\" and \"killed\".\n\nLet's produce final only boxed. Since \"only answer inside boxed\", final should be exactly \\boxed{...}. Ensure no text outside. \nUse \\boxed{\\begin{minipage} not valid in math? Better:\n\\boxed{\n\\begin{array}{l}\n\\text{Polio vaccines: (1) inactivated poliovirus vaccine (IPV; Salk), killed virus, given by injection...}\\\\\n...\n\\end{array}\n}\nPotential line too long, but okay.\n\nNeed \"answer (and only answer) inside \\boxed{}\" means no prose outside. Good.\n\nLet's final. ",
+ "latency_s": 7.3,
+ "time_to_first_token_s": 1.5
+}

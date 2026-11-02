@@ -1,0 +1,35 @@
+dataset_path: yifanzhang114/MME-RealWorld-lite-lmms-eval
+dataset_kwargs:
+  token: True
+  # From_YouTube: True
+task: mmerealworld_lite_cot
+test_split: train
+output_type: generate_until
+doc_to_visual: !function utils.mme_realworld_doc_to_visual
+doc_to_text: !function utils.mme_realworld_doc_to_text_cot
+doc_to_target: "answer"
+generation_kwargs:
+  max_new_tokens: 512
+  temperature: 0.5
+  top_p: 1.0
+  num_beams: 1
+  do_sample: true
+filter_list:
+  - name: final-answer
+    filter:
+      - function: !function utils.FinalAnswerLetterFilter
+        group_select: 0
+        fallback: "[invalid]"
+# The return value of process_results will be used by metrics
+process_results: !function utils.mme_realworld_process_results
+# Note that the metric name can be either a registed metric function (such as the case for GQA) or a key name returned by process_results
+metric_list:
+  - metric: mme_realworld_score
+    aggregation: !function utils.mme_realworld_aggregate_results
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nSelect the best answer to the above multiple-choice question based on the image. Think step by step before answering. The last line of your response should be exactly: The best answer is: <LETTER> (A, B, C, D, or E)."
+metadata:
+  - version: 0.0

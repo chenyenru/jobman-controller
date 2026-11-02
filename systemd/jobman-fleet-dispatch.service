@@ -1,0 +1,10 @@
+[Unit]
+Description=Fresh fleet workload dispatch and fenced external recovery
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/controller/four-experiments-20260905/fleet_dispatch.py --launch
+TimeoutStartSec=1200
+Restart=no
+UMask=0077

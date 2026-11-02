@@ -1,0 +1,9 @@
+[Unit]
+Description=Bounded availability and setup retry for authorized east5 staged smoke
+[Timer]
+OnActiveSec=1s
+OnUnitInactiveSec=3min
+AccuracySec=5s
+Unit=gemma-east5-staged-v6e32.service
+[Install]
+WantedBy=timers.target

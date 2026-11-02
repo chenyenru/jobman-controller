@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-9800",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673628.1818013,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 46,
+  "total_tokens": 1211,
+  "completion_tokens": 1165,
+  "completion_tokens_details": {
+   "reasoning_tokens": 527
+  }
+ },
+ "id": "chatcmpl-7d23a368-b276-956a-8d62-53a9a34cda86",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "39"
+ },
+ "content": "## Setting Up the Problem\n\nI need to find how many squares the diagonal passes through on a $1983 \\times 999$ chessboard, going from one corner to the opposite corner.\n\n**Key idea:** Track the diagonal crossing grid lines.\n- The diagonal starts in **1** square.\n- Each time the diagonal crosses a **vertical** grid line, it enters a new square. There are $1983 - 1 = 1982$ such lines.\n- Each time it crosses a **horizontal** grid line, it enters a new square. There are $999 - 1 = 998$ such lines.\n- **Exception:** When the diagonal passes through a lattice point (crossing a vertical and horizontal line simultaneously), it enters only **one** new square instead of two — so I must subtract one for each interior lattice point on the diagonal.\n\n## Counting Lattice Points on the Diagonal\n\nThe diagonal of an $m \\times n$ board passes through a lattice point whenever both coordinates are integers. The interior lattice points on the diagonal are at positions $\\left(\\frac{km}{d}, \\frac{kn}{d}\\right)$ for $k = 1, 2, \\dots, d-1$, where $d = \\gcd(m, n)$.\n\nSo the number of interior lattice points is $\\gcd(1983, 999) - 1$.\n\n**Compute $\\gcd(1983, 999)$ using the Euclidean algorithm:**\n$$1983 = 1 \\cdot 999 + 984$$\n$$999 = 1 \\cdot 984 + 15$$\n$$984 = 65 \\cdot 15 + 9$$\n$$15 = 1 \\cdot 9 + 6$$\n$$9 = 1 \\cdot 6 + 3$$\n$$6 = 2 \\cdot 3 + 0$$\n\nSo $\\gcd(1983, 999) = 3$ (indeed, $1983 = 3 \\cdot 661$ and $999 = 3 \\cdot 333$, with $\\gcd(661, 333) = 1$). There are $3 - 1 = 2$ interior lattice points on the diagonal.\n\n## Applying the Formula\n\n$$\\text{Squares} = 1 + (1983 - 1) + (999 - 1) - (3 - 1)$$\n$$= 1 + 1982 + 998 - 2$$\n$$= 1983 + 999 - 3$$\n$$= 2979$$\n\n## Verification with Small Case\n\nFor a $2 \\times 2$ board: formula gives $2 + 2 - 2 = 2$ squares. ✓ (The diagonal crosses exactly 2 squares.)\n\nFor a $3 \\times 2$ board: formula gives $3 + 2 - 1 = 4$ squares. ✓ (Checking by drawing confirms 4.)\n\n## Final Answer\n\n$$\\boxed{2979}$$",
+ "reasoning": "We need to find how many squares the diagonal of an $m \\times n$ chessboard passes through.\n\nThe classic formula: the number of squares a diagonal passes through in an $m \\times n$ rectangle is $m + n - \\gcd(m, n)$.\n\nHere, $m = 1983$ and $n = 999$.\n\nFirst, compute $\\gcd(1983, 999)$.\n\n$1983 = 1 \\cdot 999 + 984$\n$999 = 1 \\cdot 984 + 15$\n$984 = 65 \\cdot 15 + 9$\n$15 = 1 \\cdot 9 + 6$\n$9 = 1 \\cdot 6 + 3$\n$6 = 2 \\cdot 3 + 0$\n\nSo $\\gcd = 3$.\n\nCheck: $1983 = 3 \\cdot 661$, $999 = 3 \\cdot 333$. $\\gcd(661, 333)$: $661 = 1 \\cdot 333 + 328$; $333 = 1 \\cdot 328 + 5$; $328 = 65 \\cdot 5 + 3$; $5 = 1 \\cdot 3 + 2$; $3 = 1 \\cdot 2 + 1$; $2 = 2 \\cdot 1$. So $\\gcd(661, 333) = 1$. So $\\gcd(1983, 999) = 3$. Good.\n\nNumber of squares: $1983 + 999 - 3 = 2979$.\n\nLet me verify with a derivation. When the diagonal goes from corner to corner of the $m \\times n$ board, each time it crosses a vertical grid line it enters a new square, each time it crosses a horizontal grid line it enters a new square, and when it crosses both at a lattice point (a corner), it enters only one new square (instead of two). The diagonal crosses $m - 1$ vertical lines and $n - 1$ horizontal lines. The number of lattice points strictly inside on the diagonal is $\\gcd(m,n) - 1$.\n\nTotal squares = $1 + (m-1) + (n-1) - (\\gcd(m,n)-1) = m + n - \\gcd(m,n)$.\n\nSo answer: $1983 + 999 - 3 = 2979$.\n\nOutput $\\boxed{2979}$.",
+ "n_stream_chunks": 1094,
+ "started_at": 1792673601.5936506,
+ "latency_s": 26.59,
+ "time_to_first_token_s": 0.39
+}

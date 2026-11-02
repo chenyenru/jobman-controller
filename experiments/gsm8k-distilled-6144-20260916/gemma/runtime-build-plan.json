@@ -1,0 +1,99 @@
+{
+  "prepared_at": 1789629831.005826,
+  "maxtext_revision": "cc79eb8b0172849875f9dd767946113dc9c40d28",
+  "source_archive": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28.tar.gz",
+  "requirements_member": "src/dependencies/requirements/generated_requirements/tpu-post-train-requirements.txt",
+  "requirements_sha256": "6758b325dd832a2315a492d140bfd516a3a522e4fdb6727175863a117fb7481b",
+  "tunix_revision": "c4ec573d29e4c3a3955b348256d464b119c8a6d1",
+  "runtime_reference": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/runtime-reference.json",
+  "state": "LOCAL_RUNTIME_IMPORT_AND_BACKWARD_VALIDATED",
+  "remaining": [
+    "Validate exact full-model TPU configuration including BF16 memory, generated-text diagnostics and optimizer progress; declared dependency conflict remains recorded",
+    "Verify same-region exact capacity, trusted access and exclusive single-use tracked placement",
+    "Complete tracked observer/launch wiring and live regional checkpoint/fresh-process restore validation"
+  ],
+  "tpu_smoke_passed": false,
+  "generated_requirements_kind": "Minimum versions, not an exact lock",
+  "reference_constraints_sha256": "9ad490ffb0cd9b29131c552c76f2366c6950050b77bcf335f4c3557d2195e70c",
+  "reference_direct_dependencies": [
+    {
+      "name": "google-tunix",
+      "version": "0.1.8",
+      "direct_reference": true,
+      "commit_id": null,
+      "editable": false
+    },
+    {
+      "name": "maxtext",
+      "version": "0.2.4",
+      "direct_reference": true,
+      "commit_id": null,
+      "editable": true
+    },
+    {
+      "name": "maxtext_vllm_adapter",
+      "version": "0.1.0",
+      "direct_reference": true,
+      "commit_id": null,
+      "editable": false
+    },
+    {
+      "name": "tpu_inference",
+      "version": "0.0.0.post2",
+      "direct_reference": true,
+      "commit_id": null,
+      "editable": false
+    },
+    {
+      "name": "vllm",
+      "version": "0.23.1rc1.dev1474+g0ba2aa35a.tpu",
+      "direct_reference": true,
+      "commit_id": "0ba2aa35a81dcc3246b26291368b53fa2389c7d7",
+      "editable": false
+    }
+  ],
+  "pinned_checkpoint_source": "runtime-source-review/tunix-pinned/provenance.json",
+  "checkpoint_api": "Orbax v1 Checkpointer; strict restore adapter updated locally",
+  "checkpoint_api_validated_at": 1789637396.2476401,
+  "external_accumulation_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/multisteps-accumulator-validation.json",
+  "sharding_patch": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/sft-sharding-patch.json",
+  "sharding_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/sft-sharding-validation.json",
+  "multihost_optimizer_patch": "Not required for exact one-process topology; worker/configuration checks must enforce process_count=1",
+  "runtime_venv": "/home/rebecca/gsm8k-distilled-6144-20260916/sft-runtime-venv",
+  "python": "3.12.14",
+  "builder_version": "0.12.15",
+  "package_count": 371,
+  "declared_dependency_conflicts": [
+    "google-tunix 0.1.8 requires jax[tpu]>=0.6.0,!=0.7.2,<0.11.0; captured runtime pins jax==0.11.0"
+  ],
+  "sharding_patch_installed_locally": true,
+  "updated_at": 1789639712.0430822,
+  "import_validation": {
+    "initial_timeout_seconds": 180,
+    "initial_exit_code": 124,
+    "diagnostic_timeout_seconds": 75,
+    "diagnostic_exit_code": 124,
+    "diagnostic_progress": "Captured PyTorch initialization then advanced into TensorFlow before timeout",
+    "warm_attempt_bound_seconds": 180,
+    "log": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/runtime-import-warm-validation.log",
+    "status": "PASSED_WITH_REALISTIC_BOUND",
+    "warm_exit_code": 124,
+    "last_observed_stage": "MaxText input_pipeline/multihost_dataloading.py; initialization advanced across captures, no success marker",
+    "no_remaining_attempt_process": true,
+    "successful_attempt": {
+      "checked_at": 1789640604.8178685,
+      "state": "FULL_SFT_TRAINER_IMPORT_PASSED",
+      "elapsed_seconds": 388.9692316055298,
+      "timeout_seconds": 600,
+      "exit_code": 0,
+      "python": "3.12.14",
+      "log": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/runtime-import-extended-validation.log",
+      "log_sha256": "4186bab994a6a24fc88eb624a3dbbfa5e9d6e00d21254b253bd6dd0d98cca539",
+      "cloud_integrations_stubbed": false,
+      "training_started": false,
+      "tpu_smoke_passed": false,
+      "declared_dependency_conflict_resolved": false
+    }
+  },
+  "actual_backward_validation": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/actual-sft-step-validation.json"
+}

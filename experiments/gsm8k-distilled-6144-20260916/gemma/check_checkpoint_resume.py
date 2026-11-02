@@ -1,0 +1,47 @@
+"""Bounded CPU test of native Tunix full-state save/restore and next update."""
+import importlib.util,json,tempfile
+from pathlib import Path
+import jax
+import jax.numpy as jnp
+import numpy as np
+import optax
+from flax import nnx
+import orbax.checkpoint as ocp
+
+source=Path('/home/rebecca/repo/qwen3vl-tpu/vendor/tunix/tunix/sft/checkpoint_manager.py')
+spec=importlib.util.spec_from_file_location('cot_checkpoint',source)
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+
+def make():
+ model=nnx.Linear(2,1,rngs=nnx.Rngs(42))
+ tx=optax.MultiSteps(optax.chain(optax.clip_by_global_norm(1.0),optax.adamw(1e-5,b1=.9,b2=.95,eps=1e-8,weight_decay=.1)),every_k_schedule=4,use_grad_mean=True)
+ return model,nnx.Optimizer(model,tx,wrt=nnx.Param)
+
+def update(model,optimizer,start):
+ for i in range(start,start+4):
+  x=jnp.asarray([[float(i+1),2.0]],dtype=jnp.float32)
+  grads=nnx.grad(lambda a:jnp.mean((a(x)-3.)**2))(model)
+  optimizer.update(model,grads)
+
+def same(a,b):
+ la=jax.tree.leaves(nnx.state(a));lb=jax.tree.leaves(nnx.state(b))
+ assert len(la)==len(lb)
+ for x,y in zip(la,lb):np.testing.assert_array_equal(np.asarray(x),np.asarray(y))
+
+with tempfile.TemporaryDirectory(prefix='gemma-cot-resume-') as tmp:
+ first,opt=make();update(first,opt,0)
+ meta=dict(checkpoint_kind='full-model-and-optimizer',recipe_hash='fixture',data_hash='fixture',optimizer_steps=1,consumed_microbatches=4)
+ manager=m.CheckpointManager(tmp,ocp.CheckpointManagerOptions(save_interval_steps=1,enable_async_checkpointing=False))
+ assert manager.save(1,first,opt,force=True,custom_metadata=meta)
+ manager.close()
+ second,opt2=make();manager=m.CheckpointManager(tmp,ocp.CheckpointManagerOptions(enable_async_checkpointing=False))
+ items=manager._checkpoint_manager.metadata(1).item_metadata
+ assert 'optimizer_state' in items and 'model_params' in items
+ step,restored=manager.maybe_restore(second,opt2,step=1)
+ assert step==1 and restored==meta
+ same(first,second);same(opt,opt2)
+ update(first,opt,4);update(second,opt2,4)
+ same(first,second);same(opt,opt2);manager.close()
+result=dict(status='CPU_CHECKPOINT_NEXT_UPDATE_PASSED',jax=jax.__version__,checkpoint_source=str(source),limits='Tiny CPU fixture, not full-model TPU fit, throughput, or remote durability proof')
+Path(__file__).with_name('checkpoint-validation.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result))

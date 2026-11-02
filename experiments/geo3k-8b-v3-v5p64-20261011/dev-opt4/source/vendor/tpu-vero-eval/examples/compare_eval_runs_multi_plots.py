@@ -1,0 +1,3217 @@
+#!/usr/bin/env python3
+"""Analyze and visualize evaluation checkpoints across multiple runs.
+
+Given one or more directories produced by `eval_checkpoints_array.sbatch`, this
+script extracts per-task metrics, reports the best checkpoint for each task, and
+plots performance across checkpoints so multiple runs can be compared side by
+side.
+
+Example usage:
+
+```bash
+python compare_eval_runs.py \
+    /path/to/run_a \
+    /path/to/run_b \
+    --output-dir /tmp/eval_plots
+```
+
+Features
+--------
+* Loads aggregated outputs from `combined_results.json` when available, falling
+  back to the raw `per_checkpoint/*_results.json` files otherwise.
+* Automatically chooses a sensible metric per task (configurable via
+  `--metric task=metric_key`).
+* Handles missing checkpoints/metrics gracefully and highlights any gaps.
+* Generates summary tables (stdout + CSV) and clear line plots per task.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import hashlib
+import html
+import json
+import logging
+import math
+import sys
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+try:
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+except ImportError as exc:  # pragma: no cover - matplotlib should be available in eval envs
+    print("Matplotlib is required for plotting. Install via `pip install matplotlib`.", file=sys.stderr)
+    raise
+
+try:
+    import wandb
+    WANDB_AVAILABLE = True
+except ImportError:
+    WANDB_AVAILABLE = False
+
+try:
+    from tqdm import tqdm
+    TQDM_AVAILABLE = True
+except ImportError:
+    TQDM_AVAILABLE = False
+    # Fallback no-op tqdm
+    def tqdm(iterable, **kwargs):
+        return iterable
+
+
+plt.style.use("seaborn-v0_8-darkgrid")
+
+# Set up logging
+logging.basicConfig(
+    level=logging.DEBUG,  # Changed to DEBUG for detailed output
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    datefmt='%H:%M:%S'
+)
+logger = logging.getLogger(__name__)
+
+
+METRIC_PRIORITY = [
+    "relaxed_overall,none",
+    "relaxed_overall",
+    "overall,none",
+    "overall",
+    "exact_match,flexible-extract",
+    "exact_match",
+    "accuracy,none",
+    "accuracy",
+    "macro_f1,none",
+    "macro_f1",
+    "f1,none",
+    "f1",
+    "score",
+    "individual_score",
+    "scores",
+    "erqa_acc,none",
+    "blink_acc,none",
+    "cv_bench_acc,none",
+    "embspatial_acc,none",
+    "game_qa_acc,none",
+    # "pass@10,pass@k",
+]
+
+SAMPLE_METRIC_ALIASES = {
+    # CharXiv subtasks log per-sample correctness under `individual_score`
+    "reasoning_acc": "individual_score",
+    "reasoning_acc,none": "individual_score",
+    "descriptive_acc": "individual_score",
+    "descriptive_acc,none": "individual_score",
+    "judge_accuracy,none": "individual_score",
+    "mathvision_standard_eval,none": "individual_score",
+    "llm_as_judge_eval,none": "individual_score",
+    "mmmu_acc,none": "individual_score",
+    "embspatial_acc,none": "embspatial_is_correct",
+}
+
+CHART_QA_PRO_FOLDER_OVERRIDE_TASKS = {"chartqa_pro", "infovqa_val"}
+
+
+@dataclass
+class MetricPoint:
+    checkpoint: str
+    step: Optional[int]
+    metric_key: Optional[str]
+    value: Optional[float]
+    source_path: Path
+    metric_source: str
+    stderr: Optional[float] = None
+    samples: List[Dict[str, Any]] = field(default_factory=list)
+    checkpoint_dir: Optional[Path] = None
+    order_index: Optional[int] = None
+
+
+@dataclass
+class RunTaskSeries:
+    run_label: str
+    run_dir: Path
+    task_name: str
+    canonical_task: str
+    points: List[MetricPoint]
+    best_point: Optional[MetricPoint] = None
+    sample_index: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+
+
+@dataclass
+class PlotSeriesData:
+    series: RunTaskSeries
+    xs: List[float]
+    ys: List[float]
+    stderrs: List[Optional[float]]
+    checkpoints: List[str]
+    order_indices: List[int]
+    steps: List[Optional[int]]
+
+
+@dataclass
+class DomainSpec:
+    name: str
+    tasks: Set[str]
+    task_order: List[str]
+
+
+@dataclass
+class RunCheckpointSelection:
+    checkpoint: str
+    step: Optional[int]
+    average_metric: Optional[float]
+    tasks_with_metric: int
+    total_tasks: int
+    selection_method: str
+
+
+@dataclass
+class SingleCheckpointRow:
+    run_label: str
+    task_name: str
+    metric_key: Optional[str]
+    checkpoint: str
+    step: Optional[int]
+    metric_value: Optional[float]
+    tasks_with_metric: int
+    total_tasks: int
+    average_metric: Optional[float]
+    selection_method: str
+
+
+def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Compare evaluation runs across checkpoints.")
+    parser.add_argument(
+        "run_dirs",
+        metavar="RUN_DIR",
+        nargs="+",
+        help="One or more directories generated by eval_checkpoints_array.sbatch",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="./eval_comparison",
+        help="Directory to store plots and CSV summaries (created if missing).",
+    )
+    parser.add_argument(
+        "--metric",
+        dest="metric_overrides",
+        action="append",
+        default=[],
+        metavar="TASK=METRIC_KEY",
+        help="Override the metric key to use for a task (e.g., chartqa=relaxed_overall,none).",
+    )
+    parser.add_argument(
+        "--best-checkpoint",
+        dest="best_checkpoint_overrides",
+        action="append",
+        default=[],
+        metavar="CONDITION=CHECKPOINT",
+        help=(
+            "Provide a checkpoint to use for the single-checkpoint summary for a condition. "
+            "Match by run label, run directory name, or full path (e.g., model_a=checkpoint-004000)."
+        ),
+    )
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="Display plots interactively after saving (blocks execution).",
+    )
+    parser.add_argument(
+        "--dpi",
+        type=int,
+        default=160,
+        help="Resolution for saved figures.",
+    )
+    parser.add_argument(
+        "--wandb-project",
+        default=None,
+        help="W&B project name for logging visualizations.",
+    )
+    parser.add_argument(
+        "--wandb-entity",
+        default=None,
+        help="W&B entity (team/user).",
+    )
+    parser.add_argument(
+        "--wandb-run-name",
+        default=None,
+        help="Optional W&B run name.",
+    )
+    parser.add_argument(
+        "--run-name",
+        dest="run_names",
+        action="append",
+        metavar="NAME",
+        help="Optional display name(s) for the provided run directories; order must match the positional run arguments.",
+    )
+    parser.add_argument(
+        "--max-html-samples",
+        type=int,
+        default=50,
+        help="Maximum number of samples to include in HTML visualization.",
+    )
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=None,
+        help="Only include checkpoints with global_step <= MAX_STEPS when plotting.",
+    )
+    parser.add_argument(
+        "--convert-checkpoint-steps-epochs",
+        dest="convert_steps_to_epochs",
+        action="store_true",
+        help="Convert checkpoint steps to sequential epoch indices for plotting.",
+    )
+    parser.add_argument(
+        "--only-errors",
+        action="store_true",
+        help="Only show samples where at least one condition got it wrong (metric < 1.0).",
+    )
+    parser.add_argument(
+        "--model-correct-index",
+        type=int,
+        default=None,
+        help=(
+            "When used with --only-errors, restrict samples to ones where the model at this "
+            "0-based index is correct (metric >= 1.0) and all other models are wrong."
+        ),
+    )
+    parser.add_argument(
+        "--tasks-to-include",
+        dest="tasks_to_include",
+        action="append",
+        default=None,
+        metavar="TASK[,TASK...]",
+        help="Limit analysis to specific tasks (repeatable or comma-separated).",
+    )
+    parser.add_argument(
+        "--domain",
+        dest="domain_definitions",
+        action="append",
+        default=[],
+        metavar="NAME=TASK1,TASK2,...",
+        help=(
+            "Define a domain grouping for average plots, e.g. "
+            "--domain \"Chart OCR=chartqa,chartqa_pro\". Repeat for multiple domains."
+        ),
+    )
+    parser.add_argument(
+        "--plot-domain-averages",
+        action="store_true",
+        help="Create a single figure with subplots for per-domain averages (requires --domain).",
+    )
+    parser.add_argument(
+        "--plot-all-tasks-subplots",
+        action="store_true",
+        help="Create a single figure with every dataset plot as a subplot.",
+    )
+    parser.add_argument(
+        "--csv-each-figure",
+        action="store_true",
+        help=(
+            "When enabled, write one CSV per saved PNG containing the exact plotted data. "
+            "For example, domain_average_subplots.png -> domain_average_subplots.csv."
+        ),
+    )
+    parser.add_argument(
+        "--check-chart-qa-pro-folder",
+        action="store_true",
+        help=(
+            "If set, and a run dir path contains 'chart_ocr', also check a sibling run dir "
+            "with 'chart_ocr' replaced by 'chartqa_pro'. For chartqa_pro/infovqa_val only, "
+            "use metrics from that folder when the same checkpoint exists; otherwise fall back "
+            "to the original run dir."
+        ),
+    )
+    return parser.parse_args(argv)
+
+
+def parse_metric_overrides(pairs: Iterable[str]) -> Dict[str, str]:
+    mapping: Dict[str, str] = {}
+    for pair in pairs:
+        if "=" not in pair:
+            raise ValueError(f"Invalid --metric override '{pair}'. Expected format task=metric_key.")
+        task, metric = pair.split("=", 1)
+        task = task.strip()
+        metric = metric.strip()
+        if not task or not metric:
+            raise ValueError(f"Invalid --metric override '{pair}'. Both task and metric must be non-empty.")
+        mapping[task] = metric
+    return mapping
+
+
+def parse_checkpoint_overrides(pairs: Iterable[str]) -> Dict[str, str]:
+    overrides: Dict[str, str] = {}
+    for pair in pairs:
+        if "=" not in pair:
+            raise ValueError(f"Invalid --best-checkpoint override '{pair}'. Expected format condition=checkpoint.")
+        condition, checkpoint = pair.split("=", 1)
+        condition = condition.strip()
+        checkpoint = checkpoint.strip()
+        if not condition or not checkpoint:
+            raise ValueError(
+                f"Invalid --best-checkpoint override '{pair}'. Both condition and checkpoint must be non-empty."
+            )
+        overrides[condition] = checkpoint
+    return overrides
+
+
+def parse_tasks_to_include(values: Optional[Iterable[str]]) -> Optional[Set[str]]:
+    if not values:
+        return None
+    tasks: Set[str] = set()
+    for value in values:
+        if not value:
+            continue
+        parts = [part.strip() for part in value.split(",")]
+        print(parts)
+        for part in parts:
+            if part:
+                tasks.add(part)
+    return tasks or None
+
+
+def parse_domain_definitions(values: Iterable[str]) -> List[DomainSpec]:
+    specs: List[DomainSpec] = []
+    for raw in values:
+        if "=" not in raw:
+            raise ValueError(f"Invalid --domain '{raw}'. Expected format NAME=TASK1,TASK2,...")
+        name, tasks_str = raw.split("=", 1)
+        name = name.strip()
+        if not name:
+            raise ValueError(f"Invalid --domain '{raw}'. Domain name must be non-empty.")
+        task_names = [task.strip() for task in tasks_str.split(",") if task.strip()]
+        if not task_names:
+            raise ValueError(f"Invalid --domain '{raw}'. Domain must include at least one task.")
+        canonical_tasks: List[str] = []
+        canonical_set: Set[str] = set()
+        for task in task_names:
+            canonical = canonical_task_name(task)
+            if canonical not in canonical_set:
+                canonical_set.add(canonical)
+                canonical_tasks.append(canonical)
+        specs.append(DomainSpec(name=name, tasks=canonical_set, task_order=canonical_tasks))
+    return specs
+
+
+def canonical_task_name(task: str) -> str:
+    """Group tasks with trailing reasoning variants together.
+
+    Examples:
+        chartqa -> chartqa
+        chartqa_cot -> chartqa
+        chartqa_reasoning -> chartqa
+        chartqa_qwen25vl_zs -> chartqa
+        chartqa_pro -> chartqa_pro (different task)
+        chartqa_pro_cot -> chartqa_pro
+        chartqa_pro_reasoning -> chartqa_pro
+        chartqa_pro_direct_answer -> chartqa_pro
+    """
+    # Only strip _cot and _reasoning suffixes, preserving base task names
+    # like chartqa_pro, ai2d_lite, etc.
+    base = task
+
+    CHANGE_NAME={
+        "charxiv_val_reasoning": "charxiv_val_reasoning_reasoning",
+        "mathvision_reason": "mathvision",
+        "mathvision_reason_test_reasoning": "mathvision",
+        "mathvision_reason_test": "mathvision",
+        "mathvision_test_custom": "mathvision",
+        "mathvision_test": "mathvision",
+        "mathvision_test_reasoning": "mathvision",
+        "mathvista_testmini_format_reasoning": "mathvista_testmini",
+        "mathvista_testmini_format": "mathvista_testmini"
+    }
+
+    if base in CHANGE_NAME:
+        base = CHANGE_NAME[base]
+
+    # Strip common lmms-eval-style "prompt/model" suffixes so that tasks like
+    # `chartqa_qwen3vl_thinking_zs` match `--tasks-to-include chartqa`.
+    # We only apply this when the task ends in a typical zero-shot marker to
+    # avoid accidentally truncating legitimate task names that contain "qwen".
+    if base.endswith("_zs"):
+        qwen_idx = base.rfind("_qwen")
+        if qwen_idx != -1:
+            base = base[:qwen_idx]
+    if base.endswith("-zs"):
+        qwen_idx = base.rfind("-qwen")
+        if qwen_idx != -1:
+            base = base[:qwen_idx]
+
+    # Handle hyphenated variants first
+    if base.endswith("-cot"):
+        base = base[: -len("-cot")]
+    elif base.endswith("-reasoning"):
+        base = base[: -len("-reasoning")]
+    elif base.endswith("-direct-answer"):
+        base = base[: -len("-direct-answer")]
+    elif base.endswith("-qwen25vl-zs"):
+        base = base[: -len("-qwen25vl-zs")]
+
+    # Handle underscored variants
+    if base.endswith("_cot"):
+        base = base[: -len("_cot")]
+    elif base.endswith("_reasoning"):
+        base = base[: -len("_reasoning")]
+    elif base.endswith("_reasoning_fixation"):
+        base = base[: -len("_reasoning_fixation")]
+    elif base.endswith("_reasoning_samplingq3"):
+        base = base[: -len("_reasoning_samplingq3")]
+    elif base.endswith("_direct_answer"):
+        base = base[: -len("_direct_answer")]
+    elif base.endswith("_qwen25vl_zs"):
+        base = base[: -len("_qwen25vl_zs")]
+    elif base.endswith("_qwen3vl_zs"):
+        base = base[: -len("_qwen3vl_zs")]
+    elif base.endswith("_qwen3vl_thinking_zs"):
+        base = base[: -len("_qwen3vl_thinking_zs")]
+
+    if base.endswith("_testmini"):
+        base = base[: -len("_testmini")]
+    if base.endswith("_test"):
+        base = base[: -len("_test")]
+    if base.endswith("_group_img"):
+        base = base[: -len("_group_img")]
+    # if base.endswith("_testmini_format"):
+    #     base = base[: -len("_testmini_format")]
+    # if base.endswith("_testmini_solution"):
+    #     base = base[: -len("_testmini_solution")]
+    # if base.endswith("_testmini_cot"):
+    #     base = base[: -len("_testmini_cot")]
+    return base
+
+
+def read_image_as_data_uri(path: Optional[str]) -> Optional[str]:
+    if not path:
+        return None
+    try:
+        resolved = Path(path)
+        if not resolved.exists():
+            return None
+        mime = "image/jpeg"
+        if resolved.suffix.lower() == ".png":
+            mime = "image/png"
+        data = base64.b64encode(resolved.read_bytes()).decode("ascii")
+        return f"data:{mime};base64,{data}"
+    except Exception:
+        return None
+
+
+def sanitize_html(text: Optional[str]) -> str:
+    return html.escape(str(text)) if text is not None else ""
+
+
+def coerce_float(value: Any) -> Optional[float]:
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            return None
+    return None
+
+
+def compute_standard_error(values: Sequence[float]) -> Optional[float]:
+    n = len(values)
+    if n == 0:
+        return None
+    if n == 1:
+        return 0.0
+    mean_value = sum(values) / n
+    variance = sum((value - mean_value) ** 2 for value in values) / (n - 1)
+    return math.sqrt(variance) / math.sqrt(n)
+
+
+def strip_metric_suffix(metric_key: Optional[str]) -> Optional[str]:
+    if metric_key is None:
+        return None
+    return metric_key.split(",", 1)[0]
+
+
+def metric_to_stderr_key(metric_key: Optional[str]) -> Optional[str]:
+    if metric_key is None:
+        return None
+    if "," in metric_key:
+        prefix, suffix = metric_key.split(",", 1)
+        return f"{prefix}_stderr,{suffix}"
+    return f"{metric_key}_stderr"
+
+
+def determine_series_metric_key(series: RunTaskSeries) -> Optional[str]:
+    return next((p.metric_key for p in series.points if p.metric_key), None)
+
+
+def build_run_color_map(run_labels: Sequence[str]) -> Dict[str, Tuple[float, float, float]]:
+    if not run_labels:
+        return {}
+    palette = list(plt.cm.tab10.colors)
+    if len(run_labels) > len(palette):
+        palette = (
+            list(plt.cm.tab20.colors)
+            + list(plt.cm.tab20b.colors)
+            + list(plt.cm.tab20c.colors)
+            + palette
+        )
+    return {label: palette[idx % len(palette)] for idx, label in enumerate(run_labels)}
+
+
+def add_shared_legend(
+    fig: plt.Figure,
+    run_labels: Sequence[str],
+    colors_by_run_label: Dict[str, Tuple[float, float, float]],
+    ncol: Optional[int] = None,
+) -> None:
+    legend_labels = [label for label in run_labels if label in colors_by_run_label]
+    if not legend_labels:
+        return
+    handles = [
+        Line2D(
+            [0],
+            [0],
+            color=colors_by_run_label[label],
+            marker="o",
+            linewidth=2.5,
+            markersize=6,
+            label=label,
+        )
+        for label in legend_labels
+    ]
+    fig.legend(
+        handles=handles,
+        labels=legend_labels,
+        loc="lower center",
+        ncol=ncol or min(len(legend_labels), 4),
+        frameon=True,
+        framealpha=0.95,
+        edgecolor="#cccccc",
+        fancybox=True,
+    )
+
+
+def lookup_sample_metric(sample: Dict[str, Any], metric_key: Optional[str]) -> Optional[float]:
+    if metric_key is None:
+        return None
+    if metric_key == "embspatial_is_correct":
+        value = int(sample['embspatial_acc']['is_correct'])
+    else:
+        value = sample.get(metric_key)
+    if value is None and "," in metric_key:
+        value = sample.get(strip_metric_suffix(metric_key))
+    if value is None:
+        alias_key = SAMPLE_METRIC_ALIASES.get(metric_key)
+        if alias_key is None and "," in metric_key:
+            alias_key = SAMPLE_METRIC_ALIASES.get(strip_metric_suffix(metric_key))
+        if alias_key:
+            value = sample.get(alias_key)
+    if isinstance(value, dict):
+        # Metrics like `gpt_eval_score` are nested objects in sample JSONL rows.
+        value = value.get("score", value.get("value"))
+    if value is None:
+        if "gpt_eval_score" in sample:
+            if "score" in sample["gpt_eval_score"]:
+                value = sample["gpt_eval_score"]["score"]
+    return coerce_float(value)
+
+
+def extract_question(sample: Dict[str, Any]) -> str:
+    # First check root level for common question fields
+    for field in ("input", "question", "prompt", "query", "source_text"):
+        value = sample.get(field)
+        if value:
+            return str(value)
+
+    # Then check inside doc dict
+    doc = sample.get("doc")
+    if isinstance(doc, dict):
+        for field in ("question", "input", "prompt", "query", "source_text"):
+            if field in doc:
+                return str(doc[field])
+
+    return ""
+
+
+def extract_target(sample: Dict[str, Any]) -> str:
+    target = sample.get("target")
+    if target is None:
+        doc = sample.get("doc")
+        if isinstance(doc, dict):
+            for field in ("answer", "target", "label", "ground_truth"):
+                if field in doc:
+                    return str(doc[field])
+    return str(target or "")
+
+
+def extract_image_path(sample: Dict[str, Any]) -> Optional[str]:
+    doc = sample.get("doc")
+    if isinstance(doc, dict):
+        image = doc.get("image") or doc.get("image_path")
+        if isinstance(image, str):
+            return image
+    if isinstance(sample.get("image"), str):
+        return sample.get("image")
+    return None
+
+
+def extract_response(sample: Dict[str, Any]) -> str:
+    # First try to get from "resps" (the primary field in JSONL files)
+    resps = sample.get("resps")
+    if isinstance(resps, list) and resps:
+        first = resps[0]
+        if isinstance(first, (list, tuple)) and first:
+            return str(first[0])  # Get the first element of the first response
+        return str(first)
+
+    # Fall back to other fields
+    for key in ("filtered_resps", "response", "pred"):
+        value = sample.get(key)
+        if isinstance(value, list) and value:
+            first = value[0]
+            if isinstance(first, (list, tuple)):
+                return "\n".join(str(x) for x in first)
+            return str(first)
+        if isinstance(value, str):
+            return value
+    return str(sample.get("output", ""))
+
+
+def derive_sample_key(sample: Dict[str, Any]) -> Optional[str]:
+    # Prefer doc_id as the primary key (unique per sample)
+    # doc_hash is the same for all samples in a task, so don't use it
+    if "doc_id" in sample and sample["doc_id"] is not None:
+        return f"doc_id::{sample['doc_id']}"
+    # Fallback to computing a hash from the doc content
+    doc = sample.get("doc")
+    if isinstance(doc, dict):
+        hash_input = json.dumps(doc, sort_keys=True)
+        return f"hash::{hashlib.md5(hash_input.encode('utf-8')).hexdigest()}"
+    return None
+
+
+def load_samples_from_jsonl(jsonl_path: Path) -> List[Dict[str, Any]]:
+    """Load samples from a JSONL file."""
+    samples = []
+    try:
+        with jsonl_path.open("r", encoding="utf-8") as fh:
+            for line_num, line in enumerate(fh, 1):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    samples.append(json.loads(line))
+                except json.JSONDecodeError as exc:
+                    logger.warning(f"Failed to parse line {line_num} in {jsonl_path.name}: {exc}")
+    except FileNotFoundError:
+        pass  # File doesn't exist, return empty list
+    except Exception as exc:
+        logger.warning(f"Error reading {jsonl_path}: {exc}")
+    return samples
+
+
+def load_checkpoint_samples(checkpoint_dir: Path, checkpoint_name: str, task_name: str) -> List[Dict[str, Any]]:
+    """Load samples for a specific checkpoint and task from JSONL files.
+
+    Looks for files matching: checkpoint-XXX_*_samples_{task_name}.jsonl
+    """
+    if not checkpoint_dir.exists():
+        return []
+
+    samples = []
+    # Pattern: checkpoint-276_20250930_235540_samples_ai2d_reasoning.jsonl
+    # We want files that start with the checkpoint name and contain the task name
+    patterns = [
+        f"{checkpoint_name}_*_samples_{task_name}.jsonl",
+        f"{checkpoint_name}*_samples_{task_name}.jsonl",
+        f"{checkpoint_name}_samples_{task_name}.jsonl",
+    ]
+    seen: Dict[Path, None] = {}
+    matching_files: List[Path] = []
+    for pattern in patterns:
+        for match in checkpoint_dir.glob(pattern):
+            if match not in seen:
+                seen[match] = None
+                matching_files.append(match)
+
+    if matching_files:
+        logger.debug(f"Loading samples from {len(matching_files)} file(s) for {checkpoint_name}/{task_name}")
+
+    for jsonl_file in matching_files:
+        file_samples = load_samples_from_jsonl(jsonl_file)
+        samples.extend(file_samples)
+        logger.debug(f"  Loaded {len(file_samples)} samples from {jsonl_file.name}")
+
+    return samples
+
+
+def read_json(path: Path) -> Dict:
+    try:
+        with path.open("r", encoding="utf-8") as fh:
+            return json.load(fh)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"Failed to parse JSON file {path}: {exc}") from exc
+
+
+def load_run_entries(run_dir: Path) -> Tuple[str, List[Dict]]:
+    combined_path = run_dir / "combined_results.json"
+    if combined_path.exists():
+        data = read_json(combined_path)
+        run_label = data.get("run_id") or run_dir.name
+        entries = data.get("checkpoints", [])
+        if not isinstance(entries, list):
+            raise RuntimeError(f"Unexpected format in {combined_path}: 'checkpoints' should be a list.")
+        return run_label, entries
+
+    per_dir = run_dir / "per_checkpoint"
+    if per_dir.exists():
+        entries: List[Dict] = []
+        for result_path in sorted(per_dir.glob("*_results.json")):
+            checkpoint = result_path.name[:-len("_results.json")]
+            result_data = read_json(result_path)
+            metadata_path = per_dir / f"{checkpoint}_metadata.json"
+            metadata = read_json(metadata_path) if metadata_path.exists() else {}
+            entries.append({
+                "checkpoint": checkpoint,
+                "results": result_data,
+                "metadata": metadata,
+                "_source_path": result_path,
+            })
+
+        if not entries:
+            raise RuntimeError(f"Found per_checkpoint directory in {run_dir} but no *_results.json files.")
+
+        run_label = run_dir.name
+        return run_label, entries
+
+    # Fallback: single aggregated checkpoint stored directly in run_dir
+    top_level_results = sorted(
+        path for path in run_dir.glob("*_results.json")
+        if path.name != "combined_results.json"
+    )
+    if top_level_results:
+        entries: List[Dict] = []
+        run_label = run_dir.name
+        inferred_run_id: Optional[str] = None
+        for result_path in top_level_results:
+            checkpoint = result_path.name[:-len("_results.json")] if result_path.name.endswith("_results.json") else result_path.stem
+            result_data = read_json(result_path)
+            metadata = result_data.get("metadata")
+            if not isinstance(metadata, dict):
+                metadata = {}
+            run_id = result_data.get("run_id")
+            if isinstance(run_id, str) and run_id.strip():
+                inferred_run_id = run_id.strip()
+            entries.append({
+                "checkpoint": checkpoint,
+                "results": result_data,
+                "metadata": metadata,
+                "_source_path": result_path,
+            })
+        if inferred_run_id:
+            run_label = inferred_run_id
+        return run_label, entries
+
+    raise FileNotFoundError(
+        f"No combined_results.json, per_checkpoint directory, or *_results.json files found in {run_dir}."
+    )
+
+
+def extract_entry_results(entry: Dict) -> Optional[Dict[str, object]]:
+    result_obj = entry.get("results") or {}
+    result_metrics = result_obj.get("results") if isinstance(result_obj, dict) else None
+    return result_metrics if isinstance(result_metrics, dict) else None
+
+
+def load_chartqa_pro_folder_metric_overrides(
+    run_dir: Path,
+    enabled: bool,
+) -> Dict[str, Dict[str, Dict[str, object]]]:
+    if not enabled:
+        return {}
+
+    run_dir_text = str(run_dir)
+    if "chart_ocr" not in run_dir_text:
+        return {}
+
+    chartqa_pro_run_dir = run_dir_text.replace("chart_ocr", "chartqa_pro")
+    if chartqa_pro_run_dir == run_dir_text:
+        return {}
+
+    chartqa_pro_path = Path(chartqa_pro_run_dir)
+    if not chartqa_pro_path.exists():
+        logger.info(
+            "ChartQA-Pro override dir not found for %s; falling back to original metrics: %s",
+            run_dir.name,
+            chartqa_pro_run_dir,
+        )
+        return {}
+
+    try:
+        _, entries = load_run_entries(chartqa_pro_path)
+    except (FileNotFoundError, RuntimeError) as exc:
+        logger.warning(
+            "Failed to load ChartQA-Pro override dir for %s (%s): %s",
+            run_dir.name,
+            chartqa_pro_run_dir,
+            exc,
+        )
+        return {}
+
+    overrides: Dict[str, Dict[str, Dict[str, object]]] = {}
+    for entry in entries:
+        checkpoint = entry.get("checkpoint") or "<unknown>"
+        result_metrics = extract_entry_results(entry)
+        if result_metrics is None:
+            continue
+        checkpoint_overrides = overrides.setdefault(checkpoint, {})
+        for task_name, metrics in result_metrics.items():
+            if not isinstance(metrics, dict):
+                continue
+            canonical = canonical_task_name(task_name)
+            if canonical in CHART_QA_PRO_FOLDER_OVERRIDE_TASKS:
+                checkpoint_overrides[canonical] = metrics
+
+    if overrides:
+        logger.info(
+            "Loaded ChartQA-Pro overrides for %s from %s (%d checkpoints).",
+            run_dir.name,
+            chartqa_pro_run_dir,
+            len(overrides),
+        )
+    else:
+        logger.warning(
+            "ChartQA-Pro override dir has no usable chartqa_pro/infovqa_val metrics for %s: %s",
+            run_dir.name,
+            chartqa_pro_run_dir,
+        )
+    return overrides
+
+
+def infer_step(checkpoint: str, metadata: Optional[Dict]) -> Optional[int]:
+    if isinstance(metadata, dict):
+        raw_step = metadata.get("global_step")
+        if isinstance(raw_step, (int, float)) and not math.isnan(raw_step):
+            return int(raw_step)
+        if isinstance(raw_step, str):
+            try:
+                return int(raw_step)
+            except ValueError:
+                pass
+
+    if checkpoint:
+        parts = checkpoint.replace("_", "-").split("-")
+        for token in reversed(parts):
+            try:
+                return int(token)
+            except ValueError:
+                continue
+    return None
+
+
+def select_metric_key(metrics: Dict[str, object]) -> Optional[str]:
+    numeric_keys = []
+    for key, value in metrics.items():
+        if key == "alias" or "stderr" in key.lower():
+            continue
+        if isinstance(value, (int, float)):
+            numeric_keys.append(key)
+
+    for candidate in METRIC_PRIORITY:
+        if candidate in numeric_keys:
+            return candidate
+
+    return numeric_keys[0] if numeric_keys else None
+
+
+def collect_series_for_run(
+    run_label: str,
+    run_dir: Path,
+    entries: List[Dict],
+    metric_overrides: Dict[str, str],
+    check_chart_qa_pro_folder: bool = False,
+) -> Tuple[List[RunTaskSeries], List[str]]:
+    warnings: List[str] = []
+    task_points: Dict[str, List[MetricPoint]] = defaultdict(list)
+    chartqa_pro_folder_overrides = load_chartqa_pro_folder_metric_overrides(
+        run_dir,
+        check_chart_qa_pro_folder,
+    )
+    chartqa_override_hit_checkpoints: set[str] = set()
+    chartqa_override_hit_tasks = 0
+
+    # Determine if we should load samples from JSONL files in per_checkpoint dir
+    per_checkpoint_dir = run_dir / "per_checkpoint"
+    use_jsonl_samples = per_checkpoint_dir.exists()
+    if not use_jsonl_samples:
+        # Some runs store results directly in run_dir with matching *_samples_*.jsonl files.
+        if any(run_dir.glob("*_samples_*.jsonl")):
+            per_checkpoint_dir = run_dir
+            use_jsonl_samples = True
+
+    logger.info(f"Processing run: {run_label} ({len(entries)} checkpoints)")
+    if use_jsonl_samples:
+        logger.info(f"  Loading samples from: {per_checkpoint_dir}")
+
+    single_checkpoint_run = len(entries) == 1
+
+    for entry in tqdm(entries, desc=f"  Checkpoints for {run_label}", leave=False, disable=not TQDM_AVAILABLE):
+        checkpoint = entry.get("checkpoint") or "<unknown>"
+        metadata = entry.get("metadata") or {}
+        result_metrics = extract_entry_results(entry)
+        source_path = Path(entry.get("_source_path") or (run_dir / "combined_results.json"))
+
+        step = infer_step(checkpoint, metadata)
+        # Avoid blowing out the x-axis when a run only has a single checkpoint (e.g., a baseline model).
+        # In that case, drop the step so plotting falls back to order index near the origin.
+        if single_checkpoint_run:
+            step = None
+
+        if not isinstance(result_metrics, dict):
+            warnings.append(f"{run_label}: checkpoint {checkpoint} missing 'results' payload.")
+            continue
+
+        for task_name, metrics in result_metrics.items():
+            if not isinstance(metrics, dict):
+                continue
+            canonical_task = canonical_task_name(task_name)
+            checkpoint_overrides = chartqa_pro_folder_overrides.get(checkpoint, {})
+            override_metrics = checkpoint_overrides.get(canonical_task)
+            effective_metrics = override_metrics if override_metrics is not None else metrics
+            metric_source_prefix = "chartqa_pro_folder_override" if override_metrics is not None else ""
+            if override_metrics is not None:
+                chartqa_override_hit_checkpoints.add(checkpoint)
+                chartqa_override_hit_tasks += 1
+            chosen_key = None
+            source = "auto"
+            override_key = metric_overrides.get(task_name)
+            if override_key is not None:
+                if override_key in effective_metrics:
+                    chosen_key = override_key
+                    source = "override"
+                else:
+                    warnings.append(
+                        f"{run_label}: checkpoint {checkpoint} task '{task_name}' does not contain override metric '{override_key}'. Falling back to auto selection."
+                    )
+            if chosen_key is None:
+                chosen_key = select_metric_key(effective_metrics)
+            if chosen_key is None:
+                warnings.append(
+                    f"{run_label}: checkpoint {checkpoint} task '{task_name}' has no numeric metrics to plot."
+                )
+                value = None
+                stderr_value = None
+            else:
+                raw_value = effective_metrics.get(chosen_key)
+                
+                value = float(raw_value) if isinstance(raw_value, (int, float)) else None
+                if value is None:
+                    warnings.append(
+                        f"{run_label}: checkpoint {checkpoint} task '{task_name}' metric '{chosen_key}' is not numeric."
+                    )
+                # Normalize mm_mt_bench from 1-10 scale to 0-1 scale.
+                if value is not None and canonical_task_name(task_name) == "mm_mt_bench":
+                    value = (value - 1.0) / 9.0
+                stderr_value = None
+                stderr_key = metric_to_stderr_key(chosen_key)
+                if stderr_key and stderr_key in effective_metrics:
+                    raw_stderr = effective_metrics.get(stderr_key)
+                    if isinstance(raw_stderr, (int, float)):
+                        stderr_value = float(raw_stderr)
+                        # Scale stderr consistently with mm_mt_bench normalization.
+                        if canonical_task_name(task_name) == "mm_mt_bench":
+                            stderr_value = stderr_value / 9.0
+                    else:
+                        warnings.append(
+                            f"{run_label}: checkpoint {checkpoint} task '{task_name}' stderr metric '{stderr_key}' is not numeric."
+                        )
+                elif chosen_key and any(k for k in effective_metrics.keys() if "stderr" in k.lower()):
+                    logger.debug(
+                        f"{run_label}: checkpoint {checkpoint} task '{task_name}' missing stderr for metric '{chosen_key}'."
+                    )
+                # If value is missing, stderr is not meaningful.
+                if value is None:
+                    stderr_value = None
+            if metric_source_prefix:
+                source = f"{metric_source_prefix}+{source}"
+
+            # Load samples from JSONL if available
+            samples = []
+            if use_jsonl_samples:
+                samples = load_checkpoint_samples(per_checkpoint_dir, checkpoint, task_name)
+
+            task_points[task_name].append(
+                MetricPoint(
+                    checkpoint=checkpoint,
+                    step=step,
+                    metric_key=chosen_key,
+                    value=value,
+                    stderr=stderr_value,
+                    source_path=source_path,
+                    metric_source=source,
+                    samples=samples,
+                    checkpoint_dir=per_checkpoint_dir if use_jsonl_samples else None,
+                )
+            )
+
+    if chartqa_override_hit_checkpoints:
+        logger.info(
+            "%s: applied ChartQA-Pro folder override metrics for %d checkpoint(s), %d task series.",
+            run_label,
+            len(chartqa_override_hit_checkpoints),
+            chartqa_override_hit_tasks,
+        )
+
+    series_list: List[RunTaskSeries] = []
+    for task_name, points in task_points.items():
+        points.sort(key=lambda mp: (mp.step if mp.step is not None else math.inf, mp.checkpoint))
+        # Re-sort to handle case where step missing for all (retain insertion order).
+        none_step = all(mp.step is None for mp in points)
+        if none_step:
+            points.sort(key=lambda mp: mp.checkpoint)
+
+        for idx, point in enumerate(points):
+            point.order_index = idx
+
+        # Build sample index for cross-run comparisons
+        sample_index: Dict[str, Dict[str, Any]] = {}
+        for point in points:
+            for sample in point.samples:
+                key = derive_sample_key(sample)
+                if key:
+                    sample_index[key] = sample
+
+        series = RunTaskSeries(
+            run_label=run_label,
+            run_dir=run_dir,
+            task_name=task_name,
+            canonical_task=canonical_task_name(task_name),
+            points=points,
+            sample_index=sample_index,
+        )
+        series_list.append(series)
+
+    return series_list, warnings
+
+
+def resolve_checkpoint_override(
+    overrides: Dict[str, str],
+    run_label: str,
+    run_dir: Optional[Path],
+) -> Optional[str]:
+    if not overrides:
+        return None
+
+    candidate_keys = [run_label]
+    if run_dir is not None:
+        try:
+            candidate_keys.append(run_dir.name)
+            candidate_keys.append(str(run_dir))
+            candidate_keys.append(str(run_dir.resolve()))
+        except Exception:
+            candidate_keys.append(str(run_dir))
+
+    for key in candidate_keys:
+        if key in overrides:
+            return overrides[key]
+    return None
+
+
+def within_max_steps(point: MetricPoint, max_steps: Optional[int]) -> bool:
+    if max_steps is None:
+        return True
+    return point.step is None or point.step <= max_steps
+
+
+def compute_best_points(series: RunTaskSeries, max_steps: Optional[int] = None) -> Optional[MetricPoint]:
+    best_point: Optional[MetricPoint] = None
+    for point in series.points:
+        if not within_max_steps(point, max_steps):
+            continue
+        if point.value is None:
+            continue
+        if best_point is None or point.value > (best_point.value or float("-inf")):
+            best_point = point
+    return best_point
+
+
+def compute_best_single_checkpoint_rows(
+    series_by_run_label: Dict[str, List[RunTaskSeries]],
+    run_dir_by_label: Dict[str, Path],
+    checkpoint_overrides: Dict[str, str],
+    max_steps: Optional[int] = None,
+) -> Tuple[List[SingleCheckpointRow], Dict[str, RunCheckpointSelection], List[str]]:
+    rows: List[SingleCheckpointRow] = []
+    selections: Dict[str, RunCheckpointSelection] = {}
+    warnings: List[str] = []
+
+    for run_label, series_list in series_by_run_label.items():
+        if not series_list:
+            continue
+
+        series_by_dir: Dict[Optional[Path], List[RunTaskSeries]] = defaultdict(list)
+        for series in series_list:
+            series_by_dir[series.run_dir].append(series)
+
+        for run_dir, dir_series_list in series_by_dir.items():
+            total_tasks = len(dir_series_list)
+            resolved_run_dir = run_dir or run_dir_by_label.get(run_label)
+            override_checkpoint = resolve_checkpoint_override(checkpoint_overrides, run_label, resolved_run_dir)
+            run_context = run_label
+            if len(series_by_dir) > 1 and resolved_run_dir is not None:
+                run_context = f"{run_label} ({resolved_run_dir.name})"
+
+            per_checkpoint: Dict[str, Dict[str, Any]] = {}
+            for series in dir_series_list:
+                for point in series.points:
+                    if not within_max_steps(point, max_steps):
+                        continue
+                    data = per_checkpoint.setdefault(point.checkpoint, {"points": {}, "steps": set()})
+                    data["points"][series.task_name] = point
+                    if point.step is not None:
+                        data["steps"].add(point.step)
+
+            if not per_checkpoint:
+                warnings.append(f"Run {run_context}: no checkpoints with recorded metrics.")
+                continue
+
+            def summarize_checkpoint(checkpoint: str, data: Dict[str, Any]) -> Dict[str, Any]:
+                points_map: Dict[str, MetricPoint] = data["points"]
+                values = [p.value for p in points_map.values() if p.value is not None]
+                average = sum(values) / len(values) if values else None
+                coverage = len(values)
+                tasks_with_results = len(points_map)
+                steps = data["steps"]
+                step_value = max(steps) if steps else None
+                return {
+                    "checkpoint": checkpoint,
+                    "data": data,
+                    "average": average,
+                    "coverage": coverage,
+                    "tasks_with_results": tasks_with_results,
+                    "step": step_value,
+                }
+
+            checkpoint_summaries: Dict[str, Dict[str, Any]] = {
+                ckpt: summarize_checkpoint(ckpt, data)
+                for ckpt, data in per_checkpoint.items()
+            }
+
+            selection_summary: Optional[Dict[str, Any]] = None
+            selection_method = "average"
+
+            if override_checkpoint:
+                selection_summary = checkpoint_summaries.get(override_checkpoint)
+                if selection_summary is None:
+                    warnings.append(
+                        f"Run {run_context}: override checkpoint '{override_checkpoint}' not found; falling back to automatic selection."
+                    )
+                else:
+                    selection_method = "override"
+
+            if selection_summary is None:
+                candidates = [
+                    summary
+                    for summary in checkpoint_summaries.values()
+                    if summary["average"] is not None
+                ]
+                if candidates:
+                    selection_summary = max(
+                        candidates,
+                        key=lambda s: (
+                            s["average"],
+                            s["coverage"],
+                            s["tasks_with_results"],
+                            s["step"] if s["step"] is not None else float("-inf"),
+                        ),
+                    )
+                else:
+                    selection_summary = max(
+                        checkpoint_summaries.values(),
+                        key=lambda s: (
+                            s["tasks_with_results"],
+                            s["step"] if s["step"] is not None else float("-inf"),
+                        ),
+                    )
+                    selection_method = "fallback"
+                    warnings.append(
+                        f"Run {run_context}: no numeric metrics available for averaging; using checkpoint "
+                        f"'{selection_summary['checkpoint']}' with widest task coverage."
+                    )
+
+            chosen_checkpoint = selection_summary["checkpoint"]
+            avg_metric = selection_summary["average"]
+            coverage = selection_summary["coverage"]
+            step_value = selection_summary["step"]
+            points_map: Dict[str, MetricPoint] = selection_summary["data"]["points"]
+
+            selection_key = run_label
+            if len(series_by_dir) > 1 and resolved_run_dir is not None:
+                selection_key = f"{run_label}::{resolved_run_dir.name}"
+            selections[selection_key] = RunCheckpointSelection(
+                checkpoint=chosen_checkpoint,
+                step=step_value,
+                average_metric=avg_metric,
+                tasks_with_metric=coverage,
+                total_tasks=total_tasks,
+                selection_method=selection_method,
+            )
+
+            for series in dir_series_list:
+                point = points_map.get(series.task_name)
+                metric_key = point.metric_key if point and point.metric_key else determine_series_metric_key(series)
+                step_for_row = point.step if point and point.step is not None else step_value
+                rows.append(
+                    SingleCheckpointRow(
+                        run_label=run_label,
+                        task_name=series.task_name,
+                        metric_key=metric_key,
+                        checkpoint=chosen_checkpoint,
+                        step=step_for_row,
+                        metric_value=point.value if point else None,
+                        tasks_with_metric=coverage,
+                        total_tasks=total_tasks,
+                        average_metric=avg_metric,
+                        selection_method=selection_method,
+                    )
+                )
+
+    return rows, selections, warnings
+
+
+def write_best_metrics_csv(
+    output_csv: Path,
+    best_rows: List[Tuple[str, str, MetricPoint]],
+) -> None:
+    with output_csv.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["run", "task", "metric_key", "checkpoint", "global_step", "metric_value"])
+        for run_label, task_name, point in best_rows:
+            writer.writerow(
+                [
+                    run_label,
+                    task_name,
+                    point.metric_key or "",
+                    point.checkpoint,
+                    point.step if point.step is not None else "",
+                    f"{point.value:.6f}" if point.value is not None else "",
+                ]
+            )
+
+
+def write_single_checkpoint_metrics_csv(
+    output_csv: Path,
+    rows: Sequence[SingleCheckpointRow],
+) -> None:
+    with output_csv.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "run",
+            "task",
+            "metric_key",
+            "checkpoint",
+            "global_step",
+            "metric_value",
+            "tasks_with_metric",
+            "total_tasks",
+            "average_metric",
+            "selection_method",
+        ])
+        for row in rows:
+            writer.writerow([
+                row.run_label,
+                row.task_name,
+                row.metric_key or "",
+                row.checkpoint,
+                row.step if row.step is not None else "",
+                f"{row.metric_value:.6f}" if row.metric_value is not None else "",
+                row.tasks_with_metric,
+                row.total_tasks,
+                f"{row.average_metric:.6f}" if row.average_metric is not None else "",
+                row.selection_method,
+            ])
+
+
+def write_sheet_ready_single_checkpoint_csv(
+    output_csv: Path,
+    rows: Sequence[SingleCheckpointRow],
+) -> None:
+    if not rows:
+        return
+
+    run_order: List[str] = []
+    canonical_order: List[str] = []
+    # Store all metric values for each (canonical task, run) so we can combine duplicates.
+    metrics_by_canonical: Dict[str, Dict[str, List[float]]] = defaultdict(lambda: defaultdict(list))
+    averages: Dict[str, Optional[float]] = {}
+
+    for row in rows:
+        if row.run_label not in run_order:
+            run_order.append(row.run_label)
+        canonical = canonical_task_name(row.task_name)
+        if canonical not in canonical_order:
+            canonical_order.append(canonical)
+        if row.metric_value is not None:
+            metrics_by_canonical[canonical][row.run_label].append(row.metric_value)
+        if row.average_metric is not None:
+            averages[row.run_label] = row.average_metric
+        elif row.run_label not in averages:
+            averages[row.run_label] = None
+
+    with output_csv.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["task"] + run_order)
+        for canonical_task in canonical_order:
+            formatted_row = [canonical_task]
+            for run_label in run_order:
+                values = metrics_by_canonical.get(canonical_task, {}).get(run_label, [])
+                if values:
+                    combined_value = sum(values) / len(values)
+                    formatted_row.append(f"{combined_value:.3f}")
+                else:
+                    formatted_row.append("")
+            writer.writerow(formatted_row)
+
+        average_row = ["average"]
+        for run_label in run_order:
+            average_value = averages.get(run_label)
+            average_row.append(f"{average_value:.3f}" if average_value is not None else "")
+        writer.writerow(average_row)
+
+
+def write_single_checkpoint_markdown_table(
+    output_path: Path,
+    rows: Sequence[SingleCheckpointRow],
+    domain_specs: Sequence[DomainSpec],
+    run_order: Sequence[str],
+) -> None:
+    if not rows or not domain_specs:
+        return
+
+    runs_in_rows = {row.run_label for row in rows}
+    ordered_runs = [run for run in run_order if run in runs_in_rows]
+    if not ordered_runs:
+        ordered_runs = []
+        for row in rows:
+            if row.run_label not in ordered_runs:
+                ordered_runs.append(row.run_label)
+
+    metrics_by_run: Dict[str, Dict[str, List[float]]] = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        canonical = canonical_task_name(row.task_name)
+        if row.metric_value is not None:
+            metrics_by_run[row.run_label][canonical].append(row.metric_value)
+
+    def mean(values: Sequence[float]) -> Optional[float]:
+        return sum(values) / len(values) if values else None
+
+    task_means_by_run: Dict[str, Dict[str, Optional[float]]] = defaultdict(dict)
+    for run_label, task_map in metrics_by_run.items():
+        for task_name, values in task_map.items():
+            task_means_by_run[run_label][task_name] = mean(values)
+
+    headers = ["Model"]
+    for domain in domain_specs:
+        for task_name in domain.task_order:
+            headers.append(f"{domain.name}: {task_name}")
+        headers.append(f"{domain.name} Avg")
+    headers.append("Overall Avg")
+
+    overall_task_order: List[str] = []
+    seen_tasks: Set[str] = set()
+    for domain in domain_specs:
+        for task_name in domain.task_order:
+            if task_name not in seen_tasks:
+                seen_tasks.add(task_name)
+                overall_task_order.append(task_name)
+
+    lines = []
+    lines.append("| " + " | ".join(headers) + " |")
+    lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
+
+    for run_label in ordered_runs:
+        row_values = [run_label]
+        run_task_means = task_means_by_run.get(run_label, {})
+        for domain in domain_specs:
+            domain_values: List[float] = []
+            for task_name in domain.task_order:
+                value = run_task_means.get(task_name)
+                if value is None:
+                    row_values.append("-")
+                else:
+                    row_values.append(f"{value:.3f}")
+                    domain_values.append(value)
+            domain_avg = mean(domain_values)
+            row_values.append(f"{domain_avg:.3f}" if domain_avg is not None else "-")
+
+        overall_values = [
+            run_task_means[task_name]
+            for task_name in overall_task_order
+            if run_task_means.get(task_name) is not None
+        ]
+        overall_avg = mean(overall_values)
+        row_values.append(f"{overall_avg:.3f}" if overall_avg is not None else "-")
+
+        lines.append("| " + " | ".join(row_values) + " |")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_single_checkpoint_domain_table_csv(
+    output_path: Path,
+    rows: Sequence[SingleCheckpointRow],
+    domain_specs: Sequence[DomainSpec],
+    run_order: Sequence[str],
+) -> None:
+    if not rows or not domain_specs:
+        return
+
+    runs_in_rows = {row.run_label for row in rows}
+    ordered_runs = [run for run in run_order if run in runs_in_rows]
+    if not ordered_runs:
+        ordered_runs = []
+        for row in rows:
+            if row.run_label not in ordered_runs:
+                ordered_runs.append(row.run_label)
+
+    metrics_by_run: Dict[str, Dict[str, List[float]]] = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        canonical = canonical_task_name(row.task_name)
+        if row.metric_value is not None:
+            metrics_by_run[row.run_label][canonical].append(row.metric_value)
+
+    def mean(values: Sequence[float]) -> Optional[float]:
+        return sum(values) / len(values) if values else None
+
+    task_means_by_run: Dict[str, Dict[str, Optional[float]]] = defaultdict(dict)
+    for run_label, task_map in metrics_by_run.items():
+        for task_name, values in task_map.items():
+            task_means_by_run[run_label][task_name] = mean(values)
+
+    headers = ["Model"]
+    for domain in domain_specs:
+        for task_name in domain.task_order:
+            headers.append(f"{domain.name}: {task_name}")
+        headers.append(f"{domain.name} Avg")
+    headers.append("Overall Avg")
+
+    overall_task_order: List[str] = []
+    seen_tasks: Set[str] = set()
+    for domain in domain_specs:
+        for task_name in domain.task_order:
+            if task_name not in seen_tasks:
+                seen_tasks.add(task_name)
+                overall_task_order.append(task_name)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(headers)
+        for run_label in ordered_runs:
+            row_values = [run_label]
+            run_task_means = task_means_by_run.get(run_label, {})
+            for domain in domain_specs:
+                domain_values: List[float] = []
+                for task_name in domain.task_order:
+                    value = run_task_means.get(task_name)
+                    if value is None:
+                        row_values.append("-")
+                    else:
+                        row_values.append(f"{value:.3f}")
+                        domain_values.append(value)
+                domain_avg = mean(domain_values)
+                row_values.append(f"{domain_avg:.3f}" if domain_avg is not None else "-")
+
+            overall_values = [
+                run_task_means[task_name]
+                for task_name in overall_task_order
+                if run_task_means.get(task_name) is not None
+            ]
+            overall_avg = mean(overall_values)
+            row_values.append(f"{overall_avg:.3f}" if overall_avg is not None else "-")
+            writer.writerow(row_values)
+
+
+def write_full_metrics_csv(
+    output_csv: Path,
+    series_collection: Sequence[RunTaskSeries],
+) -> None:
+    with output_csv.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "run",
+            "canonical_task",
+            "task",
+            "metric_key",
+            "checkpoint",
+            "global_step",
+            "order_index",
+            "metric_value",
+            "metric_stderr",
+            "value_lower",
+            "value_upper",
+            "metric_source",
+            "source_path",
+        ])
+        for series in series_collection:
+            metric_key = next((p.metric_key for p in series.points if p.metric_key), "")
+            for point in series.points:
+                lower = upper = ""
+                if point.value is not None and point.stderr is not None:
+                    lower = f"{point.value - point.stderr:.6f}"
+                    upper = f"{point.value + point.stderr:.6f}"
+                elif point.value is not None:
+                    lower = upper = f"{point.value:.6f}"
+
+                writer.writerow([
+                    series.run_label,
+                    series.canonical_task,
+                    series.task_name,
+                    point.metric_key or metric_key,
+                    point.checkpoint,
+                    point.step if point.step is not None else "",
+                    point.order_index if point.order_index is not None else "",
+                    f"{point.value:.6f}" if point.value is not None else "",
+                    f"{point.stderr:.6f}" if point.stderr is not None else "",
+                    lower,
+                    upper,
+                    point.metric_source,
+                    str(point.source_path),
+                ])
+
+
+def write_plot_data_csv(
+    output_dir: Path,
+    canonical_task: str,
+    prepared_data: Sequence[PlotSeriesData],
+    axis_mode: str,
+) -> Path:
+    plot_dir = output_dir / "plot_data"
+    plot_dir.mkdir(parents=True, exist_ok=True)
+    safe_name = canonical_task.replace("/", "_")
+    csv_path = plot_dir / f"{safe_name}_plot_data.csv"
+    axis_type_map = {
+        "step": "step",
+        "epoch": "epoch",
+        "order": "index",
+    }
+    axis_type = axis_type_map.get(axis_mode, axis_mode)
+
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "canonical_task",
+            "run",
+            "task",
+            "metric_key",
+            "x_axis",
+            "x_value",
+            "order_index",
+            "checkpoint",
+            "global_step",
+            "metric_value",
+            "metric_stderr",
+            "value_lower",
+            "value_upper",
+        ])
+        for plot_data in prepared_data:
+            series = plot_data.series
+            metric_key = next((p.metric_key for p in series.points if p.metric_key), "")
+            for x_val, order_idx, checkpoint, step_val, y_val, stderr_val in zip(
+                plot_data.xs,
+                plot_data.order_indices,
+                plot_data.checkpoints,
+                plot_data.steps,
+                plot_data.ys,
+                plot_data.stderrs,
+            ):
+                lower = upper = ""
+                if y_val is not None and stderr_val is not None:
+                    lower = f"{y_val - stderr_val:.6f}"
+                    upper = f"{y_val + stderr_val:.6f}"
+                elif y_val is not None:
+                    lower = upper = f"{y_val:.6f}"
+
+                writer.writerow([
+                    canonical_task,
+                    series.run_label,
+                    series.task_name,
+                    metric_key,
+                    axis_type,
+                    f"{x_val:.6f}",
+                    order_idx,
+                    checkpoint,
+                    step_val if step_val is not None else "",
+                    f"{y_val:.6f}" if y_val is not None else "",
+                    f"{stderr_val:.6f}" if stderr_val is not None else "",
+                    lower,
+                    upper,
+                ])
+
+    return csv_path
+
+
+def write_figure_data_csv(
+    output_csv: Path,
+    figure_name: str,
+    subplot_data: Sequence[Tuple[str, str, Sequence[PlotSeriesData], bool]],
+    max_steps: Optional[int] = None,
+    include_error_bars: bool = True,
+) -> Path:
+    axis_type_map = {
+        "step": "step",
+        "epoch": "epoch",
+        "order": "index",
+    }
+
+    output_csv.parent.mkdir(parents=True, exist_ok=True)
+    with output_csv.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "figure",
+            "subplot",
+            "canonical_task",
+            "run",
+            "task",
+            "metric_key",
+            "x_axis",
+            "x_value",
+            "order_index",
+            "checkpoint",
+            "global_step",
+            "metric_value",
+            "metric_stderr",
+            "value_lower",
+            "value_upper",
+            "annotate_best",
+            "is_best_point",
+        ])
+
+        for subplot_name, axis_mode, prepared_data, annotate_best in subplot_data:
+            axis_type = axis_type_map.get(axis_mode, axis_mode)
+            for plot_data in prepared_data:
+                series = plot_data.series
+                metric_key = next((p.metric_key for p in series.points if p.metric_key), "")
+                best_point = series.best_point or compute_best_points(series, max_steps=max_steps)
+                best_order_index = best_point.order_index if best_point is not None else None
+
+                for x_val, order_idx, checkpoint, step_val, y_val, stderr_val in zip(
+                    plot_data.xs,
+                    plot_data.order_indices,
+                    plot_data.checkpoints,
+                    plot_data.steps,
+                    plot_data.ys,
+                    plot_data.stderrs,
+                ):
+                    lower = upper = ""
+                    stderr_output: Optional[float] = stderr_val if include_error_bars else None
+                    if y_val is not None and stderr_output is not None:
+                        lower = f"{y_val - stderr_output:.6f}"
+                        upper = f"{y_val + stderr_output:.6f}"
+                    elif y_val is not None:
+                        lower = upper = f"{y_val:.6f}"
+
+                    if not include_error_bars:
+                        lower = ""
+                        upper = ""
+
+                    is_best_point = bool(
+                        annotate_best
+                        and best_order_index is not None
+                        and best_order_index == order_idx
+                    )
+
+                    writer.writerow([
+                        figure_name,
+                        subplot_name,
+                        series.canonical_task,
+                        series.run_label,
+                        series.task_name,
+                        metric_key,
+                        axis_type,
+                        f"{x_val:.6f}",
+                        order_idx,
+                        checkpoint,
+                        step_val if step_val is not None else "",
+                        f"{y_val:.6f}" if y_val is not None else "",
+                        f"{stderr_output:.6f}" if stderr_output is not None else "",
+                        lower,
+                        upper,
+                        str(annotate_best).lower(),
+                        str(is_best_point).lower(),
+                    ])
+
+    return output_csv
+
+
+def build_sample_comparison_html(
+    canonical_task: str,
+    series_list: List[RunTaskSeries],
+    max_samples: int,
+    only_errors: bool = False,
+    model_correct_index: Optional[int] = None,
+    include_all_samples: bool = False,
+) -> str:
+    """Build HTML showing side-by-side sample comparisons across runs.
+
+    Args:
+        canonical_task: The canonical task name
+        series_list: List of series to compare
+        max_samples: Maximum number of samples to show
+        only_errors: If True, only show samples where at least one condition has metric < 1.0
+        model_correct_index: Optional 0-based index of the model that must be correct while others are wrong
+        include_all_samples: If True, include samples even if they only appear in a single series.
+    """
+    # Find common samples across all runs
+    if not series_list:
+        return ""
+
+    logger.info(f"Building sample comparison for task: {canonical_task}")
+
+    # Build a mapping of sample_key -> {series_identifier -> sample}
+    # Use a unique identifier that combines run_label and task_name to distinguish different conditions
+    sample_map: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
+
+    # Track which series we're collecting from
+    series_identifiers: List[str] = []
+
+    for series in tqdm(series_list, desc=f"  Loading samples for {canonical_task}", leave=False, disable=not TQDM_AVAILABLE):
+        # Use samples from the BEST checkpoint only for cleaner comparison
+        best_point = series.best_point
+        if not best_point:
+            logger.warning(f"  No best point found for run {series.run_label}, task {series.task_name}")
+            continue
+
+        # Load samples from JSONL if we have a checkpoint_dir
+        samples = best_point.samples
+        if not samples and best_point.checkpoint_dir:
+            logger.debug(f"  Loading samples for {series.run_label}/{series.task_name} from checkpoint {best_point.checkpoint}")
+            samples = load_checkpoint_samples(
+                best_point.checkpoint_dir,
+                best_point.checkpoint,
+                series.task_name
+            )
+
+        if not samples:
+            logger.warning(f"  No samples found for run {series.run_label}, task {series.task_name}, checkpoint {best_point.checkpoint}")
+            continue
+
+        # Create a unique identifier for this series (run + task variant)
+        series_id = f"{series.run_label}::{series.task_name}"
+        series_identifiers.append(series_id)
+
+        # Build sample index using doc_id as the key
+        sample_count = 0
+        keys_sample = []
+        for sample in samples:
+            key = derive_sample_key(sample)
+            if key:
+                # Store with the series identifier, not just run_label
+                sample_map[key][series_id] = sample
+                sample_count += 1
+                if len(keys_sample) < 5:  # Collect first 5 keys for debugging
+                    keys_sample.append(key)
+            else:
+                logger.warning(f"  Sample has no valid key: {sample.get('doc_id', 'N/A')}")
+
+        logger.info(f"  Collected {sample_count} samples for {series_id} (checkpoint {best_point.checkpoint})")
+        if keys_sample:
+            logger.debug(f"    First 5 keys: {keys_sample}")
+
+    # Don't require samples to be in ALL series - show what's available
+    if include_all_samples:
+        comparable_samples = dict(sample_map)
+        logger.info(f"  Found {len(sample_map)} total unique sample keys; including all for logging")
+    else:
+        # Filter to samples that appear in at least 2 different series (for comparison)
+        comparable_samples = {
+            key: series_data
+            for key, series_data in sample_map.items()
+            if len(series_data) >= 2
+        }
+        logger.info(f"  Found {len(sample_map)} total unique sample keys, {len(comparable_samples)} comparable across >=2 series")
+
+    # Log which series have how many samples
+    for series_id in series_identifiers:
+        count = sum(1 for samples in sample_map.values() if series_id in samples)
+        logger.info(f"    {series_id}: {count} samples in index")
+
+    # Debug: Show sample of overlapping keys
+    if not include_all_samples and len(comparable_samples) < 10:
+        logger.warning(f"  Only {len(comparable_samples)} overlapping samples found!")
+        logger.debug(f"  Overlapping keys: {list(comparable_samples.keys())[:10]}")
+        # Show first few keys from each series
+        for series_id in series_identifiers:
+            series_keys = [k for k in sample_map.keys() if series_id in sample_map[k]][:5]
+            logger.debug(f"    First 5 keys from {series_id}: {series_keys}")
+
+    if not comparable_samples:
+        if include_all_samples:
+            logger.warning(f"  No samples found for {canonical_task}")
+        else:
+            logger.warning(f"  No comparable samples found for {canonical_task}")
+        return ""
+
+    # Build a map of series_id -> (run_label, task_name) for display
+    series_info = {f"{s.run_label}::{s.task_name}": (s.run_label, s.task_name) for s in series_list}
+    all_series_ids = set(series_identifiers)
+    series_count = len(all_series_ids)
+    target_series_id: Optional[str] = None
+    target_series_display: Optional[str] = None
+
+    if model_correct_index is not None and len(series_identifiers) <= 1:
+        logger.info(
+            f"  Ignoring model-correct-index for {canonical_task}: only one series with samples available."
+        )
+        model_correct_index = None
+
+    if model_correct_index is not None:
+        if model_correct_index >= len(series_identifiers):
+            logger.warning(
+                f"  model-correct-index={model_correct_index} is out of range for {canonical_task}; "
+                f"only {len(series_identifiers)} series have samples."
+            )
+            return ""
+        target_series_id = series_identifiers[model_correct_index]
+        run_label, task_name = series_info.get(target_series_id, (target_series_id, ""))
+        target_series_display = run_label
+        if task_name and task_name != canonical_task:
+            target_series_display = f"{run_label} ({task_name})"
+        logger.info(
+            f"  Applying model-correct-index filter: index {model_correct_index} -> {target_series_display}"
+        )
+
+    # Get metric key from first series that has points
+    metric_key = None
+    for series in series_list:
+        if series.points and series.points[0].metric_key:
+            metric_key = series.points[0].metric_key
+            if metric_key in SAMPLE_METRIC_ALIASES:
+                metric_key = SAMPLE_METRIC_ALIASES[metric_key]
+            break
+
+    print(f"Metric key is {metric_key}")
+
+    # Filter to only errors if requested
+    if only_errors:
+        error_samples = {}
+        for key, series_data in comparable_samples.items():
+            # Check if any condition got it wrong (metric < 1.0)
+            has_error = False
+            for sample in series_data.values():
+                metric_val = lookup_sample_metric(sample, metric_key)
+                if metric_val is not None and metric_val < 1.0:
+                    has_error = True
+                    break
+            if has_error:
+                error_samples[key] = series_data
+
+        logger.info(f"  Filtering to errors: {len(error_samples)} of {len(comparable_samples)} samples have errors")
+        comparable_samples = error_samples
+
+        if not comparable_samples:
+            logger.warning(f"  No error samples found for {canonical_task}")
+            return ""
+
+    if model_correct_index is not None:
+        if metric_key is None:
+            logger.warning(
+                f"  Cannot apply model-correct-index filter for {canonical_task}: metric key unavailable."
+            )
+            return ""
+
+        threshold = 1.0 - 1e-6
+
+        def is_metric_correct(value: Optional[float]) -> bool:
+            return value is not None and value >= threshold
+
+        filtered_samples = {}
+        total_candidates = len(comparable_samples)
+        assert target_series_id is not None  # for type checkers
+        other_series_ids = [sid for sid in series_identifiers if sid != target_series_id]
+        for key, series_data in comparable_samples.items():
+            if any(sid not in series_data for sid in other_series_ids):
+                continue
+
+            target_sample = series_data.get(target_series_id)
+            if not target_sample:
+                continue
+            target_metric = lookup_sample_metric(target_sample, metric_key)
+            if not is_metric_correct(target_metric):
+                continue
+
+            other_metrics = [
+                lookup_sample_metric(series_data[sid], metric_key) for sid in other_series_ids
+            ]
+            if any(metric is None for metric in other_metrics):
+                continue
+            if any(is_metric_correct(metric) for metric in other_metrics):
+                continue
+
+            filtered_samples[key] = series_data
+
+        comparable_samples = filtered_samples
+        logger.info(
+            f"  Filtering to samples where index {model_correct_index} ({target_series_display}) "
+            f"is uniquely correct: {len(comparable_samples)} of {total_candidates}"
+        )
+
+        if not comparable_samples:
+            logger.warning(
+                f"  No samples found where model at index {model_correct_index} "
+                f"is correct and others are wrong for {canonical_task}"
+            )
+            return ""
+
+    def avg_metric(series_data: Dict[str, Dict[str, Any]]) -> float:
+        scores = [lookup_sample_metric(sample, metric_key) for sample in series_data.values()]
+        valid_scores = [s for s in scores if s is not None]
+        return sum(valid_scores) / len(valid_scores) if valid_scores else 0
+
+    sorted_samples = sorted(
+        comparable_samples.items(),
+        key=lambda x: -avg_metric(x[1]),
+    )[:max_samples]
+
+    logger.info(f"  Showing top {len(sorted_samples)} samples")
+
+    # Build HTML
+    style = """
+    <style>
+      * { box-sizing: border-box; }
+      body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 16px; color: #222; background: #fafafa; }
+      h1 { margin: 0 0 8px 0; font-size: 24px; color: #1a1a1a; }
+      h2 { margin: 20px 0 12px 0; font-size: 18px; color: #333; border-bottom: 2px solid #e3e7ef; padding-bottom: 6px; }
+      .meta { color:#666; margin-bottom: 20px; font-size: 14px; }
+      .pill { display:inline-block; background:#f0f3f9; border:1px solid #e3e7ef; border-radius:999px; padding:4px 10px; margin-right:6px; font-size:12px; }
+      .sample-card { background: white; border:1px solid #e3e3e3; border-radius:12px; margin: 20px 0; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+      .sample-header { background:#f8f9fa; padding:12px 16px; border-bottom:1px solid #e3e3e3; }
+      .sample-id { font-size: 12px; color: #666; font-family: monospace; }
+      .question-section { padding: 16px; background: #fafbfc; border-bottom: 1px solid #eee; }
+      .question-label { font-size: 12px; font-weight: 600; color: #666; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+      .question-text { font-size: 15px; color: #1a1a1a; line-height: 1.5; }
+      .image-section { padding: 16px; background: white; border-bottom: 1px solid #eee; text-align: center; }
+      .image-section img { max-width: 100%; max-height: 400px; object-fit: contain; border: 1px solid #e3e3e3; border-radius: 8px; }
+      .image-placeholder { color: #999; font-size: 13px; padding: 40px; background: #f9f9f9; border: 1px dashed #ddd; border-radius: 8px; }
+      .target-section { padding: 12px 16px; background: #fffef0; border-bottom: 1px solid #f0ead6; }
+      .target-label { font-size: 11px; font-weight: 600; color: #8b7500; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+      .target-text { font-size: 13px; color: #5c4d00; font-family: monospace; }
+      .runs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: #e3e3e3; }
+      .run-column { background: white; padding: 16px; }
+      .run-header { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid #e3e7ef; }
+      .metric-badge { display: inline-block; background: #e8f4f8; color: #0c5a7a; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+      .metric-badge.best { background: #d4edda; color: #155724; }
+      .response-label { font-size: 11px; font-weight: 600; color: #666; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+      .response-box { background: #f8f9fa; border: 1px solid #e3e3e3; border-radius: 6px; padding: 12px; font-size: 13px; line-height: 1.5; max-height: 300px; overflow-y: auto; white-space: pre-wrap; font-family: ui-monospace, monospace; color: #333; }
+      .footer { text-align: center; color:#999; font-size:11px; margin-top: 30px; padding: 20px 0; border-top: 1px solid #eee; }
+    </style>
+    """
+
+    esc = lambda s: html.escape(str(s)) if s is not None else ""
+
+    cards_html = []
+    for idx, (sample_key, series_data) in enumerate(sorted_samples, 1):
+        # Get common fields from first available sample
+        first_sample = next(iter(series_data.values()))
+        question = extract_question(first_sample)
+        target = extract_target(first_sample)
+        image_path = extract_image_path(first_sample)
+        image_uri = read_image_as_data_uri(image_path)
+
+        # Image section
+        if image_uri:
+            image_html = f'<div class="image-section"><img src="{image_uri}" alt="Question image" /></div>'
+        elif image_path:
+            image_html = f'<div class="image-section"><div class="image-placeholder">Image not found: {esc(image_path)}</div></div>'
+        else:
+            image_html = ''
+
+        # Target section
+        target_html = ''
+        if target:
+            target_html = f'''
+            <div class="target-section">
+              <div class="target-label">Ground Truth</div>
+              <div class="target-text">{esc(target)}</div>
+            </div>
+            '''
+
+        # Series columns - include ALL series, even if sample is missing
+        series_columns = []
+        best_metric_value = None
+
+        # Find best metric value across series that have this sample
+        for series_id in series_data.keys():
+            metric_val = lookup_sample_metric(series_data[series_id], metric_key)
+            if metric_val is not None and (best_metric_value is None or metric_val > best_metric_value):
+                best_metric_value = metric_val
+
+        # Create columns for all series (in consistent order)
+        for series_id in sorted(all_series_ids):
+            run_label, task_name = series_info.get(series_id, (series_id, ""))
+
+            # Create a display label that shows both run and task variant
+            display_label = f"{run_label}"
+            if task_name and task_name != canonical_task:
+                # Show the variant suffix (e.g., "reasoning", "cot")
+                variant = task_name.replace(canonical_task, "").strip("_-")
+                if variant:
+                    display_label += f" ({variant})"
+
+            if series_id in series_data:
+                sample = series_data[series_id]
+                response = extract_response(sample)
+                metric_val = lookup_sample_metric(sample, metric_key)
+
+                # Metric badge
+                if metric_val is not None:
+                    metric_class = "best" if metric_val == best_metric_value else ""
+                    metric_html = f'<div class="metric-badge {metric_class}">{strip_metric_suffix(metric_key)}: {metric_val:.3f}</div>'
+                else:
+                    metric_html = '<div class="metric-badge">No metric</div>'
+
+                series_columns.append(f'''
+                <div class="run-column">
+                  <div class="run-header">{esc(display_label)}</div>
+                  {metric_html}
+                  <div class="response-label">Response</div>
+                  <div class="response-box">{esc(response)}</div>
+                </div>
+                ''')
+            else:
+                # Sample missing from this series
+                series_columns.append(f'''
+                <div class="run-column">
+                  <div class="run-header">{esc(display_label)}</div>
+                  <div class="metric-badge" style="background:#ffeaa7; color:#d63031;">Missing</div>
+                  <div class="response-label">Response</div>
+                  <div class="response-box" style="color:#999; font-style:italic;">Sample not found in this condition</div>
+                </div>
+                ''')
+
+        card_html = f'''
+        <div class="sample-card">
+          <div class="sample-header">
+            <div class="sample-id">Sample {idx}/{len(sorted_samples)}</div>
+          </div>
+          <div class="question-section">
+            <div class="question-label">Question</div>
+            <div class="question-text">{esc(question)}</div>
+          </div>
+          {image_html}
+          {target_html}
+          <div class="runs-grid">
+            {"".join(series_columns)}
+          </div>
+        </div>
+        '''
+        cards_html.append(card_html)
+
+    filter_spans = []
+    if only_errors:
+        filter_spans.append('<span class="pill" style="background:#ffeaa7; color:#d63031;">Errors Only</span>')
+    if target_series_display:
+        filter_spans.append(
+            f'<span class="pill" style="background:#d4edda; color:#155724;">Model Correct: {esc(target_series_display)}</span>'
+        )
+    filter_pill = "".join(filter_spans)
+
+    sample_count_label = "Comparable samples" if not include_all_samples else "Samples"
+
+    meta = f'''
+    <span class='pill'>Task: {esc(canonical_task)}</span>
+    <span class='pill'>Series: {series_count}</span>
+    <span class='pill'>{sample_count_label}: {len(comparable_samples)}</span>
+    <span class='pill'>Showing: {len(sorted_samples)}</span>
+    {filter_pill}
+    '''
+
+    body = f'''
+    <h1>Sample Comparison: {esc(canonical_task)}</h1>
+    <div class="meta">{meta}</div>
+    {"".join(cards_html)}
+    <div class="footer">Generated by compare_eval_runs.py</div>
+    '''
+
+    return f"<!doctype html><html><head><meta charset='utf-8'><title>{esc(canonical_task)} - Sample Comparison</title>{style}</head><body>{body}</body></html>"
+
+
+def prepare_plot_data(
+    series_by_run: List[RunTaskSeries],
+    convert_steps_to_epochs: bool = False,
+    max_steps: Optional[int] = None,
+) -> Tuple[List[RunTaskSeries], str, List[PlotSeriesData]]:
+    eligible_points: Dict[str, List[MetricPoint]] = {}
+    filtered_series: List[RunTaskSeries] = []
+    for series in series_by_run:
+        series_key = f"{series.run_label}::{series.task_name}"
+        points = [
+            mp for mp in series.points
+            if mp.value is not None and (max_steps is None or mp.step is None or mp.step <= max_steps)
+        ]
+        if points:
+            eligible_points[series_key] = points
+            filtered_series.append(series)
+
+    if not filtered_series:
+        return [], "order", []
+
+    use_steps = any(
+        point.step is not None
+        for series in filtered_series
+        for point in eligible_points.get(f"{series.run_label}::{series.task_name}", [])
+    )
+    use_epochs = use_steps and convert_steps_to_epochs
+    axis_mode = "epoch" if use_epochs else ("step" if use_steps else "order")
+
+    prepared: List[PlotSeriesData] = []
+    for series in filtered_series:
+        series_key = f"{series.run_label}::{series.task_name}"
+        xs: List[float] = []
+        ys: List[float] = []
+        stderrs: List[Optional[float]] = []
+        checkpoints: List[str] = []
+        order_indices: List[int] = []
+        steps: List[Optional[int]] = []
+        fallback_index = 0
+
+        for point in eligible_points.get(series_key, []):
+            order_idx = point.order_index if point.order_index is not None else fallback_index
+            fallback_index = order_idx + 1
+
+            if use_epochs:
+                x_val = float(order_idx + 1)
+            elif use_steps:
+                x_val = point.step if point.step is not None else order_idx
+            else:
+                x_val = order_idx
+
+            xs.append(x_val)
+            ys.append(point.value)
+            stderrs.append(point.stderr)
+            checkpoints.append(point.checkpoint)
+            order_indices.append(order_idx)
+            steps.append(point.step)
+
+        if xs:
+            prepared.append(
+                PlotSeriesData(
+                    series=series,
+                    xs=xs,
+                    ys=ys,
+                    stderrs=stderrs,
+                    checkpoints=checkpoints,
+                    order_indices=order_indices,
+                    steps=steps,
+                )
+            )
+
+    return filtered_series, axis_mode, prepared
+
+
+def plot_series_on_axis(
+    ax: plt.Axes,
+    title: str,
+    prepared_series: Sequence[PlotSeriesData],
+    axis_mode: str,
+    colors_by_run_label: Optional[Dict[str, Tuple[float, float, float]]] = None,
+    max_steps: Optional[int] = None,
+    annotate_best: bool = True,
+    show_legend: bool = True,
+    show_error_bars: bool = True,
+    title_size: int = 16,
+    label_size: int = 13,
+    tick_size: int = 11,
+) -> None:
+    if not prepared_series:
+        return
+
+    fallback_colors = plt.cm.tab10.colors
+
+    all_x_values = [x for plot_data in prepared_series for x in plot_data.xs]
+    if all_x_values:
+        global_min_x = min(all_x_values)
+        global_max_x = max(all_x_values)
+    else:
+        global_min_x = 0.0
+        global_max_x = 1.0
+    if math.isclose(global_min_x, global_max_x):
+        pad = max(1.0, abs(global_min_x) * 0.05) if axis_mode in {"step", "epoch"} else 1.0
+        if pad == 0:
+            pad = 1.0
+        global_min_x -= pad
+        global_max_x += pad
+
+    all_ys: List[float] = []
+
+    for idx, plot_data in enumerate(prepared_series):
+        series = plot_data.series
+        xs = plot_data.xs
+        ys = plot_data.ys
+        stderrs = plot_data.stderrs
+        is_single_point = len(xs) == 1
+
+        for y_val, stderr_val in zip(ys, stderrs):
+            all_ys.append(y_val)
+            if stderr_val is not None:
+                all_ys.append(y_val - stderr_val)
+                all_ys.append(y_val + stderr_val)
+
+        color = None
+        if colors_by_run_label:
+            color = colors_by_run_label.get(series.run_label)
+        if color is None:
+            color = fallback_colors[idx % len(fallback_colors)]
+
+        if is_single_point:
+            y_val = ys[0]
+            point_x = xs[0]
+            base_span = max(global_max_x - global_min_x, 0.0)
+            span = base_span * 0.01 if base_span > 0 else 1.0
+            min_span = 1.0 if axis_mode in {"step", "epoch"} else 0.5
+            span = max(span, min_span)
+            start_x = max(global_min_x, point_x - span)
+            end_x = min(global_max_x, point_x + span)
+            line_xs = [start_x, end_x]
+            line_ys = [y_val, y_val]
+            ax.plot(
+                line_xs,
+                line_ys,
+                linestyle=":",
+                linewidth=2.5,
+                marker=None,
+                label=series.run_label,
+                color=color,
+                alpha=0.9,
+            )
+            ax.scatter(
+                [xs[0]],
+                [y_val],
+                color=color,
+                s=80,
+                marker="o",
+                edgecolors="white",
+                linewidths=1.2,
+                alpha=0.95,
+                label=None,
+                zorder=4,
+            )
+        else:
+            ax.plot(
+                xs,
+                ys,
+                marker="o",
+                linewidth=2.5,
+                markersize=8,
+                label=series.run_label,
+                color=color,
+                alpha=0.9,
+            )
+
+        if show_error_bars and any(stderr is not None for stderr in stderrs):
+            if is_single_point:
+                stderr_val = stderrs[0]
+                if stderr_val is not None:
+                    lower = y_val - stderr_val
+                    upper = y_val + stderr_val
+                    ax.fill_between(
+                        line_xs,
+                        [lower, lower],
+                        [upper, upper],
+                        color=color,
+                        alpha=0.18,
+                        linewidth=0,
+                    )
+            else:
+                lower = [y - (stderr if stderr is not None else 0.0) for y, stderr in zip(ys, stderrs)]
+                upper = [y + (stderr if stderr is not None else 0.0) for y, stderr in zip(ys, stderrs)]
+                ax.fill_between(xs, lower, upper, color=color, alpha=0.18, linewidth=0)
+
+        best_point = series.best_point or compute_best_points(series, max_steps=max_steps)
+        series.best_point = best_point
+        if annotate_best and best_point and best_point.value is not None:
+            x_best = None
+            order_idx = best_point.order_index
+            if order_idx is not None and order_idx in plot_data.order_indices:
+                pos = plot_data.order_indices.index(order_idx)
+                x_best = xs[pos]
+            elif axis_mode == "step" and best_point.step is not None:
+                x_best = best_point.step
+            else:
+                try:
+                    pos = ys.index(best_point.value)
+                    x_best = xs[pos]
+                except ValueError:
+                    x_best = xs[0]
+
+            ax.scatter(
+                [x_best],
+                [best_point.value],
+                color=color,
+                s=200,
+                marker="*",
+                zorder=5,
+                edgecolors="white",
+                linewidths=1.5,
+            )
+
+            ax.annotate(
+                f"{best_point.value:.3f}",
+                xy=(x_best, best_point.value),
+                xytext=(0, 15),
+                textcoords="offset points",
+                ha="center",
+                fontsize=10,
+                fontweight="bold",
+                color=color,
+                bbox=dict(boxstyle="round,pad=0.4", fc="white", ec=color, alpha=0.9, linewidth=2),
+                zorder=6,
+            )
+
+    if all_ys:
+        min_y = min(all_ys)
+        max_y = max(all_ys)
+        y_range = max_y - min_y
+
+        if min_y < 0.05:
+            y_min = 0
+        else:
+            y_min = max(0, min_y - 0.2 * y_range if y_range > 0 else min_y - 0.05)
+
+        y_max = max_y + 0.2 * y_range if y_range > 0 else max_y + 0.05
+        ax.set_ylim(y_min, y_max)
+
+    metric_name = (
+        prepared_series[0].series.points[0].metric_key
+        if prepared_series[0].series.points
+        else "metric"
+    )
+    metric_display = strip_metric_suffix(metric_name) if metric_name else "Metric"
+
+    ax.set_title(title, fontsize=title_size, fontweight="bold", pad=12)
+    ax.set_ylabel(metric_display, fontsize=label_size, fontweight="bold")
+    if axis_mode == "step":
+        xlabel = "Training Step"
+    elif axis_mode == "epoch":
+        xlabel = "Epoch"
+    else:
+        xlabel = "Checkpoint"
+    ax.set_xlabel(xlabel, fontsize=label_size, fontweight="bold")
+
+    ax.grid(True, which="both", linestyle="--", linewidth=0.8, alpha=0.4, color="#888888")
+    ax.set_axisbelow(True)
+    ax.tick_params(labelsize=tick_size)
+    ax.set_facecolor("#fafafa")
+
+    if show_legend:
+        ax.legend(
+            loc="best",
+            frameon=True,
+            shadow=True,
+            fontsize=max(9, tick_size),
+            framealpha=0.95,
+            edgecolor="#cccccc",
+            fancybox=True,
+        )
+
+
+def plot_task_series(
+    task: str,
+    series_by_run: List[RunTaskSeries],
+    output_path: Path,
+    dpi: int,
+    convert_steps_to_epochs: bool = False,
+    max_steps: Optional[int] = None,
+    colors_by_run_label: Optional[Dict[str, Tuple[float, float, float]]] = None,
+    show_error_bars: bool = True,
+) -> Optional[Path]:
+    filtered, axis_mode, prepared_series = prepare_plot_data(
+        series_by_run,
+        convert_steps_to_epochs,
+        max_steps=max_steps,
+    )
+    if not prepared_series:
+        return None
+
+    fig, ax = plt.subplots(figsize=(12, 7))
+    plot_series_on_axis(
+        ax,
+        task.replace("_", " ").title(),
+        prepared_series,
+        axis_mode,
+        colors_by_run_label=colors_by_run_label,
+        max_steps=max_steps,
+        annotate_best=True,
+        show_legend=True,
+        show_error_bars=show_error_bars,
+    )
+    fig.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return output_path
+
+
+def compute_average_series(
+    series_by_run_label: Dict[str, List[RunTaskSeries]],
+    run_dir_by_label: Dict[str, Path],
+    max_steps: Optional[int] = None,
+    task_filter: Optional[Set[str]] = None,
+    task_name: str = "average_across_benchmarks",
+    metric_key: str = "average_metric",
+    output_dir: Optional[Path] = None,
+) -> List[RunTaskSeries]:
+    average_series: List[RunTaskSeries] = []
+    for run_label, series_list in series_by_run_label.items():
+        checkpoint_values: Dict[str, Dict[str, List[float]]] = {}
+        checkpoint_steps: Dict[str, set] = {}
+        checkpoint_orders: Dict[str, set] = {}
+
+        for series in series_list:
+            canonical = series.canonical_task
+            if task_filter is not None and canonical not in task_filter:
+                continue
+            for point in series.points:
+                if point.value is None or not within_max_steps(point, max_steps):
+                    continue
+                checkpoint_map = checkpoint_values.setdefault(point.checkpoint, {})
+                checkpoint_map.setdefault(canonical, []).append(point.value)
+                if point.step is not None:
+                    checkpoint_steps.setdefault(point.checkpoint, set()).add(point.step)
+                if point.order_index is not None:
+                    checkpoint_orders.setdefault(point.checkpoint, set()).add(point.order_index)
+
+        if not checkpoint_values:
+            continue
+
+        run_dir = run_dir_by_label.get(run_label)
+        fallback_dir = output_dir if output_dir is not None else Path.cwd()
+        series_dir = run_dir if isinstance(run_dir, Path) else fallback_dir
+
+        def checkpoint_sort_key(ckpt: str) -> Tuple[int, float, str]:
+            if ckpt in checkpoint_steps and checkpoint_steps[ckpt]:
+                step_val = max(checkpoint_steps[ckpt])
+                return (0, float(step_val), ckpt)
+            order_vals = checkpoint_orders.get(ckpt)
+            order_val = float(min(order_vals)) if order_vals else float("inf")
+            return (1, order_val, ckpt)
+
+        aggregated_points: List[MetricPoint] = []
+        for order_pos, checkpoint in enumerate(sorted(checkpoint_values.keys(), key=checkpoint_sort_key)):
+            canonical_maps = checkpoint_values[checkpoint]
+            canonical_averages = [
+                sum(values) / len(values)
+                for values in canonical_maps.values()
+                if values
+            ]
+            if not canonical_averages:
+                continue
+            average_value = sum(canonical_averages) / len(canonical_averages)
+            stderr_value = compute_standard_error(canonical_averages)
+            step_value = (
+                max(checkpoint_steps[checkpoint])
+                if checkpoint in checkpoint_steps and checkpoint_steps[checkpoint]
+                else None
+            )
+            aggregated_points.append(
+                MetricPoint(
+                    checkpoint=checkpoint,
+                    step=step_value,
+                    metric_key=metric_key,
+                    value=average_value,
+                    source_path=series_dir / "computed_average_metrics.json",
+                    metric_source="computed-average",
+                    stderr=stderr_value,
+                    samples=[],
+                    checkpoint_dir=None,
+                    order_index=order_pos,
+                )
+            )
+
+        if aggregated_points:
+            aggregated = RunTaskSeries(
+                run_label=run_label,
+                run_dir=series_dir,
+                task_name=task_name,
+                canonical_task=task_name,
+                points=aggregated_points,
+            )
+            aggregated.best_point = compute_best_points(aggregated, max_steps=max_steps)
+            average_series.append(aggregated)
+
+    return average_series
+
+
+def plot_domain_average_subplots(
+    domain_specs: Sequence[DomainSpec],
+    series_by_run_label: Dict[str, List[RunTaskSeries]],
+    run_dir_by_label: Dict[str, Path],
+    output_path: Path,
+    run_label_order: Sequence[str],
+    dpi: int,
+    convert_steps_to_epochs: bool = False,
+    max_steps: Optional[int] = None,
+    colors_by_run_label: Optional[Dict[str, Tuple[float, float, float]]] = None,
+    output_dir: Optional[Path] = None,
+    csv_each_figure: bool = False,
+    show_error_bars: bool = True,
+) -> Optional[Path]:
+    domain_series_map: Dict[str, List[RunTaskSeries]] = {}
+    for domain in domain_specs:
+        series_list = compute_average_series(
+            series_by_run_label,
+            run_dir_by_label,
+            max_steps=max_steps,
+            task_filter=domain.tasks,
+            task_name=f"{domain.name}__average",
+            metric_key="average_metric",
+            output_dir=output_dir,
+        )
+        if series_list:
+            domain_series_map[domain.name] = series_list
+
+    domain_names = [domain.name for domain in domain_specs if domain.name in domain_series_map]
+    if not domain_names:
+        return None
+
+    n = len(domain_names)
+    cols = 2 if n > 1 else 1
+    rows = math.ceil(n / cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(7 * cols, 4.8 * rows))
+    axes_list = axes.ravel() if hasattr(axes, "ravel") else [axes]
+    subplot_csv_payload: List[Tuple[str, str, Sequence[PlotSeriesData], bool]] = []
+
+    for ax, domain_name in zip(axes_list, domain_names):
+        series_list = domain_series_map[domain_name]
+        filtered, axis_mode, prepared = prepare_plot_data(
+            series_list,
+            convert_steps_to_epochs,
+            max_steps=max_steps,
+        )
+        if not prepared:
+            ax.axis("off")
+            continue
+        subplot_csv_payload.append((domain_name, axis_mode, prepared, True))
+        plot_series_on_axis(
+            ax,
+            domain_name,
+            prepared,
+            axis_mode,
+            colors_by_run_label=colors_by_run_label,
+            max_steps=max_steps,
+            annotate_best=True,
+            show_legend=False,
+            show_error_bars=show_error_bars,
+            title_size=14,
+            label_size=11,
+            tick_size=10,
+        )
+
+    for ax in axes_list[len(domain_names):]:
+        ax.axis("off")
+
+    if colors_by_run_label:
+        add_shared_legend(fig, run_label_order, colors_by_run_label)
+        fig.subplots_adjust(bottom=0.12)
+
+    fig.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    if csv_each_figure and subplot_csv_payload:
+        write_figure_data_csv(
+            output_path.with_suffix(".csv"),
+            output_path.name,
+            subplot_csv_payload,
+            max_steps=max_steps,
+            include_error_bars=show_error_bars,
+        )
+    return output_path
+
+
+def plot_all_tasks_subplots(
+    grouped_series: Dict[str, Dict[str, List[RunTaskSeries]]],
+    output_path: Path,
+    run_label_order: Sequence[str],
+    dpi: int,
+    convert_steps_to_epochs: bool = False,
+    max_steps: Optional[int] = None,
+    colors_by_run_label: Optional[Dict[str, Tuple[float, float, float]]] = None,
+    csv_each_figure: bool = False,
+) -> Optional[Path]:
+    canonical_names = sorted(grouped_series.keys())
+    if not canonical_names:
+        return None
+
+    n = len(canonical_names)
+    cols = min(3, n)
+    rows = math.ceil(n / cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(6 * cols, 4.5 * rows))
+    axes_list = axes.ravel() if hasattr(axes, "ravel") else [axes]
+    subplot_csv_payload: List[Tuple[str, str, Sequence[PlotSeriesData], bool]] = []
+
+    for ax, canonical_name in zip(axes_list, canonical_names):
+        run_series_flat: List[RunTaskSeries] = []
+        for variant_task, runs in sorted(grouped_series[canonical_name].items()):
+            run_series_flat.extend(runs)
+        filtered, axis_mode, prepared_plot = prepare_plot_data(
+            run_series_flat,
+            convert_steps_to_epochs,
+            max_steps=max_steps,
+        )
+        if not prepared_plot:
+            ax.axis("off")
+            continue
+        subplot_csv_payload.append((canonical_name, axis_mode, prepared_plot, False))
+        plot_series_on_axis(
+            ax,
+            canonical_name.replace("_", " ").title(),
+            prepared_plot,
+            axis_mode,
+            colors_by_run_label=colors_by_run_label,
+            max_steps=max_steps,
+            annotate_best=False,
+            show_legend=False,
+            title_size=12,
+            label_size=10,
+            tick_size=9,
+        )
+
+    for ax in axes_list[len(canonical_names):]:
+        ax.axis("off")
+
+    if colors_by_run_label:
+        add_shared_legend(fig, run_label_order, colors_by_run_label)
+        fig.subplots_adjust(bottom=0.08)
+
+    fig.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=dpi, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    if csv_each_figure and subplot_csv_payload:
+        write_figure_data_csv(
+            output_path.with_suffix(".csv"),
+            output_path.name,
+            subplot_csv_payload,
+            max_steps=max_steps,
+        )
+    return output_path
+
+
+def main(argv: Optional[Sequence[str]] = None) -> None:
+    args = parse_args(argv)
+
+    if args.model_correct_index is not None:
+        if args.model_correct_index < 0:
+            raise SystemExit("--model-correct-index must be a non-negative integer.")
+        if not args.only_errors:
+            raise SystemExit("--model-correct-index requires --only-errors to be enabled.")
+
+    metric_overrides = parse_metric_overrides(args.metric_overrides)
+    checkpoint_overrides = parse_checkpoint_overrides(args.best_checkpoint_overrides)
+    task_filters = parse_tasks_to_include(args.tasks_to_include)
+    try:
+        domain_specs = parse_domain_definitions(args.domain_definitions)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    if args.plot_domain_averages and not domain_specs:
+        raise SystemExit("--plot-domain-averages requires at least one --domain definition.")
+    lowered_task_filters: Set[str] = {task.lower() for task in task_filters} if task_filters else set()
+    canonical_task_filters: Set[str] = {
+        canonical_task_name(task) for task in task_filters
+    } if task_filters else set()
+    lowered_canonical_task_filters: Set[str] = {
+        task.lower() for task in canonical_task_filters
+    } if canonical_task_filters else set()
+
+    resolved_run_dirs: List[Path] = [Path(run_dir).expanduser().resolve() for run_dir in args.run_dirs]
+    single_run_input = len(resolved_run_dirs) == 1
+    run_name_overrides: Dict[Path, str] = {}
+    if args.run_names:
+        if len(args.run_names) != len(resolved_run_dirs):
+            raise SystemExit(
+                f"--run-name provided {len(args.run_names)} time(s) but {len(resolved_run_dirs)} run directories were supplied."
+            )
+        for path, name in zip(resolved_run_dirs, args.run_names):
+            display_name = name.strip()
+            if not display_name:
+                raise SystemExit("Run names must be non-empty strings.")
+            run_name_overrides[path] = display_name
+
+    logger.info("="*60)
+    logger.info("Starting evaluation comparison")
+    logger.info("="*60)
+
+    output_dir = Path(args.output_dir).expanduser().resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    logger.info(f"Output directory: {output_dir}")
+    if task_filters:
+        logger.info(f"Restricting analysis to tasks: {', '.join(sorted(task_filters))}")
+    if args.max_steps is not None:
+        logger.info(f"Filtering plotted checkpoints to global steps <= {args.max_steps}")
+
+    all_series: Dict[str, List[RunTaskSeries]] = defaultdict(list)
+    grouped_series: Dict[str, Dict[str, List[RunTaskSeries]]] = defaultdict(lambda: defaultdict(list))
+    best_rows: List[Tuple[str, str, MetricPoint]] = []
+    all_warnings: List[str] = []
+    all_run_series: List[RunTaskSeries] = []
+    series_by_run_label: Dict[str, List[RunTaskSeries]] = defaultdict(list)
+    run_dir_by_label: Dict[str, Path] = {}
+    run_labels_in_order: List[str] = []
+
+    logger.info(f"\nLoading {len(args.run_dirs)} run(s)...")
+    for run_dir in tqdm(resolved_run_dirs, desc="Loading runs", disable=not TQDM_AVAILABLE):
+        if not run_dir.exists():
+            raise FileNotFoundError(f"Run directory not found: {run_dir}")
+
+        run_label, entries = load_run_entries(run_dir)
+        effective_label = run_name_overrides.get(run_dir, run_label)
+        if effective_label not in run_labels_in_order:
+            run_labels_in_order.append(effective_label)
+        series_list, warnings = collect_series_for_run(
+            effective_label,
+            run_dir,
+            entries,
+            metric_overrides,
+            check_chart_qa_pro_folder=args.check_chart_qa_pro_folder,
+        )
+        all_warnings.extend(warnings)
+
+        if task_filters:
+            filtered_series_list: List[RunTaskSeries] = []
+            for series in series_list:
+                canonical = series.canonical_task
+                task_name_lower = series.task_name.lower()
+                canonical_lower = canonical.lower()
+                if (
+                    series.task_name in task_filters
+                    or task_name_lower in lowered_task_filters
+                    or canonical in canonical_task_filters
+                    or canonical_lower in lowered_canonical_task_filters
+                ):
+                    filtered_series_list.append(series)
+            if not filtered_series_list:
+                logger.warning(
+                    f"Run {effective_label}: no tasks matched --tasks-to-include filter; skipping run."
+                )
+                continue
+            dropped = len(series_list) - len(filtered_series_list)
+            if dropped:
+                logger.info(
+                    f"Run {effective_label}: filtered out {dropped} task(s) not listed in --tasks-to-include."
+                )
+            series_list = filtered_series_list
+
+        if not series_list:
+            logger.warning(f"No metrics found for run {effective_label} in {run_dir}")
+            continue
+
+        for series in series_list:
+            all_series[series.task_name].append(series)
+            grouped_series[series.canonical_task][series.task_name].append(series)
+            best_point = compute_best_points(series, max_steps=args.max_steps)
+            series.best_point = best_point
+            if best_point is not None:
+                best_rows.append((series.run_label, series.task_name, best_point))
+        all_run_series.extend(series_list)
+        series_by_run_label[effective_label].extend(series_list)
+        if effective_label in run_dir_by_label and run_dir_by_label[effective_label] != run_dir:
+            logger.warning(
+                f"Run label '{effective_label}' already mapped to {run_dir_by_label[effective_label]}; "
+                f"overwriting with {run_dir}."
+            )
+        run_dir_by_label[effective_label] = run_dir
+
+    if not all_series:
+        if task_filters:
+            raise SystemExit("No comparable tasks found after applying --tasks-to-include filter.")
+        raise SystemExit("No comparable tasks found across runs.")
+
+    run_labels_in_order = [label for label in run_labels_in_order if label in series_by_run_label]
+    colors_by_run_label = build_run_color_map(run_labels_in_order)
+
+    single_checkpoint_rows, selection_info, single_checkpoint_warnings = compute_best_single_checkpoint_rows(
+        series_by_run_label,
+        run_dir_by_label,
+        checkpoint_overrides,
+        max_steps=args.max_steps,
+    )
+    all_warnings.extend(single_checkpoint_warnings)
+
+    if all_warnings:
+        logger.warning(f"\n{len(all_warnings)} warning(s) encountered during parsing")
+        for warn in all_warnings[:10]:  # Show first 10 warnings
+            logger.warning(f"  {warn}")
+        if len(all_warnings) > 10:
+            logger.warning(f"  ... and {len(all_warnings) - 10} more warnings")
+
+    if all_run_series:
+        full_csv = output_dir / "full_metrics.csv"
+        write_full_metrics_csv(full_csv, all_run_series)
+        logger.info(f"\n✓ Saved full per-checkpoint metrics to {full_csv}")
+
+    single_checkpoint_csv = output_dir / "best_metrics_single_checkpoint.csv"
+    if single_checkpoint_rows:
+        write_single_checkpoint_metrics_csv(single_checkpoint_csv, single_checkpoint_rows)
+        logger.info(f"✓ Saved single-checkpoint summary to {single_checkpoint_csv}")
+        sheet_ready_csv = output_dir / "best_metrics_single_checkpoint_sheet.csv"
+        write_sheet_ready_single_checkpoint_csv(sheet_ready_csv, single_checkpoint_rows)
+        logger.info(f"✓ Saved sheet-friendly single-checkpoint summary to {sheet_ready_csv}")
+        markdown_table_path = output_dir / "best_metrics_single_checkpoint.md"
+        write_single_checkpoint_markdown_table(
+            markdown_table_path,
+            single_checkpoint_rows,
+            domain_specs,
+            run_labels_in_order,
+        )
+        domain_table_csv = output_dir / "best_metrics_single_checkpoint_domain_table.csv"
+        write_single_checkpoint_domain_table_csv(
+            domain_table_csv,
+            single_checkpoint_rows,
+            domain_specs,
+            run_labels_in_order,
+        )
+        if domain_specs:
+            logger.info(f"✓ Saved markdown summary table to {markdown_table_path}")
+            logger.info(f"✓ Saved domain summary table to {domain_table_csv}")
+    else:
+        logger.warning("No data available for best_metrics_single_checkpoint.csv")
+
+    logger.info(f"\nWriting best metrics summary...")
+    output_csv = output_dir / "best_metrics.csv"
+    if best_rows:
+        write_best_metrics_csv(output_csv, best_rows)
+        logger.info(f"✓ Saved best-metric summary to {output_csv}")
+
+    if selection_info:
+        logger.info("\nBest single checkpoint per run (averaged across benchmarks):")
+        for run_label in sorted(selection_info.keys()):
+            selection = selection_info[run_label]
+            avg_str = f"{selection.average_metric:.4f}" if selection.average_metric is not None else "n/a"
+            step_str = str(selection.step) if selection.step is not None else "n/a"
+            coverage_str = f"{selection.tasks_with_metric}/{selection.total_tasks}"
+            logger.info(
+                f"  • {run_label}: checkpoint {selection.checkpoint} (step {step_str}) | "
+                f"avg={avg_str} | coverage={coverage_str} | method={selection.selection_method}"
+            )
+
+    logger.info("\nBest checkpoints per run and task:")
+    for run_label in sorted({row[0] for row in best_rows}):
+        logger.info(f"\nRun: {run_label}")
+        for task_name, point in sorted(
+            ((task, p) for (r, task, p) in best_rows if r == run_label), key=lambda item: item[0]
+        ):
+            metric_name = point.metric_key or "<auto>"
+            step_str = str(point.step) if point.step is not None else "n/a"
+            value_str = f"{point.value:.4f}" if point.value is not None else "n/a"
+            logger.info(
+                f"  • {task_name}: checkpoint {point.checkpoint} (step {step_str}) | {metric_name} = {value_str}"
+            )
+
+    if series_by_run_label:
+        logger.info("\nDetailed metrics per run and task:")
+        for run_label in sorted(series_by_run_label.keys()):
+            logger.info(f"\nRun: {run_label}")
+            for series in sorted(series_by_run_label[run_label], key=lambda s: s.task_name):
+                metric_key = next((p.metric_key for p in series.points if p.metric_key), "<auto>")
+                logger.info(f"  Task {series.task_name} [{metric_key}]:")
+                for point in series.points:
+                    step_str = str(point.step) if point.step is not None else "n/a"
+                    idx_str = str(point.order_index) if point.order_index is not None else "n/a"
+                    if point.value is not None:
+                        value_str = f"{point.value:.4f}"
+                        stderr_str = f" ±{point.stderr:.4f}" if point.stderr is not None else ""
+                    else:
+                        value_str = "n/a"
+                        stderr_str = ""
+                    logger.info(
+                        f"    - {point.checkpoint:>24} (step {step_str}, idx {idx_str}) = {value_str}{stderr_str}"
+                    )
+
+    logger.info(f"\nGenerating plots for {len(grouped_series)} task group(s)...")
+    plot_paths: List[Path] = []
+    for canonical_name in tqdm(sorted(grouped_series.keys()), desc="Creating plots", disable=not TQDM_AVAILABLE):
+        run_series_flat: List[RunTaskSeries] = []
+        plot_title = canonical_name
+        for variant_task, runs in sorted(grouped_series[canonical_name].items()):
+            run_series_flat.extend(runs)
+        out_path = output_dir / f"{canonical_name}_comparison.png"
+        filtered, axis_mode, prepared_plot = prepare_plot_data(
+            run_series_flat,
+            args.convert_steps_to_epochs,
+            max_steps=args.max_steps,
+        )
+        if not prepared_plot:
+            logger.warning(f"✗ Skipping {canonical_name} (no data)")
+            continue
+        plot_csv_path = write_plot_data_csv(output_dir, canonical_name, prepared_plot, axis_mode)
+        plot_result = plot_task_series(
+            plot_title,
+            run_series_flat,
+            out_path,
+            dpi=args.dpi,
+            convert_steps_to_epochs=args.convert_steps_to_epochs,
+            max_steps=args.max_steps,
+            colors_by_run_label=colors_by_run_label,
+        )
+        if plot_result is not None:
+            plot_paths.append(plot_result)
+            if args.csv_each_figure:
+                figure_csv_path = write_figure_data_csv(
+                    out_path.with_suffix(".csv"),
+                    out_path.name,
+                    [(canonical_name, axis_mode, prepared_plot, True)],
+                    max_steps=args.max_steps,
+                )
+            variant_labels = ", ".join(sorted(grouped_series[canonical_name].keys()))
+            if args.csv_each_figure:
+                logger.info(
+                    f"✓ {canonical_name} (variants: {variant_labels}) | data: {plot_csv_path.name}, {figure_csv_path.name}"
+                )
+            else:
+                logger.info(f"✓ {canonical_name} (variants: {variant_labels}) | data: {plot_csv_path.name}")
+
+    # Compute and plot per-run averages across all benchmarks
+    overall_average_series = compute_average_series(
+        series_by_run_label,
+        run_dir_by_label,
+        max_steps=args.max_steps,
+        task_filter=None,
+        task_name="average_across_benchmarks",
+        metric_key="average_metric",
+        output_dir=output_dir,
+    )
+
+    if overall_average_series:
+        logger.info("\nGenerating overall average plot across benchmarks...")
+        overall_key = "average_across_benchmarks"
+        overall_out_path = output_dir / f"{overall_key}_comparison.png"
+        overall_with_err_out_path = output_dir / f"{overall_key}_comparison_with_error_bars.png"
+        filtered_avg, axis_mode_avg, prepared_avg = prepare_plot_data(
+            overall_average_series,
+            args.convert_steps_to_epochs,
+            max_steps=args.max_steps,
+        )
+        if prepared_avg:
+            overall_csv_path = write_plot_data_csv(output_dir, overall_key, prepared_avg, axis_mode_avg)
+            overall_plot_result = plot_task_series(
+                "Average Across Benchmarks",
+                overall_average_series,
+                overall_out_path,
+                dpi=args.dpi,
+                convert_steps_to_epochs=args.convert_steps_to_epochs,
+                max_steps=args.max_steps,
+                colors_by_run_label=colors_by_run_label,
+                show_error_bars=False,
+            )
+            if overall_plot_result is not None:
+                plot_paths.append(overall_plot_result)
+                overall_no_err_csv_path = write_figure_data_csv(
+                    overall_out_path.with_suffix(".csv"),
+                    overall_out_path.name,
+                    [(overall_key, axis_mode_avg, prepared_avg, True)],
+                    max_steps=args.max_steps,
+                    include_error_bars=False,
+                )
+                logger.info(
+                    f"✓ {overall_key} (without error bars) | file: {overall_plot_result.name}, csv: {overall_no_err_csv_path.name}"
+                )
+
+            overall_with_err_plot_result = plot_task_series(
+                "Average Across Benchmarks",
+                overall_average_series,
+                overall_with_err_out_path,
+                dpi=args.dpi,
+                convert_steps_to_epochs=args.convert_steps_to_epochs,
+                max_steps=args.max_steps,
+                colors_by_run_label=colors_by_run_label,
+                show_error_bars=True,
+            )
+            if overall_with_err_plot_result is not None:
+                plot_paths.append(overall_with_err_plot_result)
+                overall_with_err_csv_path = write_figure_data_csv(
+                    overall_with_err_out_path.with_suffix(".csv"),
+                    overall_with_err_out_path.name,
+                    [(overall_key, axis_mode_avg, prepared_avg, True)],
+                    max_steps=args.max_steps,
+                    include_error_bars=True,
+                )
+                logger.info(
+                    f"✓ {overall_key} (with error bars) | file: {overall_with_err_plot_result.name}, csv: {overall_with_err_csv_path.name}"
+                )
+            logger.info(f"  plot_data csv: {overall_csv_path.name}")
+        else:
+            logger.warning("✗ Skipping overall average plot (no aggregate data)")
+
+    if args.plot_domain_averages and domain_specs:
+        logger.info("\nGenerating domain average subplot plots...")
+        domain_out_path = output_dir / "domain_average_subplots.png"
+        domain_with_err_out_path = output_dir / "domain_average_subplots_with_error_bars.png"
+        domain_plot_result = plot_domain_average_subplots(
+            domain_specs,
+            series_by_run_label,
+            run_dir_by_label,
+            domain_out_path,
+            run_labels_in_order,
+            dpi=args.dpi,
+            convert_steps_to_epochs=args.convert_steps_to_epochs,
+            max_steps=args.max_steps,
+            colors_by_run_label=colors_by_run_label,
+            output_dir=output_dir,
+            csv_each_figure=True,
+            show_error_bars=False,
+        )
+        if domain_plot_result is not None:
+            plot_paths.append(domain_plot_result)
+            logger.info(
+                f"✓ domain_average_subplots (without error bars) | file: {domain_plot_result.name}, csv: {domain_plot_result.with_suffix('.csv').name}"
+            )
+
+        domain_with_err_plot_result = plot_domain_average_subplots(
+            domain_specs,
+            series_by_run_label,
+            run_dir_by_label,
+            domain_with_err_out_path,
+            run_labels_in_order,
+            dpi=args.dpi,
+            convert_steps_to_epochs=args.convert_steps_to_epochs,
+            max_steps=args.max_steps,
+            colors_by_run_label=colors_by_run_label,
+            output_dir=output_dir,
+            csv_each_figure=True,
+            show_error_bars=True,
+        )
+        if domain_with_err_plot_result is not None:
+            plot_paths.append(domain_with_err_plot_result)
+            logger.info(
+                f"✓ domain_average_subplots (with error bars) | file: {domain_with_err_plot_result.name}, csv: {domain_with_err_plot_result.with_suffix('.csv').name}"
+            )
+
+        if domain_plot_result is None and domain_with_err_plot_result is None:
+            logger.warning("✗ Skipping domain average subplot plot (no aggregate data)")
+
+    if args.plot_all_tasks_subplots:
+        logger.info("\nGenerating all-tasks subplot plot...")
+        all_tasks_out_path = output_dir / "all_tasks_subplots.png"
+        all_tasks_plot = plot_all_tasks_subplots(
+            grouped_series,
+            all_tasks_out_path,
+            run_labels_in_order,
+            dpi=args.dpi,
+            convert_steps_to_epochs=args.convert_steps_to_epochs,
+            max_steps=args.max_steps,
+            colors_by_run_label=colors_by_run_label,
+            csv_each_figure=args.csv_each_figure,
+        )
+        if all_tasks_plot is not None:
+            plot_paths.append(all_tasks_plot)
+            if args.csv_each_figure:
+                logger.info(
+                    f"✓ all_tasks_subplots | file: {all_tasks_plot.name}, {all_tasks_plot.with_suffix('.csv').name}"
+                )
+            else:
+                logger.info(f"✓ all_tasks_subplots | file: {all_tasks_plot.name}")
+        else:
+            logger.warning("✗ Skipping all-tasks subplot plot (no data)")
+
+    # Initialize W&B and log sample comparisons if requested
+    if args.wandb_project and WANDB_AVAILABLE:
+        logger.info(f"\nLogging sample comparisons to W&B (project: {args.wandb_project})...")
+        run = wandb.init(
+            project=args.wandb_project,
+            entity=args.wandb_entity,
+            name=args.wandb_run_name,
+            config={
+                "run_dirs": args.run_dirs,
+                "metric_overrides": metric_overrides,
+                "max_html_samples": args.max_html_samples,
+                "only_errors": args.only_errors,
+                "model_correct_index": args.model_correct_index,
+                "tasks_to_include": sorted(task_filters) if task_filters else None,
+                "max_steps": args.max_steps,
+            },
+        )
+
+        if single_run_input:
+            logger.info("Single run detected; logging individual model visualizations per task variant.")
+            for canonical_name in tqdm(sorted(grouped_series.keys()), desc="Logging to W&B", disable=not TQDM_AVAILABLE):
+                for variant_task, runs in sorted(grouped_series[canonical_name].items()):
+                    if not runs:
+                        continue
+                    logger.debug(
+                        f"Variant {variant_task}: series {[s.run_label for s in runs]} (canonical {canonical_name})"
+                    )
+                    html_str = build_sample_comparison_html(
+                        variant_task,
+                        runs,
+                        args.max_html_samples,
+                        only_errors=args.only_errors,
+                        model_correct_index=args.model_correct_index,
+                        include_all_samples=True,
+                    )
+                    if html_str:
+                        sanitized_variant = variant_task.replace("/", "_")
+                        wandb.log({f"{sanitized_variant}_sample_visualization": wandb.Html(html_str)})
+                        logger.info(f"  ✓ Logged sample visualization for '{variant_task}'")
+                    else:
+                        logger.warning(f"  ✗ Skipped '{variant_task}' (no samples)")
+        else:
+            # Log HTML visualizations for each canonical task across multiple runs
+            for canonical_name in tqdm(sorted(grouped_series.keys()), desc="Logging to W&B", disable=not TQDM_AVAILABLE):
+                run_series_flat: List[RunTaskSeries] = []
+                for variant_task, runs in sorted(grouped_series[canonical_name].items()):
+                    run_series_flat.extend(runs)
+
+                logger.debug(
+                    f"Task {canonical_name}: {len(run_series_flat)} series across {len(grouped_series[canonical_name])} variants"
+                )
+                for variant, runs in grouped_series[canonical_name].items():
+                    logger.debug(f"  - {variant}: {[s.run_label for s in runs]}")
+
+                if run_series_flat:
+                    html_str = build_sample_comparison_html(
+                        canonical_name,
+                        run_series_flat,
+                        args.max_html_samples,
+                        only_errors=args.only_errors,
+                        model_correct_index=args.model_correct_index,
+                        include_all_samples=False,
+                    )
+                    if html_str:
+                        wandb.log({f"{canonical_name}_sample_comparison": wandb.Html(html_str)})
+                        logger.info(f"  ✓ Logged sample comparison for '{canonical_name}'")
+                    else:
+                        logger.warning(f"  ✗ Skipped '{canonical_name}' (no comparable samples)")
+
+        wandb.finish()
+        logger.info("✓ W&B logging complete")
+    elif args.wandb_project and not WANDB_AVAILABLE:
+        logger.warning("W&B project specified but wandb is not installed. Install with: pip install wandb")
+
+    if args.show and plot_paths:
+        logger.info("\nDisplaying plots interactively (close windows to exit)...")
+        images = [plt.imread(str(path)) for path in plot_paths]
+        n = len(images)
+        cols = 2 if n > 1 else 1
+        rows = math.ceil(n / cols)
+        fig, axes = plt.subplots(rows, cols, figsize=(12, 6 * rows))
+        axes_list = axes.flatten() if isinstance(axes, (list, tuple)) else (axes,) if hasattr(axes, "imshow") else axes.ravel()
+        for ax, img, path in zip(axes_list, images, plot_paths):
+            ax.imshow(img)
+            ax.axis("off")
+            ax.set_title(path.name)
+        for ax in axes_list[len(images):]:
+            ax.axis("off")
+        fig.tight_layout()
+        plt.show()
+
+    logger.info("\n" + "="*60)
+    logger.info("✓ Comparison complete!")
+    logger.info("="*60)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    main()

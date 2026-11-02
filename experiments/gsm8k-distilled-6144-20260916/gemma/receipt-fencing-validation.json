@@ -1,0 +1,12 @@
+{
+  "at": 1789691289.6559038,
+  "state": "RECEIPT_COLLECTOR_FENCING_FIXED",
+  "cause": "Collector previously checked placement only before direct SSH and did not recheck shard fencing or physical identity after reading.",
+  "fix": "Existing sft_transport.for_claim verifies exclusive claim and exact physical identity before and after bounded SSH; failed transport prevents receipt ingestion.",
+  "tests_passed": 12,
+  "live_validated": false,
+  "tpu_smoke_passed": false,
+  "source_sha256": "9081d5b9506044fc27992468677ae27f3fae54547bda9a19564136cd75d1947d",
+  "next_command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/collect_receipt.py --attempt /home/rebecca/gsm8k-distilled-6144-20260916/gemma/controller-attempts/EXISTING_CLAIM-restore0.json",
+  "ssh_timeout_seconds": 60
+}

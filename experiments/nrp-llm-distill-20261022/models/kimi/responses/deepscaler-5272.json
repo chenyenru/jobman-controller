@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-5272",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673323.4347932,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 95,
+  "total_tokens": 335,
+  "completion_tokens": 240
+ },
+ "id": "chatcmpl-d5f5db96-64f8-9e81-9027-5b596b1c3a7a",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "31"
+ },
+ "content": " Since \\(20\\%\\) brought apples and \\(35\\%\\) brought bananas, the percentage who brought oranges is:\n\n\\[\n100\\% - 20\\% - 35\\% = 45\\%\n\\]\n\nLet \\(n\\) be the total number of students. Then \\(45\\%\\) of \\(n\\) equals the 9 students who brought oranges:\n\n\\[\n0.45n = 9\n\\]\n\nSolving for \\(n\\):\n\n\\[\nn = \\frac{9}{0.45} = 20\n\\]\n\n\\[\n\\boxed{20}\n\\]",
+ "reasoning": " We need solve math word problem. Let's reason step by step. We need output final answer in boxed.\n\nGiven each student brought apple, banana, or orange. 20% apple, 35% banana. So oranges percentage = 100% - 20% - 35% = 45%. 9 students brought oranges, representing 45% of total. Let total = x. 0.45 x = 9 -> x = 9/0.45 = 20. So 20 students.\n\nNeed produce final answer boxed. Include step-by-step.",
+ "n_stream_chunks": 240,
+ "started_at": 1792673309.7025387,
+ "latency_s": 13.73,
+ "time_to_first_token_s": 0.45
+}

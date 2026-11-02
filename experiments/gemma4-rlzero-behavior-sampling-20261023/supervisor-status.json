@@ -1,0 +1,464 @@
+{
+ "controller": {
+  "code_sha": "5b430c76afe39648",
+  "pid": 3646739,
+  "started_at": 1792739481.6434994
+ },
+ "at": 1792969483.4952796,
+ "experiment": "gemma4-rlzero-behavior-sampling-20261023",
+ "lifecycle": "PAUSED",
+ "manifest": "/home/rebecca/repo/sft-rl-code-rlzero-behavior-sampling/experiments/gemma4-26b-a4b/rlzero-behavior-sampling/eval/manifest-v1.json",
+ "manifest_sha256": "86f2b0e4bd6a368d8f6c57ee84a452bbb4942fe0da8c9a3f549ab455cc1740d7",
+ "bundle_key": "da932e8b19d04739",
+ "phase": "PAUSING",
+ "progress": {
+  "completed": 9856,
+  "total": 12800,
+  "unit": "scored samples (2 checkpoints x 4 keys x 200 questions x 8 seeds)",
+  "by_dataset": {
+   "rl0b0_233/gsm8k_rl": {
+    "completed": 1600,
+    "total": 1600,
+    "correct": 1210,
+    "truncated": 21
+   },
+   "rl0b0_233/math500_rl": {
+    "completed": 1600,
+    "total": 1600,
+    "correct": 695,
+    "truncated": 30
+   },
+   "rl0b0_233/gsm8k": {
+    "completed": 1600,
+    "total": 1600,
+    "correct": 389,
+    "truncated": 373
+   },
+   "rl0b0_233/math500": {
+    "completed": 1600,
+    "total": 1600,
+    "correct": 344,
+    "truncated": 354
+   },
+   "rl0_233/gsm8k_rl": {
+    "completed": 1568,
+    "total": 1600,
+    "correct": 305,
+    "truncated": 298
+   },
+   "rl0_233/math500_rl": {
+    "completed": 1600,
+    "total": 1600,
+    "correct": 197,
+    "truncated": 359
+   },
+   "rl0_233/gsm8k": {
+    "completed": 144,
+    "total": 1600,
+    "correct": 11,
+    "truncated": 35
+   },
+   "rl0_233/math500": {
+    "completed": 144,
+    "total": 1600,
+    "correct": 14,
+    "truncated": 47
+   }
+  }
+ },
+ "wanted": [
+  "rl0_233/gsm8k_rl",
+  "rl0_233/gsm8k",
+  "rl0_233/math500"
+ ],
+ "placements": [
+  {
+   "session": "25a97fc6e51d",
+   "part": null,
+   "slice": null,
+   "tpu": "rebecca-jobman-east5-v5p64-extra-202609-ra9dacda26da06063ffd1",
+   "accelerator": "v5p-64",
+   "node_id": "4815699582654414915",
+   "label": "rl0_233",
+   "budget_class": "gsm8k",
+   "pool": true,
+   "phase": "CLOSING",
+   "job": null,
+   "collected": 0,
+   "live_tokens": null,
+   "decode_batch": 32,
+   "hbm": null
+  }
+ ],
+ "pool": {
+  "member": true,
+  "note": "not waiting (lifecycle PAUSED, wanted 3)",
+  "skip": {}
+ },
+ "capacity": {},
+ "labels": {
+  "rl0b0_233": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "gsm8k_rl": {
+     "passed": true,
+     "at": 1792733717.2870963,
+     "problems": []
+    },
+    "math500_rl": {
+     "passed": true,
+     "at": 1792767144.4528143,
+     "problems": []
+    },
+    "gsm8k": {
+     "passed": true,
+     "at": 1792767478.8986614,
+     "problems": []
+    },
+    "math500": {
+     "passed": true,
+     "at": 1792768286.7962282,
+     "problems": []
+    }
+   },
+   "done_units": 400,
+   "total_units": 400,
+   "counts": {
+    "gsm8k": {
+     "total": 1600,
+     "correct": 389,
+     "accuracy": 0.2431,
+     "truncated": 373,
+     "extraction_failures": 6,
+     "methods": {
+      "hash": 86,
+      "boxed": 218,
+      "last_number": 1290,
+      "answer_tag": 0,
+      "text": 0,
+      "None": 6
+     },
+     "scorer_errors": 0,
+     "format_ok": 0,
+     "answer_tag_correct": 0,
+     "repetition": 70,
+     "length": {
+      "mean": 2539.6,
+      "median": 1513.0,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    },
+    "gsm8k_rl": {
+     "total": 1600,
+     "correct": 1210,
+     "accuracy": 0.7562,
+     "truncated": 21,
+     "extraction_failures": 1,
+     "methods": {
+      "hash": 0,
+      "boxed": 23,
+      "last_number": 1576,
+      "answer_tag": 0,
+      "text": 0,
+      "None": 1
+     },
+     "scorer_errors": 0,
+     "format_ok": 1523,
+     "answer_tag_correct": 1224,
+     "repetition": 4,
+     "length": {
+      "mean": 416.8,
+      "median": 258.5,
+      "p95": 784.3999999999996,
+      "max": 6144
+     }
+    },
+    "math500": {
+     "total": 1600,
+     "correct": 344,
+     "accuracy": 0.215,
+     "truncated": 354,
+     "extraction_failures": 472,
+     "methods": {
+      "hash": 0,
+      "boxed": 0,
+      "last_number": 0,
+      "answer_tag": 0,
+      "text": 1600,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 1,
+     "answer_tag_correct": 0,
+     "repetition": 72,
+     "length": {
+      "mean": 2743.0,
+      "median": 1889.0,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    },
+    "math500_rl": {
+     "total": 1600,
+     "correct": 695,
+     "accuracy": 0.4344,
+     "truncated": 30,
+     "extraction_failures": 114,
+     "methods": {
+      "hash": 0,
+      "boxed": 0,
+      "last_number": 0,
+      "answer_tag": 1482,
+      "text": 118,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 1409,
+     "answer_tag_correct": 671,
+     "repetition": 22,
+     "length": {
+      "mean": 881.1,
+      "median": 557.5,
+      "p95": 2656.099999999999,
+      "max": 6144
+     }
+    }
+   },
+   "final": {
+    "gsm8k_rl": {
+     "at": 1792767499.419877,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023/results/rl0b0_233/gsm8k_rl/summary.json"
+    },
+    "math500_rl": {
+     "at": 1792845299.8654788,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023/results/rl0b0_233/math500_rl/summary.json"
+    },
+    "gsm8k": {
+     "at": 1792855136.821348,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023/results/rl0b0_233/gsm8k/summary.json"
+    },
+    "math500": {
+     "at": 1792861235.287598,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023/results/rl0b0_233/math500/summary.json"
+    }
+   },
+   "reference_v6": null,
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-behavior-sampling/runs/gemma4-rlzero-sampling-rl0b0_233-86f2b0e4"
+  },
+  "rl0_233": {
+   "available": true,
+   "waiting": null,
+   "blocker": null,
+   "inspection": {
+    "gsm8k_rl": {
+     "passed": true,
+     "at": 1792860399.7756405,
+     "problems": []
+    },
+    "gsm8k": {
+     "passed": true,
+     "at": 1792860436.3160567,
+     "problems": []
+    },
+    "math500_rl": {
+     "passed": true,
+     "at": 1792860566.2770214,
+     "problems": []
+    },
+    "math500": {
+     "passed": true,
+     "at": 1792860914.904417,
+     "problems": []
+    }
+   },
+   "done_units": 216,
+   "total_units": 400,
+   "counts": {
+    "gsm8k": {
+     "total": 144,
+     "correct": 11,
+     "accuracy": 0.0764,
+     "truncated": 35,
+     "extraction_failures": 1,
+     "methods": {
+      "hash": 4,
+      "boxed": 2,
+      "last_number": 137,
+      "answer_tag": 0,
+      "text": 0,
+      "None": 1
+     },
+     "scorer_errors": 0,
+     "format_ok": 0,
+     "answer_tag_correct": 0,
+     "repetition": 1,
+     "length": {
+      "mean": 3034.7,
+      "median": 2311.5,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    },
+    "gsm8k_rl": {
+     "total": 1568,
+     "correct": 305,
+     "accuracy": 0.1945,
+     "truncated": 298,
+     "extraction_failures": 3,
+     "methods": {
+      "hash": 4,
+      "boxed": 13,
+      "last_number": 1549,
+      "answer_tag": 0,
+      "text": 0,
+      "None": 2
+     },
+     "scorer_errors": 0,
+     "format_ok": 733,
+     "answer_tag_correct": 427,
+     "repetition": 6,
+     "length": {
+      "mean": 2333.1,
+      "median": 1278.5,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    },
+    "math500": {
+     "total": 144,
+     "correct": 14,
+     "accuracy": 0.0972,
+     "truncated": 47,
+     "extraction_failures": 42,
+     "methods": {
+      "hash": 0,
+      "boxed": 0,
+      "last_number": 0,
+      "answer_tag": 0,
+      "text": 144,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 0,
+     "answer_tag_correct": 0,
+     "repetition": 0,
+     "length": {
+      "mean": 3625.3,
+      "median": 3741.5,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    },
+    "math500_rl": {
+     "total": 1600,
+     "correct": 197,
+     "accuracy": 0.1231,
+     "truncated": 359,
+     "extraction_failures": 300,
+     "methods": {
+      "hash": 0,
+      "boxed": 0,
+      "last_number": 0,
+      "answer_tag": 740,
+      "text": 860,
+      "None": 0
+     },
+     "scorer_errors": 0,
+     "format_ok": 558,
+     "answer_tag_correct": 141,
+     "repetition": 11,
+     "length": {
+      "mean": 2722.4,
+      "median": 1803.0,
+      "p95": 6144.0,
+      "max": 6144
+     }
+    }
+   },
+   "final": {
+    "math500_rl": {
+     "at": 1792960429.484149,
+     "summary": "/home/rebecca/gemma4-rlzero-behavior-sampling-20261023/results/rl0_233/math500_rl/summary.json"
+    }
+   },
+   "reference_v6": {
+    "gsm8k_rl": {
+     "v6_runtime": "MaxText cc79eb8b + behavior_sampling.py v6",
+     "correct": 329,
+     "truncated": 279,
+     "extraction_failures": 3,
+     "tokens": 3613462,
+     "samples": 1600,
+     "mean_sample_accuracy": 0.205625,
+     "pass_at_8": 0.755
+    },
+    "math500_rl": {
+     "v6_runtime": "MaxText cc79eb8b + behavior_sampling.py v6",
+     "correct": 210,
+     "truncated": 346,
+     "extraction_failures": 301,
+     "tokens": 4404670,
+     "samples": 1600,
+     "mean_sample_accuracy": 0.13125,
+     "pass_at_8": 0.475
+    },
+    "gsm8k": {
+     "v6_runtime": "MaxText cc79eb8b + behavior_sampling.py v6",
+     "correct": 73,
+     "truncated": 388,
+     "extraction_failures": 8,
+     "tokens": 4706831,
+     "samples": 1600,
+     "mean_sample_accuracy": 0.045625,
+     "pass_at_8": 0.305
+    },
+    "math500": {
+     "v6_runtime": "MaxText cc79eb8b + behavior_sampling.py v6",
+     "correct": 136,
+     "truncated": 497,
+     "extraction_failures": 470,
+     "tokens": 5601808,
+     "samples": 1600,
+     "mean_sample_accuracy": 0.085,
+     "pass_at_8": 0.375
+    }
+   },
+   "wandb_url": "https://wandb.ai/yec01764/gemma4-behavior-sampling/runs/gemma4-rlzero-sampling-rl0_233-86f2b0e4"
+  }
+ },
+ "disabled_layouts": {},
+ "per_host": {
+  "v6e-32": {
+   "status": "validated",
+   "at": 1792733715.3983965,
+   "session": "b6d8250260da",
+   "job": "gsm8k_rl-p000-p001"
+  },
+  "v5p-64": {
+   "status": "disabled",
+   "at": 1792774667.079589,
+   "session": "3efbb278a8b4",
+   "reason": "canary failed before its first job: collection failed: Unterminated string starting at: line 1 column 41981 (char 41980) _logprob_maxdiff\": 6.891787052154541e-07, \"step_exact\": true, \"dataset\": \"math500_rl\", \"questions\": [282, 283], \"tokens\": [256, 244], \"logprob_max\": -2.3841803908908332e-07, \"entropy_min\": 5.751707703893771e-06, \"stop_prob_min\": 1.2136232773948818e-12, \"stop_prob_max\": 0.8970696330070496, \"patch_version\": \"behavior-sampling-v6-fork\", \"session\": \"3efbb278a8b4\", \"accelerator\": \"v5p-64\", \"decode_batch\": 32, \"checked_at\": 1792773793.2430491, \"passed\": true}\nEVAL_PROGRESS session=3efbb278a8b4 seq=0 job=math500_rl-p118-p121 completed_questions=4 tokens=44153 seconds=830 sanity_diff=-0.0287+-0.0078\n\n"
+  }
+ },
+ "failures_without_progress": {
+  "5671813550512786616": 1,
+  "7418416726417908634": 1,
+  "7330040862051698438": 1,
+  "2327277332075483073": 2,
+  "3181674362304526283": 1,
+  "3562494616464572420": 1,
+  "3614097615705999624": 1,
+  "8454476939051458686": 1,
+  "5561637568333273570": 1,
+  "3035788495171052170": 1,
+  "355620589976309025": 1,
+  "324396683807817380": 1,
+  "6848545736050138464": 1
+ },
+ "wandb_error": null,
+ "wandb_pending": 0
+}

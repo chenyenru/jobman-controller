@@ -1,0 +1,13 @@
+[Unit]
+Description=Qwen3-VL-8B Geo3K GRPO v2 recovery supervisor (zhuangl-v5p-64)
+After=network-online.target
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/geo3k-8b-v2-v5p64-20261010
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/geo3k-8b-v2-v5p64-20261010/supervisor.py
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=30
+UMask=0077
+[Install]
+WantedBy=default.target

@@ -1,0 +1,45 @@
+{
+ "uid": "code-s2_code-prime_rl_code_24972",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s2_code",
+ "attempt": 1,
+ "completed_at": 1792751040.6131303,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000122,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 244,
+  "completion_tokens": 142,
+  "total_tokens": 386,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 96
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 244
+ },
+ "id": "cef2f103-cbe3-4392-9202-2bdd86b964ab",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nA, B = map(int, input().split())\n\nif A >= 13:\n    print(B)\nelif A >= 6:\n    print(B // 2)\nelse:\n    print(0)\n```",
+ "reasoning": "We need answer with code. Need solve simple. Need provide maybe explanation? User specifically \"Write Python code ... Present code in ... at end.\" Need final include code block. Need be careful final only code? Desired oververbosity 5 but problem simple. We can just provide code. Need parse A B. If A>=13 print B; elif A>=6 print B//2; else 0. B even. Python.\n\nNeed final with code block. ",
+ "latency_s": 1.5,
+ "time_to_first_token_s": 0.8
+}

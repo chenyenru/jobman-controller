@@ -1,0 +1,27 @@
+{
+  "unit": "geo3k-8b-ds-v5p64-20261010-supervisor.service",
+  "pid": 892070,
+  "code_sha": "9982139aebf78504c1c7eefa8da6a0e22109338c640eb52a8723d91b55991ad1",
+  "started_at": 1791613506.8088007,
+  "watch": [
+    "/home/rebecca/geo3k-8b-ds-v5p64-20261010/supervisor.py",
+    "/home/rebecca/geo3k-8b-ds-v5p64-20261010/control.py",
+    "/home/rebecca/geo3k-8b-ds-v5p64-20261010/launch_train.py",
+    "/home/rebecca/controller/central-recovery-20260920/instance_retry.py",
+    "/home/rebecca/controller/central-recovery-20260920/recovery_failures.py",
+    "/home/rebecca/controller/controller_guard.py"
+  ],
+  "required": [
+    "control.py",
+    "launch_train.py",
+    "launch_worker_train.sh",
+    "train_entry.py",
+    "train_worker.py",
+    "config-train.yaml",
+    "protocol-train.json",
+    "protocol-train.sha256",
+    "train-order-ds-160.json",
+    "checkpoint_archive.py",
+    "storage-test.json"
+  ]
+}

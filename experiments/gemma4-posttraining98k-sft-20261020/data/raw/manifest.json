@@ -1,0 +1,122 @@
+{
+  "answer_tag_used": false,
+  "answer_wrapper": "\\boxed{answer}",
+  "assistant_target_format": "<think>\\n{canonical_reasoning}\\n</think>\\n{canonical_final_answer}",
+  "dataset_distribution": {
+    "math": 4545,
+    "math_easy_r1": 1694,
+    "numina_olympiads_ref": 379,
+    "olymmath": 137,
+    "olympiadbench": 594,
+    "omni_math": 2539
+  },
+  "easy_expansion": {
+    "uncovered_not_included": 172,
+    "verified_visible_solutions": 1694
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 46,
+      "sha256": "30129f61f2a1b984b358279fb24769ff73836dc7f839a765b67775ae2af04a13"
+    },
+    "README.md": {
+      "bytes": 2808,
+      "sha256": "4618213bedea85481c8d5bcc7c470989eed1f465dfecf7dfe0659142513b4797"
+    },
+    "reasoning-field-correction.json": {
+      "bytes": 1005,
+      "sha256": "6d77bd226f090c2d32c4fb73ae742c660e32b7c1b70a23ddfe1754139fbdaf67"
+    },
+    "train-00000-of-00001.parquet": {
+      "bytes": 26009039,
+      "rows": 9888,
+      "sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469"
+    },
+    "verification-audit.json": {
+      "bytes": 2052,
+      "sha256": "4b5cbd5cb9006e4a243ce3814010e7b36d69d205f897778c7d47eaf28b0afb14"
+    }
+  },
+  "historical_validation_split_included": false,
+  "math_content_correction": {
+    "excluded_field": "reasoning_content",
+    "new_token_median": 411,
+    "new_token_p90": 666,
+    "old_token_median": 2418,
+    "old_token_p90": 6669,
+    "rows": 4869,
+    "selected_field": "content",
+    "source_revision": "bd2edc21d73b7b5f3c578363b37974aaeef5b40d"
+  },
+  "name": "PostTraining9.8k",
+  "private": true,
+  "reasoning_field_correction": {
+    "answer_check": "visible boxed answer(s) preserve the previously accepted normalized answer; one previously reviewed labeled multi-answer row is allowlisted",
+    "changed_rows": {
+      "numina": 379,
+      "olymmath": 137,
+      "omni_math": 832
+    },
+    "changed_rows_total": 1348,
+    "host": "t1v-n-f4a0c189-w-7",
+    "manually_reviewed_visible_answer_ids": [
+      "numina_olympiads_ref:196851"
+    ],
+    "median_source_tokens_before": {
+      "numina": 7450,
+      "olymmath": 8592,
+      "omni_math": 5194.0
+    },
+    "median_visible_tokens_after": {
+      "numina": 516,
+      "olymmath": 570,
+      "omni_math": 698.0
+    },
+    "parquet_bytes": 26009039,
+    "parquet_rows": 9888,
+    "parquet_sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469",
+    "simplescaling_revision": "aa735bbf5129eb7948ee528438a0554fb1eb1585",
+    "source_target_revision": "68b0b8c02b8d54cabbd93a732f62f0536f1f81a3",
+    "unchanged_rows": 8540,
+    "version": "posttraining9.8k-v2-visible-responses-20260906",
+    "zone": "us-central1-a"
+  },
+  "repo_id": "dureduck/PostTraining9.8k",
+  "source_parquet": "region-local rebuild from prior private release",
+  "source_parquet_sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469",
+  "split_rows": {
+    "train": 9888
+  },
+  "teacher_distribution": {
+    "DeepSeek-R1": 516,
+    "DeepSeek-V4-Flash": 1707,
+    "Deepseek-Math-RL-7B": 1,
+    "Gemini Flash Thinking": 832,
+    "Gemini-3-flash": 468,
+    "Qwen3-30B-A3B-Thinking-2507": 125,
+    "deepseek-r1": 6239
+  },
+  "trajectory_source_distribution": {
+    "RUC-AIBOX/OlymMATH-eval:deepseek-r1": 137,
+    "WNJXYK/OlympiadBench-Reasoning-Paths": 1,
+    "haowu89/math-ai-bench-sources-final": 593,
+    "open-r1/OpenR1-Math-220k": 379,
+    "simplescaling/data_ablation_full59K": 832,
+    "sxiong/MATH-trajectory": 6239,
+    "zhengyiyang2023/MathTrace": 1707
+  },
+  "verification": {
+    "answer_correct_after_review": 9888,
+    "assembled_target_automatically_answer_equivalent": 9885,
+    "assembled_target_manually_reviewed_correct": 3,
+    "benchmark_reference_solution_missing": 137,
+    "benchmark_reference_solution_nonempty": 9751,
+    "boundary": "Final-answer equivalence does not prove every intermediate reasoning step.",
+    "content_level_manual_reviews": 10,
+    "gold_answer_nonempty": 9888,
+    "tool_trace_detected": 0,
+    "truncation_detected": 0,
+    "worked_solution_nonempty": 9888
+  },
+  "version": "posttraining9.8k-v2-visible-responses-20260906"
+}

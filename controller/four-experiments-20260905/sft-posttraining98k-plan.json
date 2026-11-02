@@ -1,0 +1,104 @@
+{
+  "dataset": {
+    "input_contract": "preformatted-think-answer",
+    "normalization": "none",
+    "parquet_sha256": "944e5d13bd07051965a23a40413f8f6ba1b13a80341ed1ce5505e5389806b469",
+    "repo_id": "dureduck/PostTraining9.8k",
+    "revision": "e714a7fec65d4548650cffe42fc5177fd266684f",
+    "train_rows": 9888
+  },
+  "experiments": [
+    {
+      "base_model": "allenai/Olmo-3-1025-7B@a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "final_public_repo": "dureduck/Olmo-3-1025-7B-PostTraining9.8K-SFT",
+      "id": "olmo3-base-posttraining98k-sft-20260906",
+      "mesh": [
+        1,
+        8,
+        1,
+        2,
+        2
+      ],
+      "profile": "olmo3-7b-base-posttraining98k-think-recipe",
+      "required_accelerator": "v6e-32",
+      "tokenizer": "allenai/Olmo-3-7B-Think-SFT@6ff857587e040d6d523a3d5f3a56e918f5401d66",
+      "active_shard": "full-mixture-think-recipe-fresh-20260908",
+      "assigned_resource_id": "suspended-refresh-east5b-v6e32-x3-20260905-r1:2",
+      "start_mode": "fresh-user-authorized-20260908",
+      "optimization": {
+        "learning_rate": 5e-05,
+        "epochs": 2,
+        "sequence_length": 32768,
+        "target_tokens_per_update": 1048576,
+        "warmup_fraction": 0.03,
+        "adam_betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0,
+        "gradient_clip_norm": 1,
+        "scheduler": "linear",
+        "gradient_accumulation_steps": 32
+      },
+      "reference": "https://www.datocms-assets.com/64837/1765558567-olmo_3_technical_report-4.pdf#page=103"
+    },
+    {
+      "active_shard": "full-mixture-seed0-wandb-r4",
+      "assigned_but_preflight_gated": [
+        "v5p-8"
+      ],
+      "base_model": "google/gemma-3-1b-pt@fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+      "final_public_repo": "dureduck/gemma-3-1b-pt-PostTraining9.8K-SFT",
+      "id": "gemma3-1b-pt-posttraining98k-sft-20260906",
+      "live_wandb": true,
+      "mesh": [
+        1,
+        4,
+        1,
+        2,
+        1
+      ],
+      "profile": "gemma3-1b-pt-posttraining98k",
+      "required_accelerator": "v6e-8"
+    },
+    {
+      "active_shard": "full-mixture-seed0-it-smallbatch-v1",
+      "base_model": "google/gemma-3-1b-it@dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "final_public_repo": "dureduck/gemma-3-1b-it-PostTraining9.8K-SFT-SmallBatch",
+      "id": "gemma3-1b-it-posttraining98k-smallbatch-sft-20260907",
+      "live_wandb": true,
+      "mesh": [
+        1,
+        4,
+        1,
+        2,
+        1
+      ],
+      "optimization": {
+        "assistant_targets_only": true,
+        "epochs": 3,
+        "learning_rate": 5e-05,
+        "packed_sequences_per_update": 1,
+        "sequence_length": 32768,
+        "target_tokens_per_update": 32768
+      },
+      "profile": "gemma3-1b-it-posttraining98k-smallbatch",
+      "required_accelerator": "v6e-8"
+    }
+  ],
+  "logging": {
+    "checkpoint_uploads": false,
+    "entity": "yec01764",
+    "live": true,
+    "mode": "online",
+    "project": "afterpretraining-sft",
+    "provider": "wandb"
+  },
+  "transport": {
+    "checkpoint_recovery": "hugging-face-only",
+    "cross_region_gcs_copy": false,
+    "gcs_access": false,
+    "model_and_dataset": "direct-hugging-face-to-tpu-local-disk"
+  },
+  "version": 1
+}

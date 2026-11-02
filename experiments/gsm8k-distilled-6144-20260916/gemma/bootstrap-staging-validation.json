@@ -1,0 +1,26 @@
+{
+  "at": 1789685550.77431,
+  "state": "BOOTSTRAP_STAGING_LOCAL_TESTS_PASSED",
+  "tests_passed": 9,
+  "remote_staged": false,
+  "tpu_smoke_passed": false,
+  "entry": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_bootstrap.py",
+  "command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/gsm8k-distilled-6144-20260916/gemma/stage_bootstrap.py --run-id EXISTING_EXCLUSIVE_SFT_CLAIM",
+  "bounds": {
+    "seconds_per_input": 600,
+    "bytes_per_input": 67108864
+  },
+  "verified_inputs": "/home/rebecca/gsm8k-distilled-6144-20260916/gemma/bootstrap-inputs-validation.json",
+  "fix": "Use exact builder0.12.15 and accept its architecture suffix; default builder0.11.26 is not substituted",
+  "hashes": {
+    "stage_bootstrap.py": "e0cc172a9fba87bab0e54c62de6ec050c79129a1cdf07370d4d3bf6f7918d01d",
+    "bootstrap_runtime.py": "e551649f0eede8d2d22054bad295b64f075bb3ec9871aca28a2edee653ebdfd1",
+    "test_stage_bootstrap.py": "85eb82181f29feb4ef3f6f13905ce8443f51f2082d9bc07d297136f598708ade"
+  },
+  "remaining": [
+    "Extract staged interpreter and invoke bounded setup service",
+    "Runtime end-to-end replay validation",
+    "Claim allocation and fresh prerequisite evidence",
+    "TPU smoke, durable restore and production cadence"
+  ]
+}

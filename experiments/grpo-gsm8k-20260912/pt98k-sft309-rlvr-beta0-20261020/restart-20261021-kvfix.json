@@ -1,0 +1,14 @@
+{
+ "at": 1792547978.6045094,
+ "attempt": "380113789447",
+ "optimizer_step_reached": 1,
+ "action": "worker units stopped deliberately to relaunch with the KV fix (36,864 x 16-token blocks; the attempt had 2,304 x 16 = 36,864 tokens) and the reward stop-string fix (strip a trailing <turn|>/<|turn>/<eos> before scoring, as the eval text has none)",
+ "counted_as": "one failure without progress in controller-state (not a training failure)",
+ "lost": "RL step 1 (no checkpoint before step 5); restart from SFT update 309",
+ "validated_by_this_attempt": [
+  "rollouts 8192 budget, 126/128 boxed, 51/128 correct",
+  "data-order guard rl_step=1 rows=32",
+  "training step at 8192 tokens fits (micro 4)",
+  "W&B run verified"
+ ]
+}

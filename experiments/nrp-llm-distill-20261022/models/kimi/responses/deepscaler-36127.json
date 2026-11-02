@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-36127",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792697734.6843956,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 104,
+  "total_tokens": 490,
+  "completion_tokens": 386
+ },
+ "id": "chatcmpl-0ff07668-f832-99f1-b45e-9d6a7ee56137",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "48"
+ },
+ "content": " The volume of a square pyramid is given by:\n\n\\[\nV = \\frac{1}{3} \\times \\text{base area} \\times \\text{height}\n\\]\n\n**Original pyramid:**\n- Base edge = \\(12\\) cm, so base area = \\(12^2 = 144\\) cm²\n- Altitude = \\(8\\) cm\n\n\\[\nV_{\\text{original}} = \\frac{1}{3} \\times 144 \\times 8 = 384 \\text{ cm}^3\n\\]\n\n**Smaller pyramid:**\n- Base edge = \\(6\\) cm, so base area = \\(6^2 = 36\\) cm²\n- Altitude = \\(4\\) cm\n\n\\[\nV_{\\text{small}} = \\frac{1}{3} \\times 36 \\times 4 = 48 \\text{ cm}^3\n\\]\n\n**Frustum volume:**\n\n\\[\nV_{\\text{frustum}} = 384 - 48 = 336 \\text{ cm}^3\n\\]\n\n\\[\n\\boxed{336}\n\\]",
+ "reasoning": " We need solve geometry volume. Need output boxed final answer.\n\nLet's compute volume of original square pyramid base edge 12 cm altitude 8 cm. Volume formula V = (1/3) base area * height = (1/3)*144*8 = 384 cm^3. Smaller pyramid base edge 6 altitude 4. Base area 36. V= (1/3)*36*4 = 48 cm^3. Frustum volume = 384 - 48 = 336 cm^3.\n\nNeed step by step. Also verify consistency: smaller pyramid scaled by factor 1/2 from original, volume should be 1/8 of original = 48, yes. Frustum 336.\n\nOutput final answer within boxed. Ensure includes reasoning concise.",
+ "n_stream_chunks": 386,
+ "started_at": 1792697712.186803,
+ "latency_s": 22.5,
+ "time_to_first_token_s": 0.41
+}

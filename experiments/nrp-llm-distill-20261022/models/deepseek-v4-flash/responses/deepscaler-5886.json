@@ -1,0 +1,46 @@
+{
+ "uid": "deepscaler-5886",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671657.1991863,
+ "manifest_sha256": "277da1099541f47f44b6b4c0bf49a48236ae62332f8eadb0d4db6071b40c049a",
+ "request": {
+  "model": "deepseek-v4-flash",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": null,
+ "usage": {
+  "prompt_tokens": 162,
+  "total_tokens": 387,
+  "completion_tokens": 225,
+  "completion_tokens_details": {
+   "reasoning_tokens": 122
+  }
+ },
+ "id": "chatcmpl-addd7fd3-fc1f-94a8-8294-19dbf09535e9",
+ "model": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+ "system_fingerprint": "vllm-0.28.1rc1.dev681+ge7edf17ce-tp4-ep-6b722e5e",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199996",
+  "x-ratelimit-reset": "6"
+ },
+ "content": "Step by step:\n\n- \\(\\frac{60}{12} = 5\\) (whole number)\n- \\(\\frac{60}{8} = 7.5\\) (not a whole number)\n- \\(\\frac{60}{5} = 12\\) (whole number)\n- \\(\\frac{60}{4} = 15\\) (whole number)\n- \\(\\frac{60}{3} = 20\\) (whole number)\n\n\\[\n\\boxed{\\frac{60}{8}}\n\\]",
+ "reasoning": "We need answer question. Need think step by step but final answer within boxed. Need determine which division not equal whole number among 60/12, 60/8, 60/5, 60/4, 60/3. 60/12=5, 60/8=7.5 not whole, 60/5=12, 60/4=15, 60/3=20. So answer 60/8. Need maybe concise with step by step. final answer \\boxed{\\frac{60}{8}}. Ensure within boxed.",
+ "n_stream_chunks": 214,
+ "started_at": 1792671654.1099162,
+ "latency_s": 3.09,
+ "time_to_first_token_s": 0.31
+}

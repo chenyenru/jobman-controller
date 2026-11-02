@@ -1,0 +1,28 @@
+version: 4
+name: asia-northeast1-b-v6e32-ten-20261002
+capacity: 10
+resource_name_prefix: asia-ne1b-v6e32-ten-20261002
+resource_index_start: 1
+idle_timeout: 30m
+tpu:
+  project: vision-mix
+  zone: asia-northeast1-b
+  accelerator: v6e-32
+  runtime_version: v2-alpha-tpuv6e
+  spot: true
+storage:
+  bucket: rebecca_asia_northeast1
+  mount: /home/rebecca/bucket
+remote:
+  user: rebecca
+  ssh_key: /home/rebecca/.ssh/google_compute_engine
+  files: []
+environment:
+  EXPECTED_TPU_ZONE: asia-northeast1-b
+  EXPECTED_TPU_PREFIX: rebecca-asia-ne1b-v6e32-ten-20261002
+  EXPECTED_TPU_INDEX_START: 1
+  EXPECTED_TPU_INDEX_END: 10
+  EXPECTED_WORKER_COUNT: 8
+  EXPECTED_BUCKET_NAME: rebecca_asia_northeast1
+  EXPECTED_BUCKET_LOCATION: ASIA-NORTHEAST1
+bootstrap: []

@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh exact Jobman workload observations without Cloud Storage polling
+
+[Timer]
+OnBootSec=30
+OnUnitInactiveSec=120
+Unit=jobman-four-experiments-observe.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,173 @@
+{
+ "at": 1793018278.3629763,
+ "experiment": "gemma4-e4b-math500-minerva4-20261026",
+ "phase": "COMPLETED",
+ "lifecycle": "COMPLETED",
+ "manifest_sha256": "7a40dd579e64cfc759a097638ddde7d746de4a37d8e91835d2a85d3bbbdf8957",
+ "controller": {
+  "code_sha": "fd130a26980ea9ef",
+  "pid": 4163509
+ },
+ "progress": {
+  "jobs_done": 18,
+  "jobs_total": 18,
+  "problems_done": 1000,
+  "problems_total": 1000,
+  "samples": 1000,
+  "unit": "scored MATH-500 completions (500 per model)",
+  "exact_match": 0.515,
+  "math_verify": 0.533,
+  "truncation_rate": 0.083,
+  "tokens_per_sample": 661.454,
+  "agg": {
+   "problems": 1000,
+   "samples": 1000,
+   "tokens": 661454,
+   "exact_match": 515,
+   "math_verify": 533,
+   "truncated": 83,
+   "invalid": 131
+  }
+ },
+ "paused_for_this_run": null,
+ "upload_pending": 0,
+ "last_collect_age_s": 324.27396965026855,
+ "inspection": {
+  "inspect-it": {
+   "passed": true,
+   "at": 1793017589.3780537,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  },
+  "inspect-pt": {
+   "passed": true,
+   "at": 1793017682.2023711,
+   "checks": {
+    "no_errors": true,
+    "n_samples": true,
+    "prompt_format": true,
+    "single_bos": true,
+    "completion_only": true,
+    "truncated_under_50": true
+   },
+   "gate": [
+    "no_errors",
+    "n_samples",
+    "prompt_format",
+    "single_bos",
+    "completion_only"
+   ]
+  }
+ },
+ "pool": "placed on 2 pool slot(s); not asking for more: no pending jobs",
+ "verdicts": {},
+ "wandb": "https://wandb.ai/yec01764/gemma4-math500-minerva4/runs/52adfdd5",
+ "node_failures": {
+  "7329158590894174166": {
+   "count": 1,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-ra56ec92640f7d3dc486a",
+   "last": {
+    "at": 1792999027.6714754,
+    "session": "c2b8b29a42f6",
+    "reason": "host setup stopped: 00, 13.19it/s]\nFetching 9 files: 100%|██████████| 9/9 [01:24<00:00, 13.20s/it]\nFetching 9 files: 100%|██████████| 9/9 [01:24<00:00,  9.39s/it]\n\nFetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nFetching 8 files:  25%|██▌       | 2/8 [00"
+   }
+  },
+  "8972850723584816287": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r02d9c308523c01e8d352",
+   "last": {
+    "at": 1793003326.9025226,
+    "session": "a712b7553451",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "4082001222085827543": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026101-rbd2168cedd9567da2b1b",
+   "last": {
+    "at": 1793005922.0666194,
+    "session": "ef90a1761179",
+    "reason": "slice gone or replaced (PREEMPTED, id 4082001222085827543)"
+   }
+  },
+  "1268816639940172763": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-v6e32-five-2026-r61f83d6787829d833347",
+   "last": {
+    "at": 1793007422.1720786,
+    "session": "999980a75b0d",
+    "reason": "slice gone (NOT_FOUND)"
+   }
+  },
+  "1412555518996278607": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026102-r03e535ee86371bf20b9a",
+   "last": {
+    "at": 1793007311.495966,
+    "session": "631537fd0347",
+    "reason": "slice gone or replaced (DELETING, id 1412555518996278607)"
+   }
+  },
+  "6398460306608745709": {
+   "count": 0,
+   "tpu": "rebecca-jobman-us-east5-b-v6e32-extra-2-r6a08e9d1a2eb36fb69b8",
+   "last": {
+    "at": 1793008274.5766382,
+    "session": "73aaea5d3474",
+    "reason": "slice gone or replaced (PREEMPTED, id 6398460306608745709)"
+   }
+  },
+  "8137026504468839469": {
+   "count": 1,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026101-r061464f558c4646a6c36",
+   "last": {
+    "at": 1793010314.130928,
+    "session": "2f76f345b812",
+    "reason": "staging failed: oud', 'compute', 'tpus', 'tpu-vm', 'scp', '/home/rebecca/gemma4-e4b-math500-minerva4-20261026/tmp/bundle-4204b5ac73c34d40.tar', 'rebecca-jobman-east5b-v6e32-two-2026101-r061464f558c4646a6c36:/tmp/g4mathm-bundle-4204b5ac73c34d40.tar', '--project=vision-mix', '--zone=us-east5-b', '--worker=all', '--ssh-key-file=/home/rebecca/.ssh/google_compute_engine', '--quiet']' returned non-zero "
+   }
+  },
+  "3627453611437327516": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-two-2026102-r13591e44f17d398dad60",
+   "last": {
+    "at": 1793014667.2032082,
+    "session": "2fd561be2c98",
+    "reason": "slice gone or replaced (PREEMPTED, id 3627453611437327516)"
+   }
+  },
+  "1974991278887362293": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-r81c96a0210f60ffb159f",
+   "last": null
+  },
+  "2294911514366460149": {
+   "count": 0,
+   "tpu": "rebecca-jobman-east5b-v6e32-three-20261-ra99fc7ccbb0f0fc19800",
+   "last": null
+  }
+ },
+ "placements": [],
+ "final": {
+  "manifest_sha256": "7a40dd579e64cfc759a097638ddde7d746de4a37d8e91835d2a85d3bbbdf8957",
+  "manifest": "/home/rebecca/gemma4-e4b-math500-minerva4-20261026/code/manifest.json",
+  "jobs": 18,
+  "index": "/home/rebecca/gemma4-e4b-math500-minerva4-20261026/results/index.json",
+  "upload_pending": 0,
+  "bucket_prefix": "gs://rebecca_east5/evals/gemma4-e4b-math500-minerva4-20261026/7a40dd579e64/jobs/",
+  "wandb": "https://wandb.ai/yec01764/gemma4-math500-minerva4/runs/52adfdd5",
+  "completed_at": 1793017964.522615
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "label": "SFT step 233 (synthetic CoT6144 SFT, final)",
+ "load_parameters_path": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/sft-cot6144-inputs/04b7a2c506e10a1d6686619c12233bf9831b2ded/checkpoints/233/model_params",
+ "provenance": {
+  "repo": "dureduck/gemma4-26b-a4b-gsm8k-synthetic-cot6144-sft-20260916",
+  "tag": "checkpoint-233",
+  "revision": "04b7a2c506e10a1d6686619c12233bf9831b2ded",
+  "step": 233,
+  "stage_receipt": "gs://rebecca_east5/afterpretraining/grpo-gsm8k/sft-cot6144-inputs/04b7a2c506e10a1d6686619c12233bf9831b2ded/checkpoints/233/stage-receipt.json",
+  "stage_receipt_generation": 1792092477506394,
+  "files": 106,
+  "bytes": 39386334534,
+  "publication_manifest_sha256": "495a5f09a6ffe90ab02eff3236463cc30665ac1f37b3f8e3a58704370a4e8a76",
+  "staged": "2026-10-15 by stage_sft_checkpoint.py on an us-east5 v5p-32 host from the public HF revision (read only; nothing uploaded to HF); every file sha256-verified against the publication manifest",
+  "original": "gs://rebecca_europe_west4/.../production-20260918-r1/.../checkpoints/233 (deleted; 404 on 2026-10-15)"
+ },
+ "metadata_object": {
+  "name": "model_params/_METADATA",
+  "generation": 1792092462838340,
+  "md5": "QaHdZ6ICrb+z513Tk+cLGQ=="
+ },
+ "format": {
+  "use_ocdbt": true,
+  "use_zarr3": true,
+  "tree": "nnx model_params"
+ },
+ "checkpoint_tree_prefix": null,
+ "restore_overrides": [],
+ "restore_evidence": "the europe-west4 original was greedy-evaluated by gemma4-eval-minishards-20260919 (1063/1319 GSM8K, 235/500 MATH-500); this staged copy is sha256-identical to the published files but not yet restore-verified (first shard verifies)",
+ "checkpoint_label": "sft233",
+ "region": "us-east5",
+ "bucket": "rebecca_east5",
+ "bucket_location_verified": "US-EAST5 (gcloud storage buckets describe, 2026-10-15)",
+ "added": "2026-10-15, user: stage SFT s233 and add it to the sampling run (std prompt, as for the other SFT checkpoints)"
+}

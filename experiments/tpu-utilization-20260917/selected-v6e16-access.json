@@ -1,0 +1,88 @@
+{
+  "at": 1789726211.1368554,
+  "identity": {
+    "tpu_name": "rebecca-jobman-us-central1-b-v6e16-extr-re01b76814df3c92ffea1",
+    "generation": 11,
+    "queue_name": "us-central1-b-v6e16-extra-20260915",
+    "config_hash": "d703629716a63048f2583395ddca5ab8d6e1804ef4e0ff28830703588b39ba06",
+    "project": "vision-mix",
+    "zone": "us-central1-b",
+    "accelerator": "v6e-16"
+  },
+  "node_id": "1568337220682596433",
+  "state": "READY",
+  "health": "HEALTHY",
+  "identity_stable": true,
+  "workers": [
+    {
+      "worker": 0,
+      "rc": 0,
+      "evidence": {
+        "boot_id": "b7b140ce-e151-4f1f-b5ae-e8eff1906108",
+        "device_idle": true,
+        "device_pids": [],
+        "index": 0,
+        "observed_at": 1789726210.7666144,
+        "processes": []
+      },
+      "error": ""
+    },
+    {
+      "worker": 1,
+      "rc": 0,
+      "evidence": {
+        "boot_id": "4fef0faa-5b90-482c-a890-d080506d627b",
+        "device_idle": false,
+        "device_pids": [],
+        "error": "Unclassified shell, executable, or inaccessible process ownership requires a workload adapter.",
+        "error_code": "PROCESS_UNCLASSIFIED",
+        "index": 1,
+        "observed_at": 1789726210.7724304,
+        "processes": [
+          {
+            "ancestors": [
+              {
+                "executable": "/runtime_monitor_files/bin/runtime_monitor"
+              },
+              {
+                "executable": "/usr/bin/containerd-shim-runc-v2",
+                "systemd_units": [
+                  "containerd.service"
+                ]
+              }
+            ],
+            "executable": "/usr/bin/docker",
+            "pid": 14220
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "worker": 2,
+      "rc": 0,
+      "evidence": {
+        "boot_id": "1fef0e12-0e90-4737-84c3-f0d912e70ec9",
+        "device_idle": true,
+        "device_pids": [],
+        "index": 2,
+        "observed_at": 1789726210.8159676,
+        "processes": []
+      },
+      "error": ""
+    },
+    {
+      "worker": 3,
+      "rc": 0,
+      "evidence": {
+        "boot_id": "2a1195a4-778a-439a-a54e-82c30943be48",
+        "device_idle": true,
+        "device_pids": [],
+        "index": 3,
+        "observed_at": 1789726210.8826082,
+        "processes": []
+      },
+      "error": ""
+    }
+  ]
+}

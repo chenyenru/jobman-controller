@@ -1,0 +1,47 @@
+{
+ "uid": "deepscaler-12050",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792673659.8556933,
+ "manifest_sha256": "3dfa62c98d0cd1113b6b27e7e0ff9f9267740f8c7cff78a9be3b72f5d40ca8c8",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "glm-5",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 131072,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 154827,
+ "usage": {
+  "prompt_tokens": 48,
+  "total_tokens": 1271,
+  "completion_tokens": 1223,
+  "completion_tokens_details": {
+   "reasoning_tokens": 662
+  }
+ },
+ "id": "chatcmpl-694a8156-3a13-9739-8192-a8909eb7a2e7",
+ "model": "Inferact/GLM-5.3-NVFP4",
+ "system_fingerprint": "vllm-0.28.1rc1.dev437+ge962733e0-tp4-4ace9678",
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199997",
+  "x-ratelimit-reset": "12"
+ },
+ "content": "# Setting Up the Problem\n\nLet the three-digit number have digits $a$, $b$, $c$ where:\n- $a \\in \\{1, 2, \\ldots, 9\\}$ (hundreds digit can't be 0)\n- $b, c \\in \\{0, 1, \\ldots, 9\\}$\n- $a + b + c = 24$\n\n# Using a Complement Trick\n\nSince each digit is at most 9, let me substitute:\n$$a = 9 - x, \\quad b = 9 - y, \\quad c = 9 - z$$\n\nThen the constraint $a + b + c = 24$ becomes:\n$$(9-x) + (9-y) + (9-z) = 24 \\implies x + y + z = 3$$\n\n**Checking the bounds:**\n- $b, c \\leq 9$ requires $y, z \\geq 0$ ✓ (automatically satisfied)\n- $a \\leq 9$ requires $x \\geq 0$ ✓ (automatically satisfied)  \n- $a \\geq 1$ requires $x \\leq 8$ — automatically satisfied since $x \\leq 3$ ✓\n\nSo I just need to count **non-negative integer solutions** of $x + y + z = 3$.\n\n# Counting Solutions\n\nBy stars and bars, the number of solutions is:\n$$\\binom{3 + 2}{2} = \\binom{5}{2} = 10$$\n\n# Verification by Listing\n\nThe solutions $(x,y,z)$ give digits $(a,b,c) = (9-x, 9-y, 9-z)$:\n- $(0,0,3) \\to 996$, $(0,3,0) \\to 969$, $(3,0,0) \\to 699$\n- $(0,1,2) \\to 987$, $(0,2,1) \\to 978$, $(1,0,2) \\to 897$, $(1,2,0) \\to 879$, $(2,0,1) \\to 798$, $(2,1,0) \\to 789$\n- $(1,1,1) \\to 888$\n\nThat's exactly **10 numbers**: $996, 969, 699, 987, 978, 897, 879, 798, 789, 888$.\n\n# Final Answer\n\n$$\\boxed{10}$$",
+ "reasoning": "We need three-digit numbers where digits sum to 24. Let the number be $\\overline{abc}$ where $a \\in \\{1, ..., 9\\}$, $b, c \\in \\{0, ..., 9\\}$, and $a + b + c = 24$.\n\nSubstituting $a' = a - 1$ so $a' \\in \\{0, ..., 8\\}$, then $a' + b + c = 23$ with $a' \\leq 8$, $b \\leq 9$, $c \\leq 9$.\n\nWithout upper bounds, number of non-negative solutions to $a' + b + c = 23$ is $\\binom{25}{2} = 300$.\n\nSubtract cases where $a' \\geq 9$: set $a'' = a' - 9$, then $a'' + b + c = 14$, solutions: $\\binom{16}{2} = 120$.\nSubtract cases where $b \\geq 10$: $a' + b' + c = 13$ where $b' = b - 10$: $\\binom{15}{2} = 105$.\nSubtract cases where $c \\geq 10$: similarly $\\binom{15}{2} = 105$.\n\nAdd back intersections:\n$a' \\geq 9$ and $b \\geq 10$: $a'' + b' + c = 23 - 9 - 10 = 4$: $\\binom{6}{2} = 15$.\n$a' \\geq 9$ and $c \\geq 10$: similarly $\\binom{6}{2} = 15$.\n$b \\geq 10$ and $c \\geq 10$: $a' + b' + c' = 23 - 20 = 3$: $\\binom{5}{2} = 10$.\n\nTriple intersection: $a' \\geq 9, b \\geq 10, c \\geq 10$: $23 - 29 = -6 < 0$, no solutions.\n\nTotal: $300 - 120 - 105 - 105 + 15 + 15 + 10 = 300 - 330 + 40 = 10$.\n\nSo the answer is 10.\n\nLet me verify by listing: digits sum to 24, three digits, max digit 9. Complement: $(9-a) + (9-b) + (9-c) = 27 - 24 = 3$. Let $x = 9-a$, $y = 9-b$, $z = 9-c$, with $a \\geq 1$ means $x \\leq 8$, and $x, y, z \\geq 0$, $x + y + z = 3$. Since $x \\leq 8$ is automatically satisfied (sum is 3), the number of solutions is $\\binom{5}{2} = 10$. \n\nSo the answer is 10.",
+ "n_stream_chunks": 1152,
+ "started_at": 1792673628.1947231,
+ "latency_s": 31.66,
+ "time_to_first_token_s": 1.11
+}

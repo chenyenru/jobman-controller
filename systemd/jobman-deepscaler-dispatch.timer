@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Jobman DeepScaleR recovery every 45 seconds
+
+[Timer]
+OnBootSec=20
+OnUnitInactiveSec=45
+Unit=jobman-deepscaler-dispatch.service
+
+[Install]
+WantedBy=timers.target

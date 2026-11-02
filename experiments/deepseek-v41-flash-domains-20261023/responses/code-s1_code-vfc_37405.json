@@ -1,0 +1,45 @@
+{
+ "uid": "code-s1_code-vfc_37405",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "s1_code",
+ "attempt": 1,
+ "completed_at": 1792749737.3045485,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000758,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 432,
+  "completion_tokens": 1156,
+  "total_tokens": 1588,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 973
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 432
+ },
+ "id": "ed215aef-fc61-408b-a9e8-372d14a32d64",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\nMOD = 10**9 + 7\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    if not data:\n        return\n\n    t = data[0]\n    idx = 1\n    answers = []\n\n    for _ in range(t):\n        n = data[idx]\n        k = data[idx + 1]\n        idx += 2\n\n        # Number of valid strings = P(k, n) = k * (k - 1) * ... * (k - n + 1)\n        ans = 1\n        for value in range(k - n + 1, k + 1):\n            ans = (ans * value) % MOD\n\n        answers.append(str(ans))\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer with code likely explanation? Need solve. Need be careful. Problem: Number of strings length N over K characters, each character used at most once. Since length N and N<=K. Choose N distinct characters from K and permute: P(K,N) = K!/(K-N)! = K*(K-1)*...*(K-N+1). Mod 1e9+7. T<=10, N,K up to 1e5. Could simply compute product per test O(N) <=1e6 okay. Or precompute factorials and inverse. Need produce Python code reading stdin outputs.\n\nBut maybe subtle note: \"Each character ... used at max once\" means no repetition. Length N. Exactly N characters selected from K distinct. Count permutations = falling factorial. Sample 3,3=6.\n\nNeed handle modulo. K<MOD and N<=1e5 < MOD, so product direct.\n\nNeed code. Maybe T then lines. Constraints. We can precompute factorial maxK across test cases and invfact or compute product. Simpler: maxK up to 1e5, T 10. Factorials.\n\nAnswer = fact[K] * invfact[K-N] mod M. Since n<=K. Or product loop.\n\nNeed be mindful K could 0? Constraints N,K >=1. fine.\n\nNeed output.\n\nCould just:\nimport sys\nMOD=10**9+7\ndata=list(map(int,sys.stdin.buffer.read().split()))\nif not data: exit\nt=data[0]\ntests=[(data[i],data[i+1]) for i in range(1,2*t+1,2)]\nmaxK=max(k for _,k in tests)\nfact=[1]*(maxK+1)\nfor i in range(1,maxK+1): fact[i]=fact[i-1]*i%MOD\ninvfact? Compute factorial up to maxK and pow. Since K up to 1e5. answer=fact[K]*pow(fact[K-N],MOD-2,MOD)%MOD per test, or precompute invfact.\n\nIf direct product O(N per test) fine too. Maybe easiest:\nfor N,K:\n ans=1\n for i in range(K-N+1, K+1)? Need falling factorial from K down K-N+1. Or start ans=1; for x in range(K-N+1,K+1): ans*=x. N terms. N<=1e5 T<=10, 1e6 operations trivial. No factorial precompute needed.\nBut N can be 100000 T10 =1e6. Fine. Code concise. However if many? constraints 10. Yes.\n\nAlternatively formula with precomputed factorial more robust. We can provide code only. The prompt asks solve by providing code. Final likely code block.\n\nLet's consider if answer for N=0? no. If K>MOD? constraints K<=1e5<MOD. Good.\n\nLet's craft code:\nimport sys\nMOD=1000000007\nit=iter(map(int,sys.stdin.buffer.read().split()))\nt=next(it)\nres=[]\nfor _ in range(t):\n    n=next(it); k=next(it)\n    # number = k * (k-1)*...*(k-n+1)\n    ans=1\n    for x in range(k-n+1, k+1):\n         ans = (ans*x)%MOD\n    res.append(str(ans))\nsys.stdout.write(\"\\n\".join(res))\nNeed check if n maybe 0? no. If K-N+1 maybe >=1. n<=k. If n=0 then range(k+1,k+1) empty, ans=1, correct but irrelevant. Note range inclusive upper with k+1.\n\nCould use factorial:\nfact = [1]*(maxK+1)\n...\nBut direct loop perhaps passes. 1e6 multiplications. Fine.\n\nPotential issue if T line missing? not needed. Could handle no data. But simple.\n\nNeed final. Maybe include only code. Since asked \"Now solve by providing the code.\" We can include code block. Desired oververbose 5 but code only enough.\n\nLet's think of problem nuance: \"Each character belonging to special language has been used at max once in the secret code.\" Does that mean all K chars? No, at most once, not necessarily all. N length and K chars language. Since N<=K. Number = choose N from K and arrange N = C(K,N)*N! = K!/(K-N)!.\n\nCould there be identical candidate strings? characters distinct in alphabet. yes.\n\nNeed output modulo. Code.\n\nLet's final. ",
+ "latency_s": 7.2,
+ "time_to_first_token_s": 1.5
+}

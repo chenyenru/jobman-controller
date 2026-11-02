@@ -1,0 +1,1215 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "gemma_bounded_init": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_bounded_init.py",
+      "sha256": "def14e0d84ee2cbcdc228cb73266b0af32a4573d0270d83571c2ba417d64d04e"
+    },
+    "gemma_direct_sync_guard": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_direct_sync_guard.py",
+      "sha256": "ed66674faa93955225f8b75ae81fdd1c3c30fa89b4e880c6ffc7a631765217c6"
+    },
+    "gemma_production_kernel_contract": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_kernel_contract.py",
+      "sha256": "8c3ca2c406f04cae178e14c0137316a20748cd5d1fec144db099be25d5822754"
+    },
+    "gemma_production_safe_transfer": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_production_safe_transfer.py",
+      "sha256": "6bff49b40e4d18c6bc1ba65758c1b6229fca79c6b5ba4e76ee60c490d707b15c"
+    },
+    "gemma_rollout_audit": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_rollout_audit.py",
+      "sha256": "602acb61e8cd2153245af7f7107245fd572f40c62298df703bd078fe00ea0e31"
+    },
+    "gemma_rollout_ownership": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_rollout_ownership.py",
+      "sha256": "667344c808be4d0d691e363b7325de6b4d1aa18de76f8a9d27bd8477551cb940"
+    },
+    "gemma_serial_residency": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_serial_residency.py",
+      "sha256": "c88bd331810a569b6d711dc6e22f7a5ef930ab41988734fd1507ff70f88b185f"
+    },
+    "gemma_split_train_step": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/gemma_split_train_step.py",
+      "sha256": "07c21366d13513329bff6977ffd12aa9a6f3e2924dabc94b5e0ffb40409deb6e"
+    },
+    "jax._src.dispatch": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/jax/_src/dispatch.py",
+      "sha256": "176dffc7c229dd092fe67b9453934d78d6128678c9a5be3bfee4d574b27cc729"
+    },
+    "maxtext.integration.vllm": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/__init__.py",
+      "sha256": "71daaa61d90551cdf6a32143400a0f46dccb268a0eac72d64542fd69536918ce"
+    },
+    "maxtext.integration.vllm.convert_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/convert_utils.py",
+      "sha256": "603b0559c452cbb8dd974a0a2bf1427bef1d0abbee2d49c075094e23a15b4816"
+    },
+    "maxtext.integration.vllm.hybrid_cache_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/hybrid_cache_utils.py",
+      "sha256": "4d073428bdaaff7f215cbea122ffa14be00501d8d4592fb3ad8d352c6bab7783"
+    },
+    "maxtext.integration.vllm.maxtext_vllm_adapter": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/maxtext_vllm_adapter/__init__.py",
+      "sha256": "563f8e22c9d01777899d7d39f41af6015b042f5ededd271f38e378be2815248f"
+    },
+    "maxtext.integration.vllm.maxtext_vllm_adapter.adapter": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/maxtext_vllm_adapter/adapter.py",
+      "sha256": "0d5731c6f6749d3d675602680ba05b2355aeeaac9a9c28aeaa596cd81e7c5e4e"
+    },
+    "maxtext.integration.vllm.maxtext_vllm_rollout": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/maxtext_vllm_rollout.py",
+      "sha256": "82739d414d5f2a896838b9c1025545a91168cc8b82b225f7d0a59e9125d598b7"
+    },
+    "maxtext.integration.vllm.torchax_converter": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/torchax_converter/__init__.py",
+      "sha256": "a2d5fe103515b0bf241d2dbbe4d147f159cd13eed10f24262a2af6b8dd54c868"
+    },
+    "maxtext.integration.vllm.torchax_converter.base": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/torchax_converter/base.py",
+      "sha256": "42def133d2feb7b1abca91cd9b5dfd995cc1669faf5137e2d288ee5db1903f45"
+    },
+    "maxtext.integration.vllm.torchax_converter.gemma4_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/torchax_converter/gemma4_moe.py",
+      "sha256": "66ce75f63f2b60fe9f835f004f1d1ea9ae1e9ff35bed03c78f34fcee50618854"
+    },
+    "maxtext.integration.vllm.torchax_converter.qwen35_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/torchax_converter/qwen35_moe.py",
+      "sha256": "3c9a9eeb0e16705d5207e573f589515d81526ad17e3a6589a6883c428d171608"
+    },
+    "maxtext.integration.vllm.torchax_converter.qwen3_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/torchax_converter/qwen3_moe.py",
+      "sha256": "ca4a424622921721d0ce45a6664e55258a710516fdf23f48d76d967764e7e1fc"
+    },
+    "maxtext.integration.vllm.weight_converter": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/integration/vllm/weight_converter.py",
+      "sha256": "d2010ef777bf74ede5810c5f59540d4f72feda615164c8a6865b66c31f133d91"
+    },
+    "maxtext.layers": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/__init__.py",
+      "sha256": "a2d5fe103515b0bf241d2dbbe4d147f159cd13eed10f24262a2af6b8dd54c868"
+    },
+    "maxtext.layers.attention_compressed": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/attention_compressed.py",
+      "sha256": "726636477730a1109a5c038c5c918a0c0365684748a8ae41f2a1911902a93073"
+    },
+    "maxtext.layers.attention_mla": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/attention_mla.py",
+      "sha256": "2db11031991c3c1736824cc5163b02b04357cd1dcc22c2bc15c6fcf34384d772"
+    },
+    "maxtext.layers.attention_op": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/attention_op.py",
+      "sha256": "2d831036284ca69b7da06b740499385e5eb5cdf4ea4b8a6d237af6a2dbcc116a"
+    },
+    "maxtext.layers.attentions": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/attentions.py",
+      "sha256": "58e51599f7c9a34ff2b2f470870e4d97a1336b9921d741906869db86f6dd4eab"
+    },
+    "maxtext.layers.decoders": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/decoders.py",
+      "sha256": "1c67997da64748834fbb6e51051148009939d085be693226a37f3a77e25ddc34"
+    },
+    "maxtext.layers.embeddings": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/embeddings.py",
+      "sha256": "94fbd85eec906b8af57d6cea54546adb633ba995f5d8b070388566b677ed3f2e"
+    },
+    "maxtext.layers.encoders": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/encoders.py",
+      "sha256": "50f895e280af37e088be1a584d03f58b178da817b2135b9ca8dcf2153f591c2f"
+    },
+    "maxtext.layers.engram": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/engram.py",
+      "sha256": "5ecf340f35cf9a1a43fc0422f644647d687ae18d4de808c74bd4e84be2991171"
+    },
+    "maxtext.layers.initializers": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/initializers.py",
+      "sha256": "e20eebfa2aa73053f787494be4f9bf97c1c298beeccfc5b3ec6cffd7c383c697"
+    },
+    "maxtext.layers.learn_to_init_layer": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/learn_to_init_layer.py",
+      "sha256": "fd80ca8d6f8b2cf6cd81f7724bab03d8409e43398cf94c4d55d27d96cade56ec"
+    },
+    "maxtext.layers.linears": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/linears.py",
+      "sha256": "d943ccf3a7f6f42097fbce346e25e5da62fd904c9f635b081313b6da36fd484f"
+    },
+    "maxtext.layers.mhc": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/mhc.py",
+      "sha256": "a47d9d7a5529805a80dc2420be94532b59f7b9c048cca42dcb756667719a7073"
+    },
+    "maxtext.layers.moe": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/moe.py",
+      "sha256": "6f8c38e0d4b43c2c0730481a1a5ed71f441c55c15c9746ec87a527802a5de28a"
+    },
+    "maxtext.layers.multi_token_prediction": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/multi_token_prediction.py",
+      "sha256": "35337cd367856c0e89c8b41b3e1d641739aaeee904ce7f37cb0d54fc7e3ccebc"
+    },
+    "maxtext.layers.nnx_decoders": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/nnx_decoders.py",
+      "sha256": "f7bb08919abeef04d732bcdb0e8e8e406dd7aa9b9180bc1c3b9679d940e82d3d"
+    },
+    "maxtext.layers.nnx_scan": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/nnx_scan.py",
+      "sha256": "e794e7d5545a61daa6fe434bed87efeb9a5c1a2f9387f7fa18d4655eec335ccc"
+    },
+    "maxtext.layers.nnx_wrappers": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/nnx_wrappers.py",
+      "sha256": "f4a77e18866c9abfc4828d3787e1b650ccde3b2aab5c818273486c5bc79b15cd"
+    },
+    "maxtext.layers.normalizations": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/normalizations.py",
+      "sha256": "0b739590a121038872470f2033680139b9c4f5e709c8dcd5d6f07ea180474acb"
+    },
+    "maxtext.layers.pipeline": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/pipeline.py",
+      "sha256": "29f6b0d638907d8ab807e81b4751e2e882baceca02a7b8e74f8fc536cf6856d3"
+    },
+    "maxtext.layers.quantizations": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/maxtext-cc79eb8b0172849875f9dd767946113dc9c40d28/src/maxtext/layers/quantizations.py",
+      "sha256": "61ef0d2cf87b8d4829a9ab180a1998159ea69d6afde2eee80b92eb1dfae87c73"
+    },
+    "memory_kind_transfer": {
+      "path": "/home/rebecca/grpo-gsm8k-20260912/stopturn4096-fp32-smoke-c1-20261001/memory_kind_transfer.py",
+      "sha256": "431823d8f98377d4b0c1e4ec59067ff70daabd9b7cc06d3f8969510c06643372"
+    },
+    "tpu_inference": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/__init__.py",
+      "sha256": "6390f07d3ddffa63008d947a9565f8aa3691553a3095b9bd466300b64dd81005"
+    },
+    "tpu_inference.core": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/core/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.core.disagg_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/core/disagg_utils.py",
+      "sha256": "96ff0c015a008ed7264da7a7517568920daadddd2dcec99af3a522425437a266"
+    },
+    "tpu_inference.core.sched": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/core/sched/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.core.sched.dp_scheduler": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/core/sched/dp_scheduler.py",
+      "sha256": "52989e25a0dca2df1c1963d839555b2c66a4ec4faffef6083bf266ab2f25c02a"
+    },
+    "tpu_inference.core.sched.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/core/sched/utils.py",
+      "sha256": "4902d507f1c79acfef05000bf7ce3e70e2a9821dd4c4246921d13b8f72794c45"
+    },
+    "tpu_inference.distributed": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/distributed/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.distributed.jax_parallel_state": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/distributed/jax_parallel_state.py",
+      "sha256": "d71abfeb939c31c9ba88aea75c74c85b3dcc32b8d37cb55a56c97281f12901ad"
+    },
+    "tpu_inference.distributed.kv_transfer": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/distributed/kv_transfer.py",
+      "sha256": "9868042141f1433d8b3a93b6bc5a50b45b02f79e8b56524d9fa734f9593096cc"
+    },
+    "tpu_inference.distributed.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/distributed/utils.py",
+      "sha256": "f2575f1615c97944d7dc7799162b2301b9469fc57fc02f1dbf38677540ba2167"
+    },
+    "tpu_inference.env_override": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/env_override.py",
+      "sha256": "424ca3fc8350185fa3154b0fb586979358cca7f527c1f534fcd2158966ce88e6"
+    },
+    "tpu_inference.envs": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/envs.py",
+      "sha256": "1de49e397b5f8018956b6e2d218db6ca47035212842411cba99fcf04c4006021"
+    },
+    "tpu_inference.kernels": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.collectives": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.collectives.hierrs_sc": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/hierrs_sc/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.kernels.collectives.hierrs_sc.config": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/hierrs_sc/config.py",
+      "sha256": "9fd30c58d5cff53ec27cf731e5ae6b18c6937ded2b012731703b888fea4e1630"
+    },
+    "tpu_inference.kernels.collectives.hierrs_sc.dma_pipeline": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/hierrs_sc/dma_pipeline.py",
+      "sha256": "a81278a5b45154ffe45dee7ed3978dc8d001e6cbf4a5915b73396290f192c3b8"
+    },
+    "tpu_inference.kernels.collectives.hierrs_sc.kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/hierrs_sc/kernel.py",
+      "sha256": "b46abdab7d47e00851e9e98209ea848a37cba05d23e398db6c707b89f442c7b2"
+    },
+    "tpu_inference.kernels.collectives.hierrs_sc.topology": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/hierrs_sc/topology.py",
+      "sha256": "2b5115c1e53d6dc18c87222c50f3bf069d70f291386c685fe5a0564eddf6edc0"
+    },
+    "tpu_inference.kernels.collectives.hierrs_sc.wrapper": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/collectives/hierrs_sc/wrapper.py",
+      "sha256": "dbc36bc6fe753c2777a00550025fb0b3db1686dd8214bea7b147cbab692fd44c"
+    },
+    "tpu_inference.kernels.experimental": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/experimental/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.kernels.experimental.rpa_v3_cp": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/experimental/rpa_v3_cp/__init__.py",
+      "sha256": "55d1ae12713dec38abe25e8307a408a20d099aac29aa70485e4159ac22972d66"
+    },
+    "tpu_inference.kernels.experimental.rpa_v3_cp.kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/experimental/rpa_v3_cp/kernel.py",
+      "sha256": "a186e2f30b2532482bb84262e9a94e77e204296bd3f2798b15a7eab32efff1a1"
+    },
+    "tpu_inference.kernels.flash_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/flash_attention/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.flash_attention.kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/flash_attention/kernel.py",
+      "sha256": "eb71eb2256f50c20642e8d904a0da52ee2138d278b7781434b76cd5640159ced"
+    },
+    "tpu_inference.kernels.fused_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/fused_moe/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.fused_moe.v1": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/fused_moe/v1/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.fused_moe.v1.kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/fused_moe/v1/kernel.py",
+      "sha256": "b3f23adad9d16f2a442a89c27a1117a9a52f380e6852667d674a9c32d341a06d"
+    },
+    "tpu_inference.kernels.fused_moe.v1.tuned_block_sizes": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/fused_moe/v1/tuned_block_sizes.py",
+      "sha256": "0c76746bceb324b804a9441fade4d9f4b418895952918a35e3f06bc8607d013e"
+    },
+    "tpu_inference.kernels.gdn": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/__init__.py",
+      "sha256": "bbeaaa4301614330e6943da91f8346ad12f7809fd6c3da42d36b04735518c64b"
+    },
+    "tpu_inference.kernels.gdn.v1": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v1/__init__.py",
+      "sha256": "eec12e01d90511e7e0c2dd6ea3fdaabaae8cb426308d29fd430ad8fc49e4d09d"
+    },
+    "tpu_inference.kernels.gdn.v1.fused_gdn_decode_kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v1/fused_gdn_decode_kernel.py",
+      "sha256": "40e9b681141fc5fa13c2beb47181b1eda0770578f0bed9631033d292ed3ee28e"
+    },
+    "tpu_inference.kernels.gdn.v1.fused_gdn_kernel_common": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v1/fused_gdn_kernel_common.py",
+      "sha256": "5e34c4af367692510daf29b9889142bf3245829050b563bb0f62cefcc8ba5d2c"
+    },
+    "tpu_inference.kernels.gdn.v1.fused_gdn_kernel_wrapper": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v1/fused_gdn_kernel_wrapper.py",
+      "sha256": "a72ed6ea43c62debe2e5d655547a7b817ffed616e5bcd96767779ccd4e780fbc"
+    },
+    "tpu_inference.kernels.gdn.v1.fused_gdn_recurrent_kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v1/fused_gdn_recurrent_kernel.py",
+      "sha256": "7b588325b70208529aee5bf5e44597aa96403582a3b05c83d17570f282a53ba0"
+    },
+    "tpu_inference.kernels.gdn.v3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.kernels.gdn.v3.compute_conv1d": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/compute_conv1d.py",
+      "sha256": "4b1020dfaa903e3219ac628479687de8f74aecd16204a5570e2e2b597597f64d"
+    },
+    "tpu_inference.kernels.gdn.v3.compute_gdn": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/compute_gdn.py",
+      "sha256": "0009ae30719a65477b44ad9904351e5426dae75afdfefccb0a251a0311e4bdff"
+    },
+    "tpu_inference.kernels.gdn.v3.config": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/config.py",
+      "sha256": "80fcb597b5f629c8b80bec2ce39c6b20aa726c6a2288e739e11c3b8e6b8bd80b"
+    },
+    "tpu_inference.kernels.gdn.v3.memory_ref": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/memory_ref.py",
+      "sha256": "db98287a9463cb3eb4d0e83a454ad27a380662c1564ef73045cce21550a15aac"
+    },
+    "tpu_inference.kernels.gdn.v3.metadata": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/metadata.py",
+      "sha256": "d3b52687d37f97d77641f47322e2f947f93d5cb62a1375f803dc5a0030d636b4"
+    },
+    "tpu_inference.kernels.gdn.v3.vmem_ldst": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/vmem_ldst.py",
+      "sha256": "db37f4391772a184a567521fe31ed94e321e6458b87b3eab0ae360444b9744ed"
+    },
+    "tpu_inference.kernels.gdn.v3.wrapper": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/gdn/v3/wrapper.py",
+      "sha256": "46039c6dacdb8730f1960db12384a5439b13ab0b364fbbad2a3cabd14789b91f"
+    },
+    "tpu_inference.kernels.megablox": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/megablox/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.megablox.common": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/megablox/common.py",
+      "sha256": "0a824f3689ba6a7254f41e22d39776b24cad244bcd4bdf780d8a34784c951ae6"
+    },
+    "tpu_inference.kernels.megablox.gmm": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/megablox/gmm.py",
+      "sha256": "7cbf647972e251c4ad5a73fcd98c82e8f0a27af6edb8d79761529ae922616086"
+    },
+    "tpu_inference.kernels.megablox.gmm_v2": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/megablox/gmm_v2.py",
+      "sha256": "1a58b261061f118795bd05a2bc4c47525cc4b9f679a5b05d038691507ae05b59"
+    },
+    "tpu_inference.kernels.megablox.tuned_block_sizes": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/megablox/tuned_block_sizes.py",
+      "sha256": "db89e3714ff098f7e66552eb48c5f2dccacc1c3363ebfb41ecc0f95569631488"
+    },
+    "tpu_inference.kernels.mla": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/mla/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.mla.v2": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/mla/v2/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.mla.v2.kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/mla/v2/kernel.py",
+      "sha256": "13d0e2806241956e68e3435c9463722c466441a92e29baee20e6fd31dc5cc5d1"
+    },
+    "tpu_inference.kernels.mla.v2.kv_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/mla/v2/kv_utils.py",
+      "sha256": "5e606cd47f14124c2e637c7efcc09f0a098b8c4fbe612d855350f6a609b3556f"
+    },
+    "tpu_inference.kernels.mla.v2.transpose": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/mla/v2/transpose.py",
+      "sha256": "1826b3b0c802951ea28e7d7da285f310be793e875d085b5aa58d2bde1bb8132a"
+    },
+    "tpu_inference.kernels.mla.v2.tuned_params": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/mla/v2/tuned_params.py",
+      "sha256": "55e24da9341675a6e5c35066d6fb2a9d48fa61f40deb6668efddbca6587c1ef3"
+    },
+    "tpu_inference.kernels.quantized_matmul": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/quantized_matmul/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.quantized_matmul.tuned_block_sizes": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/quantized_matmul/tuned_block_sizes.py",
+      "sha256": "ac728d4f9279eb90e28baed6f2ea77e1c3526b453b68821d45b2809c97d50ac6"
+    },
+    "tpu_inference.kernels.quantized_matmul.util": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/quantized_matmul/util.py",
+      "sha256": "01457b3472cc160643f0d2380b556748a4b45de72fb43ae2fa2cbdae03724ac8"
+    },
+    "tpu_inference.kernels.ragged_paged_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/ragged_paged_attention/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.ragged_paged_attention.v3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/ragged_paged_attention/v3/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.kernels.ragged_paged_attention.v3.kernel": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/ragged_paged_attention/v3/kernel.py",
+      "sha256": "bcd21fdaff6b333903a09991d0ad57f3683fef18bf8abef449c0f10d6879609c"
+    },
+    "tpu_inference.kernels.ragged_paged_attention.v3.kernel_hd64": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/ragged_paged_attention/v3/kernel_hd64.py",
+      "sha256": "64da9beb7313d0705148575707a959c8b78445d20bbe2ac33c4762612f96a989"
+    },
+    "tpu_inference.kernels.ragged_paged_attention.v3.tuned_block_sizes_hd64": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/ragged_paged_attention/v3/tuned_block_sizes_hd64.py",
+      "sha256": "5dfd8ce4253d18a88907d5206f2d5a34ce2ae06bd37b086e7e535cd997554d8a"
+    },
+    "tpu_inference.kernels.ragged_paged_attention.v3.util": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/ragged_paged_attention/v3/util.py",
+      "sha256": "f9a1c1f189ef0b5d9e9babaa9d221faf01f12bc9bb809fe227d17901867b56c0"
+    },
+    "tpu_inference.kernels.sparse_core": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/sparse_core/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.kernels.sparse_core.core_map_helper": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/sparse_core/core_map_helper.py",
+      "sha256": "55def324ce3e4c255cdf3a82cd79dffe841dcbd1069efd14c9a4e9a2ee0f8145"
+    },
+    "tpu_inference.kernels.sparse_core.dense_gather_reduce": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/sparse_core/dense_gather_reduce.py",
+      "sha256": "f4bf9e2fe9a733825cb2c96ce283bfdebfd04f0433186dfce6934a05abb3ec79"
+    },
+    "tpu_inference.kernels.sparse_core.ragged_gather_reduce_v2": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/sparse_core/ragged_gather_reduce_v2.py",
+      "sha256": "2c6bc2317f91b50abcd6bd5a3bb7a20eb3a8c1ebb97e8df36713f09e8cccf64d"
+    },
+    "tpu_inference.kernels.sparse_core.ragged_gather_v2": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/kernels/sparse_core/ragged_gather_v2.py",
+      "sha256": "2e1d1205bfddc51d63b5bfce41451b3a9eafcabe9a3bc55e86581dff96c6a0cc"
+    },
+    "tpu_inference.layers": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.common": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.common.attention_interface": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/attention_interface.py",
+      "sha256": "43cd9b998198a7b34265e77a68e60a6db4f5f1779caa158694b2315c1c3b0502"
+    },
+    "tpu_inference.layers.common.attention_metadata": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/attention_metadata.py",
+      "sha256": "66ae428ac7ad73ea526d1aaf125cf81c6aa3b2edfbcdd87763f22fdc1d0c3eb5"
+    },
+    "tpu_inference.layers.common.binary_search": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/binary_search.py",
+      "sha256": "6508becf5c06e964dc7d541779318e668917e0ad4349ff640b3a9fae1114f259"
+    },
+    "tpu_inference.layers.common.fused_moe_gmm": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/fused_moe_gmm.py",
+      "sha256": "98d5cb0f385f5a3a633ec2617642469e888f8d9858f4740e4c1868a876a18ecf"
+    },
+    "tpu_inference.layers.common.gdn_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/gdn_attention.py",
+      "sha256": "da1ffc63f84442bed496cd89f7a7d6cd9284f7875a4754c07ddf0390abd443e8"
+    },
+    "tpu_inference.layers.common.linear": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/linear.py",
+      "sha256": "0fa8c74c9109f640789d6a2926b86649155c4c979e3a3241d54c5b439d4470a7"
+    },
+    "tpu_inference.layers.common.moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/moe.py",
+      "sha256": "b5ee0d8b83ad203347627075b43502bed51b91885405e2dc670db1a00d24de71"
+    },
+    "tpu_inference.layers.common.process_weights": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/process_weights/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.common.process_weights.linear_weights": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/process_weights/linear_weights.py",
+      "sha256": "06a2862f6bea9fe83b209fc9b3b5ff685db0f807ac7f5e9259d69b9f32742c08"
+    },
+    "tpu_inference.layers.common.process_weights.moe_weights": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/process_weights/moe_weights.py",
+      "sha256": "96646a36d1ae30276f166b2a12f8ac4d602e5b38da2473fcfee9fc2fa23e8e8a"
+    },
+    "tpu_inference.layers.common.quant_methods": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/quant_methods.py",
+      "sha256": "aaeeb2c82db4aa28d73893519c4daec4d92f00618b39f93bd6077bcf61fcd5dd"
+    },
+    "tpu_inference.layers.common.quantization": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/quantization/__init__.py",
+      "sha256": "b5d3f37f0e8d37fbee11c3f7a1400b8efee2c7377c8d30cfd6cd7e76c0e3eb80"
+    },
+    "tpu_inference.layers.common.quantization.configs": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/quantization/configs.py",
+      "sha256": "bf953c1317fc2f1fa853e2036eb96b2280ee96c7d459013162bf725dc4b816b8"
+    },
+    "tpu_inference.layers.common.quantization.fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/quantization/fp8.py",
+      "sha256": "9b3deb42d9a7a53f37d4009f9b3511a84dddfed20825c75dbc050011d10077d8"
+    },
+    "tpu_inference.layers.common.quantization.unquantized": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/quantization/unquantized.py",
+      "sha256": "52fc63ba08993bb05e639723ea2e64e3c7747bad87e22815d45d1c0a939876f3"
+    },
+    "tpu_inference.layers.common.sharding": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/sharding.py",
+      "sha256": "c9026dd8515aa4c60387434b7621b84b97ffff11576afbe591a6dd3874f7f038"
+    },
+    "tpu_inference.layers.common.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/common/utils.py",
+      "sha256": "66657d3440c09a9a468c18a520623d3f134177e235b356173d2781c00deea663"
+    },
+    "tpu_inference.layers.jax": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/__init__.py",
+      "sha256": "9063ff7c269833c08147b7971ac9d6f7c2fa0d66e81e281654a0474ec1b2846f"
+    },
+    "tpu_inference.layers.jax.attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/attention/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.jax.attention.attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/attention/attention.py",
+      "sha256": "010a593714c2a09406a60dd06a845c7fd96875d03129684c4bb50229063e529b"
+    },
+    "tpu_inference.layers.jax.attention.gpt_oss_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/attention/gpt_oss_attention.py",
+      "sha256": "03d3cc4d24845ea565ee514755960059f85305a0ce8999be6cee5025ee5d5841"
+    },
+    "tpu_inference.layers.jax.attention.llama4_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/attention/llama4_attention.py",
+      "sha256": "b79507a7b25e6090f9efe27e9357aa93f9e4388aa3c3e9262222a4a1270862d2"
+    },
+    "tpu_inference.layers.jax.base": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/base.py",
+      "sha256": "e940b1338d69c139db81bb53706b8dcdee80e102015125d71a59ed21e247292e"
+    },
+    "tpu_inference.layers.jax.constants": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/constants.py",
+      "sha256": "61024e7806e36b5c936cf868396329db8385d5108cc0fc9b2b5348c0faeb609d"
+    },
+    "tpu_inference.layers.jax.embed": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/embed.py",
+      "sha256": "c56e9f66b637f0f74ce388ea66d2bd9fe1a07652775f7f6db144fe670daace37"
+    },
+    "tpu_inference.layers.jax.layers": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/layers.py",
+      "sha256": "7bf4c7e69f21052e7f03384ba4cf91b75679e2c627b21af4c46f6f31ca28a635"
+    },
+    "tpu_inference.layers.jax.linear": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/linear.py",
+      "sha256": "9a21546d870438abac87775fc1e9ff2594cf2681a47f0d2a94a55d72f70fc10e"
+    },
+    "tpu_inference.layers.jax.misc": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/misc.py",
+      "sha256": "25dc6ff12013d7256e33fd7f94658899149796edb118b9d723e4d119136c058c"
+    },
+    "tpu_inference.layers.jax.moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/moe/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.jax.moe.gpt_oss_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/moe/gpt_oss_moe.py",
+      "sha256": "83b671dfb2aec5173c683f926b68edc2dd35188616f9e16fac3174cc35bb7f6d"
+    },
+    "tpu_inference.layers.jax.moe.moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/moe/moe.py",
+      "sha256": "8fdaec59b998d12c1ece831ce47a4dee9d4a15d2058b76dca39e4dcb7f60789c"
+    },
+    "tpu_inference.layers.jax.moe.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/moe/utils.py",
+      "sha256": "542fcda526b8308f45a053bb0cdc1cfba4e57544c2ec33ca384eabdfcd4e452f"
+    },
+    "tpu_inference.layers.jax.norm": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/norm.py",
+      "sha256": "23802d2cc7f4f465bc11a5222e282f09c37d699cb4a021c3fd5f30e4e4d91699"
+    },
+    "tpu_inference.layers.jax.pp_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/pp_utils.py",
+      "sha256": "b95025d5299c707214016b4176b31c60d60b033cce1651b03e9cc949d91097ba"
+    },
+    "tpu_inference.layers.jax.quantization": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/quantization/__init__.py",
+      "sha256": "c3350829d571cdae5cefcfe97499f76c67892a67e9644f68c453903bea8ee647"
+    },
+    "tpu_inference.layers.jax.quantization.compressed_tensors": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/quantization/compressed_tensors.py",
+      "sha256": "3b16cf9696d5c025e13e9864f7a4910e5b62c90e19def18b739070130f36149e"
+    },
+    "tpu_inference.layers.jax.quantization.configs": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/quantization/configs.py",
+      "sha256": "52910898f6fd878970188887445fc1928f58342939f69ec923130d09966e3df1"
+    },
+    "tpu_inference.layers.jax.quantization.fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/quantization/fp8.py",
+      "sha256": "7ba3e82a8c3cfbdb439c4dd14d017fcfe167b214dcec2c235e96371cba3e0d02"
+    },
+    "tpu_inference.layers.jax.quantization.mxfp4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/quantization/mxfp4.py",
+      "sha256": "9f706b7c9a783997e2078610147936357ebad4932fd8a567a31d989c5b48ee24"
+    },
+    "tpu_inference.layers.jax.quantization.unquantized": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/quantization/unquantized.py",
+      "sha256": "528eaed560eac75e03f3b52766bf30616492d1604554237a78eeb6b75334742e"
+    },
+    "tpu_inference.layers.jax.rope": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/rope.py",
+      "sha256": "98dbcc884ab28c9f820d4559eeacb0d49e3307e3ae5476855b9823c0b084df15"
+    },
+    "tpu_inference.layers.jax.rope_interface": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/rope_interface.py",
+      "sha256": "34396679069a6bb14e5b005f0814c83a9f588d26dd1088a2d8b50780e06742e1"
+    },
+    "tpu_inference.layers.jax.sample": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/sample/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.jax.sample.rejection_sampler": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/sample/rejection_sampler.py",
+      "sha256": "72731ee8143e570d555d52c249d30ebaa639d3a5d8befb85e26dd053e9c77d32"
+    },
+    "tpu_inference.layers.jax.sample.sampling": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/sample/sampling.py",
+      "sha256": "ab39ca28ff2946c918f3d36e8d83b660653dbe7e3b4db4b94e4c7a561a91198a"
+    },
+    "tpu_inference.layers.jax.sample.sampling_metadata": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/sample/sampling_metadata.py",
+      "sha256": "df0602bdf966207259fe4b9c2f68bffeaf3d85b64ddc3ec73edf943db22c162d"
+    },
+    "tpu_inference.layers.jax.transformer_block": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/jax/transformer_block.py",
+      "sha256": "ebcf2118eddf7f8877ae24354df2b4cee40857fc5fb39de6845a11516f5b49a1"
+    },
+    "tpu_inference.layers.vllm": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/__init__.py",
+      "sha256": "7ff60c4b1c753b296ae7ec52d99d9633b01a336e881d76fbccac98238cf01c75"
+    },
+    "tpu_inference.layers.vllm.backends": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/backends/__init__.py",
+      "sha256": "a4b44b40345e634ddfb9d7efe1a1a950b6465dcb6fcc0cc999d9c8394d8a008d"
+    },
+    "tpu_inference.layers.vllm.backends.flash_attn": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/backends/flash_attn.py",
+      "sha256": "62e3d0083feb85bc312e74456224ef8aa9411e89296dbf79c46093c3178ca632"
+    },
+    "tpu_inference.layers.vllm.backends.flash_attn_mla": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/backends/flash_attn_mla.py",
+      "sha256": "165b06bd2a21043d52e60cc5dfd506d9b897079055122d0d076e769d82208f65"
+    },
+    "tpu_inference.layers.vllm.custom_ops": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/__init__.py",
+      "sha256": "e958155361ec38150e1853fff9285027470450a538a7412d63b31d9bae789875"
+    },
+    "tpu_inference.layers.vllm.custom_ops.embedding": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/embedding.py",
+      "sha256": "11aa636e1194948f98ae0306bfa5387d9814a1f610f1e84207e3aef8667953fd"
+    },
+    "tpu_inference.layers.vllm.custom_ops.fused_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/fused_moe.py",
+      "sha256": "58d4b1b40ffb8742a7292907129b90a4df3ec56cf5bdc84d0039b3eadeba6104"
+    },
+    "tpu_inference.layers.vllm.custom_ops.gdn_attention_op": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/gdn_attention_op.py",
+      "sha256": "1b46fa5b9e297a26633724183dacbd28aeefd5f82970ee3397d816850c82314b"
+    },
+    "tpu_inference.layers.vllm.custom_ops.linear": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/linear.py",
+      "sha256": "65dd957ac32ff02511c5ba73922498cc0223f569cae5a47e9eb8917858115e91"
+    },
+    "tpu_inference.layers.vllm.custom_ops.mhc": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/mhc.py",
+      "sha256": "29b60f00d2a681f3be736205b9b2812cad6cc9417791066a04a7e37edad52d59"
+    },
+    "tpu_inference.layers.vllm.custom_ops.mla_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/mla_attention.py",
+      "sha256": "c39725f431251a0087735b0fb929db8f6d40da32505125f75038ca1bdf73cfa8"
+    },
+    "tpu_inference.layers.vllm.custom_ops.rope": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/custom_ops/rope.py",
+      "sha256": "992908f497ba62774666145f50d987f14378d15d3204778881d80f430644df41"
+    },
+    "tpu_inference.layers.vllm.interface": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/interface/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.layers.vllm.interface.moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/interface/moe.py",
+      "sha256": "1aea93eb4291271f67109f194523602d566a29e1c5d2cb0febb36df6235c60b5"
+    },
+    "tpu_inference.layers.vllm.ops": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/ops/__init__.py",
+      "sha256": "5dfc9f2d87e93feccb565289a3ffda2e36fde465d37ce718d882e8ff89b305c0"
+    },
+    "tpu_inference.layers.vllm.ops.scaled_dot_product_attention": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/ops/scaled_dot_product_attention.py",
+      "sha256": "71facc40ac1ef9e8483878a4af29099858f114051172d2ade6869f4dc0bc247c"
+    },
+    "tpu_inference.layers.vllm.process_weights": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/process_weights/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.vllm.process_weights.cleanup_sharding": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/process_weights/cleanup_sharding.py",
+      "sha256": "bef8fc8d19a12e2c1d534755023173227413c3e02aef2f8ca4f4ac4b1c74869a"
+    },
+    "tpu_inference.layers.vllm.quantization": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/__init__.py",
+      "sha256": "abe0f5e967af33725768c41284e2c84a2b3f45d93094fe2a40195775156ba410"
+    },
+    "tpu_inference.layers.vllm.quantization.awq": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/awq.py",
+      "sha256": "4d5cb8b50f6e5c86edd6b6425278b258b05a25079b021d5ca37e5fd4696a6aa5"
+    },
+    "tpu_inference.layers.vllm.quantization.base": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/base.py",
+      "sha256": "6f5807edded43dbca4c3598602c4e55732b0ecc0cf47f62c43ec4d0422aa7b4a"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.compressed_tensors": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/compressed_tensors.py",
+      "sha256": "82fa65537b7327b636f254f58461535930f0a9988436d1089c2885a67f67c514"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.compressed_tensors_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/compressed_tensors_moe/__init__.py",
+      "sha256": "b597dfff5634376c31b71098553c9142ed1b5ed6e4d6ffd920e95491b6bc765b"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.compressed_tensors_moe.compressed_tensors_moe": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe.py",
+      "sha256": "c99eda8a614fb3eec7e2fc596f0b76a6e9658f93b7b3d88acddfc7a1ecc62c8f"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.compressed_tensors_moe.compressed_tensors_moe_w8a8_fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_w8a8_fp8.py",
+      "sha256": "5dcab33dc43d18d88a11a1f77a8492ac515bde8153c5a95b05206f541fc8be8b"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.schemes": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/schemes/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.schemes.compressed_tensors_w4a4_nvfp4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/schemes/compressed_tensors_w4a4_nvfp4.py",
+      "sha256": "320405d7d159dfd84afe8f1d19db7e1111ef399678d0ca45b28636c60e3620ec"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.schemes.compressed_tensors_w4a8_fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/schemes/compressed_tensors_w4a8_fp8.py",
+      "sha256": "206f04d09b5ba11b4bcae17a7333ff9683746748e4ea779a471da9c4cf140154"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.schemes.compressed_tensors_w8a8_fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/schemes/compressed_tensors_w8a8_fp8.py",
+      "sha256": "41a9d41c4d01aab90f28fe1e71eea2a53f6c0057af4da5fa84d99f139543a90c"
+    },
+    "tpu_inference.layers.vllm.quantization.compressed_tensors.schemes.compressed_tensors_w8a8_int8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/compressed_tensors/schemes/compressed_tensors_w8a8_int8.py",
+      "sha256": "000f92031cc03a727d18dd70281d2bd07276f920f8bb148a866a16078deb3e91"
+    },
+    "tpu_inference.layers.vllm.quantization.configs": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/configs.py",
+      "sha256": "e2165fc04f352e07b76e1abe63517e15de533c5ee7a76999fba094e9a27220d0"
+    },
+    "tpu_inference.layers.vllm.quantization.deepseek_v4_fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/deepseek_v4_fp8.py",
+      "sha256": "b7a602942f0256f588cb5d5de93a080fd9b736b9cd5aad19e39dec9962ab89f3"
+    },
+    "tpu_inference.layers.vllm.quantization.fp8": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/fp8.py",
+      "sha256": "698b02ffbf78a236b82d74369b39088da400bf7ad72173ef376e970068876fff"
+    },
+    "tpu_inference.layers.vllm.quantization.mxfp4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/mxfp4.py",
+      "sha256": "6601dd07d4b153f12c793f5579344ec26f0a9dfcbee28073316994c4ac402080"
+    },
+    "tpu_inference.layers.vllm.quantization.nvfp4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/nvfp4.py",
+      "sha256": "07d327c5d5fcb2c36f80bc086139f989d2edad035fe9368e9651ece9735efeb5"
+    },
+    "tpu_inference.layers.vllm.quantization.unquantized": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/layers/vllm/quantization/unquantized.py",
+      "sha256": "86165fcd7a75ad6627ff2696e82673688e1247ad874ccb1f19146ec7ec6c9085"
+    },
+    "tpu_inference.logger": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/logger.py",
+      "sha256": "1d00b3ecd79f99bb6eaee84e0bbfb72316ed71d828cf883d147876441ea8f1c7"
+    },
+    "tpu_inference.models": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.models.common": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/common/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.models.common.compiler_options": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/common/compiler_options.py",
+      "sha256": "7af30b8cd379bc68358a6cf1eae52f107a76e9e15b5328c48de5a95f3b562b93"
+    },
+    "tpu_inference.models.common.interface": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/common/interface.py",
+      "sha256": "ebc2f80d2e64199ce208ccad9286e892f335d2646ef86df54a2df3e51c940a30"
+    },
+    "tpu_inference.models.common.kv_share": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/common/kv_share.py",
+      "sha256": "370c882a138a30662f01e3f378bcf89e5e6f3c0921ddb0200b70bf20276f9443"
+    },
+    "tpu_inference.models.common.model_loader": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/common/model_loader.py",
+      "sha256": "e2c66161fd33ed5ac1257a363b70b7d94107c1930a6dc7e4e75da0a8cf56e1e4"
+    },
+    "tpu_inference.models.common.pathways_dummy_loader": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/common/pathways_dummy_loader.py",
+      "sha256": "f8d681314786db400daa9d03928455d7590c6e11e22d3caf1a7a561bc68f6d31"
+    },
+    "tpu_inference.models.jax": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.models.jax.deepseek_v3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/deepseek_v3.py",
+      "sha256": "7630ed723fb62bee78cc7a9f9ebf20140db1629b4782f55368b16da24801d9d8"
+    },
+    "tpu_inference.models.jax.dflash": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/dflash.py",
+      "sha256": "f45f4c623a9180a809b5d097d8e585ceb58e30e2380f0f9af67bc1c8d0c0155b"
+    },
+    "tpu_inference.models.jax.gemma4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/gemma4.py",
+      "sha256": "5b93b3b3dd5d42374c0115a4523661ed584191fb0cb9fc9639ae2248b3896fbd"
+    },
+    "tpu_inference.models.jax.gemma4_mm": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/gemma4_mm.py",
+      "sha256": "2ab723eac3d94f52c5a7ec444d00a54e160e172d6173c32307f1600907b34932"
+    },
+    "tpu_inference.models.jax.gemma4_mtp": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/gemma4_mtp.py",
+      "sha256": "525ace36bb27bc30a6bea6c2fdf5f3b9539b2381dec4811d658fc4f3c1eddb85"
+    },
+    "tpu_inference.models.jax.gpt_oss": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/gpt_oss.py",
+      "sha256": "220adfe4b848ef6fed35d40dc777841c120b64d0a4c619fe72ae6b6f99be9042"
+    },
+    "tpu_inference.models.jax.jax_intermediate_tensor": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/jax_intermediate_tensor.py",
+      "sha256": "5caa4380f90e891b5868fad6efa20bc5ca76b857d2884d4931da87586a34f92b"
+    },
+    "tpu_inference.models.jax.llama3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/llama3.py",
+      "sha256": "3391cee1446814470d67c7aa7b77c17472dfd0cecf368aa0b993e4cb0be58789"
+    },
+    "tpu_inference.models.jax.llama4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/llama4.py",
+      "sha256": "03c5e53c55644f32bf1b9c025191b36af61a098f7960f791fc439084dfc5c966"
+    },
+    "tpu_inference.models.jax.llama_eagle3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/llama_eagle3.py",
+      "sha256": "0f852597510670ac3901cb8f4fb749756acffaed78f1a372a7b5e80aba50bd93"
+    },
+    "tpu_inference.models.jax.llama_guard_4": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/llama_guard_4.py",
+      "sha256": "b15f7d67b8ee875a8b8d80711542b6406e25f941c94a1f41342ccc947dd65143"
+    },
+    "tpu_inference.models.jax.qwen2": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/qwen2.py",
+      "sha256": "0abc320480ec6a8095c292606d73384564c17c33e1a6855ca946d92612891fb2"
+    },
+    "tpu_inference.models.jax.qwen2_5_vl": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/qwen2_5_vl.py",
+      "sha256": "d76816c5a3c8154d0ae9376da905b3813bb4b7447319708824003774bdc17ace"
+    },
+    "tpu_inference.models.jax.qwen3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/qwen3.py",
+      "sha256": "6a120c5820ca8d4107cb42ce0d3615f4004213402b8bdc5ee4bb880cd8f07185"
+    },
+    "tpu_inference.models.jax.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/utils/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.models.jax.utils.file_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/utils/file_utils.py",
+      "sha256": "f2265c18dbc5d4dd20362a07f1f0655584d21989f87c2d96be6953c9e0d9c993"
+    },
+    "tpu_inference.models.jax.utils.multi_modal_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/utils/multi_modal_utils.py",
+      "sha256": "a69220dd510515e08ca3c931d48f92cdcb802b9e8b74c54096a79000824f53ea"
+    },
+    "tpu_inference.models.jax.utils.qwix": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/utils/qwix/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.models.jax.utils.qwix.qwix_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/utils/qwix/qwix_utils.py",
+      "sha256": "e0a58455317f2c3e0d89dd0b5ed40f9cdafc107b11efe1b4bb0fda1c045f7f84"
+    },
+    "tpu_inference.models.jax.utils.weight_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/jax/utils/weight_utils.py",
+      "sha256": "0e2082cb83f8d7bacaa615db39245a50f0ef49cb224de6ccc3ce4743aa92a8d0"
+    },
+    "tpu_inference.models.vllm": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/vllm/__init__.py",
+      "sha256": "32414fd4b0e2ca581201c424706fe3cdeee15aa866b00aaf5c63b8d652e15e8a"
+    },
+    "tpu_inference.models.vllm.experimental": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/vllm/experimental/__init__.py",
+      "sha256": "c630a540fb73cd06a535b403d144c1fa78cc8f90dd67209f9e2a1937ab1c5777"
+    },
+    "tpu_inference.models.vllm.vllm_model_loader": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/vllm/vllm_model_loader.py",
+      "sha256": "62029d94c144aee6b1de3348fad134b655dd10441e1f7e1915ee64091eb9529d"
+    },
+    "tpu_inference.models.vllm.vllm_model_wrapper_context": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/models/vllm/vllm_model_wrapper_context.py",
+      "sha256": "746f237af06ed33082127f929e84fafe5673debaafab9dc7080f3c69d2649b6f"
+    },
+    "tpu_inference.offload": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/offload/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.offload.metrics": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/offload/metrics.py",
+      "sha256": "082fe3f131dd4c3b94d68c23f563b84e705b1202d0c8e10fd66e2ae24eb0b464"
+    },
+    "tpu_inference.offload.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/offload/utils.py",
+      "sha256": "741126cdab6cb86425ceb481ae1fb69f241c142e8dd7f8e68945de44f8d205d1"
+    },
+    "tpu_inference.platforms": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/platforms/__init__.py",
+      "sha256": "04aeabc00862a95480509f66f447a148a7ad03a8443def767e50fd122d3be964"
+    },
+    "tpu_inference.platforms.tpu_platform": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/platforms/tpu_platform.py",
+      "sha256": "a28ba85b676ad5bb10f49ff00288e0a1651976059512245f0c7c8e52f7eaca76"
+    },
+    "tpu_inference.runner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.runner.block_table": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/block_table.py",
+      "sha256": "c54aa17cb24f88982394994cee7cf4ab485a4a3c69db540db1c3579fd78e8c59"
+    },
+    "tpu_inference.runner.compilation_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/compilation_manager.py",
+      "sha256": "5f957efd276d0f6f51a26a630f691677ac43d3903464e9a1519c96f7eae72e39"
+    },
+    "tpu_inference.runner.decode_loop": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/decode_loop.py",
+      "sha256": "4fafbb3bbe60f0d0ee356c3b20db84308c9ffa35345e8f2cbbbb787de276a1f5"
+    },
+    "tpu_inference.runner.input_batch": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/input_batch.py",
+      "sha256": "747c1076a6813c1dea118a0330448909795287d068460983a22ce2a526cec62c"
+    },
+    "tpu_inference.runner.kv_cache": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/kv_cache.py",
+      "sha256": "b87581fdc968a295ef1fc7709549711edc2348da01ab4d3b3e889424dd574af7"
+    },
+    "tpu_inference.runner.kv_cache_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/kv_cache_manager.py",
+      "sha256": "14a517ddd0da9ed1f82762d8a26f49b2f6f2da263fa8a72827bb321102c5d6ab"
+    },
+    "tpu_inference.runner.lora_utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/lora_utils.py",
+      "sha256": "d1d3d957ede80bfa7514d5398f3b3e6c183b6019669f95233f6f84fa2685cefd"
+    },
+    "tpu_inference.runner.mm_encoder_jit_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/mm_encoder_jit_manager.py",
+      "sha256": "ddfc86c4e575825b65aac0249857fc6ee233873b67649e4dfd2d554791d0b737"
+    },
+    "tpu_inference.runner.multimodal_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/multimodal_manager.py",
+      "sha256": "ffa53b09406c644fc930a8cf6620e9e147677b5fc517e9569d0352696e0f92fb"
+    },
+    "tpu_inference.runner.persistent_batch_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/persistent_batch_manager.py",
+      "sha256": "d5bc9c0b428a0428d06680b4ad10512f4924fb8c4a6fbaf38e130a913e86d20d"
+    },
+    "tpu_inference.runner.speculative_decoding_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/speculative_decoding_manager.py",
+      "sha256": "6e7e41d339abaa42151c2194cec11c46685a90a957cdcf6dc924fd7514709445"
+    },
+    "tpu_inference.runner.structured_decoding_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/structured_decoding_manager.py",
+      "sha256": "418db7d420475e2efccfdc0372e83fc14779ec3da124d4d76c93834ad43cd18e"
+    },
+    "tpu_inference.runner.tpu_runner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/tpu_runner.py",
+      "sha256": "8d1e8d996e734212fe03244b4355d595f16b6aa6d8fa0da5686b3c84d12e2c66"
+    },
+    "tpu_inference.runner.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/runner/utils.py",
+      "sha256": "388d738e1bdf7ec0a41f97c975094544a5357449efd9fb287b529429d7945fc0"
+    },
+    "tpu_inference.spec_decode": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/spec_decode/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.spec_decode.jax": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/spec_decode/jax/__init__.py",
+      "sha256": "43955acccf4b719dbab4dceb4c9437274dc864bf3d15b22c252cd9d010255c7d"
+    },
+    "tpu_inference.spec_decode.jax.dflash": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/spec_decode/jax/dflash.py",
+      "sha256": "8964c25b2ee1766d4bda3b027cb966f1ddc0e30c682eacb002d42f001be561a6"
+    },
+    "tpu_inference.spec_decode.jax.eagle3": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/spec_decode/jax/eagle3.py",
+      "sha256": "43ae587ead9a11dc4470b945356001a6c57783e0438c20e95c855a56f5ed71d7"
+    },
+    "tpu_inference.spec_decode.jax.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/spec_decode/jax/utils.py",
+      "sha256": "9808f0797cabc86cfb1d17ae93165e8ed5f8e5d7403efbdc0f65e203c6b41d6e"
+    },
+    "tpu_inference.tpu_info": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/tpu_info.py",
+      "sha256": "17e1b8e377530eb5049b20009aee225eff3072a8f11120654ebda60ed177e4a0"
+    },
+    "tpu_inference.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/utils.py",
+      "sha256": "e6a5ae8a6f0060269b3ded8673ba4063dfec4abff954e3abc1b9126eb5067bd4"
+    },
+    "tpu_inference.worker": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/worker/__init__.py",
+      "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+    },
+    "tpu_inference.worker.tpu_worker": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tpu_inference/worker/tpu_worker.py",
+      "sha256": "20c79c07194d267b40a7719f23396dcac1e1967cc6d16c813a304b08640a4023"
+    },
+    "tunix.generate.base_sampler": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/base_sampler.py",
+      "sha256": "4128394b6b8a5a571e4bfe028cc7d5f91916a9b3154d4a03f4e98da2cf3d7659"
+    },
+    "tunix.generate.beam_search": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/beam_search.py",
+      "sha256": "eb104a83db73301134a70f57007c786ab66dd0868f71b3184715e603955f2440"
+    },
+    "tunix.generate.mappings": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/mappings.py",
+      "sha256": "57f8aaee4f2b581ed5ee2d71b08bf054a60e93eb5d0a42fb0028edc523f381d1"
+    },
+    "tunix.generate.sampler": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/sampler.py",
+      "sha256": "7b955375b60f49c19fbf5591cf8e77df6fd01d6e7d5f6788ae712762380c3354"
+    },
+    "tunix.generate.tokenizer_adapter": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/tokenizer_adapter.py",
+      "sha256": "e628778fa02d82dfb59d846b9c229f68ae0402f8f13ba8b16c60eb5085bade36"
+    },
+    "tunix.generate.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/utils.py",
+      "sha256": "83b8d626ef585d18db0bfcb683b8af2d558b952ff7b73270bf78651e3645fe48"
+    },
+    "tunix.generate.vllm_async_driver": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/vllm_async_driver.py",
+      "sha256": "865e4b7fcdadfed5c2c295ea1b13f23ba107e436c436451bf7e63e9654c2dd49"
+    },
+    "tunix.generate.vllm_sampler": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/generate/vllm_sampler.py",
+      "sha256": "b25ec9103e34c92cb4277fae6197ee069d0238a53b2f5c3ce66a2ff09f3f0ca9"
+    },
+    "tunix.rl": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tunix.rl.agentic.agentic_grpo_learner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/agentic_grpo_learner.py",
+      "sha256": "a5cae34ce49ce62a036b6953779a3e0eed0b8783f689a896d03aecc1e9570fa5"
+    },
+    "tunix.rl.agentic.agentic_rl_learner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/agentic_rl_learner.py",
+      "sha256": "d0d918ecf1f5a0a7c05cc669fe4d3cdac3a80c750e44a640e3deb9fc8cdd557a"
+    },
+    "tunix.rl.agentic.agents.agent_types": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/agents/agent_types.py",
+      "sha256": "cd16ce29aec6f5582ab2f7889c7e2c8ad9e262cae7531231279b7a96371c6a01"
+    },
+    "tunix.rl.agentic.agents.base_agent": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/agents/base_agent.py",
+      "sha256": "ecee3bd4f2b4dd817b9c74ee11b74a6d0e39b053b3d77ffa3f88f58be5aa85ca"
+    },
+    "tunix.rl.agentic.agents.model_agent": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/agents/model_agent.py",
+      "sha256": "255e6c474e9f98e583eb5300b016defd4f21c07bb612efcbef6f88e5f6d74b68"
+    },
+    "tunix.rl.agentic.environments.base_environment": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/environments/base_environment.py",
+      "sha256": "968ce78edbd3138d21ccd5c5c1f19d1d38f8fbf493237da1c23d2ac46d3c220e"
+    },
+    "tunix.rl.agentic.environments.task_environment": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/environments/task_environment.py",
+      "sha256": "f5893d0f36b3812696dc1c696cb673ff61edd12b000d28561632c747a869235b"
+    },
+    "tunix.rl.agentic.parser.chat_template_parser.parser": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/parser/chat_template_parser/parser.py",
+      "sha256": "61f07f699b7924be67aae699dab372f55f6fb9b909941d21d028f9a73b2fd16e"
+    },
+    "tunix.rl.agentic.pipeline.rollout_orchestrator": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/pipeline/rollout_orchestrator.py",
+      "sha256": "8d5f58aefc17eab48d459614355ad9587073e33266cdf671429b8f45d0b8cf7a"
+    },
+    "tunix.rl.agentic.queue_manager.group_queue_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/queue_manager/group_queue_manager.py",
+      "sha256": "22eb25dc91129c4fc5b73610ad22ae4ae863cfae7d39512bc9e37c88a9116410"
+    },
+    "tunix.rl.agentic.rewards.reward": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/rewards/reward.py",
+      "sha256": "71c7bd911c662359f3b76425ac48db2269cda11730727024193958143a5030cf"
+    },
+    "tunix.rl.agentic.rewards.reward_types": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/rewards/reward_types.py",
+      "sha256": "d08988ba6ff6bc3fd4a1f59ba344904c5473a11197bef2e2a585d7b8797bae92"
+    },
+    "tunix.rl.agentic.trajectory.trajectory_collect_engine": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/trajectory/trajectory_collect_engine.py",
+      "sha256": "524c8c09be96e449c8865901659ba2d70353ed175ad2da76db21013d0c370221"
+    },
+    "tunix.rl.agentic.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/agentic/utils.py",
+      "sha256": "16dd72cfcd6bdf556ea479ab5ce3ca46b26fdad34ae954b4751d0b48a31bbead"
+    },
+    "tunix.rl.algo_core": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/algo_core.py",
+      "sha256": "5fea0be60f62c289a7e7edce7b1a96ab045fdb8206a9c9f418eb17c5254574f9"
+    },
+    "tunix.rl.algorithm_config": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/algorithm_config.py",
+      "sha256": "1637eb2de99d57379a3e9279552cb0f0dac90eeabb740d37c51331f615916f6b"
+    },
+    "tunix.rl.common": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/common.py",
+      "sha256": "219129031e96ab8bf90fd437f7e45c7ec5b4686a1077a3a0684a75f324533b9f"
+    },
+    "tunix.rl.function_registry": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/function_registry.py",
+      "sha256": "d46bc381b7745bb03cd50182edb5b4c32fea9c186c49d69d00a210a17d6d18c9"
+    },
+    "tunix.rl.grpo.grpo_learner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/grpo/grpo_learner.py",
+      "sha256": "f4fc2d9ed8919cdb9eff4744a393ce15b94a7e547ab79559710971686e2ae4cb"
+    },
+    "tunix.rl.inference.inference_worker": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/inference/inference_worker.py",
+      "sha256": "9529323cec6dd85a24d04c5c32f48c019d3deddb71dc5a629b7d412e53008725"
+    },
+    "tunix.rl.ppo.ppo_learner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/ppo/ppo_learner.py",
+      "sha256": "29e18f97bad25d3e5cc71fcc99b5d6e15e1693def2f19bc418615a555edb5ca2"
+    },
+    "tunix.rl.queue.data_queue": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/queue/data_queue.py",
+      "sha256": "46097162f126fa84b7045850f3c38ffe2fb285090b8d9aada03181fb6adae9ff"
+    },
+    "tunix.rl.reshard": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/reshard.py",
+      "sha256": "7d472642cbe15a6799db00c10918ce7c660276a62d17d7ed3e4e7bfccbde73c2"
+    },
+    "tunix.rl.reward_manager": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/reward_manager.py",
+      "sha256": "d7f200ed6e023b0ce174803ac0746327202eb9b0c5126f29307529c56ef47f2c"
+    },
+    "tunix.rl.rl_cluster": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/rl_cluster.py",
+      "sha256": "9e7953c766811ba96a105bd6f9313f3d29bb32825d2066d94b8e974febc0e1cf"
+    },
+    "tunix.rl.rl_learner": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/rl_learner.py",
+      "sha256": "567565001fef02bf66ecc2b194676fd4880d467fd04d352f1934896069d4ec6b"
+    },
+    "tunix.rl.rollout.base_rollout": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/rollout/base_rollout.py",
+      "sha256": "c1963dfbc9ca8c55dbd980ea1fc59b4f0378baba9fda0a0db9a5e4f62669d289"
+    },
+    "tunix.rl.rollout.vanilla_rollout": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/rollout/vanilla_rollout.py",
+      "sha256": "de03a4a19069c313b0704397cbbf6f356ddc636ae721acaae729030ece1b76bf"
+    },
+    "tunix.rl.rollout.vllm_rollout": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/rollout/vllm_rollout.py",
+      "sha256": "64206e6ddea93d9e234448ab72c6796cc9d4b30cca3019851edb120262ab0783"
+    },
+    "tunix.rl.trainer": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/trainer.py",
+      "sha256": "84b6cfa8e6c7686b7c388407ecceef471d73bf14b2d59d297e3f8b54e6b41d8d"
+    },
+    "tunix.rl.utils": {
+      "path": "/home/rebecca/grpo-gsm8k-runtime/venv/lib/python3.12/site-packages/tunix/rl/utils.py",
+      "sha256": "e04e2b08a510b1cfe4c5a358e9ada0230dad31475cd6e0905bd9cb5fdf126c22"
+    }
+  },
+  "trainer_sha256": "ad9d4f7b34b39f208debbebdcf7b133c8464ffd955130cacf8018943e42bff7f",
+  "sampler_sha256": "ad9d4f7b34b39f208debbebdcf7b133c8464ffd955130cacf8018943e42bff7f",
+  "prompt_sha256": "4c1253916844b285e97e4a3e78f2272b7156903fdd151d09f18822f62d1337a3",
+  "vllm_weights": "actor, reference, and rollout weights remain device resident",
+  "layout": "v5p-64",
+  "diagnostic": "raw sampled-token logps at actor T=1; 256+3840 padded scoring shape; rollouts stop at end of turn",
+  "kernel_artifacts": {
+    "kernel-contract.json": "c69489978995d203bd9008eba3731c3a5efe874ec52f1b77929d70bea7f2b6a0",
+    "resolved-kernel-contract.json": "c043fecb7b11efa8dcb2e4bc516650f74a5a15d06885ed05a4d8e1d59a099c81",
+    "resolved-vllm-adapter.json": "fb11b8e8a6b0d83e5d1b86aa6451259a18c00dab4f9677ec0d48582bd6b94d95",
+    "effective-fused-kernel.py": "b0fbbb9830c64149058e0c9738a1a29b251d604b9bf34dbcf05c1c1ba0de9eb8",
+    "effective-moe-binding.py": "e61c2a2f2a81c1d140592e83eb8f9b41e3f83b83df53efc21932f2ab61ad5a0d"
+  },
+  "manifest_hash": "012600c3d5181106251bda6c7f4e6c61214fa5fd869513d739942141e1c71b21"
+}

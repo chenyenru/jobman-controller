@@ -1,0 +1,15 @@
+[Unit]
+Description=DeepScaleR NGU-paper eval collector
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/ngu-section5-20260916/paper-eval-20260922
+ExecStart=/home/rebecca/math-transfer-20260915/tools-venv/bin/python -u /home/rebecca/ngu-section5-20260916/paper-eval-20260922/collector.py
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/home/rebecca/ngu-section5-20260916/paper-eval-20260922/collector.log
+StandardError=append:/home/rebecca/ngu-section5-20260916/paper-eval-20260922/collector.log
+
+[Install]
+WantedBy=default.target

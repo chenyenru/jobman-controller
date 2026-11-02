@@ -1,0 +1,182 @@
+{
+ "capacity": {
+  "non_pool_accelerators": [
+   "v6e-8"
+  ],
+  "pool_accelerators": [
+   "v5p-64",
+   "v6e-64",
+   "v6e-32",
+   "v5p-32"
+  ],
+  "pool_run": "CHARTQA",
+  "region": "us-east5",
+  "zones": [
+   "us-east5-a",
+   "us-east5-b",
+   "us-east5-c"
+  ]
+ },
+ "code": {
+  "answer_key.jsonl": "f376f9524b7ad8af7fa1d9339a1b3bde94f6bee52495b03ed17f33e3902eb354",
+  "host_setup.sh": "694f1f8fbba67f789c2d61632afac131b69e07ad536f0a39e06649c5df8d3c26",
+  "runner.py": "1091016ef9f6cc520adecd01c70d8aad8ea96a7cc157ed15f024ad0822e5edaf",
+  "score.py": "9e8adabb6ca3f74ac8543622735bf3b2a650c4c0f0630d7ec2c94f505f022c23",
+  "tracked.py": "f9f3a7c7fec6af7d523f3fcef0b216b1a6a01f79026891fed317393da353435d"
+ },
+ "created": "2026-10-23",
+ "dataset": {
+  "alias_of": "lmms-lab/ChartQA",
+  "answer_key": "answer_key.jsonl",
+  "file": "data/test-00000-of-00001.parquet",
+  "repo": "lmms-lab-encoder/ChartQA",
+  "revision": "9e63b7df1592a1c2158e735cc1725454aef0d6d9",
+  "rows": 2500,
+  "selection": "all 2500 rows in parquet order (doc_id = row index)",
+  "sha256": "165263505f2998aba65d819b44be832edecd92d676fee2c030645f784cd55d06",
+  "split": "test"
+ },
+ "decided": {
+  "capacity_choice": "Join the east5 pool too",
+  "priority": "i want you to prioritize this as top 1",
+  "protocol_choice": "Vero600k's ChartQA",
+  "request": "can you try running Qwen3.8-27B vllm on v6e-8 for chartqa"
+ },
+ "decoding": {
+  "budget_note": "max_model_len 16384 as in the Vero launcher, so generation is capped at 16384 - prompt tokens",
+  "engine_seed": 1,
+  "max_new_tokens": 16384,
+  "n": 1,
+  "per_request_seed": null,
+  "presence_penalty": 0.0,
+  "stops": "model EOS only (generation_config eos [248046, 248044])",
+  "temperature": 0.6,
+  "top_k": -1,
+  "top_p": 0.95
+ },
+ "engine": {
+  "backend": "vLLM on TPU (tpu-inference), in-process",
+  "data_parallel": "each host runs an independent engine on its own chips (the Vero SHARDED=1 mode); jobs of docs are dispatched per host; outputs do not depend on which host ran a doc beyond sampling randomness",
+  "hbm_utilization": 0.85,
+  "layouts": {
+   "v5p-32": {
+    "chips_per_part": 4,
+    "parts": 4,
+    "split": true,
+    "tp": 4
+   },
+   "v5p-64": {
+    "chips_per_part": 4,
+    "parts": 8,
+    "split": true,
+    "tp": 4
+   },
+   "v6e-32": {
+    "chips_per_part": 4,
+    "parts": 8,
+    "split": true,
+    "tp": 4
+   },
+   "v6e-64": {
+    "chips_per_part": 4,
+    "parts": 16,
+    "split": true,
+    "tp": 4
+   },
+   "v6e-8": {
+    "chips_per_part": 8,
+    "parts": 1,
+    "split": false,
+    "tp": 8
+   }
+  },
+  "max_model_len": 16384,
+  "max_num_batched_tokens": 16384,
+  "max_num_seqs": 16,
+  "precision": "bfloat16 weights/activations (model dtype)",
+  "prefix_caching": false,
+  "seed": 1
+ },
+ "jobman_experiment": "qwen38-27b-vero-chartqa-20261023",
+ "model": {
+  "architecture": "Qwen3_5ForConditionalGeneration",
+  "bytes": 55586113293,
+  "dtype": "bfloat16",
+  "files": {
+   "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+   "README.md": "57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641",
+   "chat_template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+   "config.json": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+   "crc32.txt": "b42dd291f5f98b05807e458f5b47849969a9b3326acbf0c97d28b05826740b83",
+   "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+   "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "model-00001-of-00018.safetensors": "ba0ce20aae489ad196733da5064bcdf159a1fe84f53336648196e1ebb7751b1c",
+   "model-00002-of-00018.safetensors": "06a148c01bfbe3faa14a5f184a7ff29a706f7ae1c8b2705d2058e26d17a001fb",
+   "model-00003-of-00018.safetensors": "2e1bf62cbcd406eaa64b60d10353e1f0ef4039d0976e56f05cabe953454f9968",
+   "model-00004-of-00018.safetensors": "511e34063187882659753c4d93f3859f93c019fd438d8813071921c81d9a3f1a",
+   "model-00005-of-00018.safetensors": "635cb53446dc74f219740fc59e18b774f877b803b9722e289ca62575a6efa701",
+   "model-00006-of-00018.safetensors": "0bc5214fac607f0e6cc92eec3789d4b8559410ef9fce66621ba8158e8410dae0",
+   "model-00007-of-00018.safetensors": "80b0c49033e9a0d5762562aa12f4acdb7f54da586f3d0110f28c48d91cf07892",
+   "model-00008-of-00018.safetensors": "7192c5b66185d3592927daabee1cc19e6f6e0ce75988ee20e824b624765fda79",
+   "model-00009-of-00018.safetensors": "af3c48cc37af44f3db6ae0579baf019180d48d9c527caa0a1f03ff85813a56d8",
+   "model-00010-of-00018.safetensors": "163490a76f3bea3a40855b7efc04ce6d27afaf1a34f0bbde495b9491f76457c9",
+   "model-00011-of-00018.safetensors": "5f3ae1b948aeee39da77aec558e8236cd65fe4d7cb7686a76bb007acc563c6d8",
+   "model-00012-of-00018.safetensors": "a3de1c7114677a8f5ac5c4892c90e8238ea5c1e2038c80e757dfc87c3902ca55",
+   "model-00013-of-00018.safetensors": "06ab79a41f74c9c5cb734816feb0c7fc364104b227165ee7391231e1155aa02a",
+   "model-00014-of-00018.safetensors": "4138ed94603065ba884bbcadedb04d7718bb40117e85e6f5c6fc5b9c05b7a85b",
+   "model-00015-of-00018.safetensors": "69224e27b9de4e7dbf6fc936c6eaae08447bda3b80a6c31a871ab451173afd22",
+   "model-00016-of-00018.safetensors": "73cb9a1089fb6155cb648609478d6633be8a5c7d9ca5a05bc8925ce8a553cefe",
+   "model-00017-of-00018.safetensors": "beb51f01056142ac4984bd800507b0dd0fd18de57f8e9ef6ea41d1a3598983a8",
+   "model-00018-of-00018.safetensors": "1d3479509e21494658f9b64d317f5ea8e55c4025d28c702d6c4d0b356ce8ea06",
+   "model.safetensors.index.json": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+   "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+   "tokenizer_config.json": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27",
+   "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "local_name": "Qwen3.8-27B-1d4bf0f2ff60",
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+ },
+ "outputs": {
+  "bucket_prefix": "gs://rebecca_east5/evals/qwen38-27b-vero-chartqa-20261023",
+  "hf": "never",
+  "run_dir": "/home/rebecca/qwen38-27b-vero-chartqa-20261023"
+ },
+ "protocol": {
+  "chat_template": "model's own chat_template.jinja at the pinned revision, default kwargs (enable_thinking default = on; reasoning_effort default = xhigh, which the template injects as its reasoning instruction)",
+  "cross_family_note": "Vero-8I/8T numbers come from Qwen3-VL-8B-based models; this is a different model family (label differences as such)",
+  "doc_to_text": "question",
+  "image_processing": "vLLM's Qwen3VLProcessor smart resize per the model's preprocessor_config (shortest_edge 65536, longest_edge 16777216 px)",
+  "message": "one user turn: [image_url (PNG base64 of image.convert(\"RGB\"), native resolution, no client resize), text]",
+  "metric": "relaxed_overall (mean), relaxed_human_split, relaxed_augmented_split via chartqa_process_results: extract_final_answer (text after </think>, <answer> or last \\boxed preferred) + relaxed_correctness (5% numeric tolerance)",
+  "post_prompt": "",
+  "pre_prompt": "",
+  "shots": 0,
+  "system_prompt": null,
+  "task": "chartqa_reasoning (tpu-vero-eval fork of lmms-eval; the Vero-8I ChartQA task)"
+ },
+ "runtime": {
+  "python": "3.12.14 (uv)",
+  "torch_backend": "cpu",
+  "tpu_inference": "0.31.0",
+  "vllm_tpu": "0.31.0"
+ },
+ "schema": "qwen38-vero-chartqa-manifest-v1",
+ "vero_files": {
+  "vero/lmms_eval/tasks/_task_utils/answer_extraction.py": "1f93a879fb0497cde91888709e38fef4c039c0d046cd25ce22a9c3022f0943e2",
+  "vero/lmms_eval/tasks/chartqa/chartqa_reasoning.yaml": "4379eb0c39dbc276ca9b0958be84e40f121235aad53e0327a19f8551de5bc08f",
+  "vero/lmms_eval/tasks/chartqa/utils.py": "e3234644cf15a9c83dd8907f8deb8aa3f967688c52bc9187a773209cbdb84886",
+  "vero/reference/eval_qwen3vl_tpu.sh": "d75388a69440e5312c9920b3edf2ce73fcffd2668def27a67185300d64a19024",
+  "vero/reference/run_pass1_20_queue.sh": "7bac877fc918f8a41f504c44a45f636f710aeb20f1690b4c5cb3df1647f0275e",
+  "vero/reference/vllm.py": "2b72a091ca99eec39bf9eceec24fa874a72632ac8dd80aed4489ed2053774762",
+  "vero/reference/vllm_tpu.py": "d5cfb4f3d253446badd4f26d2bfa96bdc2043c77608b468ba674eda94c8a75a7"
+ },
+ "vero_source": "/home/rebecca/controller/qwen3vl-chartqa-v6e32-20260914/source-a6-work/vendor/tpu-vero-eval (no git; files copied byte-for-byte)",
+ "version": 1,
+ "wandb": {
+  "entity": "yec01764",
+  "project": "qwen38-vero-chartqa"
+ }
+}

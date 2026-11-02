@@ -1,0 +1,981 @@
+[
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-20T00:03:29.986171784Z",
+    "health": "HEALTHY",
+    "id": "6454827142030445467",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-d21m-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-d21m-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-d21m-7bfcb694-head-8h35bohh-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "8.234.54.80"
+        },
+        "ipAddress": "10.202.0.109",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.32.94"
+        },
+        "ipAddress": "10.202.0.79",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.45.120"
+        },
+        "ipAddress": "10.202.0.104",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.30.188"
+        },
+        "ipAddress": "10.202.0.78",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-d21m-7bfcb694-head-8h35bohh-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T19:58:16.371804180Z",
+    "health": "HEALTHY",
+    "id": "7913962238142774041",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-23fo-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-23fo-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-23fo-7bfcb694-head-8oh19gy0-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.162.218.41"
+        },
+        "ipAddress": "10.202.0.84",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.31.209"
+        },
+        "ipAddress": "10.202.0.82",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.186.245.47"
+        },
+        "ipAddress": "10.202.0.86",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.14.234"
+        },
+        "ipAddress": "10.202.0.85",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-23fo-7bfcb694-head-8oh19gy0-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T23:03:26.894686443Z",
+    "health": "HEALTHY",
+    "id": "5215622862016027207",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-5dn3-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-5dn3-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-5dn3-7bfcb694-head-6ugkq0ot-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "136.83.29.235"
+        },
+        "ipAddress": "10.202.0.35",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.201.193"
+        },
+        "ipAddress": "10.202.0.37",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.249.125"
+        },
+        "ipAddress": "10.202.0.38",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.14.66"
+        },
+        "ipAddress": "10.202.0.39",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-5dn3-7bfcb694-head-6ugkq0ot-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-20T00:22:52.629416843Z",
+    "health": "HEALTHY",
+    "id": "6132216845665663121",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-5988-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-5988-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-5988-7bfcb694-head-anm2nnrm-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.162.86.52"
+        },
+        "ipAddress": "10.202.0.227",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "8.231.34.100"
+        },
+        "ipAddress": "10.202.0.215",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.2.87"
+        },
+        "ipAddress": "10.202.0.226",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.89.83"
+        },
+        "ipAddress": "10.202.0.213",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-5988-7bfcb694-head-anm2nnrm-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-20T00:22:40.030229573Z",
+    "health": "HEALTHY",
+    "id": "9144070101738414283",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-11kk-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-11kk-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-11kk-7bfcb694-head-3bne29xx-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.162.53.193"
+        },
+        "ipAddress": "10.202.0.211",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.3.118"
+        },
+        "ipAddress": "10.202.0.212",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.186.230.18"
+        },
+        "ipAddress": "10.202.0.209",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "8.234.57.249"
+        },
+        "ipAddress": "10.202.0.205",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-11kk-7bfcb694-head-3bne29xx-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x2",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-16",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-08-30T12:44:14.735653989Z",
+    "healthDescription": "The TPU had a maintenance event at 2026-08-30T15:23:12.313246524Z",
+    "id": "1887833828071820751",
+    "metadata": {
+      "ssh-keys": "\nhk4638:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCiWDt6+JZ604p63LknkMEWLndj67VH1G3WcG8/3drIxqIyzv/VEyhHh5p8th4T5wRUDhzZsW9e5kswDTXp0k4LvwG2hoY0OcIolZLMt/5uAiTgFQLD6cBxySOSbP/zChufI3dJc5uYvHxeI4MkZFIAheuGXQEBAOkAACMa6gTUR05BO7OWLuL9fXkLu56Ka/PRqAL2ryUk+r3dKdfCW4i66eAchHvXrpt6Qf8ZCzscA67Hwmbbe5RKTG8tSRqfUlWHCUsAFBOwwki+8Y6fDdwpG1ZLnf+gyfQmJy0fxG3Rz6egmt4QWZri74zCjm7z6MXXwgUV466rr4oH+lPT7IvJzcGE7fxbFl6pgqvawpTJz+aNq1pe0HKP8KRQillPjSA+ooibDAwbVgzO6yIbqZQjKtDE3M9cww8bCXmuvkHseSUDswrHfvew9+Eak3C3wXf9r3ufA6TB1byNbQbR7sSAAnFtipVGoDuGtJiiQeHb9x6TRnx8RogIXizjkgQiXWE= hk4638"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/hk4638-q35-9b-cit-stream-s1-east5a_spot",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "136.83.26.176"
+        },
+        "ipAddress": "10.202.0.46",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.54.184"
+        },
+        "ipAddress": "10.202.0.47",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/hk4638-q35-9b-cit-stream-s1-east5a_spot",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "PREEMPTED"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T23:03:10.516518920Z",
+    "health": "HEALTHY",
+    "id": "4062703178383431243",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-8501-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-8501-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-8501-7bfcb694-head-c6zldih5-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "136.83.11.115"
+        },
+        "ipAddress": "10.202.0.6",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.196.197"
+        },
+        "ipAddress": "10.202.0.9",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.40.222"
+        },
+        "ipAddress": "10.202.0.8",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "8.234.33.143"
+        },
+        "ipAddress": "10.202.0.7",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-8501-7bfcb694-head-c6zldih5-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T23:03:15.368973833Z",
+    "health": "HEALTHY",
+    "id": "5212161130197200709",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-9e80-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-9e80-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-9e80-7bfcb694-head-6u3acxna-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "136.83.10.33"
+        },
+        "ipAddress": "10.202.0.11",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.53.207"
+        },
+        "ipAddress": "10.202.0.15",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.144.176.83"
+        },
+        "ipAddress": "10.202.0.13",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.34.10"
+        },
+        "ipAddress": "10.202.0.16",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-9e80-7bfcb694-head-6u3acxna-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T23:03:07.260765292Z",
+    "health": "HEALTHY",
+    "id": "6165228881016095723",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-6b36-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-6b36-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-6b36-7bfcb694-head-50d0fjt0-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.162.82.59"
+        },
+        "ipAddress": "10.202.0.5",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.15.51"
+        },
+        "ipAddress": "10.202.0.2",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.59.197"
+        },
+        "ipAddress": "10.202.0.3",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.10.111"
+        },
+        "ipAddress": "10.202.0.4",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-6b36-7bfcb694-head-50d0fjt0-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T19:57:55.442890724Z",
+    "health": "HEALTHY",
+    "id": "6606574729097858109",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-e6n9-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-e6n9-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-e6n9-7bfcb694-head-cewh68fw-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.162.136.45"
+        },
+        "ipAddress": "10.202.0.22",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.186.224.198"
+        },
+        "ipAddress": "10.202.0.21",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.205.227"
+        },
+        "ipAddress": "10.202.0.19",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.10.44"
+        },
+        "ipAddress": "10.202.0.20",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-e6n9-7bfcb694-head-cewh68fw-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-20T00:03:25.180826379Z",
+    "health": "HEALTHY",
+    "id": "668965832103646197",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-5w8v-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-5w8v-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-5w8v-7bfcb694-head-7j7w5712-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "8.231.34.35"
+        },
+        "ipAddress": "10.202.0.12",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.62.95"
+        },
+        "ipAddress": "10.202.0.25",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "8.234.43.251"
+        },
+        "ipAddress": "10.202.0.14",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "8.234.63.252"
+        },
+        "ipAddress": "10.202.0.24",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-5w8v-7bfcb694-head-7j7w5712-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-19T19:58:18.058170901Z",
+    "health": "HEALTHY",
+    "id": "8419838520761413529",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-9z3l-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-9z3l-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-9z3l-7bfcb694-head-c5xvc8i3-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.186.250.172"
+        },
+        "ipAddress": "10.202.0.87",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.37.129"
+        },
+        "ipAddress": "10.202.0.121",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.234.190"
+        },
+        "ipAddress": "10.202.0.106",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.245.141"
+        },
+        "ipAddress": "10.202.0.105",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-9z3l-7bfcb694-head-c5xvc8i3-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  },
+  {
+    "acceleratorConfig": {
+      "topology": "2x2x4",
+      "type": "V5P"
+    },
+    "acceleratorType": "v5p-32",
+    "apiVersion": "V2_ALPHA1",
+    "cidrBlock": "10.202.0.0/20",
+    "createTime": "2026-09-20T00:03:27.321091839Z",
+    "health": "HEALTHY",
+    "id": "2093854843070615345",
+    "labels": {
+      "ray-cluster-name": "tpuswarm-v5p32-east5a-cmpz-7bfcb694",
+      "ray-node-type": "head",
+      "skypilot-cluster-name": "tpuswarm-v5p32-east5a-cmpz-7bfcb694",
+      "skypilot-head-node": "1",
+      "skypilot-user": "sk7524",
+      "use-managed-instance-group": "0"
+    },
+    "metadata": {
+      "ssh-keys": "gcpuser:ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDSITENTIzGK3aiZtVk/JXHZAz5bYme58kkXaGDCa6cNTYURjCFcZh7GZO7JR8wxYbx1NJomWCTZ3HmVSZ3OnKUo2nJ+ynVJv4G9Zo9kbYRR+9yR4YDHy4YQ2cUsxK+5y8z22lz28T0JYR6waP50Cj2/HbQSwtS5y5bxYiHvCtLUsOEYgw2JR/J4bjU7yixLIpj1OgxWY/zCvtcizUsNQtINjgBiQZ325LHAlvAkOWazEVhGFezRy9TctcJmX/qml8K0uzYG15y75GxWmhykRsVr9Gzb/R0BKOL+Wh8ggvoradWUq+syS/VM5UWmWcqiGGVjLBmVO30SXyqu0ljA10J"
+    },
+    "name": "projects/vision-mix/locations/us-east5-a/nodes/tpuswarm-v5p32-east5a-cmpz-7bfcb694-head-792dhvbs-tpu",
+    "networkConfig": {
+      "enableExternalIps": true,
+      "network": "projects/vision-mix/global/networks/default",
+      "subnetwork": "projects/vision-mix/regions/us-east5/subnetworks/default"
+    },
+    "networkEndpoints": [
+      {
+        "accessConfig": {
+          "externalIp": "34.162.204.244"
+        },
+        "ipAddress": "10.202.0.59",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "136.83.22.157"
+        },
+        "ipAddress": "10.202.0.61",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "8.231.41.120"
+        },
+        "ipAddress": "10.202.0.28",
+        "port": 8470
+      },
+      {
+        "accessConfig": {
+          "externalIp": "34.162.67.20"
+        },
+        "ipAddress": "10.202.0.27",
+        "port": 8470
+      }
+    ],
+    "queuedResource": "projects/289186856710/locations/us-east5-a/queuedResources/tpuswarm-v5p32-east5a-cmpz-7bfcb694-head-792dhvbs-tpu-q",
+    "runtimeVersion": "v2-alpha-tpuv5",
+    "schedulingConfig": {
+      "spot": true
+    },
+    "serviceAccount": {
+      "email": "289186856710-compute@developer.gserviceaccount.com",
+      "scope": [
+        "https://www.googleapis.com/auth/devstorage.read_write",
+        "https://www.googleapis.com/auth/logging.write",
+        "https://www.googleapis.com/auth/service.management",
+        "https://www.googleapis.com/auth/servicecontrol",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/pubsub"
+      ]
+    },
+    "shieldedInstanceConfig": {},
+    "state": "READY"
+  }
+]

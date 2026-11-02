@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-35585",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792696892.3191276,
+ "manifest_sha256": "385f3375dba24d566a30e3240c9764516fd897a653637964fe0056c4e596068e",
+ "run_py_sha256": "fd7fa5186a2b1ce5f562fbd1f1bd8862a0b709533af7058600ee1902ae11b327",
+ "request": {
+  "model": "kimi",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "max_tokens": 43008,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 163586,
+ "usage": {
+  "prompt_tokens": 88,
+  "total_tokens": 328,
+  "completion_tokens": 240
+ },
+ "id": "chatcmpl-e67782ee-88ff-9928-9bee-203b8129335d",
+ "model": "moonshotai/Kimi-K2.7-Code",
+ "system_fingerprint": null,
+ "reasoning_field": "reasoning",
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199998",
+  "x-ratelimit-reset": "42"
+ },
+ "content": " Since \\(5^2+12^2=13^2\\), triangle \\(ABC\\) is a right triangle. Its area is\n\n\\[\n\\frac12 \\cdot 5 \\cdot 12 = 30.\n\\]\n\nSince \\(8^2+15^2=17^2\\), triangle \\(DEF\\) is also a right triangle. Its area is\n\n\\[\n\\frac12 \\cdot 8 \\cdot 15 = 60.\n\\]\n\nThe ratio of the areas is\n\n\\[\n\\frac{30}{60}=\\frac12.\n\\]\n\n\\[\n\\boxed{\\frac{1}{2}}\n\\]",
+ "reasoning": " We need solve geometry ratio. Need output boxed final answer. We should think step by step.\nTriangle sides 5,12,13 right triangle (5^2+12^2=13^2). Area = (1/2)*5*12=30.\nTriangle 8,15,17 right (8^2+15^2=17^2). Area = (1/2)*8*15=60.\nRatio = 30/60 = 1/2.\nNeed ensure answer common fraction. final boxed \\frac12.",
+ "n_stream_chunks": 240,
+ "started_at": 1792696877.8221996,
+ "latency_s": 14.5,
+ "time_to_first_token_s": 0.55
+}

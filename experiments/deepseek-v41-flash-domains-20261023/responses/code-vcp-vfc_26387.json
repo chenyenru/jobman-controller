@@ -1,0 +1,45 @@
+{
+ "uid": "code-vcp-vfc_26387",
+ "status": "ok",
+ "domain": "code",
+ "dataset": "vcp",
+ "attempt": 1,
+ "completed_at": 1792749771.8518937,
+ "manifest_sha256": "58c33bb5b827efde527d81b95541b8b43e85f3575c8e2a1d731f7b69cd8a5537",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000412,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 519,
+  "completion_tokens": 557,
+  "total_tokens": 1076,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 435
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 519
+ },
+ "id": "85c7502d-e46b-4042-a50e-d4d3a7bf1147",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\nimport sys\n\ndef solve() -> None:\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    t = data[0]\n    idx = 1\n    answers = []\n\n    for _ in range(t):\n        x, y, n = data[idx], data[idx + 1], data[idx + 2]\n        idx += 3\n\n        answer = n - ((n - y) % x)\n        answers.append(str(answer))\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    solve()\n```",
+ "reasoning": "We need answer code. Need provide solution likely concise. Need be careful. This is Codeforces Remainder? 1374A Required Remainder. Formula k = n - ((n - y) % x). Or q = (n-y)//x; ans=q*x+y. Need handle. Provide Python reading stdin. Since user asks solve and return code. Need final code only maybe with explanation? Desired oververbosity 5. They want code. Need return valid code. We can include explanation? The prompt \"return the code\". Final likely code block only. Need ensure stdin stdout. Complexity O(t).\n\nNeed consider if y<=n guaranteed. Formula n - ((n-y)%x). In Python modulo positive. n-y may nonnegative due y<=n. If n<y? not possible. For y=0 and n maybe? fine.\n\nLet's craft final code:\n\nimport sys\ndef solve():\n    data=list(map(int,sys.stdin.buffer.read().split()))\n    t=data[0]\n    out=[]\n    idx=1\n    for _ in range(t):\n      x,y,n=data[idx:idx+3]; idx+=3\n      ans = n - (n-y)%x\n      out.append(str(ans))\n    sys.stdout.write(\"\\n\".join(out))\nif __name__==\"__main__\": solve()\n\nAlternatively q=(n-y)//x; ans=q*x+y. Both.\n\nCheck sample first: n-y=12340 mod7 =? 12340%7=4? 7*1762=12334 remainder6? Let's calc: n=12345 y=5 n-y=12340. 12340 mod7=4? 7*1762=12334 rem6. n-rem=12339 yes.\n\nSecond x5 y0 n4: n-y=4 mod5=4 ans0.\n\nThird x10 y5 n15: n-y=10 mod10=0 ans15.\n\nFourth 17,8,54321. (54321-8=54313)%17? ans 54306.\n\nGood.\n\nNeed final. ",
+ "latency_s": 4.6,
+ "time_to_first_token_s": 1.9
+}

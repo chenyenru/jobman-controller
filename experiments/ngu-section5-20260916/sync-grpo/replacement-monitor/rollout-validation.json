@@ -1,0 +1,65 @@
+{
+  "at": 1789682282.6034517,
+  "batch_sha256": "28f3a4acee9c01e941f4dc0ec3cacad77c90e0f7bdf72371f05548f25c58ecdb",
+  "prompt_alignment_passed": true,
+  "decoding_passed": true,
+  "reward_recheck_passed": true,
+  "correct": 53,
+  "total": 128,
+  "ending_counts": [
+    {
+      "finish": "stop",
+      "last_token": 151643,
+      "count": 125
+    },
+    {
+      "finish": "length",
+      "last_token": 13,
+      "count": 1
+    },
+    {
+      "finish": "length",
+      "last_token": 23,
+      "count": 1
+    },
+    {
+      "finish": "length",
+      "last_token": 20,
+      "count": 1
+    }
+  ],
+  "prompt_samples": [
+    {
+      "row": 7664,
+      "prompt": "Two dice are differently designed. The first die has faces numbered $1$, $1$, $2$, $2$, $3$, and $5$. The second die has faces numbered $2$, $3$, $4$, $5$, $6$, and $7$. What is the probability that the sum of the numbers on the top faces of the two dice is $3$, $7$, or $8$?\nA) $\\frac{11}{36}$\nB) $\\frac{13}{36}$\nC) $\\frac{1}{3}$\nD) $\\frac{1}{2}$"
+    },
+    {
+      "row": 8650,
+      "prompt": "A semicircular sponge with a diameter of $20 \\text{ cm}$ is used to wipe a corner of a room's floor such that the ends of the diameter continuously touch the two walls forming a right angle. What area does the sponge wipe?"
+    },
+    {
+      "row": 8024,
+      "prompt": "Two people, A and B, are working together to type a document. Initially, A types 100 characters per minute, and B types 200 characters per minute. When they have completed half of the document, A's typing speed triples, while B takes a 5-minute break and then continues typing at his original speed. By the time the document is completed, A and B have typed an equal number of characters. What is the total number of characters in the document?"
+    },
+    {
+      "row": 4919,
+      "prompt": "A pirate finds three chests on the wrecked ship S.S. Triumph, recorded in base 7. The chests contain $3214_7$ dollars worth of silver, $1652_7$ dollars worth of precious stones, $2431_7$ dollars worth of pearls, and $654_7$ dollars worth of ancient coins. Calculate the total value of these treasures in base 10."
+    },
+    {
+      "row": 8153,
+      "prompt": "Given a random variable $\\xi$ follows the normal distribution $N(0, \\sigma^2)$. If $P(\\xi > 2) = 0.023$, calculate $P(-2 \\leq \\xi \\leq 2)$."
+    },
+    {
+      "row": 2324,
+      "prompt": "In a classroom, 34 students are seated in 5 rows of 7 chairs. The place at the center of the room is unoccupied. A teacher decides to reassign the seats such that each student will occupy a chair adjacent to his/her present one (i.e. move one desk forward, back, left or right). In how many ways can this reassignment be made?"
+    },
+    {
+      "row": 2813,
+      "prompt": "What is the degree of the polynomial $(3x^2 +11)^{12}$?"
+    },
+    {
+      "row": 3127,
+      "prompt": "A square $EFGH$ is inscribed in the region bound by the parabola $y = x^2 - 8x + 16$ and the $x$-axis. Find the area of square $EFGH$.\n\n[asy]\nunitsize(0.8 cm);\n\nreal parab2 (real x) {\n  return(x^2 - 8*x + 16);\n}\n\npair E, F, G, H;\nreal x = -2 + 2*sqrt(3);\n\nE = (4 - x,0);\nF = (4 + x,0);\nG = (4 + x,-2*x);\nH = (4 - x,-2*x);\n\ndraw(graph(parab2,0.5,7.5));\ndraw(E--H--G--F);\ndraw((0,0)--(8,0));\n\nlabel(\"$E$\", E, N);\nlabel(\"$F$\", F, N);\nlabel(\"$G$\", G, SE);\nlabel(\"$H$\", H, SW);\n[/asy]"
+    }
+  ]
+}

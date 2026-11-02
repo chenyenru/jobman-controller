@@ -1,0 +1,45 @@
+{
+ "uid": "if-if_multi-ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k_24931",
+ "status": "ok",
+ "domain": "if",
+ "dataset": "if_multi",
+ "attempt": 1,
+ "completed_at": 1792751292.5110555,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000115,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 108,
+  "completion_tokens": 164,
+  "total_tokens": 272,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 120
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 108
+ },
+ "id": "92af1ffc-77be-43ec-afe2-8f57e4170dfa",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "Ben's hockey team is 60% boys and the rest are girls. Half the girls are juniors and the other half are seniors. If the team has 50 players, how many junior girls are there?",
+ "reasoning": "We need answer must repeat request without change, nothing before. Need identify actual request: \"Ben's hockey team is 60% boys and the rest are girls. Half the girls are juniors and the other half are seniors. If the team has 50 players, how many junior girls are there?\" Need repeat exactly. They also say repeat the request without change (do not say anything before repeating the request; the request you need to repeat does not include this sentence) and do not answer actual request. So final only exact original question. Need ensure no extra quotes? Just the request. ",
+ "latency_s": 1.7,
+ "time_to_first_token_s": 0.9
+}

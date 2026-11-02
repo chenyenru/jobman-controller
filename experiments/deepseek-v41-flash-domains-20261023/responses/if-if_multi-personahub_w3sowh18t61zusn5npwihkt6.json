@@ -1,0 +1,45 @@
+{
+ "uid": "if-if_multi-personahub_w3sowh18t61zusn5npwihkt6",
+ "status": "ok",
+ "domain": "if",
+ "dataset": "if_multi",
+ "attempt": 1,
+ "completed_at": 1792751162.838441,
+ "manifest_sha256": "c1d48cdd05c7b28d91e4a9131158dcb8f9d4d0036a53b30b265ef962dfcfa06a",
+ "request": {
+  "model": "deepseek-flash",
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "max",
+  "top_p": 0.95,
+  "max_tokens": 393216,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "cost_usd_est": 0.000144,
+ "price_tier": "off_peak",
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 242,
+  "completion_tokens": 179,
+  "total_tokens": 421,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 45
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 242
+ },
+ "id": "43ea9e31-638f-4568-81b3-aebf9337dc3b",
+ "model": "deepseek-flash",
+ "system_fingerprint": "e72d3c7f663d3e1383b00b3884cb4501",
+ "content": "```python\ndef has_duplicates(numbers):\n    \"\"\"\n    Return True if the list contains any duplicate integers,\n    otherwise return False.\n    \"\"\"\n    seen = set()\n\n    for number in numbers:\n        if number in seen:\n            return True\n        seen.add(number)\n\n    return False\n\n\n# Examples\nprint(has_duplicates([1, 2, 3, 4, 5]))  # False\nprint(has_duplicates([1, 2, 3, 4, 4]))  # True\n```\n\nThis runs in **O(n)** time on average and uses **O(n)** additional space.",
+ "reasoning": "We need answer code likely explanation. Need be concise. Need provide Python function. Could use set. Need under 561 words. Include examples maybe. Ensure function named has_duplicates. Edge cases. Let's craft.",
+ "latency_s": 1.7,
+ "time_to_first_token_s": 1.0
+}

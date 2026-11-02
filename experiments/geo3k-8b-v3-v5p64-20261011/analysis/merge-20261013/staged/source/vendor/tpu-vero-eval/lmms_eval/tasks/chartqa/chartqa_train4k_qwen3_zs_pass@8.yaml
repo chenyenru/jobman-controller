@@ -1,0 +1,50 @@
+# ChartQA TRAIN-split difficulty probe for GRPO data filtering: 4096 seeded-
+# random train questions (built 2026-07-12, seed 42, orig_index column maps
+# back to HuggingFaceM4/ChartQA train). generation_kwargs copied verbatim from
+# chartqa_qwen3_zs.yaml.
+dataset_path: /home/rebecca/bucket/hf_datasets_cache/chartqa_train4k
+task: "chartqa_train4k_qwen3vl_zs_pass@8"
+test_split: test
+output_type: generate_until
+doc_to_visual: !function utils.chartqa_doc_to_visual
+doc_to_text: !function utils.chartqa_doc_to_text
+doc_to_target: "answer"
+generation_kwargs:
+  max_new_tokens: 1024
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 40
+  presence_penalty: 2.0
+  do_sample: True
+repeats: 8
+filter_list:
+  - name: "pass@k"
+    filter:
+      - function: "take_first_k"
+        k: 8
+process_results: !function utils_train_passk.pass_at_k_nosplit
+metric_list:
+  - metric: relaxed_overall
+    aggregation: mean
+    higher_is_better: true
+  - metric: solve_rate
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@1
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@3
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@5
+    aggregation: mean
+    higher_is_better: true
+  - metric: pass@8
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  - version: 0.0
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: ""
+    post_prompt: "\nAnswer the question using a single word or phrase."

@@ -1,0 +1,17 @@
+{
+  "at": 1789701102.8053546,
+  "cause": "Worker0 system journal confirms user@2013.service stopped at 1789700392; all eight worker journals report SIGTERM and Linger=no",
+  "classification": "setup service lifetime configuration failure; not model/training code",
+  "evidence": [
+    "central-setup-termination-journals.json",
+    "central-grpo-user-manager-stop.log"
+  ],
+  "repair_prepared": "setup_central_grpo_retry1.py",
+  "repair_behavior": "Requires pre-existing Linger=yes; preserves original failed logs/status, reuses claim/staging, checks all workers/devices and exact identity; separate single-use retry marker",
+  "blocked_action": "Enable lingering on eight workers; auto-review requires explicit system-setting authorization; asynchronous question pending",
+  "executed_retry": false,
+  "next_command": "/home/rebecca/.venvs/jobman-v4/bin/python /home/rebecca/tpu-utilization-20260917/setup_central_grpo_retry1.py",
+  "command_gate": "Run only after linger approval and verified application; this script cannot change lingering",
+  "validation": "Retry script compiles; retains existing launch and duplicate-dispatch guards; no TPU smoke passed",
+  "other_experiments": "SFT east5 v6e8 still CREATING; DeepScaleR matching replacement absent; step19 preserved; prior recovery approval resolved"
+}

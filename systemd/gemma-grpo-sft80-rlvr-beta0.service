@@ -1,0 +1,16 @@
+[Unit]
+Description=Gemma GRPO from GSM8K SFT step 80, beta 0, SFT-unseen rows (sft80-rlvr-beta0-v6e32-20261003)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/grpo-gsm8k-20260912/sft80-rlvr-beta0-v6e32-20261003
+ExecStart=/home/rebecca/.venvs/jobman-v4/bin/python -u /home/rebecca/grpo-gsm8k-20260912/sft80-rlvr-beta0-v6e32-20261003/controller.py
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=30
+StandardOutput=append:/home/rebecca/grpo-gsm8k-20260912/sft80-rlvr-beta0-v6e32-20261003/controller.log
+StandardError=append:/home/rebecca/grpo-gsm8k-20260912/sft80-rlvr-beta0-v6e32-20261003/controller.log
+
+[Install]
+WantedBy=default.target

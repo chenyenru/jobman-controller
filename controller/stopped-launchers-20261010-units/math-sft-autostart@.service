@@ -1,0 +1,17 @@
+[Unit]
+Description=Automatic matched MATH500 SFT evaluation (%i)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/rebecca/math-autostart-20260915
+ExecStart=/home/rebecca/math-transfer-20260915/tools-venv/bin/python -u /home/rebecca/math-autostart-20260915/launcher.py %i
+Restart=on-failure
+RestartSec=30
+Environment=HOME=/home/rebecca
+Environment=PYTHONUNBUFFERED=1
+Environment=WANDB_SILENT=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

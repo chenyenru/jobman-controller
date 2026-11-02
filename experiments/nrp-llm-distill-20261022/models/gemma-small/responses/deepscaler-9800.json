@@ -1,0 +1,44 @@
+{
+ "uid": "deepscaler-9800",
+ "status": "ok",
+ "dataset": "deepscaler",
+ "attempt": 1,
+ "errors": [],
+ "completed_at": 1792671381.8643148,
+ "manifest_sha256": "e09ee14896a33ab331e2eb4feabf0d3d0958a646b3c211a5c33aae655f802ad4",
+ "request": {
+  "model": "gemma-small",
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "max_tokens": 87040,
+  "seed": 0,
+  "stream": true,
+  "stream_options": {
+   "include_usage": true
+  }
+ },
+ "stream_decoding": "bytes-then-utf8",
+ "finish_reason": "stop",
+ "stop_reason": 106,
+ "usage": {
+  "prompt_tokens": 52,
+  "total_tokens": 647,
+  "completion_tokens": 595
+ },
+ "id": "chatcmpl-2209829d-4b1a-9a9b-9079-40c3db7abf04",
+ "model": "google/gemma-4-12B-it-qat-w4a16-ct",
+ "system_fingerprint": "vllm-0.26.0-794736ac",
+ "reasoning_field": null,
+ "response_headers": {
+  "x-ratelimit-limit": "200000, 200000;w=60",
+  "x-ratelimit-remaining": "199999",
+  "x-ratelimit-reset": "52"
+ },
+ "content": "To find the number of squares through which the diagonal of a $m \\times n$ chessboard passes, we use the general formula:\nThe number of squares $N$ is given by:\n$$N = m + n - \\gcd(m, n)$$\n\nIn this problem, the dimensions of the chessboard are $m = 1983$ and $n = 999$.\n\n**Step 1: Find the Greatest Common Divisor (GCD) of 1983 and 999.**\nWe use the Euclidean algorithm:\n1.  Divide 1983 by 999:\n    $1983 = 1 \\times 999 + 984$\n2.  Divide 999 by 984:\n    $999 = 1 \\times 984 + 15$\n3.  Divide 984 by 15:\n    $984 \\div 15$:\n    $98 \\div 15 = 6$ with remainder $8$ (since $15 \\times 6 = 90$)\n    $84 \\div 15 = 5$ with remainder $9$ (since $15 \\times 5 = 75$)\n    $984 = 65 \\times 15 + 9$\n4.  Divide 15 by 9:\n    $15 = 1 \\times 9 + 6$\n5.  Divide 9 by 6:\n    $9 = 1 \\times 6 + 3$\n6.  Divide 6 by 3:\n    $6 = 2 \\times 3 + 0$\n\nThe last non-zero remainder is 3. Therefore, $\\gcd(1983, 999) = 3$.\n\n**Step 2: Apply the formula.**\nThe dimensions are $m = 1983$ and $n = 999$.\n$N = 1983 + 999 - \\gcd(1983, 999)$\n$N = 1983 + 999 - 3$\n\n**Step 3: Perform the addition and subtraction.**\n$1983 + 999 = 2982$\n$2982 - 3 = 2979$\n\nAlternatively:\n$1983 + (999 - 3) = 1983 + 996 = 2979$\n\nThus, the diagonal passes through 2979 squares.\n\n\\boxed{2979}",
+ "reasoning": "",
+ "n_stream_chunks": 596,
+ "started_at": 1792671368.424615,
+ "latency_s": 13.44,
+ "time_to_first_token_s": 0.48
+}

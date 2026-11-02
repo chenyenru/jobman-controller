@@ -1,0 +1,13 @@
+[Unit]
+Description=Gemma-4-E4B-IT AIME 2026 no-tools reproduction (gemma4-e4b-it-aime26-repro-20261025; us-east5 pool after VEROSFT)
+
+[Service]
+WorkingDirectory=/home/rebecca/gemma4-e4b-it-aime26-repro-20261025
+ExecStart=/home/rebecca/gemma4-posttraining98k-sft-20261020/eval/venv/bin/python -u /home/rebecca/gemma4-e4b-it-aime26-repro-20261025/code/supervisor.py
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/rebecca/gemma4-e4b-it-aime26-repro-20261025/supervisor.log
+StandardError=append:/home/rebecca/gemma4-e4b-it-aime26-repro-20261025/supervisor.log
+
+[Install]
+WantedBy=default.target
