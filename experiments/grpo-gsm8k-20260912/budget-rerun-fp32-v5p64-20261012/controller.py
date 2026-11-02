@@ -199,15 +199,19 @@ def capture_provenance(a):
  try:digest=json.loads(manifest).get('manifest_hash')
  except Exception:digest=None
  a['provenance_saved']=dict(at=time.time(),dir=str(d),manifest_hash=digest,files=sorted(got));save()
+LOG_HEAD,LOG_TAIL=1<<20,8<<20  # bytes kept per worker log: at most 72 MB per failure across 8 workers
 def archive_worker_logs(a):
- """Copy full worker logs off the TPU before the node can disappear. A 2500-char
+ """Copy worker logs (head+tail when large) off the TPU before the node can disappear. A 2500-char
  tail is not failure evidence: the host holding the real traceback is routinely
  deleted before anyone reads the snapshot."""
  d=P/'failures'/a['claim']['run_id'][:12];d.mkdir(parents=True,exist_ok=True)
  def one(w):
   out=d/('worker-%d.log'%w)
   try:
-   p=subprocess.run(ssh(a['node'],w)+['cat '+shlex.quote(TPU_P+'/'+PLAN['job_id']+'.worker-'+str(w)+'.log')],capture_output=True,text=True,timeout=300)
+   # Head (startup/config) and tail (traceback) only: an uncapped cat of 8 long logs is unmetered egress once the controller is off GCP
+   f=shlex.quote(TPU_P+'/'+PLAN['job_id']+'.worker-'+str(w)+'.log')
+   cmd='s=$(stat -c %%s %s); if [ "$s" -gt %d ]; then head -c %d %s; printf "\\n[... %%d bytes omitted by archive_worker_logs ...]\\n" $((s-%d)); tail -c %d %s; else cat %s; fi'%(f,LOG_HEAD+LOG_TAIL,LOG_HEAD,f,LOG_HEAD+LOG_TAIL,LOG_TAIL,f,f)
+   p=subprocess.run(ssh(a['node'],w)+[cmd],capture_output=True,text=True,errors='replace',timeout=300)
    out.write_text(p.stdout if p.returncode==0 else 'ARCHIVE FAILED rc=%d\n%s'%(p.returncode,p.stderr[-4000:]))
   except Exception as exc:out.write_text('ARCHIVE FAILED: '+str(exc)[:4000])
   return out.stat().st_size

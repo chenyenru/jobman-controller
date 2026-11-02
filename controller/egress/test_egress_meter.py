@@ -6,6 +6,12 @@ SRC = Path(__file__).with_name('egress_meter.py')
 spec = importlib.util.spec_from_file_location('egress_meter', SRC); em = importlib.util.module_from_spec(spec); spec.loader.exec_module(em)
 
 
+@pytest.fixture(autouse=True)
+def no_real_gcloud_override(monkeypatch):
+    # A metered shell exports EGRESS_REAL_GCLOUD; inherited, it sends the tests' fake TPU names to the real gcloud (vis-della 2026-11-02)
+    monkeypatch.delenv('EGRESS_REAL_GCLOUD', raising=False)
+
+
 @pytest.fixture
 def box(tmp_path, monkeypatch):
     real = tmp_path / 'real'; real.mkdir()
