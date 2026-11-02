@@ -1,0 +1,142 @@
+# Shared GSM8K GRPO settings for Qwen3.5-35B-A3B-Base.
+#
+# Candidate pool: v6e-32/64 and v5p-32/64/128 in us-east5. The portable
+# launcher scales the data/FSDP axes for 16, 32, or 64 JAX devices. Trainer and
+# vLLM sampler remain colocated on the full slice (no Pathways).
+
+base_config: "rl.yml"
+
+# Model identity. These runs use the Base tokenizer/model and scanned layers.
+model_name: "qwen3.5-35b-a3b"
+tokenizer_type: "huggingface"
+tokenizer_path: "/home/rebecca/grpo-gsm8k-20260912/tokenizers/qwen35"
+use_multimodal: false
+scan_layers: true
+
+# Use the tokenizer's native Qwen3.5 template, not the Gemma-specific stock
+# GSM8K template. Qwen3.5's generation prompt already ends in `<think>\n`.
+data_template_path: "maxtext/examples/chat_templates/gsm8k_rl_messages.json"
+
+# Official GSM8K RLVR train/test split.
+dataset_type: "hf"
+dataset_name: "openai/gsm8k"
+eval_dataset_name: "openai/gsm8k"
+hf_subset: "main"
+train_split: "train"
+eval_split: "test"
+data_shuffle_seed: 42
+
+# Match Gemma's prompt exposure for a clean comparison.
+batch_size: 32
+num_batches: 233
+train_micro_batch_size: 8
+rollout_micro_batch_size: 32
+num_test_batches: 8
+eval_batch_size: 32
+eval_interval: 50
+
+# GRPO/RLVR.
+rl:
+  loss_algo: "grpo"
+  loss_agg_mode: "sequence-mean-token-mean"
+  num_generations: 8
+  num_iterations: 1
+  grpo_beta: 0.05
+  grpo_epsilon: 0.2
+  use_agentic_rollout: false
+  reshard_chunk_size: 420
+
+# The opening <think> is part of Qwen3.5's generation prompt, so reward parsing
+# must not require it to appear again in the generated completion.
+reasoning_start_token: "<think>"
+reasoning_end_token: "</think>"
+reasoning_start_token_in_prompt: true
+solution_start_token: "<answer>"
+solution_end_token: "</answer>"
+
+reward_exact_answer: 1.0
+reward_white_space_format_match: 1.0
+reward_exact_format_match: 0.1
+reward_partial_format_match: 0.0
+penalty_incorrect_format: 0.0
+penalty_incorrect_answer: 0.0
+
+learning_rate: 5.0e-7
+adam_b1: 0.9
+adam_b2: 0.99
+adam_weight_decay: 0.0
+gradient_clipping_threshold: 1.0
+lr_schedule_type: "cosine"
+learning_rate_final_fraction: 0.1
+warmup_steps_fraction: 0.03
+
+max_prefill_predict_length: 256
+max_target_length: 1024
+kv_cache_buffer: 256
+decode_sampling_temperature: 0.9
+decode_sampling_top_k: 50
+decode_sampling_nucleus_p: 0.95
+eval_sampling_strategy: "greedy"
+num_eval_passes: 1
+eval_mode: "pass_at_1"
+
+# Baseline is the 64-device shape; the portable launcher supplies validated
+# 16/32/64-device overrides. Without Pathways the device-fraction split is not
+# applied.
+chips_per_vm: 4
+trainer_devices_fraction: 1.0
+sampler_devices_fraction: 1.0
+use_pathways: false
+skip_jax_distributed_system: false
+enable_single_controller: false
+enable_multi_tier_checkpointing: false
+enable_emergency_checkpoint: false
+inference_benchmark_test: false
+compile_topology: ""
+compile_topology_num_slices: -1
+hardware: "tpu"
+jax_distributed_initialization_timeout: 300
+ici_fsdp_parallelism: 4
+ici_tensor_parallelism: 1
+ici_expert_parallelism: 16
+rollout_data_parallelism: 16
+rollout_tensor_parallelism: 4
+rollout_expert_parallelism: 1
+
+attention: "flash"
+remat_policy: "full"
+decoder_layer_input: "offload"
+weight_dtype: "bfloat16"
+dtype: "bfloat16"
+mu_dtype: "bfloat16"
+grad_dtype: "bfloat16"
+megablox: true
+sparse_matmul: true
+allow_split_physical_axes: true
+enable_dp_attention: true
+async_scheduling: true
+hbm_utilization_vllm: 0.72
+max_num_seqs: 256
+max_num_batched_tokens: 4096
+vllm_hf_overrides:
+  architectures: ["MaxTextForCausalLM"]
+vllm_additional_config:
+  maxtext_config:
+    model_name: "qwen3.5-35b-a3b"
+    model_call_mode: "inference"
+    enable_dp_attention: false
+    allow_split_physical_axes: true
+    log_config: false
+    weight_dtype: "bfloat16"
+    prefuse_moe_weights: true
+
+enable_dropout: false
+dropout_rate: 0.0
+enable_tunix_perf_metrics: true
+log_period: 1
+enable_checkpointing: true
+async_checkpointing: false
+checkpoint_period: 25
+max_num_checkpoints_to_keep: 10
+checkpoint_storage_use_ocdbt: false
+checkpoint_storage_use_zarr3: false

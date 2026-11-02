@@ -10,7 +10,8 @@ export GEMMA_GRPO_MEMORY_FIXES=1 GEMMA_GRPO_HOST_OPTIMIZER=0
 mkdir -p "$runtime" "$source_dir"
 if ! test -f "$runtime/v6e16-runtime-ready.json"; then
  echo GRPO_PHASE=STAGING_RUNTIME
- tar -xzf "$adapter/source.tar.gz" -C "$source_dir"
+ # Pinned MaxText from its public GitHub commit plus this run's overlay, sha256-checked (no local tarball since 2026-11-02).
+ python3 "$adapter/maxtext_source.py" "$adapter" "$source_dir"
  if ! test -x /home/rebecca/.local/bin/uv; then
   curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/home/rebecca/.local/bin sh
  fi

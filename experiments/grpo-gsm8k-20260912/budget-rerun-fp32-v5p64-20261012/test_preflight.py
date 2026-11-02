@@ -7,7 +7,7 @@ SRC = P.parent / 'stopturn4096-fp32-v5p64-20261001'
 PLAN = json.loads((P / 'plan.json').read_text())
 REQUIRED = ['plan.json', 'publish_checkpoint.py', 'recipe-files.json', 'layouts.py', 'gemma_production_entry_20260919.py',
             'gemma_shard_input_fix.py', 'budget_metrics.py', 'gemma_grpo_budget.py', 'prepare_and_run.sh', 'exec_plan.py',
-            'materialize.py', 'tracked_entry.py', 'regional_restore.py', 'source.tar.gz', 'deployment.tar',
+            'materialize.py', 'tracked_entry.py', 'regional_restore.py', 'maxtext_source.py', 'maxtext-source-manifest.json',
             '../regional_plan.py', '../regional_restore.py', '../tpu_inference-0.0.0.post2.tar.gz', '../runtime_patch.py',
             '../host_offload.py', '../memory_diagnostic.py']
 IDS = {'run_name', 'base_output_directory', 'wandb_run_name'}
@@ -38,8 +38,28 @@ def test_recipe_identical_to_source_except_ids():
     assert b['num_batches'] == '234' and b['learning_rate_schedule_steps'] == '233' and b['rl.num_generations'] == '8'
     assert b['weight_dtype'] == b['mu_dtype'] == b['grad_dtype'] == 'float32' and b['batch_size'] == '32'
     assert b['checkpoint_period'] == '25'
-    for f in ('recipe-files.json', 'source.tar.gz', 'layouts.py', 'gemma_split_train_step.py', 'gemma_shard_input_fix.py'):
+    for f in ('recipe-files.json', 'layouts.py', 'gemma_split_train_step.py', 'gemma_shard_input_fix.py'):
         assert (P / f).read_bytes() == (SRC / f).read_bytes(), f
+
+
+
+def test_maxtext_source_is_pinned():
+    """MaxText comes from its public commit plus maxtext-overlay/ (2026-11-02), byte-for-byte the source run's source.tar.gz."""
+    import tarfile
+    m = json.loads((P / 'maxtext-source-manifest.json').read_text())
+    assert m['commit'] == 'cc79eb8b0172849875f9dd767946113dc9c40d28' and m['commit'] in m['archive']
+    assert m['archive'].startswith('https://github.com/AI-Hypercomputer/maxtext/archive/')
+    overlay = {r: s for r, s in m['files'].items() if s['source'] == 'overlay'}
+    assert sorted(str(f.relative_to(P / 'maxtext-overlay')) for f in (P / 'maxtext-overlay').rglob('*') if f.is_file()) == sorted(overlay)
+    for rel, spec in overlay.items():
+        assert hashlib.sha256((P / 'maxtext-overlay' / rel).read_bytes()).hexdigest() == spec['sha256'], rel
+    old = SRC / 'source.tar.gz'
+    if old.exists():  # on the old controller: the manifest is exactly the tarball the recipe was run with
+        assert hashlib.sha256(old.read_bytes()).hexdigest() == m['replaces']['sha256']
+        with tarfile.open(old) as t:
+            files = {x.name: (hashlib.sha256(t.extractfile(x).read()).hexdigest(), x.mode) for x in t.getmembers() if x.isfile()}
+        assert files == {r: (s['sha256'], s['mode']) for r, s in m['files'].items()}
+    assert '"$adapter/maxtext_source.py"' in (P / 'prepare_and_run.sh').read_text() and 'source.tar.gz' not in (P / 'prepare_and_run.sh').read_text()
 
 
 def test_storage_region_and_no_hf():

@@ -73,8 +73,9 @@ def idle(n):
 def bundle():
  dest=P/'deployment.tar'
  with tarfile.open(dest,'w') as t:
-  names=['regional_restore.py','source.tar.gz','recipe-files.json','plan.json','prepare_and_run.sh','exec_plan.py','materialize.py','gemma_production_entry_20260919.py','gemma_production_safe_transfer.py','gemma_production_kernel_contract.py','gemma_serial_residency.py','gemma_split_train_step.py','gemma_intermediate_cache.py','gemma_bounded_init.py','gemma_direct_sync_guard.py','gemma_rollout_ownership.py','gemma_shard_input_fix.py','memory_kind_transfer.py','memory_diagnostic.py','tracked_entry.py','gemma_rollout_audit.py','layouts.py','budget_metrics.py','gemma_grpo_budget.py']
+  names=['regional_restore.py','maxtext_source.py','maxtext-source-manifest.json','recipe-files.json','plan.json','prepare_and_run.sh','exec_plan.py','materialize.py','gemma_production_entry_20260919.py','gemma_production_safe_transfer.py','gemma_production_kernel_contract.py','gemma_serial_residency.py','gemma_split_train_step.py','gemma_intermediate_cache.py','gemma_bounded_init.py','gemma_direct_sync_guard.py','gemma_rollout_ownership.py','gemma_shard_input_fix.py','memory_kind_transfer.py','memory_diagnostic.py','tracked_entry.py','gemma_rollout_audit.py','layouts.py','budget_metrics.py','gemma_grpo_budget.py']
   for name in names:t.add(P/name,arcname=str((P/name).relative_to('/home/rebecca')))
+  t.add(P/'maxtext-overlay',arcname=str((P/'maxtext-overlay').relative_to('/home/rebecca')))  # MaxText from GitHub plus these (maxtext_source.py)
   t.add(G/'tpu_inference-0.0.0.post2.tar.gz',arcname=str((P/'tpu_inference-0.0.0.post2.tar.gz').relative_to('/home/rebecca')))
   for name in ['runtime_patch.py','memory_diagnostic.py','host_offload.py']:t.add(G/name,arcname=str((G/name).relative_to('/home/rebecca')))
   assets=Path('/home/rebecca/gemma4-26b-gsm8k-20260911/model-assets')
@@ -239,7 +240,7 @@ def maintenance_recent(a):
  seen=a.get('infrastructure_outage_seen')
  return seen is True or (isinstance(seen,(int,float)) and time.time()-seen<MAINTENANCE_WINDOW)
 sys.path.insert(0,'/home/rebecca/controller');import controller_guard
-GUARD=controller_guard.Guard(P,'gemma-grpo-fp32-budget-rerun.service',required=['plan.json', 'publish_checkpoint.py', 'budget_metrics.py', 'gemma_grpo_budget.py', 'recipe-files.json', 'layouts.py', 'gemma_production_entry_20260919.py', 'gemma_shard_input_fix.py', 'deployment.tar', '../regional_plan.py', '../regional_restore.py'],watch=[P/'controller.py',P/'layouts.py',P/'plan.json',G/'regional_plan.py',G/'regional_restore.py','/home/rebecca/controller/central-recovery-20260920/instance_retry.py'])
+GUARD=controller_guard.Guard(P,'gemma-grpo-fp32-budget-rerun.service',required=['plan.json', 'publish_checkpoint.py', 'budget_metrics.py', 'gemma_grpo_budget.py', 'recipe-files.json', 'layouts.py', 'gemma_production_entry_20260919.py', 'gemma_shard_input_fix.py', 'maxtext_source.py', 'maxtext-source-manifest.json', 'maxtext-overlay', '../regional_plan.py', '../regional_restore.py'],watch=[P/'controller.py',P/'layouts.py',P/'plan.json',G/'regional_plan.py',G/'regional_restore.py','/home/rebecca/controller/central-recovery-20260920/instance_retry.py'])
 def main():
  global STATE
  lock=(P/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
