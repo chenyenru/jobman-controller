@@ -24,7 +24,10 @@ def test_required_files():
 def test_entry_hash_paths_and_hook_order():
     entry = (P / 'gemma_production_entry_20260919.py').read_text()
     assert hashlib.sha256(entry.encode()).hexdigest() == PLAN['entry_sha256']
-    assert PLAN['command'][2] == str(Path('/home') / 'rebecca' / P.relative_to(Path.home()) / 'gemma_production_entry_20260919.py')  # TPU path
+    # The unit runs controller.py as ~/<grpo>/<run>/controller.py; pytest resolves a symlinked ~/<grpo> (vis-della) to its real folder
+    run = Path.home() / P.parent.name / P.name
+    assert run.resolve() == P.resolve()
+    assert PLAN['command'][2] == str(Path('/home') / 'rebecca' / run.relative_to(Path.home()) / 'gemma_production_entry_20260919.py')  # TPU path
     text = (P / 'prepare_and_run.sh').read_text() + (P / 'controller.py').read_text()
     assert SRC.name not in text and 'gemma-grpo-stopturn4096-fp32.service' not in text
     assert entry.index('gemma_grpo_budget.install(') > entry.index('rl_cluster.RLEngine.update_actor=measured') \
