@@ -4,6 +4,7 @@ Description=Prune disposable package cache
 [Service]
 Type=oneshot
 ExecStart=/home/rebecca/.local/bin/uv cache prune --ci --offline --no-config --cache-dir /home/rebecca/.cache/uv
+ExecStart=/home/rebecca/.local/bin/prune-disposable-dirs.sh
 Nice=10
 IOSchedulingClass=idle
 TimeoutStartSec=15min
